@@ -129,9 +129,7 @@
     "rowLabel": "{label}:",
     "@rowLabel": "A row label on NPC profile cards, e.g. \"Need:\".",
     "propertyList": "{first}, {second}",
-    "@propertyList": "Two results.property values on NPC profile cards.",
-    "simpleNpcDice": "Name: {nameDice}, Profile: {profileDice}",
-    "@simpleNpcDice": "Dice used for a settlement NPC. {nameDice} and {profileDice} are dice notation like 3d10."
+    "@propertyList": "Two results.property values on NPC profile cards."
   },
   "dialog": {
     "title": "NPC",

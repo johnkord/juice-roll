@@ -10,21 +10,22 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../presets/settlement.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
 
 /// Register all Settlement display builders with the registry.
 void registerSettlementDisplays() {
-  ResultDisplayRegistry.register<SettlementNameResult>(
+  ResultDisplayRegistry.registerLocalized<SettlementNameResult>(
       _buildSettlementNameDisplay);
-  ResultDisplayRegistry.register<EstablishmentNameResult>(
+  ResultDisplayRegistry.registerLocalized<EstablishmentNameResult>(
       _buildEstablishmentNameDisplay);
-  ResultDisplayRegistry.register<SettlementPropertiesResult>(
+  ResultDisplayRegistry.registerLocalized<SettlementPropertiesResult>(
       _buildSettlementPropertiesDisplay);
-  ResultDisplayRegistry.register<CompleteSettlementResult>(
+  ResultDisplayRegistry.registerLocalized<CompleteSettlementResult>(
       _buildCompleteSettlementDisplay);
-  ResultDisplayRegistry.register<FullSettlementResult>(
+  ResultDisplayRegistry.registerLocalized<FullSettlementResult>(
       _buildFullSettlementDisplay);
 }
 
@@ -33,7 +34,7 @@ void registerSettlementDisplays() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildSettlementNameDisplay(
-    SettlementNameResult result, ThemeData theme) {
+    SettlementNameResult result, ThemeData theme, Translations t) {
   return Row(
     children: [
       Container(
@@ -57,13 +58,14 @@ Widget _buildSettlementNameDisplay(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              result.name,
+              result.settlementName(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
             ),
             Text(
-              '${result.prefix} + ${result.suffix}',
+              t.settlement.display.nameParts(
+                  prefix: result.prefix(t), suffix: result.suffix(t)),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.grey,
               ),
@@ -80,7 +82,7 @@ Widget _buildSettlementNameDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildEstablishmentNameDisplay(
-    EstablishmentNameResult result, ThemeData theme) {
+    EstablishmentNameResult result, ThemeData theme, Translations t) {
   return Row(
     children: [
       Container(
@@ -100,7 +102,7 @@ Widget _buildEstablishmentNameDisplay(
       ),
       const SizedBox(width: 8),
       Text(
-        '${result.colorEmoji} ${result.name}',
+        '${result.colorEmoji} ${result.establishmentName(t)}',
         style: theme.textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.bold,
         ),
@@ -114,7 +116,7 @@ Widget _buildEstablishmentNameDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildSettlementPropertiesDisplay(
-    SettlementPropertiesResult result, ThemeData theme) {
+    SettlementPropertiesResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -139,8 +141,9 @@ Widget _buildSettlementPropertiesDisplay(
         runSpacing: 4,
         children: [
           Chip(
-            label: Text(
-                '${result.property1.intensityDescription} ${result.property1.property}'),
+            label: Text(t.settlement.display.property(
+                intensity: result.property1.intensityDescription,
+                property: result.property1.property)),
             backgroundColor: Colors.teal.withOpacity(0.2),
             side: const BorderSide(color: Colors.teal),
             padding: EdgeInsets.zero,
@@ -148,8 +151,9 @@ Widget _buildSettlementPropertiesDisplay(
           ),
           const Text('+'),
           Chip(
-            label: Text(
-                '${result.property2.intensityDescription} ${result.property2.property}'),
+            label: Text(t.settlement.display.property(
+                intensity: result.property2.intensityDescription,
+                property: result.property2.property)),
             backgroundColor: Colors.teal.withOpacity(0.2),
             side: const BorderSide(color: Colors.teal),
             padding: EdgeInsets.zero,
@@ -166,12 +170,12 @@ Widget _buildSettlementPropertiesDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildCompleteSettlementDisplay(
-    CompleteSettlementResult result, ThemeData theme) {
-  final typeLabel =
-      result.settlementType == SettlementType.village ? 'Village' : 'City';
-  final typeColor = result.settlementType == SettlementType.village
-      ? const Color.fromARGB(255, 182, 142, 128)
-      : const Color.fromARGB(255, 115, 156, 177);
+    CompleteSettlementResult result, ThemeData theme, Translations t) {
+  final typeLabel = result.settlementType.label(t);
+  final typeColor = switch (result.settlementType) {
+    SettlementType.village => const Color.fromARGB(255, 182, 142, 128),
+    SettlementType.city => const Color.fromARGB(255, 115, 156, 177),
+  };
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +201,7 @@ Widget _buildCompleteSettlementDisplay(
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              result.name.name,
+              result.name.settlementName(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
               ),
@@ -207,7 +211,8 @@ Widget _buildCompleteSettlementDisplay(
       ),
       const SizedBox(height: 6),
       Text(
-        'Establishments (${result.establishments.countResult.count}):',
+        t.settlement.display.establishmentsHeader(
+            count: result.establishments.countResult.count),
         style: theme.textTheme.bodySmall?.copyWith(
           fontWeight: FontWeight.w500,
         ),
@@ -216,13 +221,13 @@ Widget _buildCompleteSettlementDisplay(
       ...result.establishments.establishments.map((est) => Padding(
             padding: const EdgeInsets.only(left: 8),
             child: Text(
-              '• ${est.result}',
+              '• ${est.resultText(t)}',
               style: theme.textTheme.bodySmall,
             ),
           )),
       const SizedBox(height: 4),
       Text(
-        'News: ${result.news.result}',
+        t.settlement.display.news(news: result.news.resultText(t)),
         style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
       ),
     ],
@@ -234,23 +239,24 @@ Widget _buildCompleteSettlementDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildFullSettlementDisplay(
-    FullSettlementResult result, ThemeData theme) {
+    FullSettlementResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        result.name.name,
+        result.name.settlementName(t),
         style: theme.textTheme.titleMedium?.copyWith(
           fontWeight: FontWeight.bold,
         ),
       ),
       const SizedBox(height: 4),
       Text(
-        'Has: ${result.establishment.result}',
+        t.settlement.display.has(
+            establishment: result.establishment.resultText(t)),
         style: theme.textTheme.bodySmall,
       ),
       Text(
-        'News: ${result.news.result}',
+        t.settlement.display.news(news: result.news.resultText(t)),
         style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
       ),
     ],
