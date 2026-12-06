@@ -18,6 +18,7 @@ dependencies:
   slang_flutter: ^4.19.0
   flutter_localizations:
     sdk: flutter
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

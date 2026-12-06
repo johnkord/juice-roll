@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "dice": {
+    "advantage": "ADV",
+    "@advantage": "Badge next to a dice total: rolled with advantage (best of two rolls). Very short abbreviation in capitals.",
+    "disadvantage": "DIS",
+    "@disadvantage": "Badge next to a dice total: rolled with disadvantage (worst of two rolls). Very short abbreviation in capitals.",
+    "skew": "SKEW {skew}",
+    "@skew": "Badge next to a dice total for a skewed roll. skew is a signed number like +2 or -1.",
+    "discarded": "Discarded: ",
+    "@discarded": "Label before the dice of the discarded roll, like [3, 5] = 8. Keep the trailing space."
+  },
+  "rollTag": "{label}: {roll}",
+  "@rollTag": "Small tag with a die roll and its label, like Type: 4"
+}

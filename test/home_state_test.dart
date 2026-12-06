@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/ui/home_state.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/session.dart';
@@ -265,7 +266,7 @@ void main() {
 
       expect(notifier.state.isLoading, isFalse);
       expect(notifier.state.currentSession, isNull);
-      expect(notifier.state.persistenceError, isNotNull);
+      expect(notifier.state.persistenceError, PersistenceError.loadFailed);
 
       notifier.dispose();
     });
@@ -279,7 +280,7 @@ void main() {
       notifier.addToHistory(_result('Unsaved'));
       await Future<void>.delayed(Duration.zero);
 
-      expect(notifier.state.persistenceError, isNotNull);
+      expect(notifier.state.persistenceError, PersistenceError.saveFailed);
 
       service.failSaves = false;
       await notifier.retryPersistence();
@@ -337,13 +338,14 @@ void main() {
       service.failReads = true;
       expect(await notifier.switchSession(originalSession), isFalse);
       expect(notifier.state.currentSession?.id, originalSession.id);
-      expect(notifier.state.persistenceError, isNotNull);
+      expect(notifier.state.persistenceError, PersistenceError.switchFailed);
 
       service
         ..failReads = false
         ..failDeletes = true;
       expect(await notifier.deleteSession(originalSession), isFalse);
       expect(notifier.state.currentSession?.id, originalSession.id);
+      expect(notifier.state.persistenceError, PersistenceError.deleteFailed);
 
       service
         ..failDeletes = false
@@ -353,8 +355,40 @@ void main() {
         isFalse,
       );
       expect(notifier.state.currentSession?.name, isNot('Not Saved'));
+      expect(notifier.state.persistenceError, PersistenceError.updateFailed);
 
       notifier.dispose();
+    });
+
+    test('persistence errors show English messages', () {
+      final t = AppLocale.en.translations;
+
+      expect(
+        {for (final error in PersistenceError.values) error: error.message(t)},
+        {
+          PersistenceError.loadFailed:
+              'Session data could not be loaded. Your stored data was left unchanged.',
+          PersistenceError.sessionNotFound:
+              'The selected session could not be found.',
+          PersistenceError.switchFailed:
+              'The selected session could not be loaded.',
+          PersistenceError.createFailed: 'The new session could not be saved.',
+          PersistenceError.deleteFailed: 'The session could not be deleted.',
+          PersistenceError.updateFailed:
+              'The session changes could not be saved.',
+          PersistenceError.settingsFailed:
+              'The session settings could not be saved.',
+          PersistenceError.importFailed: 'The session could not be imported.',
+          PersistenceError.backupFailed:
+              'Sessions could not be copied to the clipboard.',
+          PersistenceError.backupImportFailed:
+              'The session backup could not be imported.',
+          PersistenceError.detailsLoadFailed:
+              'The session could not be loaded.',
+          PersistenceError.saveFailed:
+              'Session changes could not be saved. Retry before closing the app.',
+        },
+      );
     });
 
     test('setWildernessPosition adds result to history', () {

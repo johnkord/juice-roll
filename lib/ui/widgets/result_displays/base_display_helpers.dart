@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../i18n/strings.g.dart';
 import '../../theme/juice_theme.dart';
 
 /// Shared helper methods and widgets for result displays.
@@ -234,12 +235,16 @@ Widget buildRollTag(
       color: JuiceTheme.inkDark,
       borderRadius: BorderRadius.circular(4),
     ),
-    child: Text(
-      prefix != null ? '$prefix: $roll' : '$roll',
-      style: theme.textTheme.bodySmall?.copyWith(
-        color: JuiceTheme.parchmentDark.withValues(alpha: 0.7),
-        fontFamily: JuiceTheme.fontFamilyMono,
-        fontSize: 11,
+    child: Builder(
+      builder: (context) => Text(
+        prefix != null
+            ? context.t.results.rollTag(label: prefix, roll: roll)
+            : '$roll',
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: JuiceTheme.parchmentDark.withValues(alpha: 0.7),
+          fontFamily: JuiceTheme.fontFamilyMono,
+          fontSize: 11,
+        ),
       ),
     ),
   );
