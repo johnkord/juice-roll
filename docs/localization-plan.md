@@ -107,9 +107,12 @@ Saved history stores enum values by `.name`. Renaming an enum value would break 
 Enum labels come from a typed switch, not a computed key. Both sides are checked at compile time:
 
 ```dart
-extension WildernessEncounterText on WildernessEncounter {
+enum WildernessEncounter {
+  monster(requiresFollowUp: true),
+  ...;
+
   String label(Translations t) => switch (this) {
-    WildernessEncounter.monster => t.wilderness.encounter.monster,
+    monster => t.wilderness.encounters.monster,
     ...
   };
 }
@@ -130,9 +133,12 @@ Table structure stays in Dart: ranges, modifiers, skews, emoji, formulas. Only d
 
 ### 3. Results store IDs and dice, text is built when shown
 
-- A result stores enum values, row indexes, and dice. No rendered text.
-- `description` and `interpretation` become methods: `String title(Translations t)`, `String? summary(Translations t)`.
-- Display builders and `roll_history.dart` read `context.t` and pass it down. `context.t` subscribes the widget to language changes, so it rebuilds.
+- A result stores enum values, row indexes, and dice. Text comes from methods: `String title(Translations t)` and `String? summary(Translations t)`.
+- The base result class defines both methods and returns the old `description` and `interpretation`. A result class that is not migrated yet keeps working unchanged.
+- The `description` and `interpretation` fields stay, filled with English from `AppLocale.en.translations`. Older app versions read them from saved sessions.
+- A result that rolls another table embeds the child result, not its text. The parent shows the child through the child's own methods, so the child follows the language too.
+- Display builders and the history read `context.t` and pass it down. `context.t` subscribes the widget to language changes, so it rebuilds.
+- The display registry has two kinds of builders: old ones get `(result, theme)`, localized ones get `(result, theme, t)`. Slices move their builders one at a time.
 - No global `t` in models or presets. The dependency is visible in the signature, and a widget can't show stale text in the old language. Model and preset code gets `Translations` only as a parameter.
 - Tests use `final t = AppLocale.en.translations;`. A call like `result.description` becomes `result.title(t)`, and the expected English value stays the same.
 - Switching language re-renders the whole history.
@@ -193,6 +199,18 @@ The translator decides which word is italic. The display no longer parses text.
 - **Debug output:** `toString()`.
 - **Generated names.** The name generator builds names from syllable tables (`ka`, `li`, `ro`). Syllables live in JSON like other tables, with a comment: *transliterate, don't translate; keeping the Latin syllables is fine*. A locale that skips them falls back to Latin syllables.
 
+### 7. One generator slice, step by step
+
+Phase 3 settled the pattern. Each slice in phase 4 repeats it:
+
+1. **Data.** Display text moves from `lib/data/<generator>_data.dart` to `lib/i18n/en/<generator>.i18n.json`. Numbers, ranges and flags stay in Dart.
+2. **Enums.** Every value that logic compares becomes an enum with `label(t)` and `parse({name, legacyLabel})`. `legacyLabel` finds the value by its English text in old sessions.
+3. **Results.** Fields hold enums and rows. `title(t)` and `summary(t)` build the text. `toJson` writes new keys plus English in the old keys. `fromJson` falls back to reverse lookup.
+4. **Display.** Builders move to the localized registry. String comparisons become `switch` over enums. Italics come from rich-text keys.
+5. **Dialog.** Every literal goes under a `dialog` key of the generator's namespace. Shared words (Close, Cancel) come from `common`.
+6. **Other generators.** A generator that borrows this one's tables reads them from `AppLocale.en.translations` until its own slice lands. Its output stays English and stays correct.
+7. **Tests.** Existing tests switch call sites to `title(t)`, expected values don't change. A new test file per slice covers old-format fixtures, frozen enum names, table lengths per locale and equal rows.
+
 ---
 
 ## Replacing String Checks
@@ -226,15 +244,15 @@ Data maps keyed by English (`eventFocusDescriptions`, `settlementArtisanDescript
 
 ## Saved History and Migration
 
-- Session JSON gets `schemaVersion: 2`. Missing version means v1.
-- Loading a v1 result:
-  1. Rebuild from stored dice and rows when the result has them.
+- No schema version. Each result's `fromJson` reads the new keys first and falls back to the old ones.
+- New keys sit next to the old ones in `metadata`: an enum by `.name` under a new key (e.g. `encounterId`), a row number, a nested child result. Old keys keep English text, so an older app version still loads a session saved by a newer one.
+- Loading a result saved before localization:
+  1. Use stored dice and rows when the result has them.
   2. Otherwise, map stored English text to an ID with a reverse lookup in the English translations (`AppLocale.en.translations`). For many result classes this is the main path, not a fallback.
-  3. If both fail, keep the old text as `legacyText` and show it as-is, untranslated.
+  3. If both fail, keep the old text in a `legacy…` field and show it as-is, untranslated. Example: a composite result saved with the child's text instead of the child itself.
 - Reverse lookup searches only the table the field came from, never all tables. "Monster" means different rows in different tables.
 - Some tables repeat the same English text in several rows (e.g. "Passage" in dungeon area types, many rows in extended NPC conversation tables). Reverse lookup takes the first matching row. That's safe only if repeated rows have identical translations. A test checks this for every locale.
-- Import accepts v1 and v2. Export writes v2.
-- Fixture tests: real v1 session JSON for every result class loads and renders the same English as before.
+- Fixture tests: JSON in the old format for every result class loads and renders the same English as before.
 
 ---
 
@@ -258,7 +276,7 @@ Each phase is one or more PRs. Phases 1 → 2 and 3 → 4 run in order. Phase 2 
 | 0 | Agree on the approach and content licensing with the owner (issue #10) | — | — |
 | 1 | **Setup:** `slang`, `slang_flutter`, `flutter_localizations`, `slang.yaml`, `TranslationProvider`, language setting, `CFBundleLocalizations`, home screen strings | S | None |
 | 2 | **App shell strings:** home, history, sessions, settings, About, shared dialog components. Includes `Semantics`, `semanticsLabel`, and `tooltip` texts. Plus a CI check that fails on literal `Text('…')` in `lib/ui` | M, 2–3 PRs | None |
-| 3 | **Pilot, Wilderness end to end:** enums, `wilderness.i18n.json`, result stores IDs, rich text for italics, its dialog and result display strings, v1 migration, fixture tests. Update this doc with the final pattern | M | None |
+| 3 | **Pilot, Wilderness end to end:** enums, `wilderness.i18n.json`, result stores IDs, rich text for italics, its dialog and result display strings, migration of old sessions, fixture tests. Update this doc with the final pattern | M | None |
 | 4 | **Remaining generators, one slice each**, same scope as the pilot. Order by string-check count: dungeon → quest → NPC action → random event, plot point, next scene → object/treasure → details, immersion → settlement → fate check, challenge → extended NPC conversation (fragments) → flavor-only tables (meaning, names, dialog, icons, location, scale…) | L, ~10–12 PRs | None |
 | 5 | **First translation** (e.g. Russian): all of `lib/i18n/ru/`, reviewed by a native speaker | M | New language |
 | 6 | **Community:** `CONTRIBUTING.md`, optional Weblate | S | — |
@@ -273,10 +291,10 @@ After phase 4, `lib` has no English text outside `lib/i18n`, except debug `toStr
 - Key and placeholder mismatches fail at code generation, so no hand-written parity test for keys.
 - One small test: every table list has the same length in each locale as in English. A short list would silently fall back or shift rows.
 - CI runs `dart run slang` and fails if the generated file differs from the committed one.
-- Migration tests: v1 fixtures for every result class.
+- Migration tests: old-format fixtures for every result class.
 - Persisted enum names are frozen by a test.
 - Rows with identical English text have identical translations in every locale.
-- A widget test switches the language and checks that the history re-renders in the new language.
+- A widget test switches the language and checks that the history re-renders in the new language. It comes with the first translation: with English alone there is nothing to switch to.
 - Widget tests with a pseudo-locale (long, accented strings) to catch overflow. German and Russian run ~30% longer than English.
 
 ---
@@ -292,7 +310,7 @@ After phase 4, `lib` has no English text outside `lib/i18n`, except debug `toStr
 
 ## Open Questions for the Owner
 
-1. Is translating the Juice Oracle table text allowed? Does it need the author's permission?
+1. ~~Is translating the Juice Oracle table text allowed?~~ Yes. Juice Oracle is published under CC BY-NC-SA 4.0. Translations keep the attribution and the same license.
 2. Translations via PRs only, or a hosted Weblate project?
 3. Where does the language picker go: the About dialog, or a new app settings screen?
 4. Which languages first?

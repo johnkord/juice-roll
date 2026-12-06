@@ -18,8 +18,11 @@ import 'package:juice_roll/presets/wilderness.dart';
 import 'package:juice_roll/presets/scale.dart';
 import 'package:juice_roll/presets/extended_npc_conversation.dart';
 import 'package:juice_roll/core/roll_engine.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'test_utils.dart';
+
+final t = AppLocale.en.translations;
 
 void main() {
   group('FateCheck', () {
@@ -1206,7 +1209,7 @@ void main() {
 
       expect(result.result.isNotEmpty, isTrue);
       expect(result.detailType, equals('Natural Hazard'));
-      expect(Wilderness.naturalHazards, contains(result.result));
+      expect(t.wilderness.naturalHazards, contains(result.result));
     });
 
     test('rollFullEncounter expands Monster encounter', () {
@@ -1265,7 +1268,7 @@ void main() {
         if (result.encounterRoll.result == 'Natural Hazard') {
           expect(result.naturalHazard, isNotNull);
           expect(result.naturalHazard!.result.isNotEmpty, isTrue);
-          expect(Wilderness.naturalHazards, contains(result.naturalHazard!.result));
+          expect(t.wilderness.naturalHazards, contains(result.naturalHazard!.result));
           return;
         }
       }
@@ -1345,9 +1348,9 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.initializeRandom();
 
-      expect(result.environment.isNotEmpty, isTrue);
-      expect(result.typeName.isNotEmpty, isTrue);
-      expect(Wilderness.environments, contains(result.environment));
+      expect(result.environmentName(t).isNotEmpty, isTrue);
+      expect(result.typeName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.environments, contains(result.environmentName(t)));
       expect(result.envRoll, inInclusiveRange(1, 10));
       expect(result.typeRoll, inInclusiveRange(1, 10));
       expect(result.isTransition, isFalse);
@@ -1357,7 +1360,7 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.initializeAt(3, typeRow: 4, isLost: true);
 
-      expect(result.environment, equals('Cavern'));
+      expect(result.environmentName(t), equals('Cavern'));
       expect(result.typeRoll, equals(4));
       expect(result.newState, isNotNull);
       expect(result.newState!.isLost, isTrue);
@@ -1370,7 +1373,7 @@ void main() {
       final result = wilderness.transition(initResult.newState);
 
       expect(result.isTransition, isTrue);
-      expect(result.previousEnvironment, isNotNull);
+      expect(result.previousEnvironmentName(t), isNotNull);
       expect(result.envFateDice.length, equals(2));
       expect(result.envFateDice.every((d) => d >= -1 && d <= 1), isTrue);
       expect(result.typeFateDie, inInclusiveRange(-1, 1));
@@ -1429,8 +1432,8 @@ void main() {
 
       expect(result.environmentSkew, equals('-'));
       expect(result.typeModifier, equals(0));
-      expect(result.weather.isNotEmpty, isTrue);
-      expect(Wilderness.weatherTypes, contains(result.weather));
+      expect(result.weatherName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.weather, contains(result.weatherName(t)));
     });
 
     test('rollWeather returns correct weather for environment/type combo', () {
@@ -1449,18 +1452,18 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.rollNaturalHazard();
 
-      expect(result.detailType, equals('Natural Hazard'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(Wilderness.naturalHazards, contains(result.result));
+      expect(result.title(t), equals('Natural Hazard'));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.naturalHazards, contains(result.resultName(t)));
     });
 
     test('rollFeature returns valid wilderness feature', () {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.rollFeature();
 
-      expect(result.detailType, equals('Feature'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(Wilderness.features, contains(result.result));
+      expect(result.title(t), equals('Feature'));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.features, contains(result.resultName(t)));
     });
 
     test('rollMonsterLevel uses environment formula', () {
@@ -1491,15 +1494,15 @@ void main() {
 
     test('encounter types have correct italic marking', () {
       // Verify that italicized encounters (those requiring follow-up) are marked
-      expect(Wilderness.isEncounterItalic(0), isTrue); // Natural Hazard
-      expect(Wilderness.isEncounterItalic(1), isTrue); // Monster
-      expect(Wilderness.isEncounterItalic(2), isTrue); // Weather
-      expect(Wilderness.isEncounterItalic(3), isTrue); // Challenge
-      expect(Wilderness.isEncounterItalic(4), isTrue); // Dungeon
-      expect(Wilderness.isEncounterItalic(5), isFalse); // River/Road
-      expect(Wilderness.isEncounterItalic(6), isTrue); // Feature
-      expect(Wilderness.isEncounterItalic(8), isFalse); // Advance Plot
-      expect(Wilderness.isEncounterItalic(9), isFalse); // Destination/Lost
+      expect(WildernessEncounter.naturalHazard.isItalic, isTrue);
+      expect(WildernessEncounter.monster.isItalic, isTrue);
+      expect(WildernessEncounter.weather.isItalic, isTrue);
+      expect(WildernessEncounter.challenge.isItalic, isTrue);
+      expect(WildernessEncounter.dungeon.isItalic, isTrue);
+      expect(WildernessEncounter.riverRoad.isItalic, isFalse);
+      expect(WildernessEncounter.feature.isItalic, isTrue);
+      expect(WildernessEncounter.advancePlot.isItalic, isFalse);
+      expect(WildernessEncounter.destinationLost.isItalic, isFalse);
     });
 
     test('WildernessState provides all computed properties', () {
@@ -1507,11 +1510,11 @@ void main() {
       final initResult = wilderness.initializeAt(5, typeRow: 6, isLost: true);
       final state = initResult.newState!;
 
-      expect(state.environment, equals('Grassland'));
-      expect(state.typeName, equals('Tropical'));
+      expect(state.environmentName(t), equals('Grassland'));
+      expect(state.typeName(t), equals('Tropical'));
       expect(state.typeModifier, equals(3));
       expect(state.environmentSkew, equals('0'));
-      expect(state.fullDescription, equals('Tropical Grassland'));
+      expect(state.fullDescription(t), equals('Tropical Grassland'));
       expect(state.isLost, isTrue);
     });
 
@@ -1531,12 +1534,12 @@ void main() {
     });
 
     test('all wilderness tables have correct lengths', () {
-      expect(Wilderness.environments.length, equals(10));
+      expect(t.wilderness.environments.length, equals(10));
       expect(Wilderness.types.length, equals(10));
-      expect(Wilderness.encounters.length, equals(10));
-      expect(Wilderness.weatherTypes.length, equals(10));
-      expect(Wilderness.naturalHazards.length, equals(10));
-      expect(Wilderness.features.length, equals(10));
+      expect(WildernessEncounter.values.length, equals(10));
+      expect(t.wilderness.weather.length, equals(10));
+      expect(t.wilderness.naturalHazards.length, equals(10));
+      expect(t.wilderness.features.length, equals(10));
       expect(Wilderness.monsterFormulas.length, equals(10));
     });
   });

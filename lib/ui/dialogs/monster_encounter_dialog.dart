@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/monster_encounter.dart';
 import '../../presets/wilderness.dart';
@@ -96,7 +97,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                             size: 10, color: JuiceTheme.categoryExplore),
                         const SizedBox(width: 4),
                         Text(
-                          'From wilderness: ${widget.wildernessState!.fullDescription}',
+                          'From wilderness: ${widget.wildernessState!.fullDescription(context.t)}',
                           style: TextStyle(
                             fontSize: 10,
                             fontStyle: FontStyle.italic,

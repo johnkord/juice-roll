@@ -296,7 +296,7 @@ class _RollHistoryCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        result.description,
+                        result.title(context.t),
                         style: _getTitleStyle(theme),
                       ),
                     ),
@@ -438,14 +438,14 @@ class _RollHistoryCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                result.description,
+                result.title(context.t),
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 16),
               Text(strings.dice(dice: result.diceResults.join(', '))),
               Text(strings.total(total: result.total)),
-              if (result.interpretation != null)
-                Text(strings.result(result: result.interpretation!)),
+              if (result.summary(context.t) case final summary?)
+                Text(strings.result(result: summary)),
               const SizedBox(height: 16),
               Text(
                 strings.rolledAt(time: _formatFullTime(result.timestamp)),
@@ -461,7 +461,7 @@ class _RollHistoryCard extends StatelessWidget {
                     onPressed: () {
                       final wilderness = result as WildernessAreaResult;
                       final message = strings.positionSet(
-                          position: '${wilderness.interpretation}');
+                          position: wilderness.summary(context.t));
                       onSetWildernessPosition!(
                           wilderness.envRoll, wilderness.typeRoll);
                       Navigator.pop(context);

@@ -1,7 +1,9 @@
 import '../core/roll_engine.dart';
 import '../data/wilderness_data.dart' as data;
+import '../data/wilderness_data.dart' show WildernessEncounter, WildernessDetailKind;
 
 // Re-export result classes for backward compatibility
+export '../data/wilderness_data.dart' show WildernessEncounter, WildernessDetailKind;
 export '../models/results/wilderness_result.dart';
 
 import '../models/results/wilderness_result.dart';
@@ -26,37 +28,12 @@ import '../models/results/wilderness_result.dart';
 class Wilderness {
   final RollEngine _rollEngine;
 
-  // ========== Static Accessors (delegate to data file) ==========
-  
-  /// Full environment list (d10, rows 1-10)
-  static List<String> get environments => data.wildernessEnvironments;
-  
-  /// Type data: modifier for weather, name, and weather skew symbol
-  static List<Map<String, dynamic>> get types => data.wildernessTypes;
-  
-  /// Encounter types (d10)
-  static List<Map<String, dynamic>> get encounters => data.wildernessEncounters;
-  
-  /// Weather conditions (rows 1-10)
-  static List<String> get weatherTypes => data.wildernessWeatherTypes;
-  
-  /// Monster level formulas (modifier + advantage type) by environment
-  static List<Map<String, dynamic>> get monsterFormulas => data.wildernessMonsterFormulas;
-  
-  /// Natural hazards (d10)
-  static List<String> get naturalHazards => data.wildernessNaturalHazards;
-  
-  /// Wilderness features (d10)
-  static List<String> get features => data.wildernessFeatures;
+  /// Type column data (modifier and weather skew) for rows 1-10.
+  static List<({int modifier, String skew})> get types => data.wildernessTypes;
 
-  /// Get encounter name by index (for backwards compatibility)
-  static String getEncounterName(int index) => data.getWildernessEncounterName(index);
-
-  /// Check if encounter should be displayed in italics
-  static bool isEncounterItalic(int index) => data.isWildernessEncounterItalic(index);
-  
-  /// For partial italic (Settlement/Camp), get the italic portion
-  static String? getPartialItalic(int index) => data.getWildernessPartialItalic(index);
+  /// Monster level formulas by environment row.
+  static List<({int modifier, String advantage})> get monsterFormulas =>
+      data.wildernessMonsterFormulas;
 
   Wilderness([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -80,13 +57,10 @@ class Wilderness {
     return WildernessAreaResult(
       envFateDice: [0, 0], // No offset for initial
       envRoll: envRoll,
-      environment: environments[envRow - 1],
       typeFateDie: typeFate,
       typeRoll: typeRow,
-      typeName: types[typeRow - 1]['name'] as String,
-      typeModifier: types[typeRow - 1]['modifier'] as int,
+      typeModifier: types[typeRow - 1].modifier,
       isTransition: false,
-      previousEnvironment: null,
       newState: newState,
     );
   }
@@ -106,13 +80,10 @@ class Wilderness {
     return WildernessAreaResult(
       envFateDice: [0, 0], // No dice for manual set
       envRoll: clampedEnv,
-      environment: environments[clampedEnv - 1],
       typeFateDie: 0, // No dice for manual set
       typeRoll: clampedType,
-      typeName: types[clampedType - 1]['name'] as String,
-      typeModifier: types[clampedType - 1]['modifier'] as int,
+      typeModifier: types[clampedType - 1].modifier,
       isTransition: false,
-      previousEnvironment: null,
       isManualSet: true,
       newState: newState,
     );
@@ -127,7 +98,6 @@ class Wilderness {
     }
 
     final previousEnv = currentState.environmentRow;
-    final previousEnvName = environments[previousEnv - 1];
     
     // Roll 2dF for environment offset
     final envFateDice = _rollEngine.rollFateDice(2);
@@ -149,13 +119,11 @@ class Wilderness {
     return WildernessAreaResult(
       envFateDice: envFateDice,
       envRoll: newEnvRow,
-      environment: environments[newEnvRow - 1],
       typeFateDie: typeFate,
       typeRoll: newTypeRow,
-      typeName: types[newTypeRow - 1]['name'] as String,
-      typeModifier: types[newTypeRow - 1]['modifier'] as int,
+      typeModifier: types[newTypeRow - 1].modifier,
       isTransition: true,
-      previousEnvironment: previousEnvName,
+      previousEnvironmentRow: previousEnv,
       newState: newState,
     );
   }
@@ -206,11 +174,7 @@ class Wilderness {
       skewUsed = 'straight';
     }
     
-    final index = roll == 10 ? 9 : roll - 1;
-    final encounterData = encounters[index];
-    final encounter = encounterData['name'] as String;
-    final isItalic = encounterData['isItalic'] as bool;
-    final partialItalic = encounterData['partialItalic'] as String?;
+    final encounter = WildernessEncounter.fromRoll(roll);
     
     // Check for Lost/Found state transitions
     bool becameLost = false;
@@ -218,10 +182,10 @@ class Wilderness {
     WildernessState? newState;
     
     if (currentState != null) {
-      if (encounter == 'Destination/Lost' && !currentState.isLost) {
+      if (encounter == WildernessEncounter.destinationLost && !currentState.isLost) {
         // Became lost (caller decides whether to apply)
         becameLost = true;
-      } else if (encounter == 'River/Road' && currentState.isLost) {
+      } else if (encounter == WildernessEncounter.riverRoad && currentState.isLost) {
         // Found orientation again
         becameFound = true;
         newState = currentState.copyWith(isLost: false);
@@ -232,25 +196,13 @@ class Wilderness {
       roll: roll,
       secondRoll: secondRoll,
       encounter: encounter,
-      requiresFollowUp: _requiresFollowUp(encounter),
       dieSize: dieSize,
       skewUsed: skewUsed,
       wasLost: isLost,
       becameLost: becameLost,
       becameFound: becameFound,
-      isItalic: isItalic,
-      partialItalic: partialItalic,
       newState: newState,
     );
-  }
-
-  bool _requiresFollowUp(String encounter) {
-    return encounter == 'Natural Hazard' ||
-           encounter == 'Monster' ||
-           encounter == 'Weather' ||
-           encounter == 'Challenge' ||
-           encounter == 'Dungeon' ||
-           encounter == 'Feature';
   }
 
   /// Roll for weather using proper formula: 1d6@environment_skew + type_modifier.
@@ -260,8 +212,8 @@ class Wilderness {
     final tRow = typeRow.clamp(1, 10);
     
     // Get environment skew symbol from the type table (indexed by environment row)
-    final envSkew = types[envRow - 1]['skew'] as String;
-    final typeModifier = types[tRow - 1]['modifier'] as int;
+    final envSkew = types[envRow - 1].skew;
+    final typeModifier = types[tRow - 1].modifier;
     
     // Roll 1d6 with appropriate skew
     int baseRoll;
@@ -281,7 +233,6 @@ class Wilderness {
     
     // Add modifier and clamp to 1-10
     final weatherRow = (baseRoll + typeModifier).clamp(1, 10);
-    final weather = weatherTypes[weatherRow - 1];
 
     return WildernessWeatherResult(
       baseRoll: baseRoll,
@@ -289,35 +240,28 @@ class Wilderness {
       environmentSkew: envSkew,
       typeModifier: typeModifier,
       weatherRow: weatherRow,
-      weather: weather,
-      environment: environments[envRow - 1],
-      typeName: types[tRow - 1]['name'] as String,
+      environmentRow: envRow,
+      typeRow: tRow,
     );
   }
 
   /// Roll for natural hazard.
   WildernessDetailResult rollNaturalHazard() {
     final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final hazard = naturalHazards[index];
 
     return WildernessDetailResult(
-      detailType: 'Natural Hazard',
+      kind: WildernessDetailKind.naturalHazard,
       roll: roll,
-      result: hazard,
     );
   }
 
   /// Roll for wilderness feature.
   WildernessDetailResult rollFeature() {
     final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final feature = features[index];
 
     return WildernessDetailResult(
-      detailType: 'Feature',
+      kind: WildernessDetailKind.feature,
       roll: roll,
-      result: feature,
     );
   }
 
@@ -327,8 +271,8 @@ class Wilderness {
     final envRow = environmentRow.clamp(1, 10);
     final envIndex = envRow - 1;
     final formula = monsterFormulas[envIndex];
-    final modifier = formula['modifier'] as int;
-    final advantageType = formula['advantage'] as String;
+    final modifier = formula.modifier;
+    final advantageType = formula.advantage;
 
     // Roll 1d6 with appropriate advantage
     int baseRoll;
