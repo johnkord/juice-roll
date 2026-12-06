@@ -375,13 +375,13 @@ void main() {
       final result = npcAction.generateProfile();
 
       // Dual personality
-      expect(result.primaryPersonality.isNotEmpty, isTrue);
-      expect(result.secondaryPersonality.isNotEmpty, isTrue);
-      expect(result.personalityDisplay, contains(', yet '));
+      expect(result.primaryPersonalityName(t).isNotEmpty, isTrue);
+      expect(result.secondaryPersonalityName(t).isNotEmpty, isTrue);
+      expect(result.personalityDisplay(t), contains(', yet '));
       
       // Need and Motive
-      expect(result.need.isNotEmpty, isTrue);
-      expect(result.motive.isNotEmpty, isTrue);
+      expect(result.needName(t).isNotEmpty, isTrue);
+      expect(result.motive.label(t).isNotEmpty, isTrue);
       
       // Color
       expect(result.color.result.isNotEmpty, isTrue);
@@ -389,14 +389,14 @@ void main() {
       // Properties
       expect(result.property1.property.isNotEmpty, isTrue);
       expect(result.property2.property.isNotEmpty, isTrue);
-      expect(result.propertiesDisplay.isNotEmpty, isTrue);
+      expect(result.propertiesDisplay(t).isNotEmpty, isTrue);
     });
 
     test('rollPersonality returns valid result', () {
       final npcAction = NpcAction(RollEngine(SeededRandom(42)));
       final result = npcAction.rollPersonality();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.resultName(t).isNotEmpty, isTrue);
       expect(result.column, equals(NpcColumn.personality));
     });
 
@@ -404,7 +404,7 @@ void main() {
       final npcAction = NpcAction(RollEngine(SeededRandom(42)));
       final result = npcAction.rollAction();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.resultName(t).isNotEmpty, isTrue);
       expect(result.column, equals(NpcColumn.action));
     });
 
@@ -412,7 +412,7 @@ void main() {
       final npcAction = NpcAction(RollEngine(SeededRandom(42)));
       final result = npcAction.rollCombatAction();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.resultName(t).isNotEmpty, isTrue);
       expect(result.column, equals(NpcColumn.combat));
     });
 
@@ -420,8 +420,8 @@ void main() {
       final npcAction = NpcAction(RollEngine(SeededRandom(42)));
       final result = npcAction.rollDualPersonality();
 
-      expect(result.primary.isNotEmpty, isTrue);
-      expect(result.secondary.isNotEmpty, isTrue);
+      expect(result.primaryName(t).isNotEmpty, isTrue);
+      expect(result.secondaryName(t).isNotEmpty, isTrue);
       expect(result.interpretation, contains(', yet '));
     });
 
@@ -438,13 +438,13 @@ void main() {
       expect(result.name!.name.isNotEmpty, isTrue);
 
       // Should have primary and secondary personality
-      expect(result.primaryPersonality.isNotEmpty, isTrue);
-      expect(result.secondaryPersonality, isNotNull);
-      expect(result.secondaryPersonality!.isNotEmpty, isTrue);
+      expect(result.primaryPersonalityName(t).isNotEmpty, isTrue);
+      expect(result.secondaryPersonalityName(t), isNotNull);
+      expect(result.secondaryPersonalityName(t)!.isNotEmpty, isTrue);
 
       // Should have need and motive
-      expect(result.need.isNotEmpty, isTrue);
-      expect(result.motive.isNotEmpty, isTrue);
+      expect(result.needName(t).isNotEmpty, isTrue);
+      expect(result.motive.label(t).isNotEmpty, isTrue);
 
       // Should have color
       expect(result.color.result.isNotEmpty, isTrue);
@@ -456,8 +456,8 @@ void main() {
       expect(result.property2.intensityRoll, inInclusiveRange(1, 6));
 
       // Check display texts
-      expect(result.personalityDisplay, contains(', yet '));
-      expect(result.propertiesDisplay.isNotEmpty, isTrue);
+      expect(result.personalityDisplay(t), contains(', yet '));
+      expect(result.propertiesDisplay(t).isNotEmpty, isTrue);
     });
 
     test('generateComplexNpc with single personality works', () {
@@ -472,11 +472,11 @@ void main() {
       expect(result.name, isNull);
 
       // Should have only primary personality (no secondary)
-      expect(result.primaryPersonality.isNotEmpty, isTrue);
-      expect(result.secondaryPersonality, isNull);
+      expect(result.primaryPersonalityName(t).isNotEmpty, isTrue);
+      expect(result.secondaryPersonalityName(t), isNull);
 
       // personalityDisplay should not contain "yet"
-      expect(result.personalityDisplay, isNot(contains(', yet ')));
+      expect(result.personalityDisplay(t), isNot(contains(', yet ')));
     });
 
     test('generateComplexNpc needSkew affects need roll', () {
@@ -502,12 +502,12 @@ void main() {
         final npcAction = NpcAction(RollEngine(SeededRandom(seed)));
         final result = npcAction.rollMotiveWithFollowUp();
         
-        if (result.motive == 'History') {
+        if (result.motive == NpcMotive.history) {
           // Should have history result
           expect(result.hasFollowUp, isTrue);
           expect(result.historyResult, isNotNull);
           expect(result.focusResult, isNull);
-          expect(result.followUpText, equals(result.historyResult!.result));
+          expect(result.followUpText(t), equals(result.historyResult!.result));
           // Should have 2 dice results (motive roll + history roll)
           expect(result.diceResults.length, equals(2));
           return; // Test passed
@@ -522,13 +522,13 @@ void main() {
         final npcAction = NpcAction(RollEngine(SeededRandom(seed)));
         final result = npcAction.rollMotiveWithFollowUp();
         
-        if (result.motive == 'Focus') {
+        if (result.motive == NpcMotive.focus) {
           // Should have focus result
           expect(result.hasFollowUp, isTrue);
           expect(result.focusResult, isNotNull);
           expect(result.historyResult, isNull);
           // followUpText includes expansion if focus is italic (Monster, Event, etc.)
-          expect(result.followUpText, contains(result.focusResult!.focus));
+          expect(result.followUpText(t), contains(result.focusResult!.focus));
           // Should have at least 2 dice results (motive roll + focus roll, possibly more if expanded)
           expect(result.diceResults.length, greaterThanOrEqualTo(2));
           return; // Test passed
@@ -542,12 +542,12 @@ void main() {
         final npcAction = NpcAction(RollEngine(SeededRandom(seed)));
         final result = npcAction.rollMotiveWithFollowUp();
         
-        if (result.motive != 'History' && result.motive != 'Focus') {
+        if (result.motive != NpcMotive.history && result.motive != NpcMotive.focus) {
           // Should not have follow-up
           expect(result.hasFollowUp, isFalse);
           expect(result.historyResult, isNull);
           expect(result.focusResult, isNull);
-          expect(result.followUpText, isNull);
+          expect(result.followUpText(t), isNull);
           // Should have only 1 die result
           expect(result.diceResults.length, equals(1));
           return; // Test passed
@@ -582,11 +582,11 @@ void main() {
       // Verify restored data matches original
       expect(restored.name?.name, equals(original.name?.name));
       expect(restored.primaryPersonalityRoll, equals(original.primaryPersonalityRoll));
-      expect(restored.primaryPersonality, equals(original.primaryPersonality));
+      expect(restored.primaryPersonalityName(t), equals(original.primaryPersonalityName(t)));
       expect(restored.secondaryPersonalityRoll, equals(original.secondaryPersonalityRoll));
-      expect(restored.secondaryPersonality, equals(original.secondaryPersonality));
+      expect(restored.secondaryPersonalityName(t), equals(original.secondaryPersonalityName(t)));
       expect(restored.needRoll, equals(original.needRoll));
-      expect(restored.need, equals(original.need));
+      expect(restored.needName(t), equals(original.needName(t)));
       expect(restored.needSkew, equals(original.needSkew));
       expect(restored.needAllRolls, equals(original.needAllRolls));
       expect(restored.motiveRoll, equals(original.motiveRoll));
@@ -617,7 +617,7 @@ void main() {
       
       // Verify data is preserved
       final restoredNpc = restored as ComplexNpcResult;
-      expect(restoredNpc.primaryPersonality, equals(original.primaryPersonality));
+      expect(restoredNpc.primaryPersonalityName(t), equals(original.primaryPersonalityName(t)));
       expect(restoredNpc.needAllRolls, equals(original.needAllRolls));
     });
   });
