@@ -45,6 +45,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
+	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
+	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
+	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
 	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
@@ -243,6 +246,134 @@ class Translations$home$en {
 
 	late final Translations$home$buttons$en buttons = Translations$home$buttons$en.internal(_root);
 	late final Translations$home$history$en history = Translations$home$history$en.internal(_root);
+}
+
+// Path: payThePrice
+class Translations$payThePrice$en {
+	Translations$payThePrice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Pay the Price table, d10 rows 1-10 in roll order. The consequence of a failed check, shown alone on the result card.
+	List<String> get consequences => [
+		'Action has Unintended Effect',
+		'Current Situation Worsens',
+		'Delayed / Disadvantaged',
+		'Forced to Act Against Intentions',
+		'New Danger / Foe Revealed',
+		'Person / Community Exposed to Danger',
+		'Separated from Person / Thing',
+		'Something of Value Lost / Destroyed',
+		'Surprise Complication',
+		'Trusted Person Betrays You',
+	];
+
+	/// Major Plot Twist table, d10 rows 1-10. Used instead of consequences on a critical failure. Shown alone on the result card.
+	List<String> get majorTwists => [
+		'Actions Benefit Enemy',
+		'Assumption Is False',
+		'Dark Secret Revealed',
+		'Enemy Gains New Allies',
+		'Enemy Shares a Common Goal',
+		'It was all a Diversion',
+		'Secret Alliance Revealed',
+		'Someone Returns Unexpectedly',
+		'Unrelated Situations Connected',
+		'You are too late',
+	];
+
+	late final Translations$payThePrice$results$en results = Translations$payThePrice$results$en.internal(_root);
+	late final Translations$payThePrice$display$en display = Translations$payThePrice$display$en.internal(_root);
+	late final Translations$payThePrice$dialog$en dialog = Translations$payThePrice$dialog$en.internal(_root);
+}
+
+// Path: plotPoint
+class Translations$plotPoint$en {
+	Translations$plotPoint$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Interrupt / Plot Point table, column headers. The first d10 picks the column: 1-2 Action, 3-4 Tension, 5-6 Mystery, 7-8 Social, 9-0 Personal.
+	late final Translations$plotPoint$categories$en categories = Translations$plotPoint$categories$en.internal(_root);
+
+	/// Interrupt / Plot Point table, one column per category, d10 rows 1-10 in roll order. Single-word prompts, shown after the category, see results.summary.
+	late final Translations$plotPoint$events$en events = Translations$plotPoint$events$en.internal(_root);
+
+	late final Translations$plotPoint$results$en results = Translations$plotPoint$results$en.internal(_root);
+}
+
+// Path: quest
+class Translations$quest$en {
+	Translations$quest$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Quest table, objective column, d10 rows 1-10 in roll order. A verb that starts the quest sentence, see "sentence".
+	List<String> get objectives => [
+		'Attain',
+		'Create',
+		'Deliver',
+		'Destroy',
+		'Fetch',
+		'Infiltrate',
+		'Investigate',
+		'Negotiate',
+		'Protect',
+		'Survive',
+	];
+
+	/// Quest table, description column, d10 rows 1-10. An adjective placed before the focus. Row 3 (Colorful) also rolls a color, shown as "expanded".
+	List<String> get descriptions => [
+		'Abandoned',
+		'Cold',
+		'Colorful',
+		'Connected',
+		'Dark',
+		'Friendly',
+		'Hidden',
+		'Mystical',
+		'Remote',
+		'Wounded',
+	];
+
+	/// Quest table, focus column, d10. A noun after the description. Monster, Event, Environment, Person, Location and Object also roll a word on another table, shown as "expanded".
+	late final Translations$quest$focuses$en focuses = Translations$quest$focuses$en.internal(_root);
+
+	/// Quest table, preposition column, d10 rows 1-10. Joins the focus and the location in the quest sentence.
+	List<String> get prepositions => [
+		'Around',
+		'Behind',
+		'In Front Of',
+		'Near',
+		'On Top Of',
+		'At',
+		'From',
+		'Inside Of',
+		'Outside Of',
+		'Under',
+	];
+
+	/// Quest table, location column, d10. Ends the quest sentence. All rows except Community, Outpost and Transportation also roll a word on another table, shown as "expanded".
+	late final Translations$quest$locations$en locations = Translations$quest$locations$en.internal(_root);
+
+	/// The quest hook, e.g. "Protect the Hidden Ally Near the Outpost". Each part may be an "expanded" entry. Reorder freely; the parts are single table entries.
+	///
+	/// en: '{objective} the {description} {focus} {preposition} the {location}'
+	String sentence({required Object objective, required Object description, required Object focus, required Object preposition, required Object location}) => '${objective} the ${description} ${focus} ${preposition} the ${location}';
+
+	/// A table entry with the word rolled for it on another table, e.g. "Crimson (Colorful)" or "Forest (Environment)".
+	///
+	/// en: '{value} ({entry})'
+	String expanded({required Object value, required Object entry}) => '${value} (${entry})';
+
+	late final Translations$quest$results$en results = Translations$quest$results$en.internal(_root);
+	late final Translations$quest$display$en display = Translations$quest$display$en.internal(_root);
 }
 
 // Path: results
@@ -1298,6 +1429,324 @@ class Translations$home$history$en {
 	late final Translations$home$history$details$en details = Translations$home$history$details$en.internal(_root);
 }
 
+// Path: payThePrice.results
+class Translations$payThePrice$results$en {
+	Translations$payThePrice$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pay the Price'
+	String get consequenceTitle => 'Pay the Price';
+
+	/// en: 'Major Plot Twist'
+	String get majorTwistTitle => 'Major Plot Twist';
+}
+
+// Path: payThePrice.display
+class Translations$payThePrice$display$en {
+	Translations$payThePrice$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'PAY THE PRICE'
+	String get consequenceBadge => 'PAY THE PRICE';
+
+	/// en: 'MAJOR PLOT TWIST'
+	String get majorTwistBadge => 'MAJOR PLOT TWIST';
+}
+
+// Path: payThePrice.dialog
+class Translations$payThePrice$dialog$en {
+	Translations$payThePrice$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pay the Price'
+	String get title => 'Pay the Price';
+
+	/// en: 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.'
+	String get intro => 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.';
+
+	/// en: 'Pay The Price'
+	String get rollConsequence => 'Pay The Price';
+
+	/// en: 'Standard consequence (1d10)'
+	String get rollConsequenceHint => 'Standard consequence (1d10)';
+
+	/// en: 'Possible Outcomes:'
+	String get possibleOutcomes => 'Possible Outcomes:';
+
+	/// Short forms of the consequences table, same order. Shown as tiny chips: keep them very short.
+	List<String> get outcomeChips => [
+		'Unintended Effect',
+		'Situation Worsens',
+		'Delayed',
+		'Act Against Intentions',
+		'New Danger',
+		'Community in Danger',
+		'Separated',
+		'Value Lost',
+		'Complication',
+		'Betrayal',
+	];
+
+	/// en: 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:'
+	String get majorTwistHint => 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:';
+
+	/// en: 'Major Plot Twist'
+	String get rollMajorTwist => 'Major Plot Twist';
+
+	/// en: 'Critical failure consequence (1d10)'
+	String get rollMajorTwistHint => 'Critical failure consequence (1d10)';
+
+	/// en: 'Possible Twists:'
+	String get possibleTwists => 'Possible Twists:';
+
+	/// Short forms of the majorTwists table, same order. Shown as tiny chips: keep them very short.
+	List<String> get twistChips => [
+		'Benefits Enemy',
+		'Assumption False',
+		'Dark Secret',
+		'Enemy Allies',
+		'Common Goal',
+		'Diversion',
+		'Secret Alliance',
+		'Someone Returns',
+		'Connected',
+		'Too Late',
+	];
+}
+
+// Path: plotPoint.categories
+class Translations$plotPoint$categories$en {
+	Translations$plotPoint$categories$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Tension'
+	String get tension => 'Tension';
+
+	/// en: 'Mystery'
+	String get mystery => 'Mystery';
+
+	/// en: 'Social'
+	String get social => 'Social';
+
+	/// en: 'Personal'
+	String get personal => 'Personal';
+}
+
+// Path: plotPoint.events
+class Translations$plotPoint$events$en {
+	Translations$plotPoint$events$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get action => [
+		'Abduction',
+		'Barrier',
+		'Battle',
+		'Chase',
+		'Collateral',
+		'Crash',
+		'Culmination',
+		'Distraction',
+		'Harm',
+		'Intensify',
+	];
+	List<String> get tension => [
+		'Choice',
+		'Depletion',
+		'Enemy',
+		'Intimidation',
+		'Night',
+		'Public',
+		'Recurrence',
+		'Remote',
+		'Shady',
+		'Trapped',
+	];
+	List<String> get mystery => [
+		'Alternate',
+		'Behavior',
+		'Connected',
+		'Information',
+		'Intercept',
+		'Lucky',
+		'Reappearance',
+		'Revelation',
+		'Secret',
+		'Source',
+	];
+	List<String> get social => [
+		'Agreement',
+		'Gathering',
+		'Government',
+		'Inadequate',
+		'Injustice',
+		'Misbehave',
+		'Outcast',
+		'Outside',
+		'Reinforcements',
+		'Savior',
+	];
+	List<String> get personal => [
+		'Animosity',
+		'Connection',
+		'Dependent',
+		'Ethical',
+		'Flee',
+		'Friend',
+		'Help',
+		'Home',
+		'Humiliation',
+		'Offer',
+	];
+}
+
+// Path: plotPoint.results
+class Translations$plotPoint$results$en {
+	Translations$plotPoint$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interrupt / Plot Point'
+	String get title => 'Interrupt / Plot Point';
+
+	/// Category and event, e.g. "Mystery: Secret".
+	///
+	/// en: '{category}: {event}'
+	String summary({required Object category, required Object event}) => '${category}: ${event}';
+}
+
+// Path: quest.focuses
+class Translations$quest$focuses$en {
+	Translations$quest$focuses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Enemy'
+	String get enemy => 'Enemy';
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Community'
+	String get community => 'Community';
+
+	/// en: 'Person'
+	String get person => 'Person';
+
+	/// en: 'Information'
+	String get information => 'Information';
+
+	/// en: 'Location'
+	String get location => 'Location';
+
+	/// en: 'Object'
+	String get object => 'Object';
+
+	/// en: 'Ally'
+	String get ally => 'Ally';
+}
+
+// Path: quest.locations
+class Translations$quest$locations$en {
+	Translations$quest$locations$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Community'
+	String get community => 'Community';
+
+	/// en: 'Dungeon Feature'
+	String get dungeonFeature => 'Dungeon Feature';
+
+	/// en: 'Dungeon'
+	String get dungeon => 'Dungeon';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Outpost'
+	String get outpost => 'Outpost';
+
+	/// en: 'Settlement'
+	String get settlement => 'Settlement';
+
+	/// en: 'Transportation'
+	String get transportation => 'Transportation';
+
+	/// en: 'Wilderness Feature'
+	String get wildernessFeature => 'Wilderness Feature';
+}
+
+// Path: quest.results
+class Translations$quest$results$en {
+	Translations$quest$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Quest'
+	String get title => 'Quest';
+}
+
+// Path: quest.display
+class Translations$quest$display$en {
+	Translations$quest$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Quest Hook'
+	String get hook => 'Quest Hook';
+
+	/// Caption under the objective chip on the result card.
+	///
+	/// en: 'Objective'
+	String get objective => 'Objective';
+
+	/// Caption under a chip on the result card: "Objective" or the table entry an expanded word was rolled for.
+	///
+	/// en: '({caption})'
+	String chipCaption({required Object caption}) => '(${caption})';
+}
+
 // Path: results.dice
 class Translations$results$dice$en {
 	Translations$results$dice$en.internal(this._root);
@@ -2241,6 +2690,172 @@ extension on Translations {
 			'home.history.details.rolledAt' => ({required Object time}) => 'Rolled at ${time}',
 			'home.history.details.setPosition' => 'Set as Current Position',
 			'home.history.details.positionSet' => ({required Object position}) => '📍 Set position: ${position}',
+			'payThePrice.consequences.0' => 'Action has Unintended Effect',
+			'payThePrice.consequences.1' => 'Current Situation Worsens',
+			'payThePrice.consequences.2' => 'Delayed / Disadvantaged',
+			'payThePrice.consequences.3' => 'Forced to Act Against Intentions',
+			'payThePrice.consequences.4' => 'New Danger / Foe Revealed',
+			'payThePrice.consequences.5' => 'Person / Community Exposed to Danger',
+			'payThePrice.consequences.6' => 'Separated from Person / Thing',
+			'payThePrice.consequences.7' => 'Something of Value Lost / Destroyed',
+			'payThePrice.consequences.8' => 'Surprise Complication',
+			'payThePrice.consequences.9' => 'Trusted Person Betrays You',
+			'payThePrice.majorTwists.0' => 'Actions Benefit Enemy',
+			'payThePrice.majorTwists.1' => 'Assumption Is False',
+			'payThePrice.majorTwists.2' => 'Dark Secret Revealed',
+			'payThePrice.majorTwists.3' => 'Enemy Gains New Allies',
+			'payThePrice.majorTwists.4' => 'Enemy Shares a Common Goal',
+			'payThePrice.majorTwists.5' => 'It was all a Diversion',
+			'payThePrice.majorTwists.6' => 'Secret Alliance Revealed',
+			'payThePrice.majorTwists.7' => 'Someone Returns Unexpectedly',
+			'payThePrice.majorTwists.8' => 'Unrelated Situations Connected',
+			'payThePrice.majorTwists.9' => 'You are too late',
+			'payThePrice.results.consequenceTitle' => 'Pay the Price',
+			'payThePrice.results.majorTwistTitle' => 'Major Plot Twist',
+			'payThePrice.display.consequenceBadge' => 'PAY THE PRICE',
+			'payThePrice.display.majorTwistBadge' => 'MAJOR PLOT TWIST',
+			'payThePrice.dialog.title' => 'Pay the Price',
+			'payThePrice.dialog.intro' => 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.',
+			'payThePrice.dialog.rollConsequence' => 'Pay The Price',
+			'payThePrice.dialog.rollConsequenceHint' => 'Standard consequence (1d10)',
+			'payThePrice.dialog.possibleOutcomes' => 'Possible Outcomes:',
+			'payThePrice.dialog.outcomeChips.0' => 'Unintended Effect',
+			'payThePrice.dialog.outcomeChips.1' => 'Situation Worsens',
+			'payThePrice.dialog.outcomeChips.2' => 'Delayed',
+			'payThePrice.dialog.outcomeChips.3' => 'Act Against Intentions',
+			'payThePrice.dialog.outcomeChips.4' => 'New Danger',
+			'payThePrice.dialog.outcomeChips.5' => 'Community in Danger',
+			'payThePrice.dialog.outcomeChips.6' => 'Separated',
+			'payThePrice.dialog.outcomeChips.7' => 'Value Lost',
+			'payThePrice.dialog.outcomeChips.8' => 'Complication',
+			'payThePrice.dialog.outcomeChips.9' => 'Betrayal',
+			'payThePrice.dialog.majorTwistHint' => 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:',
+			'payThePrice.dialog.rollMajorTwist' => 'Major Plot Twist',
+			'payThePrice.dialog.rollMajorTwistHint' => 'Critical failure consequence (1d10)',
+			'payThePrice.dialog.possibleTwists' => 'Possible Twists:',
+			'payThePrice.dialog.twistChips.0' => 'Benefits Enemy',
+			'payThePrice.dialog.twistChips.1' => 'Assumption False',
+			'payThePrice.dialog.twistChips.2' => 'Dark Secret',
+			'payThePrice.dialog.twistChips.3' => 'Enemy Allies',
+			'payThePrice.dialog.twistChips.4' => 'Common Goal',
+			'payThePrice.dialog.twistChips.5' => 'Diversion',
+			'payThePrice.dialog.twistChips.6' => 'Secret Alliance',
+			'payThePrice.dialog.twistChips.7' => 'Someone Returns',
+			'payThePrice.dialog.twistChips.8' => 'Connected',
+			'payThePrice.dialog.twistChips.9' => 'Too Late',
+			'plotPoint.categories.action' => 'Action',
+			'plotPoint.categories.tension' => 'Tension',
+			'plotPoint.categories.mystery' => 'Mystery',
+			'plotPoint.categories.social' => 'Social',
+			'plotPoint.categories.personal' => 'Personal',
+			'plotPoint.events.action.0' => 'Abduction',
+			'plotPoint.events.action.1' => 'Barrier',
+			'plotPoint.events.action.2' => 'Battle',
+			'plotPoint.events.action.3' => 'Chase',
+			'plotPoint.events.action.4' => 'Collateral',
+			'plotPoint.events.action.5' => 'Crash',
+			'plotPoint.events.action.6' => 'Culmination',
+			'plotPoint.events.action.7' => 'Distraction',
+			'plotPoint.events.action.8' => 'Harm',
+			'plotPoint.events.action.9' => 'Intensify',
+			'plotPoint.events.tension.0' => 'Choice',
+			'plotPoint.events.tension.1' => 'Depletion',
+			'plotPoint.events.tension.2' => 'Enemy',
+			'plotPoint.events.tension.3' => 'Intimidation',
+			'plotPoint.events.tension.4' => 'Night',
+			'plotPoint.events.tension.5' => 'Public',
+			'plotPoint.events.tension.6' => 'Recurrence',
+			'plotPoint.events.tension.7' => 'Remote',
+			'plotPoint.events.tension.8' => 'Shady',
+			'plotPoint.events.tension.9' => 'Trapped',
+			'plotPoint.events.mystery.0' => 'Alternate',
+			'plotPoint.events.mystery.1' => 'Behavior',
+			'plotPoint.events.mystery.2' => 'Connected',
+			'plotPoint.events.mystery.3' => 'Information',
+			'plotPoint.events.mystery.4' => 'Intercept',
+			'plotPoint.events.mystery.5' => 'Lucky',
+			'plotPoint.events.mystery.6' => 'Reappearance',
+			'plotPoint.events.mystery.7' => 'Revelation',
+			'plotPoint.events.mystery.8' => 'Secret',
+			'plotPoint.events.mystery.9' => 'Source',
+			'plotPoint.events.social.0' => 'Agreement',
+			'plotPoint.events.social.1' => 'Gathering',
+			'plotPoint.events.social.2' => 'Government',
+			'plotPoint.events.social.3' => 'Inadequate',
+			'plotPoint.events.social.4' => 'Injustice',
+			'plotPoint.events.social.5' => 'Misbehave',
+			'plotPoint.events.social.6' => 'Outcast',
+			'plotPoint.events.social.7' => 'Outside',
+			'plotPoint.events.social.8' => 'Reinforcements',
+			'plotPoint.events.social.9' => 'Savior',
+			'plotPoint.events.personal.0' => 'Animosity',
+			'plotPoint.events.personal.1' => 'Connection',
+			'plotPoint.events.personal.2' => 'Dependent',
+			'plotPoint.events.personal.3' => 'Ethical',
+			'plotPoint.events.personal.4' => 'Flee',
+			'plotPoint.events.personal.5' => 'Friend',
+			'plotPoint.events.personal.6' => 'Help',
+			'plotPoint.events.personal.7' => 'Home',
+			'plotPoint.events.personal.8' => 'Humiliation',
+			'plotPoint.events.personal.9' => 'Offer',
+			'plotPoint.results.title' => 'Interrupt / Plot Point',
+			'plotPoint.results.summary' => ({required Object category, required Object event}) => '${category}: ${event}',
+			'quest.objectives.0' => 'Attain',
+			'quest.objectives.1' => 'Create',
+			'quest.objectives.2' => 'Deliver',
+			'quest.objectives.3' => 'Destroy',
+			'quest.objectives.4' => 'Fetch',
+			'quest.objectives.5' => 'Infiltrate',
+			'quest.objectives.6' => 'Investigate',
+			'quest.objectives.7' => 'Negotiate',
+			'quest.objectives.8' => 'Protect',
+			'quest.objectives.9' => 'Survive',
+			'quest.descriptions.0' => 'Abandoned',
+			'quest.descriptions.1' => 'Cold',
+			'quest.descriptions.2' => 'Colorful',
+			'quest.descriptions.3' => 'Connected',
+			'quest.descriptions.4' => 'Dark',
+			'quest.descriptions.5' => 'Friendly',
+			'quest.descriptions.6' => 'Hidden',
+			'quest.descriptions.7' => 'Mystical',
+			'quest.descriptions.8' => 'Remote',
+			'quest.descriptions.9' => 'Wounded',
+			'quest.focuses.enemy' => 'Enemy',
+			'quest.focuses.monster' => 'Monster',
+			'quest.focuses.event' => 'Event',
+			'quest.focuses.environment' => 'Environment',
+			'quest.focuses.community' => 'Community',
+			'quest.focuses.person' => 'Person',
+			'quest.focuses.information' => 'Information',
+			'quest.focuses.location' => 'Location',
+			'quest.focuses.object' => 'Object',
+			'quest.focuses.ally' => 'Ally',
+			'quest.prepositions.0' => 'Around',
+			'quest.prepositions.1' => 'Behind',
+			'quest.prepositions.2' => 'In Front Of',
+			'quest.prepositions.3' => 'Near',
+			'quest.prepositions.4' => 'On Top Of',
+			'quest.prepositions.5' => 'At',
+			'quest.prepositions.6' => 'From',
+			'quest.prepositions.7' => 'Inside Of',
+			'quest.prepositions.8' => 'Outside Of',
+			'quest.prepositions.9' => 'Under',
+			'quest.locations.community' => 'Community',
+			'quest.locations.dungeonFeature' => 'Dungeon Feature',
+			'quest.locations.dungeon' => 'Dungeon',
+			'quest.locations.environment' => 'Environment',
+			'quest.locations.event' => 'Event',
+			'quest.locations.naturalHazard' => 'Natural Hazard',
+			'quest.locations.outpost' => 'Outpost',
+			'quest.locations.settlement' => 'Settlement',
+			'quest.locations.transportation' => 'Transportation',
+			'quest.locations.wildernessFeature' => 'Wilderness Feature',
+			'quest.sentence' => ({required Object objective, required Object description, required Object focus, required Object preposition, required Object location}) => '${objective} the ${description} ${focus} ${preposition} the ${location}',
+			'quest.expanded' => ({required Object value, required Object entry}) => '${value} (${entry})',
+			'quest.results.title' => 'Quest',
+			'quest.display.hook' => 'Quest Hook',
+			'quest.display.objective' => 'Objective',
+			'quest.display.chipCaption' => ({required Object caption}) => '(${caption})',
 			'results.dice.advantage' => 'ADV',
 			'results.dice.disadvantage' => 'DIS',
 			'results.dice.skew' => ({required Object skew}) => 'SKEW ${skew}',
@@ -2277,6 +2892,8 @@ extension on Translations {
 			'sessions.details.save' => 'Save',
 			'sessions.details.updated' => 'Session updated',
 			'sessions.details.notUpdated' => 'Session was not updated',
+			_ => null,
+		} ?? switch (path) {
 			'sessions.settings.title' => 'Session Settings',
 			'sessions.settings.historyTitle' => 'History Settings',
 			'sessions.settings.maxRollsTitle' => 'Max Rolls in History',

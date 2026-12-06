@@ -1,0 +1,75 @@
+{
+  "@@locale": "en",
+  "consequences": [
+    "Action has Unintended Effect",
+    "Current Situation Worsens",
+    "Delayed / Disadvantaged",
+    "Forced to Act Against Intentions",
+    "New Danger / Foe Revealed",
+    "Person / Community Exposed to Danger",
+    "Separated from Person / Thing",
+    "Something of Value Lost / Destroyed",
+    "Surprise Complication",
+    "Trusted Person Betrays You"
+  ],
+  "@consequences": "Pay the Price table, d10 rows 1-10 in roll order. The consequence of a failed check, shown alone on the result card.",
+  "majorTwists": [
+    "Actions Benefit Enemy",
+    "Assumption Is False",
+    "Dark Secret Revealed",
+    "Enemy Gains New Allies",
+    "Enemy Shares a Common Goal",
+    "It was all a Diversion",
+    "Secret Alliance Revealed",
+    "Someone Returns Unexpectedly",
+    "Unrelated Situations Connected",
+    "You are too late"
+  ],
+  "@majorTwists": "Major Plot Twist table, d10 rows 1-10. Used instead of consequences on a critical failure. Shown alone on the result card.",
+  "results": {
+    "consequenceTitle": "Pay the Price",
+    "majorTwistTitle": "Major Plot Twist"
+  },
+  "display": {
+    "consequenceBadge": "PAY THE PRICE",
+    "majorTwistBadge": "MAJOR PLOT TWIST",
+    "@consequenceBadge": "Uppercase badges on result cards. Keep them short."
+  },
+  "dialog": {
+    "title": "Pay the Price",
+    "intro": "So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.",
+    "rollConsequence": "Pay The Price",
+    "rollConsequenceHint": "Standard consequence (1d10)",
+    "possibleOutcomes": "Possible Outcomes:",
+    "outcomeChips": [
+      "Unintended Effect",
+      "Situation Worsens",
+      "Delayed",
+      "Act Against Intentions",
+      "New Danger",
+      "Community in Danger",
+      "Separated",
+      "Value Lost",
+      "Complication",
+      "Betrayal"
+    ],
+    "@outcomeChips": "Short forms of the consequences table, same order. Shown as tiny chips: keep them very short.",
+    "majorTwistHint": "For \"Miss with a Match\" or Critical Fail, use the Major Plot Twist:",
+    "rollMajorTwist": "Major Plot Twist",
+    "rollMajorTwistHint": "Critical failure consequence (1d10)",
+    "possibleTwists": "Possible Twists:",
+    "twistChips": [
+      "Benefits Enemy",
+      "Assumption False",
+      "Dark Secret",
+      "Enemy Allies",
+      "Common Goal",
+      "Diversion",
+      "Secret Alliance",
+      "Someone Returns",
+      "Connected",
+      "Too Late"
+    ],
+    "@twistChips": "Short forms of the majorTwists table, same order. Shown as tiny chips: keep them very short."
+  }
+}

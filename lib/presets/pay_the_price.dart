@@ -1,5 +1,4 @@
 import '../core/roll_engine.dart';
-import '../data/pay_the_price_data.dart' as data;
 
 // Re-export result class for backward compatibility
 export '../models/results/pay_the_price_result.dart';
@@ -11,38 +10,22 @@ import '../models/results/pay_the_price_result.dart';
 class PayThePrice {
   final RollEngine _rollEngine;
 
-  /// Standard consequences - d10
-  static List<String> get consequences => data.consequences;
-
-  /// Major plot twists (for critical failures) - d10
-  static List<String> get majorTwists => data.majorTwists;
-
   PayThePrice([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
 
   /// Roll for a standard consequence.
   PayThePriceResult rollConsequence() {
-    final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final consequence = consequences[index];
-
     return PayThePriceResult(
       isMajorTwist: false,
-      roll: roll,
-      result: consequence,
+      roll: _rollEngine.rollDie(10),
     );
   }
 
   /// Roll for a major plot twist (critical failure).
   PayThePriceResult rollMajorTwist() {
-    final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final twist = majorTwists[index];
-
     return PayThePriceResult(
       isMajorTwist: true,
-      roll: roll,
-      result: twist,
+      roll: _rollEngine.rollDie(10),
     );
   }
 
