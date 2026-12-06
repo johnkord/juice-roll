@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/session.dart';
 import '../shared/dialog_components.dart';
 
@@ -34,25 +36,26 @@ class SessionSelectorSheet extends StatelessWidget {
     required this.onImportBackup,
   });
 
-  String _formatDate(DateTime date) {
+  String _formatDate(Translations t, DateTime date) {
     final now = DateTime.now();
     final diff = now.difference(date);
 
     if (diff.inMinutes < 1) {
-      return 'Just now';
+      return t.common.relativeTime.justNow;
     } else if (diff.inHours < 1) {
-      return '${diff.inMinutes}m ago';
+      return t.common.relativeTime.minutesAgo(n: diff.inMinutes);
     } else if (diff.inDays < 1) {
-      return '${diff.inHours}h ago';
+      return t.common.relativeTime.hoursAgo(n: diff.inHours);
     } else if (diff.inDays < 7) {
-      return '${diff.inDays}d ago';
+      return t.common.relativeTime.daysAgo(n: diff.inDays);
     } else {
-      return '${date.month}/${date.day}/${date.year}';
+      return DateFormat.yMd(t.$meta.locale.languageTag).format(date);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     return Container(
       constraints: BoxConstraints(
         maxHeight: MediaQuery.of(context).size.height * 0.7,
@@ -75,9 +78,9 @@ class SessionSelectorSheet extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             child: Row(
               children: [
-                const Text(
-                  'Sessions',
-                  style: TextStyle(
+                Text(
+                  t.sessions.selector.title,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -86,10 +89,10 @@ class SessionSelectorSheet extends StatelessWidget {
                 TextButton.icon(
                   onPressed: () => unawaited(onImportSession()),
                   icon: const Icon(Icons.download, size: 18),
-                  label: const Text('Import'),
+                  label: Text(t.sessions.selector.importButton),
                 ),
                 PopupMenuButton<_SessionTransferAction>(
-                  tooltip: 'Session backup options',
+                  tooltip: t.sessions.selector.backupOptions,
                   onSelected: (action) {
                     Navigator.pop(context);
                     switch (action) {
@@ -99,20 +102,20 @@ class SessionSelectorSheet extends StatelessWidget {
                         unawaited(onImportBackup());
                     }
                   },
-                  itemBuilder: (context) => const [
+                  itemBuilder: (context) => [
                     PopupMenuItem(
                       value: _SessionTransferAction.backupAll,
                       child: ListTile(
-                        leading: Icon(Icons.file_upload_outlined),
-                        title: Text('Backup All Sessions'),
+                        leading: const Icon(Icons.file_upload_outlined),
+                        title: Text(context.t.sessions.selector.backupAll),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
                     PopupMenuItem(
                       value: _SessionTransferAction.importBackup,
                       child: ListTile(
-                        leading: Icon(Icons.settings_backup_restore),
-                        title: Text('Import Session Backup'),
+                        leading: const Icon(Icons.settings_backup_restore),
+                        title: Text(context.t.sessions.selector.importBackup),
                         contentPadding: EdgeInsets.zero,
                       ),
                     ),
@@ -128,8 +131,8 @@ class SessionSelectorSheet extends StatelessWidget {
               backgroundColor: Colors.green,
               child: Icon(Icons.add, color: Colors.white),
             ),
-            title: const Text('New Session'),
-            subtitle: const Text('Start a fresh adventure'),
+            title: Text(t.sessions.selector.newSession),
+            subtitle: Text(t.sessions.selector.newSessionSubtitle),
             onTap: () {
               Navigator.pop(context);
               onNewSession();
@@ -158,24 +161,28 @@ class SessionSelectorSheet extends StatelessWidget {
                     return await showDialog<bool>(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text('Delete Session?'),
+                            title: Text(context.t.sessions.delete.title),
                             content: Text(
                               isSelected
-                                  ? 'This is your current session. Deleting it will create a new empty session. '
-                                      'Are you sure you want to delete "${session.name}" with ${session.rollCount} rolls?'
-                                  : 'Are you sure you want to delete "${session.name}"? '
-                                      'This will permanently remove all ${session.rollCount} rolls.',
+                                  ? context.t.sessions.delete.confirmCurrent(
+                                      name: session.name,
+                                      n: session.rollCount,
+                                    )
+                                  : context.t.sessions.delete.confirm(
+                                      name: session.name,
+                                      n: session.rollCount,
+                                    ),
                             ),
                             actions: [
                               TextButton(
                                 onPressed: () => Navigator.pop(context, false),
-                                child: const Text('Cancel'),
+                                child: Text(context.t.common.cancel),
                               ),
                               TextButton(
                                 onPressed: () => Navigator.pop(context, true),
                                 style: TextButton.styleFrom(
                                     foregroundColor: Colors.red),
-                                child: const Text('Delete'),
+                                child: Text(context.t.sessions.delete.button),
                               ),
                             ],
                           ),
@@ -206,7 +213,10 @@ class SessionSelectorSheet extends StatelessWidget {
                       ),
                     ),
                     subtitle: Text(
-                      '${session.rollCount} rolls • ${_formatDate(session.lastAccessedAt)}',
+                      t.sessions.selector.rollsAndDate(
+                        n: session.rollCount,
+                        date: _formatDate(t, session.lastAccessedAt),
+                      ),
                       style: TextStyle(
                         color: Colors.grey[500],
                         fontSize: 12,
@@ -217,7 +227,7 @@ class SessionSelectorSheet extends StatelessWidget {
                       children: [
                         IconButton(
                           icon: const Icon(Icons.settings, size: 20),
-                          tooltip: 'Settings',
+                          tooltip: t.sessions.selector.settingsTooltip,
                           onPressed: () {
                             Navigator.pop(context);
                             unawaited(onShowSettings(session));
@@ -225,7 +235,7 @@ class SessionSelectorSheet extends StatelessWidget {
                         ),
                         IconButton(
                           icon: const Icon(Icons.info_outline),
-                          tooltip: 'Details',
+                          tooltip: t.sessions.selector.detailsTooltip,
                           onPressed: () {
                             Navigator.pop(context);
                             unawaited(onShowDetails(session));
@@ -249,7 +259,7 @@ class SessionSelectorSheet extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             child: Text(
-              '${sessions.length} session${sessions.length == 1 ? '' : 's'}',
+              t.sessions.selector.sessionCount(n: sessions.length),
               style: TextStyle(
                 color: Colors.grey[500],
                 fontSize: 12,
@@ -305,26 +315,14 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
     super.dispose();
   }
 
-  String _formatFullDate(DateTime date) {
-    final months = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
-    ];
-    final hour =
-        date.hour > 12 ? date.hour - 12 : (date.hour == 0 ? 12 : date.hour);
-    final amPm = date.hour >= 12 ? 'PM' : 'AM';
-    return '${months[date.month - 1]} ${date.day}, ${date.year} at $hour:${date.minute.toString().padLeft(2, '0')} $amPm';
+  String _formatFullDate(Translations t, DateTime date) {
+    final locale = t.$meta.locale.languageTag;
+    return t.common.dateAtTime(
+      date: DateFormat.yMMMd(locale).format(date),
+      time: DateFormat.jm(locale).format(date),
+    );
   }
+
 
   Future<void> _saveChanges() async {
     final updatedSession = widget.session.copyWith(
@@ -337,8 +335,9 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content:
-              Text(updated ? 'Session updated' : 'Session was not updated'),
+          content: Text(updated
+              ? context.t.sessions.details.updated
+              : context.t.sessions.details.notUpdated),
           backgroundColor: updated ? null : Colors.red,
         ),
       );
@@ -352,23 +351,27 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Session?'),
+        title: Text(context.t.sessions.delete.title),
         content: Text(
           widget.isCurrentSession
-              ? 'This is your current session. Deleting it will create a new empty session. '
-                  'Are you sure you want to delete "${widget.session.name}" with ${widget.session.rollCount} rolls?'
-              : 'Are you sure you want to delete "${widget.session.name}"? '
-                  'This will permanently remove all ${widget.session.rollCount} rolls.',
+              ? context.t.sessions.delete.confirmCurrent(
+                  name: widget.session.name,
+                  n: widget.session.rollCount,
+                )
+              : context.t.sessions.delete.confirm(
+                  name: widget.session.name,
+                  n: widget.session.rollCount,
+                ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: Text(context.t.common.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
-            child: const Text('Delete'),
+            child: Text(context.t.sessions.delete.button),
           ),
         ],
       ),
@@ -389,6 +392,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     return AlertDialog(
       title: Row(
         children: [
@@ -396,8 +400,8 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
             child: _isEditing
                 ? TextField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Session Name',
+                    decoration: InputDecoration(
+                      labelText: t.sessions.details.nameLabel,
                       border: OutlineInputBorder(),
                     ),
                     autofocus: true,
@@ -423,8 +427,8 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // Stats
-              const SectionHeader(
-                  icon: Icons.analytics, title: 'Session Stats'),
+              SectionHeader(
+                  icon: Icons.analytics, title: t.sessions.details.statsTitle),
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -435,41 +439,42 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
                   children: [
                     DetailRow(
                       icon: Icons.casino,
-                      label: 'Rolls',
+                      label: t.sessions.details.rolls,
                       value: '${widget.session.rollCount}',
                     ),
                     const SizedBox(height: 8),
                     DetailRow(
                       icon: Icons.storage,
-                      label: 'Max Rolls',
+                      label: t.sessions.details.maxRolls,
                       value: widget.session.maxRollsPerSession != null
                           ? '${widget.session.maxRollsPerSession}'
-                          : 'Unlimited',
+                          : t.sessions.details.unlimited,
                     ),
                     const SizedBox(height: 8),
                     DetailRow(
                       icon: Icons.calendar_today,
-                      label: 'Created',
-                      value: _formatFullDate(widget.session.createdAt),
+                      label: t.sessions.details.created,
+                      value: _formatFullDate(t, widget.session.createdAt),
                     ),
                     const SizedBox(height: 8),
                     DetailRow(
                       icon: Icons.access_time,
-                      label: 'Last Played',
-                      value: _formatFullDate(widget.session.lastAccessedAt),
+                      label: t.sessions.details.lastPlayed,
+                      value: _formatFullDate(t, widget.session.lastAccessedAt),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 16),
               // Notes
-              const SectionHeader(icon: Icons.notes, title: 'Notes'),
+              SectionHeader(
+                  icon: Icons.notes, title: t.sessions.details.notesTitle),
               const SizedBox(height: 8),
               if (_isEditing)
                 TextField(
                   controller: _notesController,
-                  decoration: const InputDecoration(
-                    hintText: 'Add notes about this session...',
+                  decoration: InputDecoration(
+                    hintText: t.sessions.details.notesHint,
                     border: OutlineInputBorder(),
                   ),
                   maxLines: 3,
@@ -485,7 +490,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
                   ),
                   child: Text(
                     (widget.session.notes ?? '').isEmpty
-                        ? 'No notes yet'
+                        ? t.sessions.details.noNotes
                         : widget.session.notes!,
                     style: TextStyle(
                       color: (widget.session.notes ?? '').isEmpty
@@ -505,7 +510,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
                     child: OutlinedButton.icon(
                       onPressed: () => unawaited(widget.onExport()),
                       icon: const Icon(Icons.copy, size: 18),
-                      label: const Text('Export'),
+                      label: Text(t.sessions.details.export),
                     ),
                   ),
                   if (widget.onShowSettings != null) ...[
@@ -517,7 +522,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
                           unawaited(widget.onShowSettings!());
                         },
                         icon: const Icon(Icons.settings, size: 18),
-                        label: const Text('Settings'),
+                        label: Text(t.sessions.details.settings),
                       ),
                     ),
                   ],
@@ -527,7 +532,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
-                    'This is your current session',
+                    t.sessions.details.currentSession,
                     style: TextStyle(
                       color: Colors.blue[300],
                       fontSize: 12,
@@ -545,7 +550,7 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
           TextButton.icon(
             onPressed: _confirmDelete,
             icon: const Icon(Icons.delete, size: 18),
-            label: const Text('Delete'),
+            label: Text(t.sessions.delete.button),
             style: TextButton.styleFrom(foregroundColor: Colors.red),
           ),
         if (_isDeleting)
@@ -562,16 +567,16 @@ class _SessionDetailsDialogState extends State<SessionDetailsDialog> {
               _notesController.text = widget.session.notes ?? '';
               setState(() => _isEditing = false);
             },
-            child: const Text('Cancel'),
+            child: Text(t.common.cancel),
           ),
           ElevatedButton(
             onPressed: _saveChanges,
-            child: const Text('Save'),
+            child: Text(t.sessions.details.save),
           ),
         ] else
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
+            child: Text(t.common.close),
           ),
       ],
     );

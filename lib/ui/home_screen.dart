@@ -574,7 +574,9 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: Text(context.t.home.sessionNotSaved),
-        content: Text(_notifier.state.persistenceError ?? ''),
+        content: Text(
+          _notifier.state.persistenceError?.message(context.t) ?? '',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -647,7 +649,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      _notifier.state.persistenceError!,
+                      _notifier.state.persistenceError!.message(context.t),
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),

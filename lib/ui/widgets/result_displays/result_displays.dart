@@ -21,7 +21,7 @@
 /// 
 /// 2. Build displays using the ResultDisplayBuilder:
 /// ```dart
-/// final widget = ResultDisplayBuilder(theme).buildDisplay(result);
+/// final widget = ResultDisplayBuilder(theme, context.t).buildDisplay(result);
 /// ```
 /// 
 /// ## Adding New Result Types

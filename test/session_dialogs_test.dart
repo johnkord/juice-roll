@@ -34,5 +34,8 @@ void main() {
     );
 
     expect(find.textContaining('7 rolls'), findsOneWidget);
+    expect(find.text('Sessions'), findsOneWidget);
+    expect(find.text('New Session'), findsOneWidget);
+    expect(find.text('1 session'), findsOneWidget);
   });
 }

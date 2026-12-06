@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:flutter/widgets.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'package:juice_roll/i18n/strings.g.dart';
 
 /// A seeded random for reproducible tests.
@@ -23,4 +24,10 @@ class SeededRandom implements Random {
 }
 
 /// Wraps a test app so widgets can read translations via `context.t`.
-Widget withTranslations(Widget app) => TranslationProvider(child: app);
+///
+/// In the app, Flutter's localization delegates load date formats.
+/// Test apps skip them, so load them here.
+Widget withTranslations(Widget app) {
+  initializeDateFormatting();
+  return TranslationProvider(child: app);
+}
