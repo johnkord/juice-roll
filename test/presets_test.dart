@@ -786,33 +786,33 @@ void main() {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateTrinket();
 
-      expect(result.category, equals('Trinket'));
-      expect(result.quality.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Trinket'));
+      expect(result.quality(t).isNotEmpty, isTrue);
     });
 
     test('generateWeapon returns valid weapon', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateWeapon();
 
-      expect(result.category, equals('Weapon'));
-      expect(result.quality.isNotEmpty, isTrue);
-      expect(result.material.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Weapon'));
+      expect(result.quality(t).isNotEmpty, isTrue);
+      expect(result.material(t).isNotEmpty, isTrue);
     });
 
     test('generateArmor returns valid armor', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateArmor();
 
-      expect(result.category, equals('Armor'));
-      expect(result.quality.isNotEmpty, isTrue);
-      expect(result.itemType.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Armor'));
+      expect(result.quality(t).isNotEmpty, isTrue);
+      expect(result.itemType(t).isNotEmpty, isTrue);
     });
 
     test('generate returns treasure from any category', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generate();
 
-      expect(ObjectTreasure.treasureCategories.contains(result.category), isTrue);
+      expect(ObjectCategory.values.contains(result.category), isTrue);
     });
 
     test('generateFullItem returns item with base + 2 properties', () {
@@ -820,8 +820,8 @@ void main() {
       final result = treasure.generateFullItem();
 
       // Verify base item
-      expect(result.baseItem.category.isNotEmpty, isTrue);
-      expect(result.baseItem.quality.isNotEmpty, isTrue);
+      expect(result.baseItem.title(t).isNotEmpty, isTrue);
+      expect(result.baseItem.quality(t).isNotEmpty, isTrue);
       
       // Verify two properties
       expect(result.property1.property.isNotEmpty, isTrue);
@@ -849,7 +849,7 @@ void main() {
       final interpretation = result.interpretation!;
       
       // Should contain base item category
-      expect(interpretation.contains(result.baseItem.category), isTrue);
+      expect(interpretation.contains(result.baseItem.title(t)), isTrue);
       
       // Should contain properties
       expect(interpretation.contains(result.property1.property), isTrue);

@@ -1,193 +1,106 @@
 /// Static table data for Object and Treasure generator.
 /// Extracted from object_treasure.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/treasure.i18n.json.
+/// This file keeps only the structure that drives the rolls.
+///
 /// Reference: object-treasure.md tables
 library;
 
-// === TRINKET (1) ===
-const List<String> trinketQualities = [
-  'Broken',      // 1
-  'Damaged',     // 2
-  'Worn',        // 3
-  'Simple',      // 4
-  'Exceptional', // 5
-  'Magic',       // 6
-];
+import '../i18n/strings.g.dart';
 
-const List<String> trinketMaterials = [
-  'Wood',    // 1
-  'Bone',    // 2
-  'Leather', // 3
-  'Silver',  // 4
-  'Gold',    // 5
-  'Gem',     // 6
-];
+/// Rows in every Object/Treasure column (d6).
+const int objectTreasureRowCount = 6;
 
-const List<String> trinketTypes = [
-  'Toy/Game',   // 1
-  'Bottle',     // 2
-  'Instrument', // 3
-  'Charm',      // 4
-  'Tool',       // 5
-  'Key',        // 6
-];
+/// Treasure container row that means "no container".
+const int treasureNoContainerRow = 1;
 
-// === TREASURE (2) ===
-const List<String> treasureQualities = [
-  'Dusty',  // 1
-  'Worn',   // 2
-  'Sturdy', // 3
-  'Fine',   // 4
-  'New',    // 5
-  'Ornate', // 6
-];
+/// Column of the Object/Treasure table.
+///
+/// Not persisted: a category always rolls the same columns.
+enum ObjectColumn {
+  quality,
+  material,
+  type,
+  container,
+  contents,
+  content,
+  subject;
 
-const List<String> treasureContainers = [
-  'None',    // 1
-  'Pouch',   // 2
-  'Box',     // 3
-  'Satchel', // 4
-  'Crate',   // 5
-  'Chest',   // 6
-];
+  String label(Translations t) {
+    final c = t.treasure.columns;
+    return switch (this) {
+      quality => c.quality,
+      material => c.material,
+      type => c.type,
+      container => c.container,
+      contents => c.contents,
+      content => c.content,
+      subject => c.subject,
+    };
+  }
+}
 
-const List<String> treasureContents = [
-  'Food',         // 1
-  'Art',          // 2
-  'Deed',         // 3
-  'Silver Coins', // 4
-  'Gold Coins',   // 5
-  'Gems',         // 6
-];
+/// Object/Treasure category (first d6), in roll order.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum ObjectCategory {
+  trinket([ObjectColumn.quality, ObjectColumn.material, ObjectColumn.type]),
+  treasure([ObjectColumn.quality, ObjectColumn.container, ObjectColumn.contents]),
+  document([ObjectColumn.type, ObjectColumn.content, ObjectColumn.subject]),
+  accessory([ObjectColumn.quality, ObjectColumn.material, ObjectColumn.type]),
+  weapon([ObjectColumn.quality, ObjectColumn.material, ObjectColumn.type]),
+  armor([ObjectColumn.quality, ObjectColumn.material, ObjectColumn.type]);
 
-// === DOCUMENT (3) ===
-const List<String> documentTypes = [
-  'Song',        // 1
-  'Picture',     // 2
-  'Letter/Note', // 3
-  'Scroll',      // 4
-  'Journal',     // 5
-  'Book',        // 6
-];
+  const ObjectCategory(this.columns);
 
-const List<String> documentContents = [
-  'Lewd',      // 1
-  'Common',    // 2
-  'Map',       // 3
-  'Prophecy',  // 4
-  'Arcane',    // 5
-  'Forbidden', // 6
-];
+  /// The three property columns rolled after the category die.
+  final List<ObjectColumn> columns;
 
-const List<String> documentSubjects = [
-  'Religion',  // 1
-  'Art',       // 2
-  'Science',   // 3
-  'Creatures', // 4
-  'History',   // 5
-  'Magic',     // 6
-];
+  /// Category die face.
+  int get roll => index + 1;
 
-// === ACCESSORY (4) ===
-const List<String> accessoryQualities = [
-  'Ruined',  // 1
-  'Crude',   // 2
-  'Simple',  // 3
-  'Fine',    // 4
-  'Crafted', // 5
-  'Magic',   // 6
-];
+  static ObjectCategory fromRoll(int roll) => values[roll - 1];
 
-const List<String> accessoryMaterials = [
-  'Wood',    // 1
-  'Bone',    // 2
-  'Leather', // 3
-  'Silver',  // 4
-  'Gold',    // 5
-  'Gem',     // 6
-];
+  String label(Translations t) {
+    final c = t.treasure.categories;
+    return switch (this) {
+      trinket => c.trinket,
+      treasure => c.treasure,
+      document => c.document,
+      accessory => c.accessory,
+      weapon => c.weapon,
+      armor => c.armor,
+    };
+  }
 
-const List<String> accessoryTypes = [
-  'Headpiece', // 1
-  'Emblem',    // 2
-  'Earring',   // 3
-  'Bracelet',  // 4
-  'Necklace',  // 5
-  'Ring',      // 6
-];
+  /// Tables of the three property columns, in [columns] order.
+  List<List<String>> tables(Translations t) {
+    final x = t.treasure.tables;
+    return switch (this) {
+      trinket => [x.trinket.qualities, x.trinket.materials, x.trinket.types],
+      treasure => [x.treasure.qualities, x.treasure.containers, x.treasure.contents],
+      document => [x.document.types, x.document.contents, x.document.subjects],
+      accessory => [x.accessory.qualities, x.accessory.materials, x.accessory.types],
+      weapon => [x.weapon.qualities, x.weapon.materials, x.weapon.types],
+      armor => [x.armor.qualities, x.armor.materials, x.armor.types],
+    };
+  }
 
-// === WEAPON (5) ===
-const List<String> weaponQualities = [
-  'Broken',     // 1
-  'Improvised', // 2
-  'Rough',      // 3
-  'Simple',     // 4
-  'Martial',    // 5
-  'Masterwork', // 6
-];
-
-const List<String> weaponMaterials = [
-  'Wood',       // 1
-  'Bone',       // 2
-  'Steel',      // 3
-  'Silver',     // 4
-  'Mithral',    // 5
-  'Adamantine', // 6
-];
-
-const List<String> weaponTypes = [
-  'Axe/Hammer',     // 1
-  'Halberd/Spear',  // 2
-  'Sword/Dagger',   // 3
-  'Staff/Wand',     // 4
-  'Bow',            // 5
-  'Exotic',         // 6
-];
-
-// === ARMOR (6) ===
-const List<String> armorQualities = [
-  'Broken',   // 1
-  'Crude',    // 2
-  'Rough',    // 3
-  'Simple',   // 4
-  'Martial',  // 5
-  'Masterwork', // 6
-];
-
-const List<String> armorMaterials = [
-  'Cloth',      // 1
-  'Leather',    // 2
-  'Bone',       // 3
-  'Steel',      // 4
-  'Mithral',    // 5
-  'Adamantine', // 6
-];
-
-const List<String> armorTypes = [
-  'Helmet',     // 1
-  'Torso',      // 2
-  'Arms',       // 3
-  'Legs',       // 4
-  'Shield',     // 5
-  'Full Suit',  // 6
-];
-
-/// Object types for d6 roll
-const List<String> objectTypes = [
-  'Trinket',   // 1
-  'Treasure',  // 2
-  'Document',  // 3
-  'Accessory', // 4
-  'Weapon',    // 5
-  'Armor',     // 6
-];
-
-/// Treasure categories (d6) - alias for objectTypes
-const List<String> treasureCategories = [
-  'Trinket',   // 1
-  'Treasure',  // 2
-  'Document',  // 3
-  'Accessory', // 4
-  'Weapon',    // 5
-  'Armor',     // 6
-];
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before categories were stored by name.
+  static ObjectCategory? parse({String? name, String? legacyLabel}) {
+    if (name != null) {
+      for (final value in values) {
+        if (value.name == name) return value;
+      }
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}

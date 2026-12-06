@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/details.dart' show SkewType;
 import '../../presets/object_treasure.dart';
@@ -28,6 +29,8 @@ class _TreasureDialogState extends State<TreasureDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.treasure.dialog;
     final treasureColor = JuiceTheme.gold;
     final skewLabel = _skew == SkewType.advantage
         ? ' @+'
@@ -37,7 +40,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
 
     return OracleDialog(
       icon: Icons.diamond,
-      title: 'Treasure',
+      title: l.title,
       accentColor: treasureColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -59,7 +62,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                     Icon(Icons.auto_awesome, size: 14, color: treasureColor),
                     const SizedBox(width: 6),
                     Text(
-                      'Item Creation Procedure:',
+                      l.procedureTitle,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -71,9 +74,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '1. Roll 4d6 on Object/Treasure table\n'
-                  '2. Roll two properties (1d10+1d6 each)\n'
-                  '3. Optionally roll color for appearance/elemental',
+                  l.procedureSteps,
                   style: TextStyle(
                     fontSize: 10,
                     color: Colors.grey.shade300,
@@ -111,7 +112,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Include Color (appearance/elemental)',
+                    l.includeColor,
                     style: TextStyle(
                       fontSize: 10,
                       color: _includeColor
@@ -156,7 +157,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                     Icon(Icons.star, size: 18, color: treasureColor),
                     const SizedBox(width: 8),
                     Text(
-                      'Create Full Item',
+                      l.createFullItem,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -173,7 +174,9 @@ class _TreasureDialogState extends State<TreasureDialog> {
             padding: const EdgeInsets.only(top: 4),
             child: Center(
               child: Text(
-                '4d6 + 2 Properties${_includeColor ? ' + Color' : ''}$skewLabel',
+                _includeColor
+                    ? l.fullItemFormulaWithColor(skew: skewLabel)
+                    : l.fullItemFormula(skew: skewLabel),
                 style: TextStyle(
                   fontSize: 9,
                   fontFamily: JuiceTheme.fontFamilyMono,
@@ -193,7 +196,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               Icon(Icons.tune, size: 14, color: JuiceTheme.info),
               const SizedBox(width: 6),
               Text(
-                'Skew:',
+                l.skew,
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
@@ -202,7 +205,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               ),
               const SizedBox(width: 4),
               Text(
-                '@+ = Better, @- = Worse',
+                l.skewHint,
                 style: TextStyle(
                   fontSize: 9,
                   fontStyle: FontStyle.italic,
@@ -215,7 +218,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
           Row(
             children: [
               _TreasureSkewChip(
-                label: 'None',
+                label: l.skewNone,
                 type: SkewType.none,
                 color: JuiceTheme.info,
                 isSelected: _skew == SkewType.none,
@@ -223,7 +226,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               ),
               const SizedBox(width: 8),
               _TreasureSkewChip(
-                label: '@- Worse',
+                label: l.skewWorse,
                 type: SkewType.disadvantage,
                 color: JuiceTheme.rust,
                 isSelected: _skew == SkewType.disadvantage,
@@ -231,7 +234,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               ),
               const SizedBox(width: 8),
               _TreasureSkewChip(
-                label: '@+ Better',
+                label: l.skewBetter,
                 type: SkewType.advantage,
                 color: JuiceTheme.success,
                 isSelected: _skew == SkewType.advantage,
@@ -250,7 +253,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               Icon(Icons.casino, size: 16, color: treasureColor),
               const SizedBox(width: 6),
               Text(
-                'Roll 4d6',
+                l.roll4d6,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -262,8 +265,8 @@ class _TreasureDialogState extends State<TreasureDialog> {
           ),
           const SizedBox(height: 8),
           DialogOption(
-            title: 'Random Treasure (4d6)',
-            subtitle: 'Category + Properties$skewLabel',
+            title: l.randomTreasure,
+            subtitle: l.randomTreasureHint(skew: skewLabel),
             onTap: () {
               widget.onRoll(widget.treasure.generate(skew: _skew));
               Navigator.pop(context);
@@ -280,7 +283,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               Icon(Icons.category, size: 16, color: JuiceTheme.categoryWorld),
               const SizedBox(width: 6),
               Text(
-                'By Category (3d6)',
+                l.byCategory,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -292,7 +295,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
           ),
           const SizedBox(height: 4),
           Text(
-            'Pick a specific category and roll 3d6 for properties:',
+            l.byCategoryHint,
             style: TextStyle(
               fontSize: 9,
               fontStyle: FontStyle.italic,
@@ -306,9 +309,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
             children: [
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '1',
-                  title: 'Trinket',
-                  properties: 'Quality + Material + Type',
+                  category: ObjectCategory.trinket,
                   color: JuiceTheme.sepia,
                   onTap: () {
                     widget.onRoll(widget.treasure.generateTrinket(skew: _skew));
@@ -319,9 +320,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '2',
-                  title: 'Treasure',
-                  properties: 'Quality + Container + Contents',
+                  category: ObjectCategory.treasure,
                   color: JuiceTheme.gold,
                   onTap: () {
                     widget
@@ -337,9 +336,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
             children: [
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '3',
-                  title: 'Document',
-                  properties: 'Type + Content + Subject',
+                  category: ObjectCategory.document,
                   color: JuiceTheme.parchmentDark,
                   onTap: () {
                     widget
@@ -351,9 +348,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '4',
-                  title: 'Accessory',
-                  properties: 'Quality + Material + Type',
+                  category: ObjectCategory.accessory,
                   color: JuiceTheme.mystic,
                   onTap: () {
                     widget
@@ -369,9 +364,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
             children: [
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '5',
-                  title: 'Weapon',
-                  properties: 'Quality + Material + Type',
+                  category: ObjectCategory.weapon,
                   color: JuiceTheme.danger,
                   onTap: () {
                     widget.onRoll(widget.treasure.generateWeapon(skew: _skew));
@@ -382,9 +375,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _TreasureCategoryCard(
-                  number: '6',
-                  title: 'Armor',
-                  properties: 'Quality + Material + Type',
+                  category: ObjectCategory.armor,
                   color: JuiceTheme.info,
                   onTap: () {
                     widget.onRoll(widget.treasure.generateArmor(skew: _skew));
@@ -406,7 +397,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                   size: 16, color: JuiceTheme.juiceOrange),
               const SizedBox(width: 6),
               Text(
-                'Examples',
+                l.examples,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
@@ -428,7 +419,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Basic 4d6:',
+                  l.basicExamplesTitle,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -437,9 +428,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '2,5,4,2: New satchel full of art.\n'
-                  '6,1,5,3: Broken Mithral gloves.\n'
-                  '4,4,1,1: Fine wooden headpiece (crown).',
+                  l.basicExamples,
                   style: TextStyle(
                     fontSize: 9,
                     fontFamily: JuiceTheme.fontFamilyMono,
@@ -448,7 +437,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Full Item Creation:',
+                  l.fullExamplesTitle,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -457,10 +446,7 @@ class _TreasureDialogState extends State<TreasureDialog> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '4,3,4,5 → "Accessory: Simple Silver Necklace"\n'
-                  '  Property: 9,5 → Major Value\n'
-                  '  Property: 5,4 → Moderate Power\n'
-                  '(A normal-looking necklace that grants power!)',
+                  l.fullExamples,
                   style: TextStyle(
                     fontSize: 9,
                     fontFamily: JuiceTheme.fontFamilyMono,
@@ -533,22 +519,20 @@ class _TreasureSkewChip extends StatelessWidget {
 
 // Category card for treasure types
 class _TreasureCategoryCard extends StatelessWidget {
-  final String number;
-  final String title;
-  final String properties;
+  final ObjectCategory category;
   final Color color;
   final VoidCallback onTap;
 
   const _TreasureCategoryCard({
-    required this.number,
-    required this.title,
-    required this.properties,
+    required this.category,
     required this.color,
     required this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final columns = [for (final c in category.columns) c.label(t)];
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -572,7 +556,7 @@ class _TreasureCategoryCard extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    number,
+                    '${category.roll}',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -588,7 +572,7 @@ class _TreasureCategoryCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      category.label(t),
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -597,7 +581,11 @@ class _TreasureCategoryCard extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      properties,
+                      t.treasure.dialog.categoryColumns(
+                        first: columns[0],
+                        second: columns[1],
+                        third: columns[2],
+                      ),
                       style: TextStyle(
                         fontSize: 9,
                         color: Colors.grey.shade400,

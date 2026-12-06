@@ -18,8 +18,9 @@ library;
 
 import 'package:flutter/material.dart';
 
-import '../../../core/fate_dice_formatter.dart';
 import '../../../i18n/strings.g.dart';
+
+import '../../../core/fate_dice_formatter.dart';
 import '../../../models/roll_result.dart';
 import '../../../presets/abstract_icons.dart';
 import '../../../presets/dialog_generator.dart';
@@ -41,8 +42,9 @@ void registerMiscDisplays() {
   ResultDisplayRegistry.registerLocalized<InterruptPlotPointResult>(
       buildInterruptDisplay);
   ResultDisplayRegistry.register<SimpleNpcResult>(buildSimpleNpcDisplay);
-  ResultDisplayRegistry.register<ItemCreationResult>(buildItemCreationDisplay);
-  ResultDisplayRegistry.register<ObjectTreasureResult>(
+  ResultDisplayRegistry.registerLocalized<ItemCreationResult>(
+      buildItemCreationDisplay);
+  ResultDisplayRegistry.registerLocalized<ObjectTreasureResult>(
       buildObjectTreasureDisplay);
   ResultDisplayRegistry.registerLocalized<FateRollResult>(buildFateRollDisplay);
   ResultDisplayRegistry.register<DialogResult>(buildDialogDisplay);
@@ -446,8 +448,8 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for ItemCreationResult - shows item with base and properties.
-Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
-  final result = r as ItemCreationResult;
+Widget buildItemCreationDisplay(
+    ItemCreationResult result, ThemeData theme, Translations t) {
   final categoryColor = _getTreasureCategoryColor(result.baseItem.category);
   final categoryIcon = _getTreasureCategoryIcon(result.baseItem.category);
 
@@ -468,13 +470,13 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(result.baseItem.category,
+                Text(result.baseItem.title(t),
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: categoryColor,
                         letterSpacing: 0.5)),
-                Text(result.baseItem.fullDescription,
+                Text(result.baseItem.fullDescription(t),
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -499,7 +501,7 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             Row(children: [
               Icon(Icons.auto_fix_high, size: 12, color: JuiceTheme.mystic),
               const SizedBox(width: 4),
-              Text('Properties',
+              Text(t.treasure.display.properties,
                   style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -507,10 +509,14 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             ]),
             const SizedBox(height: 6),
             Text(
-                '${result.property1.intensityDescription} ${result.property1.property}',
+                t.treasure.display.property(
+                    intensity: result.property1.intensityDescription,
+                    property: result.property1.property),
                 style: theme.textTheme.bodySmall),
             Text(
-                '${result.property2.intensityDescription} ${result.property2.property}',
+                t.treasure.display.property(
+                    intensity: result.property2.intensityDescription,
+                    property: result.property2.property),
                 style: theme.textTheme.bodySmall),
           ],
         ),
@@ -549,8 +555,8 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for ObjectTreasureResult - shows treasure category with properties.
-Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
-  final result = r as ObjectTreasureResult;
+Widget buildObjectTreasureDisplay(
+    ObjectTreasureResult result, ThemeData theme, Translations t) {
   final categoryColor = _getTreasureCategoryColor(result.category);
   final categoryIcon = _getTreasureCategoryIcon(result.category);
 
@@ -571,13 +577,13 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(result.category,
+                Text(result.title(t),
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: categoryColor,
                         letterSpacing: 0.5)),
-                Text(result.fullDescription,
+                Text(result.fullDescription(t),
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -593,29 +599,11 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
         spacing: 6,
         runSpacing: 4,
         children: [
-          if (result.rolls.isNotEmpty)
+          for (var i = 0; i < 3; i++)
             _buildTreasurePropertyChip(
-              result.columnLabels.isNotEmpty
-                  ? result.columnLabels[0]
-                  : 'Quality',
-              result.quality,
-              result.rolls.length > 1 ? result.rolls[1] : result.rolls[0],
-              categoryColor,
-            ),
-          if (result.rolls.length > 2)
-            _buildTreasurePropertyChip(
-              result.columnLabels.length > 1
-                  ? result.columnLabels[1]
-                  : 'Material',
-              result.material,
-              result.rolls[2],
-              categoryColor,
-            ),
-          if (result.rolls.length > 3)
-            _buildTreasurePropertyChip(
-              result.columnLabels.length > 2 ? result.columnLabels[2] : 'Type',
-              result.itemType,
-              result.rolls[3],
+              result.columnLabels(t)[i],
+              result.values(t)[i],
+              result.rows[i],
               categoryColor,
             ),
         ],
@@ -636,43 +624,27 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
 }
 
 /// Get color for treasure category.
-Color _getTreasureCategoryColor(String category) {
-  switch (category) {
-    case 'Trinket':
-      return JuiceTheme.sepia;
-    case 'Treasure':
-      return JuiceTheme.gold;
-    case 'Document':
-      return JuiceTheme.parchmentDark;
-    case 'Accessory':
-      return JuiceTheme.mystic;
-    case 'Weapon':
-      return JuiceTheme.danger;
-    case 'Armor':
-      return JuiceTheme.info;
-    default:
-      return JuiceTheme.gold;
-  }
+Color _getTreasureCategoryColor(ObjectCategory category) {
+  return switch (category) {
+    ObjectCategory.trinket => JuiceTheme.sepia,
+    ObjectCategory.treasure => JuiceTheme.gold,
+    ObjectCategory.document => JuiceTheme.parchmentDark,
+    ObjectCategory.accessory => JuiceTheme.mystic,
+    ObjectCategory.weapon => JuiceTheme.danger,
+    ObjectCategory.armor => JuiceTheme.info,
+  };
 }
 
 /// Get icon for treasure category.
-IconData _getTreasureCategoryIcon(String category) {
-  switch (category) {
-    case 'Trinket':
-      return Icons.auto_awesome;
-    case 'Treasure':
-      return Icons.paid;
-    case 'Document':
-      return Icons.description;
-    case 'Accessory':
-      return Icons.watch;
-    case 'Weapon':
-      return Icons.gpp_maybe;
-    case 'Armor':
-      return Icons.shield;
-    default:
-      return Icons.diamond;
-  }
+IconData _getTreasureCategoryIcon(ObjectCategory category) {
+  return switch (category) {
+    ObjectCategory.trinket => Icons.auto_awesome,
+    ObjectCategory.treasure => Icons.paid,
+    ObjectCategory.document => Icons.description,
+    ObjectCategory.accessory => Icons.watch,
+    ObjectCategory.weapon => Icons.gpp_maybe,
+    ObjectCategory.armor => Icons.shield,
+  };
 }
 
 /// Build property chip for treasure.
