@@ -196,16 +196,39 @@ class _RollButtonState extends State<RollButton> {
                 shadows: _iconShadows,
               ),
               const SizedBox(height: 4),
-              Text(
-                widget.label,
-                style: _labelStyle,
-                textAlign: TextAlign.center,
+              LayoutBuilder(
+                builder: (context, constraints) => Text(
+                  widget.label,
+                  style: _fitLongestWord(context, constraints.maxWidth),
+                  textAlign: TextAlign.center,
+                ),
               ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  /// Shrinks the label when its longest word is wider than the button.
+  /// Without it, Flutter breaks such a word mid-word; translations have
+  /// longer single words than English.
+  TextStyle _fitLongestWord(BuildContext context, double maxWidth) {
+    if (!maxWidth.isFinite) return _labelStyle;
+    var widest = 0.0;
+    for (final word in widget.label.split(' ')) {
+      final painter = TextPainter(
+        text: TextSpan(text: word, style: _labelStyle),
+        textDirection: Directionality.of(context),
+        textScaler: MediaQuery.textScalerOf(context),
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    if (widest <= maxWidth) return _labelStyle;
+    final size = _labelStyle.fontSize! * maxWidth / widest;
+    return _labelStyle.copyWith(fontSize: size.floorToDouble());
   }
 }
 

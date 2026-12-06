@@ -230,7 +230,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             },
           ),
           DialogOption(
-            title: l.need,
+            title: t.npcAction.columns.need,
             subtitle: _needDiceLabel(t),
             onTap: () {
               widget.onRoll(widget.npcAction.rollNeed(skew: _needSkew));

@@ -12,7 +12,9 @@
     "body": "The Juice Oracle was created by {name}, who has been iterating on this oracle for a long time to bring together the best concepts from various solo roleplaying systems.",
     "@body": "{name} is the creator's handle (thunder9861). Names are not translated.",
     "getPdfs": "Get the Juice Oracle PDFs",
-    "@getPdfs": "Button that opens the oracle's itch.io page in the browser"
+    "@getPdfs": "Button that opens the oracle's itch.io page in the browser",
+    "license": "Juice Oracle is licensed under CC BY-NC-SA 4.0. Translations of the oracle tables use the same license.",
+    "@license": "License line under the creator text. Keep \"CC BY-NC-SA 4.0\" as is. In a translation, say that this language's translation of the oracle tables uses the same license."
   },
   "developer": {
     "title": "App Developer",
