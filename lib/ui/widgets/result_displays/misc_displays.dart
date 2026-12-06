@@ -41,7 +41,8 @@ void registerMiscDisplays() {
   ResultDisplayRegistry.registerLocalized<QuestResult>(buildQuestDisplay);
   ResultDisplayRegistry.registerLocalized<InterruptPlotPointResult>(
       buildInterruptDisplay);
-  ResultDisplayRegistry.register<SimpleNpcResult>(buildSimpleNpcDisplay);
+  ResultDisplayRegistry.registerLocalized<SimpleNpcResult>(
+      buildSimpleNpcDisplay);
   ResultDisplayRegistry.registerLocalized<ItemCreationResult>(
       buildItemCreationDisplay);
   ResultDisplayRegistry.registerLocalized<ObjectTreasureResult>(
@@ -383,8 +384,8 @@ Widget buildInterruptDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for SimpleNpcResult - shows NPC name and profile chips.
-Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
-  final result = r as SimpleNpcResult;
+Widget buildSimpleNpcDisplay(
+    SimpleNpcResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -393,7 +394,9 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
         decoration: BoxDecoration(
             color: JuiceTheme.categoryCharacter10,
             borderRadius: BorderRadius.circular(8)),
-        child: Text('Name: ${result.name.rolls.length}d10, Profile: 3d10',
+        child: Text(
+            t.npcAction.display.simpleNpcDice(
+                nameDice: '${result.name.rolls.length}d10', profileDice: '3d10'),
             style: theme.textTheme.bodySmall?.copyWith(
                 fontFamily: JuiceTheme.fontFamilyMono,
                 color: JuiceTheme.categoryCharacter)),
@@ -409,7 +412,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
         children: [
           Chip(
             avatar: const Icon(Icons.psychology, size: 14),
-            label: Text(result.profile.personality),
+            label: Text(result.profile.personalityName(t)),
             backgroundColor:
                 const Color.fromARGB(255, 206, 101, 255).withOpacity(0.1),
             side: BorderSide(
@@ -421,7 +424,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
           ),
           Chip(
             avatar: const Icon(Icons.favorite, size: 14),
-            label: Text(result.profile.need),
+            label: Text(result.profile.needName(t)),
             backgroundColor: Colors.red.withOpacity(0.1),
             side: BorderSide(color: Colors.red.withOpacity(0.3)),
             padding: EdgeInsets.zero,
@@ -430,7 +433,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
           ),
           Chip(
             avatar: const Icon(Icons.trending_up, size: 14),
-            label: Text(result.profile.motive),
+            label: Text(result.profile.motiveName(t)),
             backgroundColor: Colors.blue.withOpacity(0.1),
             side: BorderSide(color: Colors.blue.withOpacity(0.3)),
             padding: EdgeInsets.zero,

@@ -9,17 +9,21 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../presets/npc_action.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
 
 /// Register all NPC display builders with the registry.
 void registerNpcDisplays() {
-  ResultDisplayRegistry.register<MotiveWithFollowUpResult>(
+  ResultDisplayRegistry.registerLocalized<MotiveWithFollowUpResult>(
       _buildMotiveWithFollowUpDisplay);
-  ResultDisplayRegistry.register<NpcActionResult>(_buildNpcActionDisplay);
-  ResultDisplayRegistry.register<NpcProfileResult>(_buildNpcProfileDisplay);
-  ResultDisplayRegistry.register<ComplexNpcResult>(_buildComplexNpcDisplay);
+  ResultDisplayRegistry.registerLocalized<NpcActionResult>(
+      _buildNpcActionDisplay);
+  ResultDisplayRegistry.registerLocalized<NpcProfileResult>(
+      _buildNpcProfileDisplay);
+  ResultDisplayRegistry.registerLocalized<ComplexNpcResult>(
+      _buildComplexNpcDisplay);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -27,7 +31,7 @@ void registerNpcDisplays() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildMotiveWithFollowUpDisplay(
-    MotiveWithFollowUpResult result, ThemeData theme) {
+    MotiveWithFollowUpResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -50,7 +54,7 @@ Widget _buildMotiveWithFollowUpDisplay(
       Row(
         children: [
           Chip(
-            label: const Text('Motive'),
+            label: Text(t.npcAction.display.motive),
             backgroundColor:
                 const Color.fromARGB(255, 1, 176, 159).withOpacity(0.2),
             side: const BorderSide(color: Color.fromARGB(255, 1, 176, 159)),
@@ -59,7 +63,7 @@ Widget _buildMotiveWithFollowUpDisplay(
           ),
           const SizedBox(width: 8),
           Text(
-            result.motive,
+            result.motive.label(t),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -99,7 +103,7 @@ Widget _buildMotiveWithFollowUpDisplay(
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  result.historyResult != null ? 'History' : 'Focus',
+                  result.motive.label(t),
                   style: TextStyle(
                     fontSize: 10,
                     color: const Color.fromARGB(255, 161, 123, 226),
@@ -110,7 +114,7 @@ Widget _buildMotiveWithFollowUpDisplay(
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  result.followUpText ?? '',
+                  result.followUpText(t) ?? '',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     fontStyle: FontStyle.italic,
                     color: Colors.deepPurple[200],
@@ -129,7 +133,8 @@ Widget _buildMotiveWithFollowUpDisplay(
 // NPC ACTION DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildNpcActionDisplay(NpcActionResult result, ThemeData theme) {
+Widget _buildNpcActionDisplay(
+    NpcActionResult result, ThemeData theme, Translations t) {
   final dieSize = result.dieSize ?? 10;
   final diceNotation = result.allRolls != null && result.allRolls!.length > 1
       ? 'd$dieSize@: ${result.allRolls!.join(", ")} → ${result.roll}'
@@ -157,7 +162,7 @@ Widget _buildNpcActionDisplay(NpcActionResult result, ThemeData theme) {
       Row(
         children: [
           Chip(
-            label: Text(result.column.displayText),
+            label: Text(result.column.label(t)),
             backgroundColor:
                 const Color.fromARGB(255, 1, 176, 159).withOpacity(0.2),
             side: const BorderSide(color: Color.fromARGB(255, 1, 176, 159)),
@@ -166,7 +171,7 @@ Widget _buildNpcActionDisplay(NpcActionResult result, ThemeData theme) {
           ),
           const SizedBox(width: 8),
           Text(
-            result.result,
+            result.resultName(t),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
             ),
@@ -181,8 +186,10 @@ Widget _buildNpcActionDisplay(NpcActionResult result, ThemeData theme) {
 // NPC PROFILE DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
+Widget _buildNpcProfileDisplay(
+    NpcProfileResult result, ThemeData theme, Translations t) {
   final charColor = JuiceTheme.categoryCharacter;
+  final d = t.npcAction.display;
 
   String needSkewLabel = '';
   if (result.needSkew == NeedSkew.complex) {
@@ -209,7 +216,7 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
                 Icon(Icons.person, size: 12, color: charColor),
                 const SizedBox(width: 4),
                 Text(
-                  'NPC PROFILE',
+                  d.profileBadge,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: charColor,
                     fontWeight: FontWeight.bold,
@@ -227,19 +234,19 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
         runSpacing: 4,
         children: [
           _buildNpcDiceBadge(
-            'Pers',
+            d.rowLabel(label: d.dicePersonality),
             [result.primaryPersonalityRoll, result.secondaryPersonalityRoll],
             charColor,
             theme,
           ),
           _buildNpcDiceBadge(
-            'Need$needSkewLabel',
+            d.rowLabel(label: '${d.diceNeed}$needSkewLabel'),
             result.needAllRolls ?? [result.needRoll],
             JuiceTheme.mystic,
             theme,
           ),
           _buildNpcDiceBadge(
-            'Mot',
+            d.rowLabel(label: d.diceMotive),
             [
               result.motiveRoll,
               if (result.historyResult != null) result.historyResult!.roll,
@@ -250,13 +257,13 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
             theme,
           ),
           _buildNpcDiceBadge(
-            'Col',
+            d.rowLabel(label: d.diceColor),
             [result.color.roll],
             JuiceTheme.juiceOrange,
             theme,
           ),
           _buildNpcDiceBadge(
-            'Prop',
+            d.rowLabel(label: d.diceProperties),
             null,
             JuiceTheme.rust,
             theme,
@@ -266,11 +273,11 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
         ],
       ),
       const SizedBox(height: 8),
-      _buildLabeledRow('Personality', result.personalityDisplay, theme),
+      _buildLabeledRow(d.personality, result.personalityDisplay(t), theme, t),
       const SizedBox(height: 4),
-      _buildLabeledRow('Need', result.need, theme),
+      _buildLabeledRow(d.need, result.needName(t), theme, t),
       const SizedBox(height: 4),
-      _buildLabeledRow('Motive', result.motiveDisplay, theme),
+      _buildLabeledRow(d.motive, result.motiveDisplay(t), theme, t),
       const SizedBox(height: 6),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -278,7 +285,7 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
           SizedBox(
             width: 70,
             child: Text(
-              'Color:',
+              d.rowLabel(label: d.color),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.grey.shade600,
                 fontWeight: FontWeight.w500,
@@ -299,9 +306,17 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
       ),
       const SizedBox(height: 4),
       _buildLabeledRow(
-        'Properties',
-        '${result.property1.intensityDescription} ${result.property1.property}, ${result.property2.intensityDescription} ${result.property2.property}',
+        d.properties,
+        d.propertyList(
+          first: t.npcAction.results.property(
+              intensity: result.property1.intensityDescription,
+              property: result.property1.property),
+          second: t.npcAction.results.property(
+              intensity: result.property2.intensityDescription,
+              property: result.property2.property),
+        ),
         theme,
+        t,
       ),
     ],
   );
@@ -311,8 +326,10 @@ Widget _buildNpcProfileDisplay(NpcProfileResult result, ThemeData theme) {
 // COMPLEX NPC DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
+Widget _buildComplexNpcDisplay(
+    ComplexNpcResult result, ThemeData theme, Translations t) {
   final charColor = JuiceTheme.categoryCharacter;
+  final d = t.npcAction.display;
 
   String needSkewLabel = '';
   if (result.needSkew == NeedSkew.complex) {
@@ -339,7 +356,7 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
                 Icon(Icons.person, size: 12, color: charColor),
                 const SizedBox(width: 4),
                 Text(
-                  'COMPLEX NPC',
+                  d.complexBadge,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: charColor,
                     fontWeight: FontWeight.bold,
@@ -357,7 +374,7 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
         runSpacing: 4,
         children: [
           _buildNpcDiceBadge(
-            'Pers',
+            d.rowLabel(label: d.dicePersonality),
             result.secondaryPersonalityRoll != null
                 ? [
                     result.primaryPersonalityRoll,
@@ -368,13 +385,13 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
             theme,
           ),
           _buildNpcDiceBadge(
-            'Need$needSkewLabel',
+            d.rowLabel(label: '${d.diceNeed}$needSkewLabel'),
             result.needAllRolls,
             JuiceTheme.mystic,
             theme,
           ),
           _buildNpcDiceBadge(
-            'Mot',
+            d.rowLabel(label: d.diceMotive),
             [
               result.motiveRoll,
               if (result.historyResult != null) result.historyResult!.roll,
@@ -385,13 +402,13 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
             theme,
           ),
           _buildNpcDiceBadge(
-            'Col',
+            d.rowLabel(label: d.diceColor),
             [result.color.roll],
             JuiceTheme.juiceOrange,
             theme,
           ),
           _buildNpcDiceBadge(
-            'Prop',
+            d.rowLabel(label: d.diceProperties),
             null,
             JuiceTheme.rust,
             theme,
@@ -417,11 +434,11 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
         ),
         const Divider(height: 12),
       ],
-      _buildLabeledRow('Personality', result.personalityDisplay, theme),
+      _buildLabeledRow(d.personality, result.personalityDisplay(t), theme, t),
       const SizedBox(height: 4),
-      _buildLabeledRow('Need', result.need, theme),
+      _buildLabeledRow(d.need, result.needName(t), theme, t),
       const SizedBox(height: 4),
-      _buildLabeledRow('Motive', result.motiveDisplay, theme),
+      _buildLabeledRow(d.motive, result.motiveDisplay(t), theme, t),
       const SizedBox(height: 6),
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -429,7 +446,7 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
           SizedBox(
             width: 70,
             child: Text(
-              'Color:',
+              d.rowLabel(label: d.color),
               style: theme.textTheme.bodySmall?.copyWith(
                 color: Colors.grey.shade600,
                 fontWeight: FontWeight.w500,
@@ -450,9 +467,17 @@ Widget _buildComplexNpcDisplay(ComplexNpcResult result, ThemeData theme) {
       ),
       const SizedBox(height: 4),
       _buildLabeledRow(
-        'Properties',
-        '${result.property1.intensityDescription} ${result.property1.property}, ${result.property2.intensityDescription} ${result.property2.property}',
+        d.properties,
+        d.propertyList(
+          first: t.npcAction.results.property(
+              intensity: result.property1.intensityDescription,
+              property: result.property1.property),
+          second: t.npcAction.results.property(
+              intensity: result.property2.intensityDescription,
+              property: result.property2.property),
+        ),
         theme,
+        t,
       ),
     ],
   );
@@ -480,7 +505,7 @@ Widget _buildNpcDiceBadge(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          '$label: ',
+          '$label ',
           style: theme.textTheme.bodySmall?.copyWith(
             fontFamily: JuiceTheme.fontFamilyMono,
             color: color,
@@ -500,14 +525,15 @@ Widget _buildNpcDiceBadge(
   );
 }
 
-Widget _buildLabeledRow(String label, String value, ThemeData theme) {
+Widget _buildLabeledRow(
+    String label, String value, ThemeData theme, Translations t) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       SizedBox(
         width: 70,
         child: Text(
-          '$label:',
+          t.npcAction.display.rowLabel(label: label),
           style: theme.textTheme.bodySmall?.copyWith(
             color: Colors.grey.shade600,
             fontWeight: FontWeight.w500,

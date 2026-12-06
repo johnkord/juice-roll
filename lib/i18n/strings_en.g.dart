@@ -50,6 +50,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
+	late final Translations$npcAction$en npcAction = Translations$npcAction$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
 	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
@@ -523,6 +524,84 @@ class Translations$immersion$en {
 	late final Translations$immersion$results$en results = Translations$immersion$results$en.internal(_root);
 	late final Translations$immersion$display$en display = Translations$immersion$display$en.internal(_root);
 	late final Translations$immersion$dialog$en dialog = Translations$immersion$dialog$en.internal(_root);
+}
+
+// Path: npcAction
+class Translations$npcAction$en {
+	Translations$npcAction$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// NPC table, personality column, d10, rows 1-10 in roll order. Shown alone or joined as results.dualPersonality and results.samePersonality.
+	List<String> get personalities => [
+		'Cautious',
+		'Curious',
+		'Careless',
+		'Organized',
+		'Reserved',
+		'Outgoing',
+		'Critical',
+		'Compassionate',
+		'Confident',
+		'Sensitive',
+	];
+
+	/// NPC table, need column, d10. Rows go from basic to complex needs, so keep the order. Shown alone.
+	List<String> get needs => [
+		'Sustenance',
+		'Shelter',
+		'Recovery',
+		'Security',
+		'Stability',
+		'Friendship',
+		'Acceptance',
+		'Status',
+		'Recognition',
+		'Fulfillment',
+	];
+
+	/// NPC table, motive/topic column, d10. History and Focus lead to another roll, shown with results.followUp, e.g. "History → Backstory".
+	late final Translations$npcAction$motives$en motives = Translations$npcAction$motives$en.internal(_root);
+
+	/// NPC action table. Active NPCs roll d10, passive NPCs roll d6 and only reach rows 1-6. Shown alone.
+	List<String> get actions => [
+		'Ambiguous Action',
+		'Talks',
+		'Continues',
+		'Act: PC Interest',
+		'Next Most Logical',
+		'Gives Something',
+		'End Encounter',
+		'Act: Self Interest',
+		'Takes Something',
+		'Enters Combat',
+	];
+
+	/// NPC combat table. Active focus rolls d10, passive focus rolls d6 and only reaches rows 1-6. Shown alone.
+	List<String> get combatActions => [
+		'Defend',
+		'Shift Focus',
+		'Seize',
+		'Intimidate',
+		'Advantage',
+		'Coordinate',
+		'Lure',
+		'Destroy',
+		'Precision',
+		'Power',
+	];
+
+	/// Names of the NPC table columns. Shown on result chips and in titles via results.columnTitle.
+	late final Translations$npcAction$columns$en columns = Translations$npcAction$columns$en.internal(_root);
+
+	/// How the need roll is skewed: disadvantage gives basic needs, advantage gives complex ones. Keep the @- and @+ dice symbols.
+	late final Translations$npcAction$needSkews$en needSkews = Translations$npcAction$needSkews$en.internal(_root);
+
+	late final Translations$npcAction$results$en results = Translations$npcAction$results$en.internal(_root);
+	late final Translations$npcAction$display$en display = Translations$npcAction$display$en.internal(_root);
+	late final Translations$npcAction$dialog$en dialog = Translations$npcAction$dialog$en.internal(_root);
 }
 
 // Path: payThePrice
@@ -2959,6 +3038,388 @@ class Translations$immersion$dialog$en {
 	String get example => '"You see something discarded behind you, and it causes joy because you were warned about it"';
 }
 
+// Path: npcAction.motives
+class Translations$npcAction$motives$en {
+	Translations$npcAction$motives$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'History'
+	String get history => 'History';
+
+	/// en: 'Family'
+	String get family => 'Family';
+
+	/// en: 'Experience'
+	String get experience => 'Experience';
+
+	/// en: 'Flaws'
+	String get flaws => 'Flaws';
+
+	/// en: 'Reputation'
+	String get reputation => 'Reputation';
+
+	/// en: 'Superiors'
+	String get superiors => 'Superiors';
+
+	/// en: 'Wealth'
+	String get wealth => 'Wealth';
+
+	/// en: 'Equipment'
+	String get equipment => 'Equipment';
+
+	/// en: 'Treasure'
+	String get treasure => 'Treasure';
+
+	/// en: 'Focus'
+	String get focus => 'Focus';
+}
+
+// Path: npcAction.columns
+class Translations$npcAction$columns$en {
+	Translations$npcAction$columns$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Personality'
+	String get personality => 'Personality';
+
+	/// en: 'Need'
+	String get need => 'Need';
+
+	/// en: 'Motive/Topic'
+	String get motive => 'Motive/Topic';
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Combat'
+	String get combat => 'Combat';
+}
+
+// Path: npcAction.needSkews
+class Translations$npcAction$needSkews$en {
+	Translations$npcAction$needSkews$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'None'
+	String get none => 'None';
+
+	/// en: '@- Primitive'
+	String get primitive => '@- Primitive';
+
+	/// en: '@+ Complex'
+	String get complex => '@+ Complex';
+}
+
+// Path: npcAction.results
+class Translations$npcAction$results$en {
+	Translations$npcAction$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Title of a single NPC table roll. {column} is one of columns.
+	///
+	/// en: 'NPC {column}'
+	String columnTitle({required Object column}) => 'NPC ${column}';
+
+	/// {options} lists the roll settings separated by spaces, e.g. "d10 Active @+".
+	///
+	/// en: '{title} ({options})'
+	String titleWithOptions({required Object title, required Object options}) => '${title} (${options})';
+
+	/// Roll setting in results.titleWithOptions: NPC disposition or combat focus.
+	///
+	/// en: 'Passive'
+	String get passive => 'Passive';
+
+	/// en: 'Active'
+	String get active => 'Active';
+
+	/// en: 'NPC Motive'
+	String get motiveTitle => 'NPC Motive';
+
+	/// en: 'NPC Simple Profile'
+	String get simpleProfileTitle => 'NPC Simple Profile';
+
+	/// en: 'NPC Full Profile'
+	String get fullProfileTitle => 'NPC Full Profile';
+
+	/// {skew} is one of needSkews.
+	///
+	/// en: '{title} (Need: {skew})'
+	String titleWithNeedSkew({required Object title, required Object skew}) => '${title} (Need: ${skew})';
+
+	/// en: 'Dual Personality'
+	String get dualPersonalityTitle => 'Dual Personality';
+
+	/// en: 'Complex NPC'
+	String get complexTitle => 'Complex NPC';
+
+	/// Two personality traits, e.g. "Confident, yet Reserved".
+	///
+	/// en: '{primary}, yet {secondary}'
+	String dualPersonality({required Object primary, required Object secondary}) => '${primary}, yet ${secondary}';
+
+	/// Shown instead of dualPersonality when both traits are the same.
+	///
+	/// en: 'Very {personality}'
+	String samePersonality({required Object personality}) => 'Very ${personality}';
+
+	/// A table entry and the extra roll it leads to, e.g. "Focus → Person → Noble".
+	///
+	/// en: '{from} → {to}'
+	String followUp({required Object from, required Object to}) => '${from} → ${to}';
+
+	/// One-line NPC summary: personality, need and motive.
+	///
+	/// en: '{personality} / {need} / {motive}'
+	String profile({required Object personality, required Object need, required Object motive}) => '${personality} / ${need} / ${motive}';
+
+	/// {name} is a generated name, {profile} is results.profile.
+	///
+	/// en: '{name}: {profile}'
+	String namedProfile({required Object name, required Object profile}) => '${name}: ${profile}';
+
+	/// An NPC property with its intensity, e.g. "Minimally Age". Both parts come from the Details tables.
+	///
+	/// en: '{intensity} {property}'
+	String property({required Object intensity, required Object property}) => '${intensity} ${property}';
+
+	/// Two results.property values.
+	///
+	/// en: '{first} + {second}'
+	String properties({required Object first, required Object second}) => '${first} + ${second}';
+}
+
+// Path: npcAction.display
+class Translations$npcAction$display$en {
+	Translations$npcAction$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Chip on the motive result card.
+	///
+	/// en: 'Motive'
+	String get motive => 'Motive';
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'NPC PROFILE'
+	String get profileBadge => 'NPC PROFILE';
+
+	/// en: 'COMPLEX NPC'
+	String get complexBadge => 'COMPLEX NPC';
+
+	/// Short labels of the dice badges on NPC profile cards. Keep them to 3-4 letters.
+	///
+	/// en: 'Pers'
+	String get dicePersonality => 'Pers';
+
+	/// en: 'Need'
+	String get diceNeed => 'Need';
+
+	/// en: 'Mot'
+	String get diceMotive => 'Mot';
+
+	/// en: 'Col'
+	String get diceColor => 'Col';
+
+	/// en: 'Prop'
+	String get diceProperties => 'Prop';
+
+	/// Row labels on NPC profile cards. The row for the motive uses display.motive.
+	///
+	/// en: 'Personality'
+	String get personality => 'Personality';
+
+	/// en: 'Need'
+	String get need => 'Need';
+
+	/// en: 'Color'
+	String get color => 'Color';
+
+	/// en: 'Properties'
+	String get properties => 'Properties';
+
+	/// A row label on NPC profile cards, e.g. "Need:".
+	///
+	/// en: '{label}:'
+	String rowLabel({required Object label}) => '${label}:';
+
+	/// Two results.property values on NPC profile cards.
+	///
+	/// en: '{first}, {second}'
+	String propertyList({required Object first, required Object second}) => '${first}, ${second}';
+
+	/// Dice used for a settlement NPC. {nameDice} and {profileDice} are dice notation like 3d10.
+	///
+	/// en: 'Name: {nameDice}, Profile: {profileDice}'
+	String simpleNpcDice({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}';
+}
+
+// Path: npcAction.dialog
+class Translations$npcAction$dialog$en {
+	Translations$npcAction$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC'
+	String get title => 'NPC';
+
+	/// Short reference: Disposition is d10 when Active, d6 when Passive; Context rolls @+ when Active, @- when Passive.
+	///
+	/// en: 'Disp: d10A/6P; Ctx: @+A/-P'
+	String get headerFormula => 'Disp: d10A/6P; Ctx: @+A/-P';
+
+	/// Short reference: on a Weak Hit change Context, on a Strong Hit change Context and add or subtract 1.
+	///
+	/// en: 'WH: Ctx change; SH: Ctx change & +/-1'
+	String get headerHits => 'WH: Ctx change; SH: Ctx change & +/-1';
+
+	/// en: 'NPC Creation'
+	String get creation => 'NPC Creation';
+
+	/// en: 'Need Skew (for people use @+, for monsters use @-)'
+	String get needSkewHint => 'Need Skew (for people use @+, for monsters use @-)';
+
+	/// en: 'Complex NPCs (sidekicks, important characters): Name + 2 Personalities + Need + Motive + Color + 2 Properties. Use @+ for people, @- for monsters.'
+	String get complexInfo => 'Complex NPCs (sidekicks, important characters):\nName + 2 Personalities + Need + Motive + Color + 2 Properties.\nUse @+ for people, @- for monsters.';
+
+	/// en: 'Complex NPC (Person)'
+	String get complexPerson => 'Complex NPC (Person)';
+
+	/// en: 'Name + 2 Personalities + Need@+ + Motive + Color + Properties'
+	String get complexPersonHint => 'Name + 2 Personalities + Need@+ + Motive + Color + Properties';
+
+	/// en: 'Complex NPC (Monster)'
+	String get complexMonster => 'Complex NPC (Monster)';
+
+	/// en: 'Name + 2 Personalities + Need@- + Motive + Color + Properties'
+	String get complexMonsterHint => 'Name + 2 Personalities + Need@- + Motive + Color + Properties';
+
+	/// en: 'Profile Only (No Name)'
+	String get profileOnly => 'Profile Only (No Name)';
+
+	/// {need} is dialog.need or dialog.needWithSkew.
+	///
+	/// en: '2 Personalities + {need} + Motive + Color + Properties'
+	String profileOnlyHint({required Object need}) => '2 Personalities + ${need} + Motive + Color + Properties';
+
+	/// en: 'Need'
+	String get need => 'Need';
+
+	/// {skew} is one of needSkews.
+	///
+	/// en: 'Need {skew}'
+	String needWithSkew({required Object skew}) => 'Need ${skew}';
+
+	/// {die} is dice notation like d10, {skew} is one of needSkews.
+	///
+	/// en: '{die} {skew}'
+	String dieWithSkew({required Object die, required Object skew}) => '${die} ${skew}';
+
+	/// en: 'Individual Rolls'
+	String get individualRolls => 'Individual Rolls';
+
+	/// en: 'Personality'
+	String get personality => 'Personality';
+
+	/// en: 'd10 - Roll 2 for primary/secondary traits'
+	String get personalityHint => 'd10 - Roll 2 for primary/secondary traits';
+
+	/// en: 'Dual Personality'
+	String get dualPersonality => 'Dual Personality';
+
+	/// Use the same pattern as results.dualPersonality.
+	///
+	/// en: '2d10 - "Primary, yet Secondary" (e.g., "Confident, yet Reserved")'
+	String get dualPersonalityHint => '2d10 - "Primary, yet Secondary" (e.g., "Confident, yet Reserved")';
+
+	/// en: 'Motive / Topic'
+	String get motive => 'Motive / Topic';
+
+	/// en: 'd10 - Auto-rolls History/Focus tables'
+	String get motiveHint => 'd10 - Auto-rolls History/Focus tables';
+
+	/// en: 'Action Table'
+	String get actionTable => 'Action Table';
+
+	/// en: 'Disposition (static): Passive=d6, Active=d10 Context (changeable): Active=@+, Passive=@-'
+	String get actionInfo => 'Disposition (static): Passive=d6, Active=d10\nContext (changeable): Active=@+, Passive=@-';
+
+	/// Short row labels before the choice chips: Disposition, Context, Focus, Objective. Keep them short.
+	///
+	/// en: 'Disp: '
+	String get dispositionLabel => 'Disp: ';
+
+	/// en: 'Ctx: '
+	String get contextLabel => 'Ctx: ';
+
+	/// en: 'Passive (d6)'
+	String get passiveD6 => 'Passive (d6)';
+
+	/// en: 'Active (d10)'
+	String get activeD10 => 'Active (d10)';
+
+	/// en: 'Passive (@-)'
+	String get passiveDisadvantage => 'Passive (@-)';
+
+	/// en: 'Active (@+)'
+	String get activeAdvantage => 'Active (@+)';
+
+	/// en: 'Roll Action'
+	String get rollAction => 'Roll Action';
+
+	/// {dice} is notation like d10@+. {first} and {second} are the chosen modes, e.g. "active / passive".
+	///
+	/// en: '{dice} - {first} / {second}'
+	String rollHint({required Object dice, required Object first, required Object second}) => '${dice} - ${first} / ${second}';
+
+	/// Lowercase mode names inside dialog.rollHint.
+	late final Translations$npcAction$dialog$modes$en modes = Translations$npcAction$dialog$modes$en.internal(_root);
+
+	/// en: 'Combat Table'
+	String get combatTable => 'Combat Table';
+
+	/// en: 'Focus: Passive=d6 (warnings), Active=d10 (full combat) Objective: Defensive=@-, Offensive=@+'
+	String get combatInfo => 'Focus: Passive=d6 (warnings), Active=d10 (full combat)\nObjective: Defensive=@-, Offensive=@+';
+
+	/// en: 'Focus: '
+	String get focusLabel => 'Focus: ';
+
+	/// en: 'Obj: '
+	String get objectiveLabel => 'Obj: ';
+
+	/// en: 'Defensive (@-)'
+	String get defensive => 'Defensive (@-)';
+
+	/// en: 'Offensive (@+)'
+	String get offensive => 'Offensive (@+)';
+
+	/// en: 'Roll Combat'
+	String get rollCombat => 'Roll Combat';
+
+	/// en: 'Social Check Effects:'
+	String get socialCheckTitle => 'Social Check Effects:';
+
+	/// en: '• Weak Hit: Change Context (Active<->Passive) • Strong Hit: Change Context AND +/-1 to roll'
+	String get socialCheckEffects => '• Weak Hit: Change Context (Active<->Passive)\n• Strong Hit: Change Context AND +/-1 to roll';
+}
+
 // Path: payThePrice.results
 class Translations$payThePrice$results$en {
 	Translations$payThePrice$results$en.internal(this._root);
@@ -4688,6 +5149,27 @@ class Translations$home$history$details$en {
 	String positionSet({required Object position}) => '📍 Set position: ${position}';
 }
 
+// Path: npcAction.dialog.modes
+class Translations$npcAction$dialog$modes$en {
+	Translations$npcAction$dialog$modes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'passive'
+	String get passive => 'passive';
+
+	/// en: 'active'
+	String get active => 'active';
+
+	/// en: 'defensive'
+	String get defensive => 'defensive';
+
+	/// en: 'offensive'
+	String get offensive => 'offensive';
+}
+
 // Path: treasure.tables.trinket
 class Translations$treasure$tables$trinket$en {
 	Translations$treasure$tables$trinket$en.internal(this._root);
@@ -5965,6 +6447,141 @@ extension on Translations {
 			'immersion.dialog.basicEmotions' => 'Basic Emotions Only',
 			'immersion.dialog.basicEmotionsHint' => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
 			'immersion.dialog.example' => '"You see something discarded behind you, and it causes joy because you were warned about it"',
+			'npcAction.personalities.0' => 'Cautious',
+			'npcAction.personalities.1' => 'Curious',
+			'npcAction.personalities.2' => 'Careless',
+			'npcAction.personalities.3' => 'Organized',
+			'npcAction.personalities.4' => 'Reserved',
+			'npcAction.personalities.5' => 'Outgoing',
+			'npcAction.personalities.6' => 'Critical',
+			'npcAction.personalities.7' => 'Compassionate',
+			'npcAction.personalities.8' => 'Confident',
+			'npcAction.personalities.9' => 'Sensitive',
+			'npcAction.needs.0' => 'Sustenance',
+			'npcAction.needs.1' => 'Shelter',
+			'npcAction.needs.2' => 'Recovery',
+			'npcAction.needs.3' => 'Security',
+			'npcAction.needs.4' => 'Stability',
+			'npcAction.needs.5' => 'Friendship',
+			'npcAction.needs.6' => 'Acceptance',
+			'npcAction.needs.7' => 'Status',
+			'npcAction.needs.8' => 'Recognition',
+			'npcAction.needs.9' => 'Fulfillment',
+			'npcAction.motives.history' => 'History',
+			'npcAction.motives.family' => 'Family',
+			'npcAction.motives.experience' => 'Experience',
+			'npcAction.motives.flaws' => 'Flaws',
+			'npcAction.motives.reputation' => 'Reputation',
+			'npcAction.motives.superiors' => 'Superiors',
+			'npcAction.motives.wealth' => 'Wealth',
+			'npcAction.motives.equipment' => 'Equipment',
+			'npcAction.motives.treasure' => 'Treasure',
+			'npcAction.motives.focus' => 'Focus',
+			'npcAction.actions.0' => 'Ambiguous Action',
+			'npcAction.actions.1' => 'Talks',
+			'npcAction.actions.2' => 'Continues',
+			'npcAction.actions.3' => 'Act: PC Interest',
+			'npcAction.actions.4' => 'Next Most Logical',
+			'npcAction.actions.5' => 'Gives Something',
+			'npcAction.actions.6' => 'End Encounter',
+			'npcAction.actions.7' => 'Act: Self Interest',
+			'npcAction.actions.8' => 'Takes Something',
+			'npcAction.actions.9' => 'Enters Combat',
+			'npcAction.combatActions.0' => 'Defend',
+			'npcAction.combatActions.1' => 'Shift Focus',
+			'npcAction.combatActions.2' => 'Seize',
+			'npcAction.combatActions.3' => 'Intimidate',
+			'npcAction.combatActions.4' => 'Advantage',
+			'npcAction.combatActions.5' => 'Coordinate',
+			'npcAction.combatActions.6' => 'Lure',
+			'npcAction.combatActions.7' => 'Destroy',
+			'npcAction.combatActions.8' => 'Precision',
+			'npcAction.combatActions.9' => 'Power',
+			'npcAction.columns.personality' => 'Personality',
+			'npcAction.columns.need' => 'Need',
+			'npcAction.columns.motive' => 'Motive/Topic',
+			'npcAction.columns.action' => 'Action',
+			'npcAction.columns.combat' => 'Combat',
+			'npcAction.needSkews.none' => 'None',
+			'npcAction.needSkews.primitive' => '@- Primitive',
+			'npcAction.needSkews.complex' => '@+ Complex',
+			'npcAction.results.columnTitle' => ({required Object column}) => 'NPC ${column}',
+			'npcAction.results.titleWithOptions' => ({required Object title, required Object options}) => '${title} (${options})',
+			'npcAction.results.passive' => 'Passive',
+			'npcAction.results.active' => 'Active',
+			'npcAction.results.motiveTitle' => 'NPC Motive',
+			'npcAction.results.simpleProfileTitle' => 'NPC Simple Profile',
+			'npcAction.results.fullProfileTitle' => 'NPC Full Profile',
+			'npcAction.results.titleWithNeedSkew' => ({required Object title, required Object skew}) => '${title} (Need: ${skew})',
+			'npcAction.results.dualPersonalityTitle' => 'Dual Personality',
+			'npcAction.results.complexTitle' => 'Complex NPC',
+			'npcAction.results.dualPersonality' => ({required Object primary, required Object secondary}) => '${primary}, yet ${secondary}',
+			'npcAction.results.samePersonality' => ({required Object personality}) => 'Very ${personality}',
+			'npcAction.results.followUp' => ({required Object from, required Object to}) => '${from} → ${to}',
+			'npcAction.results.profile' => ({required Object personality, required Object need, required Object motive}) => '${personality} / ${need} / ${motive}',
+			'npcAction.results.namedProfile' => ({required Object name, required Object profile}) => '${name}: ${profile}',
+			'npcAction.results.property' => ({required Object intensity, required Object property}) => '${intensity} ${property}',
+			'npcAction.results.properties' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'npcAction.display.motive' => 'Motive',
+			'npcAction.display.profileBadge' => 'NPC PROFILE',
+			'npcAction.display.complexBadge' => 'COMPLEX NPC',
+			'npcAction.display.dicePersonality' => 'Pers',
+			'npcAction.display.diceNeed' => 'Need',
+			'npcAction.display.diceMotive' => 'Mot',
+			'npcAction.display.diceColor' => 'Col',
+			'npcAction.display.diceProperties' => 'Prop',
+			'npcAction.display.personality' => 'Personality',
+			'npcAction.display.need' => 'Need',
+			'npcAction.display.color' => 'Color',
+			'npcAction.display.properties' => 'Properties',
+			'npcAction.display.rowLabel' => ({required Object label}) => '${label}:',
+			'npcAction.display.propertyList' => ({required Object first, required Object second}) => '${first}, ${second}',
+			'npcAction.display.simpleNpcDice' => ({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}',
+			'npcAction.dialog.title' => 'NPC',
+			'npcAction.dialog.headerFormula' => 'Disp: d10A/6P; Ctx: @+A/-P',
+			'npcAction.dialog.headerHits' => 'WH: Ctx change; SH: Ctx change & +/-1',
+			'npcAction.dialog.creation' => 'NPC Creation',
+			'npcAction.dialog.needSkewHint' => 'Need Skew (for people use @+, for monsters use @-)',
+			'npcAction.dialog.complexInfo' => 'Complex NPCs (sidekicks, important characters):\nName + 2 Personalities + Need + Motive + Color + 2 Properties.\nUse @+ for people, @- for monsters.',
+			'npcAction.dialog.complexPerson' => 'Complex NPC (Person)',
+			'npcAction.dialog.complexPersonHint' => 'Name + 2 Personalities + Need@+ + Motive + Color + Properties',
+			'npcAction.dialog.complexMonster' => 'Complex NPC (Monster)',
+			'npcAction.dialog.complexMonsterHint' => 'Name + 2 Personalities + Need@- + Motive + Color + Properties',
+			'npcAction.dialog.profileOnly' => 'Profile Only (No Name)',
+			'npcAction.dialog.profileOnlyHint' => ({required Object need}) => '2 Personalities + ${need} + Motive + Color + Properties',
+			'npcAction.dialog.need' => 'Need',
+			'npcAction.dialog.needWithSkew' => ({required Object skew}) => 'Need ${skew}',
+			'npcAction.dialog.dieWithSkew' => ({required Object die, required Object skew}) => '${die} ${skew}',
+			'npcAction.dialog.individualRolls' => 'Individual Rolls',
+			'npcAction.dialog.personality' => 'Personality',
+			'npcAction.dialog.personalityHint' => 'd10 - Roll 2 for primary/secondary traits',
+			'npcAction.dialog.dualPersonality' => 'Dual Personality',
+			'npcAction.dialog.dualPersonalityHint' => '2d10 - "Primary, yet Secondary" (e.g., "Confident, yet Reserved")',
+			'npcAction.dialog.motive' => 'Motive / Topic',
+			'npcAction.dialog.motiveHint' => 'd10 - Auto-rolls History/Focus tables',
+			'npcAction.dialog.actionTable' => 'Action Table',
+			'npcAction.dialog.actionInfo' => 'Disposition (static): Passive=d6, Active=d10\nContext (changeable): Active=@+, Passive=@-',
+			'npcAction.dialog.dispositionLabel' => 'Disp: ',
+			'npcAction.dialog.contextLabel' => 'Ctx: ',
+			'npcAction.dialog.passiveD6' => 'Passive (d6)',
+			'npcAction.dialog.activeD10' => 'Active (d10)',
+			'npcAction.dialog.passiveDisadvantage' => 'Passive (@-)',
+			'npcAction.dialog.activeAdvantage' => 'Active (@+)',
+			'npcAction.dialog.rollAction' => 'Roll Action',
+			'npcAction.dialog.rollHint' => ({required Object dice, required Object first, required Object second}) => '${dice} - ${first} / ${second}',
+			'npcAction.dialog.modes.passive' => 'passive',
+			'npcAction.dialog.modes.active' => 'active',
+			'npcAction.dialog.modes.defensive' => 'defensive',
+			'npcAction.dialog.modes.offensive' => 'offensive',
+			'npcAction.dialog.combatTable' => 'Combat Table',
+			'npcAction.dialog.combatInfo' => 'Focus: Passive=d6 (warnings), Active=d10 (full combat)\nObjective: Defensive=@-, Offensive=@+',
+			'npcAction.dialog.focusLabel' => 'Focus: ',
+			'npcAction.dialog.objectiveLabel' => 'Obj: ',
+			'npcAction.dialog.defensive' => 'Defensive (@-)',
+			'npcAction.dialog.offensive' => 'Offensive (@+)',
+			'npcAction.dialog.rollCombat' => 'Roll Combat',
+			'npcAction.dialog.socialCheckTitle' => 'Social Check Effects:',
+			'npcAction.dialog.socialCheckEffects' => '• Weak Hit: Change Context (Active<->Passive)\n• Strong Hit: Change Context AND +/-1 to roll',
 			'payThePrice.consequences.0' => 'Action has Unintended Effect',
 			'payThePrice.consequences.1' => 'Current Situation Worsens',
 			'payThePrice.consequences.2' => 'Delayed / Disadvantaged',
@@ -6025,6 +6642,8 @@ extension on Translations {
 			'plotPoint.categories.personal' => 'Personal',
 			'plotPoint.events.action.0' => 'Abduction',
 			'plotPoint.events.action.1' => 'Barrier',
+			_ => null,
+		} ?? switch (path) {
 			'plotPoint.events.action.2' => 'Battle',
 			'plotPoint.events.action.3' => 'Chase',
 			'plotPoint.events.action.4' => 'Collateral',
@@ -6160,8 +6779,6 @@ extension on Translations {
 			'scale.examples.minus10.0' => 'Shop price: Small discount, friendly merchant',
 			'scale.examples.minus10.1' => 'Monster HP: Slightly weakened',
 			'scale.examples.minus10.2' => 'Travel time: Good weather, clear roads',
-			_ => null,
-		} ?? switch (path) {
 			'scale.examples.minus25.0' => 'Shop price: Sale or bulk discount',
 			'scale.examples.minus25.1' => 'Monster HP: Wounded, not at full strength',
 			'scale.examples.minus25.2' => 'Travel time: Favorable conditions, shortcuts',
