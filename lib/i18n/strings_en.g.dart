@@ -47,12 +47,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$conversation$en conversation = Translations$conversation$en.internal(_root);
 	late final Translations$details$en details = Translations$details$en.internal(_root);
 	late final Translations$dialogGenerator$en dialogGenerator = Translations$dialogGenerator$en.internal(_root);
+	late final Translations$dice$en dice = Translations$dice$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
 	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$icons$en icons = Translations$icons$en.internal(_root);
 	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
+	late final Translations$ironsworn$en ironsworn = Translations$ironsworn$en.internal(_root);
 	late final Translations$location$en location = Translations$location$en.internal(_root);
 	late final Translations$monster$en monster = Translations$monster$en.internal(_root);
 	late final Translations$names$en names = Translations$names$en.internal(_root);
@@ -498,6 +500,17 @@ class Translations$dialogGenerator$en {
 	late final Translations$dialogGenerator$dialog$en dialog = Translations$dialogGenerator$dialog$en.internal(_root);
 }
 
+// Path: dice
+class Translations$dice$en {
+	Translations$dice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$dice$results$en results = Translations$dice$results$en.internal(_root);
+	late final Translations$dice$dialog$en dialog = Translations$dice$dialog$en.internal(_root);
+}
+
 // Path: dungeon
 class Translations$dungeon$en {
 	Translations$dungeon$en.internal(this._root);
@@ -776,6 +789,35 @@ class Translations$immersion$en {
 	late final Translations$immersion$results$en results = Translations$immersion$results$en.internal(_root);
 	late final Translations$immersion$display$en display = Translations$immersion$display$en.internal(_root);
 	late final Translations$immersion$dialog$en dialog = Translations$immersion$dialog$en.internal(_root);
+}
+
+// Path: ironsworn
+class Translations$ironsworn$en {
+	Translations$ironsworn$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Outcome of an Ironsworn/Starforged action or progress roll. Use the official translation of the game if there is one.
+	late final Translations$ironsworn$outcomes$en outcomes = Translations$ironsworn$outcomes$en.internal(_root);
+
+	late final Translations$ironsworn$outcomeDescriptions$en outcomeDescriptions = Translations$ironsworn$outcomeDescriptions$en.internal(_root);
+
+	/// Odds for Ask the Oracle (yes/no question on d100).
+	late final Translations$ironsworn$odds$en odds = Translations$ironsworn$odds$en.internal(_root);
+
+	/// Abbreviations of the odds above, shown in the roll preview like "d100 AC". Keep them very short.
+	late final Translations$ironsworn$oddsShort$en oddsShort = Translations$ironsworn$oddsShort$en.internal(_root);
+
+	/// Range of d100 rolls that answer Yes. {from} is a number like 26.
+	///
+	/// en: 'Yes on {from}-100'
+	String yesOnRange({required Object from}) => 'Yes on ${from}-100';
+
+	late final Translations$ironsworn$results$en results = Translations$ironsworn$results$en.internal(_root);
+	late final Translations$ironsworn$display$en display = Translations$ironsworn$display$en.internal(_root);
+	late final Translations$ironsworn$dialog$en dialog = Translations$ironsworn$dialog$en.internal(_root);
 }
 
 // Path: location
@@ -2509,6 +2551,138 @@ class Translations$dialogGenerator$dialog$en {
 	String subjectLegend({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}';
 }
 
+// Path: dice.results
+class Translations$dice$results$en {
+	Translations$dice$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// History card title for a roll with advantage (best of two rolls). {dice} is dice notation like 2d6.
+	///
+	/// en: '{dice} (advantage)'
+	String advantage({required Object dice}) => '${dice} (advantage)';
+
+	/// History card title for a roll with disadvantage (worst of two rolls). {dice} is dice notation like 2d6.
+	///
+	/// en: '{dice} (disadvantage)'
+	String disadvantage({required Object dice}) => '${dice} (disadvantage)';
+
+	/// History card title for a skewed d6 roll. {dice} is dice notation like 2d6, {skew} a signed number like +2 or -1.
+	///
+	/// en: '{dice} (skew {skew})'
+	String skewed({required Object dice, required Object skew}) => '${dice} (skew ${skew})';
+
+	/// Result line of an advantage or disadvantage roll. Both are dice sums: the kept roll and the discarded one.
+	///
+	/// en: 'Chose {chosen} over {discarded}'
+	String chose({required Object chosen, required Object discarded}) => 'Chose ${chosen} over ${discarded}';
+}
+
+// Path: dice.dialog
+class Translations$dice$dialog$en {
+	Translations$dice$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll Dice'
+	String get title => 'Roll Dice';
+
+	/// Line under the dialog title, depends on the selected dice mode.
+	late final Translations$dice$dialog$subtitle$en subtitle = Translations$dice$dialog$subtitle$en.internal(_root);
+
+	/// Dice mode toggle at the top of the dialog. Keep them short: three share one row.
+	late final Translations$dice$dialog$modes$en modes = Translations$dice$dialog$modes$en.internal(_root);
+
+	/// Screen reader label of a dice mode toggle. {mode} is one of the modes above.
+	///
+	/// en: '{mode} dice mode'
+	String modeSemantics({required Object mode}) => '${mode} dice mode';
+
+	/// Section headers.
+	///
+	/// en: 'Quick Roll'
+	String get quickRoll => 'Quick Roll';
+
+	/// en: 'Custom Configuration'
+	String get customConfiguration => 'Custom Configuration';
+
+	/// Tooltips of the quick roll chips 1d6, 2d6, 1d10, 1d100, 1d20 and 3d6: what each roll is used for.
+	late final Translations$dice$dialog$standardPresets$en standardPresets = Translations$dice$dialog$standardPresets$en.internal(_root);
+
+	/// Tooltips of the quick roll chips 2dF, 4dF and 1dF. Fate Core and Fate Accelerated are game names.
+	late final Translations$dice$dialog$fatePresets$en fatePresets = Translations$dice$dialog$fatePresets$en.internal(_root);
+
+	/// Number of dice to roll.
+	///
+	/// en: 'Count'
+	String get count => 'Count';
+
+	/// en: 'Die Type'
+	String get dieType => 'Die Type';
+
+	/// Number of Fate dice to roll.
+	///
+	/// en: 'Fate Dice'
+	String get fateDice => 'Fate Dice';
+
+	/// Keep the symbols [+], [ ] and [−].
+	///
+	/// en: 'Fate dice have 3 faces: [+] Plus, [ ] Blank, [−] Minus. Juice uses 2dF for Fate Checks.'
+	String get fateInfo => 'Fate dice have 3 faces: [+] Plus, [ ] Blank, [−] Minus. Juice uses 2dF for Fate Checks.';
+
+	/// Screen reader label and tooltip of a - or + stepper button. {label} is the stepper's label, like Count.
+	///
+	/// en: 'Decrease {label}'
+	String decrease({required Object label}) => 'Decrease ${label}';
+
+	/// en: 'Increase {label}'
+	String increase({required Object label}) => 'Increase ${label}';
+
+	/// en: 'Decrease modifier'
+	String get decreaseModifier => 'Decrease modifier';
+
+	/// en: 'Increase modifier'
+	String get increaseModifier => 'Increase modifier';
+
+	/// en: 'Skew'
+	String get skew => 'Skew';
+
+	/// en: 'No skew'
+	String get noSkew => 'No skew';
+
+	/// Badge of the skew slider. {skew} is a signed number like +2 or -1.
+	///
+	/// en: 'High ({skew})'
+	String highSkew({required Object skew}) => 'High (${skew})';
+
+	/// en: 'Low ({skew})'
+	String lowSkew({required Object skew}) => 'Low (${skew})';
+
+	/// en: 'Skew shifts d6 results toward lower or higher values'
+	String get skewHint => 'Skew shifts d6 results toward lower or higher values';
+
+	/// en: 'Advantage'
+	String get advantage => 'Advantage';
+
+	/// en: 'Disadvantage'
+	String get disadvantage => 'Disadvantage';
+
+	/// en: 'Modifier'
+	String get modifier => 'Modifier';
+
+	/// en: 'Roll Preview'
+	String get rollPreview => 'Roll Preview';
+
+	/// Main button that rolls the dice.
+	///
+	/// en: 'Roll!'
+	String get roll => 'Roll!';
+}
+
 // Path: dungeon.areaTypes
 class Translations$dungeon$areaTypes$en {
 	Translations$dungeon$areaTypes$en.internal(this._root);
@@ -4003,6 +4177,294 @@ class Translations$immersion$dialog$en {
 
 	/// en: '"You see something discarded behind you, and it causes joy because you were warned about it"'
 	String get example => '"You see something discarded behind you, and it causes joy because you were warned about it"';
+}
+
+// Path: ironsworn.outcomes
+class Translations$ironsworn$outcomes$en {
+	Translations$ironsworn$outcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Strong Hit'
+	String get strongHit => 'Strong Hit';
+
+	/// en: 'Weak Hit'
+	String get weakHit => 'Weak Hit';
+
+	/// en: 'Miss'
+	String get miss => 'Miss';
+}
+
+// Path: ironsworn.outcomeDescriptions
+class Translations$ironsworn$outcomeDescriptions$en {
+	Translations$ironsworn$outcomeDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your action score beats both challenge dice. You succeed!'
+	String get strongHit => 'Your action score beats both challenge dice. You succeed!';
+
+	/// en: 'Your action score beats one challenge die. Success with a cost or complication.'
+	String get weakHit => 'Your action score beats one challenge die. Success with a cost or complication.';
+
+	/// en: 'Your action score beats neither die. You fail or face a serious setback.'
+	String get miss => 'Your action score beats neither die. You fail or face a serious setback.';
+}
+
+// Path: ironsworn.odds
+class Translations$ironsworn$odds$en {
+	Translations$ironsworn$odds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Almost Certain'
+	String get almostCertain => 'Almost Certain';
+
+	/// en: 'Likely'
+	String get likely => 'Likely';
+
+	/// en: '50/50'
+	String get fiftyFifty => '50/50';
+
+	/// en: 'Unlikely'
+	String get unlikely => 'Unlikely';
+
+	/// en: 'Small Chance'
+	String get smallChance => 'Small Chance';
+}
+
+// Path: ironsworn.oddsShort
+class Translations$ironsworn$oddsShort$en {
+	Translations$ironsworn$oddsShort$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'AC'
+	String get almostCertain => 'AC';
+
+	/// en: 'L'
+	String get likely => 'L';
+
+	/// en: '50/50'
+	String get fiftyFifty => '50/50';
+
+	/// en: 'UL'
+	String get unlikely => 'UL';
+
+	/// en: 'SC'
+	String get smallChance => 'SC';
+}
+
+// Path: ironsworn.results
+class Translations$ironsworn$results$en {
+	Translations$ironsworn$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Action Roll'
+	String get actionTitle => 'Action Roll';
+
+	/// {bonus} is stat plus adds as a signed number like +3.
+	///
+	/// en: 'Action Roll {bonus}'
+	String actionTitleWithBonus({required Object bonus}) => 'Action Roll ${bonus}';
+
+	/// en: 'Progress Roll'
+	String get progressTitle => 'Progress Roll';
+
+	/// en: 'Oracle Roll'
+	String get oracleTitle => 'Oracle Roll';
+
+	/// {table} is the name of the oracle table that was rolled.
+	///
+	/// en: 'Oracle: {table}'
+	String oracleTableTitle({required Object table}) => 'Oracle: ${table}';
+
+	/// {odds} is one of the odds above, like Likely.
+	///
+	/// en: 'Ask the Oracle ({odds})'
+	String yesNoTitle({required Object odds}) => 'Ask the Oracle (${odds})';
+
+	/// en: 'Cursed Oracle Roll'
+	String get cursedTitle => 'Cursed Oracle Roll';
+
+	/// en: 'Cursed Oracle: {table}'
+	String cursedTableTitle({required Object table}) => 'Cursed Oracle: ${table}';
+
+	/// en: 'Action Roll (Momentum Burn)'
+	String get momentumBurnTitle => 'Action Roll (Momentum Burn)';
+
+	/// An outcome when both challenge dice show the same number. {outcome} is the outcome text, like Strong Hit.
+	///
+	/// en: '{outcome} with a Match!'
+	String withMatch({required Object outcome}) => '${outcome} with a Match!';
+
+	/// A d100 oracle roll with doubles, like 44. {roll} is the number.
+	///
+	/// en: '{roll} (Match - Twist!)'
+	String oracleMatch({required Object roll}) => '${roll} (Match - Twist!)';
+
+	/// Answer of Ask the Oracle. Extreme answers come from doubles on d100.
+	late final Translations$ironsworn$results$answers$en answers = Translations$ironsworn$results$answers$en.internal(_root);
+
+	/// Sundered Isles cursed oracle. {roll} is the d100 roll. Match: the roll has doubles. CURSED: the cursed d10 shows 10.
+	///
+	/// en: '{roll} + Match'
+	String cursedMatch({required Object roll}) => '${roll} + Match';
+
+	/// en: '{roll} + CURSED!'
+	String cursedTriggered({required Object roll}) => '${roll} + CURSED!';
+
+	/// en: '{roll} + Match + CURSED!'
+	String cursedMatchTriggered({required Object roll}) => '${roll} + Match + CURSED!';
+
+	/// Burning momentum improved the outcome. Both are outcomes, like Weak Hit → Strong Hit.
+	///
+	/// en: '{original} → {burned} (Momentum Burned!)'
+	String burnUpgraded({required Object original, required Object burned}) => '${original} → ${burned} (Momentum Burned!)';
+
+	/// Burning momentum didn't improve the outcome. {momentum} is a number.
+	///
+	/// en: '{outcome} (Momentum: {momentum})'
+	String burnKept({required Object outcome, required Object momentum}) => '${outcome} (Momentum: ${momentum})';
+}
+
+// Path: ironsworn.display
+class Translations$ironsworn$display$en {
+	Translations$ironsworn$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Between the player's score and the challenge dice, like 7 vs 3 9.
+	///
+	/// en: 'vs'
+	String get versus => 'vs';
+
+	/// Label above the progress score.
+	///
+	/// en: 'Progress'
+	String get progress => 'Progress';
+
+	/// Big answer badge of Ask the Oracle.
+	///
+	/// en: 'YES'
+	String get yes => 'YES';
+
+	/// en: 'NO'
+	String get no => 'NO';
+
+	/// en: 'Extreme Result!'
+	String get extremeResult => 'Extreme Result!';
+
+	/// Label before the cursed die value. Keep d10.
+	///
+	/// en: 'Cursed d10:'
+	String get cursedDie => 'Cursed d10:';
+
+	/// en: 'CURSE TRIGGERED!'
+	String get curseTriggered => 'CURSE TRIGGERED!';
+
+	/// en: 'Draw from curse deck or consult curse table'
+	String get curseHint => 'Draw from curse deck or consult curse table';
+
+	/// Badge: burning momentum improved the outcome.
+	///
+	/// en: 'Burned!'
+	String get burned => 'Burned!';
+
+	/// Badge: both challenge dice show the same number.
+	///
+	/// en: 'Match!'
+	String get match => 'Match!';
+}
+
+// Path: ironsworn.dialog
+class Translations$ironsworn$dialog$en {
+	Translations$ironsworn$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Ironsworn roll type chips. Keep them short: they share one row.
+	late final Translations$ironsworn$dialog$rollKinds$en rollKinds = Translations$ironsworn$dialog$rollKinds$en.internal(_root);
+
+	/// Tooltips of the roll type chips. Keep the dice notation.
+	late final Translations$ironsworn$dialog$rollKindHints$en rollKindHints = Translations$ironsworn$dialog$rollKindHints$en.internal(_root);
+
+	/// en: 'Stat'
+	String get stat => 'Stat';
+
+	/// Ironsworn term: bonuses added to the action roll.
+	///
+	/// en: 'Adds'
+	String get adds => 'Adds';
+
+	/// en: 'Roll 1d6 + Stat + Adds vs 2d10 challenge dice. • Strong Hit: Beat both dice • Weak Hit: Beat one die • Miss: Beat neither • Match: Both challenge dice show same value'
+	String get actionInfo => 'Roll 1d6 + Stat + Adds vs 2d10 challenge dice.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither\n• Match: Both challenge dice show same value';
+
+	/// en: 'Momentum Burn'
+	String get momentumBurn => 'Momentum Burn';
+
+	/// en: 'Decrease momentum'
+	String get decreaseMomentum => 'Decrease momentum';
+
+	/// en: 'Increase momentum'
+	String get increaseMomentum => 'Increase momentum';
+
+	/// en: 'Burn momentum to replace action score with momentum value.'
+	String get momentumHint => 'Burn momentum to replace action score with momentum value.';
+
+	/// en: 'Progress Score'
+	String get progressScore => 'Progress Score';
+
+	/// Fulfill Your Vow and Reach a Milestone are Ironsworn move names.
+	///
+	/// en: 'Compare your progress score (0-10) vs 2d10 challenge dice. Used for Fulfill Your Vow, Reach a Milestone, etc. • Strong Hit: Beat both dice • Weak Hit: Beat one die • Miss: Beat neither'
+	String get progressInfo => 'Compare your progress score (0-10) vs 2d10 challenge dice.\nUsed for Fulfill Your Vow, Reach a Milestone, etc.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither';
+
+	/// Tooltips of the d6, d20 and d100 oracle die chips.
+	late final Translations$ironsworn$dialog$oracleDice$en oracleDice = Translations$ironsworn$dialog$oracleDice$en.internal(_root);
+
+	/// en: 'Roll for Ironsworn/Starforged oracle tables. • d6: Simple result tables (1-6) • d20: Character/creature oracles • d100: Standard percentile oracles'
+	String get oracleInfo => 'Roll for Ironsworn/Starforged oracle tables.\n• d6: Simple result tables (1-6)\n• d20: Character/creature oracles\n• d100: Standard percentile oracles';
+
+	/// en: 'Select Odds'
+	String get selectOdds => 'Select Odds';
+
+	/// Badge next to each odds option. {threshold} is the lowest d100 roll that answers Yes.
+	///
+	/// en: 'Yes on {threshold}+'
+	String yesOnThreshold({required Object threshold}) => 'Yes on ${threshold}+';
+
+	/// en: 'Ask the Oracle a yes/no question. Roll d100 and compare against the threshold based on odds.'
+	String get yesNoInfo => 'Ask the Oracle a yes/no question.\nRoll d100 and compare against the threshold based on odds.';
+
+	/// Name of a Starforged expansion.
+	///
+	/// en: 'Sundered Isles'
+	String get sunderedIsles => 'Sundered Isles';
+
+	/// en: 'Cursed Die adds danger to oracle rolls'
+	String get cursedTagline => 'Cursed Die adds danger to oracle rolls';
+
+	/// en: 'Roll d100 for the oracle + d10 cursed die. • 10 on cursed die = Curse triggers! • Draw from your curse deck or consult curse table. Used in Sundered Isles for supernatural peril.'
+	String get cursedInfo => 'Roll d100 for the oracle + d10 cursed die.\n• 10 on cursed die = Curse triggers!\n• Draw from your curse deck or consult curse table.\nUsed in Sundered Isles for supernatural peril.';
+
+	/// Roll preview in large monospace text. {dice} is notation like 1d6+3, {progress} and {momentum} are numbers, {odds} is a short odds label. M stands for momentum.
+	late final Translations$ironsworn$dialog$preview$en preview = Translations$ironsworn$dialog$preview$en.internal(_root);
 }
 
 // Path: location.directions
@@ -6761,6 +7223,87 @@ class Translations$details$guidance$skewNotes$en {
 	String get history => 'Advantage → More recent. Disadvantage → Further in the past.';
 }
 
+// Path: dice.dialog.subtitle
+class Translations$dice$dialog$subtitle$en {
+	Translations$dice$dialog$subtitle$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Standard polyhedral dice'
+	String get standard => 'Standard polyhedral dice';
+
+	/// en: 'Fate dice for oracle checks'
+	String get fate => 'Fate dice for oracle checks';
+
+	/// en: 'Ironsworn/Starforged dice'
+	String get ironsworn => 'Ironsworn/Starforged dice';
+}
+
+// Path: dice.dialog.modes
+class Translations$dice$dialog$modes$en {
+	Translations$dice$dialog$modes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Standard'
+	String get standard => 'Standard';
+
+	/// en: 'Fate'
+	String get fate => 'Fate';
+
+	/// en: 'Ironsworn'
+	String get ironsworn => 'Ironsworn';
+}
+
+// Path: dice.dialog.standardPresets
+class Translations$dice$dialog$standardPresets$en {
+	Translations$dice$dialog$standardPresets$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Oracle, simple checks'
+	String get d6 => 'Oracle, simple checks';
+
+	/// en: 'PbtA, reaction rolls'
+	String get twoD6 => 'PbtA, reaction rolls';
+
+	/// en: 'Half-tables, icons row'
+	String get d10 => 'Half-tables, icons row';
+
+	/// en: 'Table lookups'
+	String get d100 => 'Table lookups';
+
+	/// en: 'D&D 5e checks'
+	String get d20 => 'D&D 5e checks';
+
+	/// en: 'Stat generation'
+	String get threeD6 => 'Stat generation';
+}
+
+// Path: dice.dialog.fatePresets
+class Translations$dice$dialog$fatePresets$en {
+	Translations$dice$dialog$fatePresets$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Fate Check (Juice)'
+	String get twoDF => 'Fate Check (Juice)';
+
+	/// en: 'Fate Core/Accelerated'
+	String get fourDF => 'Fate Core/Accelerated';
+
+	/// en: 'Single Fate die'
+	String get oneDF => 'Single Fate die';
+}
+
 // Path: dungeon.results.twoPassTitle
 class Translations$dungeon$results$twoPassTitle$en {
 	Translations$dungeon$results$twoPassTitle$en.internal(this._root);
@@ -7217,6 +7760,117 @@ class Translations$home$history$details$en {
 	///
 	/// en: '📍 Set position: {position}'
 	String positionSet({required Object position}) => '📍 Set position: ${position}';
+}
+
+// Path: ironsworn.results.answers
+class Translations$ironsworn$results$answers$en {
+	Translations$ironsworn$results$answers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Yes'
+	String get yes => 'Yes';
+
+	/// en: 'No'
+	String get no => 'No';
+
+	/// en: 'Yes! (Extreme/Twist)'
+	String get extremeYes => 'Yes! (Extreme/Twist)';
+
+	/// en: 'No! (Extreme/Twist)'
+	String get extremeNo => 'No! (Extreme/Twist)';
+}
+
+// Path: ironsworn.dialog.rollKinds
+class Translations$ironsworn$dialog$rollKinds$en {
+	Translations$ironsworn$dialog$rollKinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Progress'
+	String get progress => 'Progress';
+
+	/// en: 'Oracle'
+	String get oracle => 'Oracle';
+
+	/// en: 'Yes/No'
+	String get yesNo => 'Yes/No';
+
+	/// en: 'Cursed'
+	String get cursed => 'Cursed';
+}
+
+// Path: ironsworn.dialog.rollKindHints
+class Translations$ironsworn$dialog$rollKindHints$en {
+	Translations$ironsworn$dialog$rollKindHints$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '1d6 + stat vs 2d10'
+	String get action => '1d6 + stat vs 2d10';
+
+	/// en: 'Progress vs 2d10'
+	String get progress => 'Progress vs 2d10';
+
+	/// en: 'd6/d20/d100 lookup'
+	String get oracle => 'd6/d20/d100 lookup';
+
+	/// en: 'Ask the Oracle'
+	String get yesNo => 'Ask the Oracle';
+
+	/// en: 'Sundered Isles d10'
+	String get cursed => 'Sundered Isles d10';
+}
+
+// Path: ironsworn.dialog.oracleDice
+class Translations$ironsworn$dialog$oracleDice$en {
+	Translations$ironsworn$dialog$oracleDice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Simple oracles'
+	String get d6 => 'Simple oracles';
+
+	/// en: 'Character oracles'
+	String get d20 => 'Character oracles';
+
+	/// en: 'Standard oracles'
+	String get d100 => 'Standard oracles';
+}
+
+// Path: ironsworn.dialog.preview
+class Translations$ironsworn$dialog$preview$en {
+	Translations$ironsworn$dialog$preview$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '{dice} vs 2d10'
+	String action({required Object dice}) => '${dice} vs 2d10';
+
+	/// en: '{dice} vs 2d10 (M:{momentum})'
+	String actionWithMomentum({required Object dice, required Object momentum}) => '${dice} vs 2d10 (M:${momentum})';
+
+	/// en: '{progress} vs 2d10'
+	String progress({required Object progress}) => '${progress} vs 2d10';
+
+	/// en: 'd100 {odds}'
+	String yesNo({required Object odds}) => 'd100 ${odds}';
+
+	/// en: 'd100 + Cursed d10'
+	String get cursed => 'd100 + Cursed d10';
 }
 
 // Path: npcAction.dialog.modes
@@ -8219,6 +8873,47 @@ extension on Translations {
 			_ => null,
 		} ?? switch (path) {
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}',
+			'dice.results.advantage' => ({required Object dice}) => '${dice} (advantage)',
+			'dice.results.disadvantage' => ({required Object dice}) => '${dice} (disadvantage)',
+			'dice.results.skewed' => ({required Object dice, required Object skew}) => '${dice} (skew ${skew})',
+			'dice.results.chose' => ({required Object chosen, required Object discarded}) => 'Chose ${chosen} over ${discarded}',
+			'dice.dialog.title' => 'Roll Dice',
+			'dice.dialog.subtitle.standard' => 'Standard polyhedral dice',
+			'dice.dialog.subtitle.fate' => 'Fate dice for oracle checks',
+			'dice.dialog.subtitle.ironsworn' => 'Ironsworn/Starforged dice',
+			'dice.dialog.modes.standard' => 'Standard',
+			'dice.dialog.modes.fate' => 'Fate',
+			'dice.dialog.modes.ironsworn' => 'Ironsworn',
+			'dice.dialog.modeSemantics' => ({required Object mode}) => '${mode} dice mode',
+			'dice.dialog.quickRoll' => 'Quick Roll',
+			'dice.dialog.customConfiguration' => 'Custom Configuration',
+			'dice.dialog.standardPresets.d6' => 'Oracle, simple checks',
+			'dice.dialog.standardPresets.twoD6' => 'PbtA, reaction rolls',
+			'dice.dialog.standardPresets.d10' => 'Half-tables, icons row',
+			'dice.dialog.standardPresets.d100' => 'Table lookups',
+			'dice.dialog.standardPresets.d20' => 'D&D 5e checks',
+			'dice.dialog.standardPresets.threeD6' => 'Stat generation',
+			'dice.dialog.fatePresets.twoDF' => 'Fate Check (Juice)',
+			'dice.dialog.fatePresets.fourDF' => 'Fate Core/Accelerated',
+			'dice.dialog.fatePresets.oneDF' => 'Single Fate die',
+			'dice.dialog.count' => 'Count',
+			'dice.dialog.dieType' => 'Die Type',
+			'dice.dialog.fateDice' => 'Fate Dice',
+			'dice.dialog.fateInfo' => 'Fate dice have 3 faces: [+] Plus, [ ] Blank, [−] Minus. Juice uses 2dF for Fate Checks.',
+			'dice.dialog.decrease' => ({required Object label}) => 'Decrease ${label}',
+			'dice.dialog.increase' => ({required Object label}) => 'Increase ${label}',
+			'dice.dialog.decreaseModifier' => 'Decrease modifier',
+			'dice.dialog.increaseModifier' => 'Increase modifier',
+			'dice.dialog.skew' => 'Skew',
+			'dice.dialog.noSkew' => 'No skew',
+			'dice.dialog.highSkew' => ({required Object skew}) => 'High (${skew})',
+			'dice.dialog.lowSkew' => ({required Object skew}) => 'Low (${skew})',
+			'dice.dialog.skewHint' => 'Skew shifts d6 results toward lower or higher values',
+			'dice.dialog.advantage' => 'Advantage',
+			'dice.dialog.disadvantage' => 'Disadvantage',
+			'dice.dialog.modifier' => 'Modifier',
+			'dice.dialog.rollPreview' => 'Roll Preview',
+			'dice.dialog.roll' => 'Roll!',
 			'dungeon.areaTypes.passage' => 'Passage',
 			'dungeon.areaTypes.smallChamber3Doors' => 'Small Chamber: 3 Doors',
 			'dungeon.areaTypes.largeChamber3Doors' => 'Large Chamber: 3 Doors',
@@ -8689,6 +9384,8 @@ extension on Translations {
 			'immersion.details.see.6' => 'Odd',
 			'immersion.details.see.7' => 'Round',
 			'immersion.details.see.8' => 'Shiny',
+			_ => null,
+		} ?? switch (path) {
 			'immersion.details.see.9' => 'Written',
 			'immersion.details.hear.0' => 'Dripping',
 			'immersion.details.hear.1' => 'Fire',
@@ -8730,8 +9427,6 @@ extension on Translations {
 			'immersion.where.7' => 'Next To You',
 			'immersion.where.8' => 'On The Ground',
 			'immersion.where.9' => 'Under',
-			_ => null,
-		} ?? switch (path) {
 			'immersion.negativeEmotions.0' => 'Despair',
 			'immersion.negativeEmotions.1' => 'Panic',
 			'immersion.negativeEmotions.2' => 'Fear',
@@ -8810,6 +9505,87 @@ extension on Translations {
 			'immersion.dialog.basicEmotions' => 'Basic Emotions Only',
 			'immersion.dialog.basicEmotionsHint' => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
 			'immersion.dialog.example' => '"You see something discarded behind you, and it causes joy because you were warned about it"',
+			'ironsworn.outcomes.strongHit' => 'Strong Hit',
+			'ironsworn.outcomes.weakHit' => 'Weak Hit',
+			'ironsworn.outcomes.miss' => 'Miss',
+			'ironsworn.outcomeDescriptions.strongHit' => 'Your action score beats both challenge dice. You succeed!',
+			'ironsworn.outcomeDescriptions.weakHit' => 'Your action score beats one challenge die. Success with a cost or complication.',
+			'ironsworn.outcomeDescriptions.miss' => 'Your action score beats neither die. You fail or face a serious setback.',
+			'ironsworn.odds.almostCertain' => 'Almost Certain',
+			'ironsworn.odds.likely' => 'Likely',
+			'ironsworn.odds.fiftyFifty' => '50/50',
+			'ironsworn.odds.unlikely' => 'Unlikely',
+			'ironsworn.odds.smallChance' => 'Small Chance',
+			'ironsworn.oddsShort.almostCertain' => 'AC',
+			'ironsworn.oddsShort.likely' => 'L',
+			'ironsworn.oddsShort.fiftyFifty' => '50/50',
+			'ironsworn.oddsShort.unlikely' => 'UL',
+			'ironsworn.oddsShort.smallChance' => 'SC',
+			'ironsworn.yesOnRange' => ({required Object from}) => 'Yes on ${from}-100',
+			'ironsworn.results.actionTitle' => 'Action Roll',
+			'ironsworn.results.actionTitleWithBonus' => ({required Object bonus}) => 'Action Roll ${bonus}',
+			'ironsworn.results.progressTitle' => 'Progress Roll',
+			'ironsworn.results.oracleTitle' => 'Oracle Roll',
+			'ironsworn.results.oracleTableTitle' => ({required Object table}) => 'Oracle: ${table}',
+			'ironsworn.results.yesNoTitle' => ({required Object odds}) => 'Ask the Oracle (${odds})',
+			'ironsworn.results.cursedTitle' => 'Cursed Oracle Roll',
+			'ironsworn.results.cursedTableTitle' => ({required Object table}) => 'Cursed Oracle: ${table}',
+			'ironsworn.results.momentumBurnTitle' => 'Action Roll (Momentum Burn)',
+			'ironsworn.results.withMatch' => ({required Object outcome}) => '${outcome} with a Match!',
+			'ironsworn.results.oracleMatch' => ({required Object roll}) => '${roll} (Match - Twist!)',
+			'ironsworn.results.answers.yes' => 'Yes',
+			'ironsworn.results.answers.no' => 'No',
+			'ironsworn.results.answers.extremeYes' => 'Yes! (Extreme/Twist)',
+			'ironsworn.results.answers.extremeNo' => 'No! (Extreme/Twist)',
+			'ironsworn.results.cursedMatch' => ({required Object roll}) => '${roll} + Match',
+			'ironsworn.results.cursedTriggered' => ({required Object roll}) => '${roll} + CURSED!',
+			'ironsworn.results.cursedMatchTriggered' => ({required Object roll}) => '${roll} + Match + CURSED!',
+			'ironsworn.results.burnUpgraded' => ({required Object original, required Object burned}) => '${original} → ${burned} (Momentum Burned!)',
+			'ironsworn.results.burnKept' => ({required Object outcome, required Object momentum}) => '${outcome} (Momentum: ${momentum})',
+			'ironsworn.display.versus' => 'vs',
+			'ironsworn.display.progress' => 'Progress',
+			'ironsworn.display.yes' => 'YES',
+			'ironsworn.display.no' => 'NO',
+			'ironsworn.display.extremeResult' => 'Extreme Result!',
+			'ironsworn.display.cursedDie' => 'Cursed d10:',
+			'ironsworn.display.curseTriggered' => 'CURSE TRIGGERED!',
+			'ironsworn.display.curseHint' => 'Draw from curse deck or consult curse table',
+			'ironsworn.display.burned' => 'Burned!',
+			'ironsworn.display.match' => 'Match!',
+			'ironsworn.dialog.rollKinds.action' => 'Action',
+			'ironsworn.dialog.rollKinds.progress' => 'Progress',
+			'ironsworn.dialog.rollKinds.oracle' => 'Oracle',
+			'ironsworn.dialog.rollKinds.yesNo' => 'Yes/No',
+			'ironsworn.dialog.rollKinds.cursed' => 'Cursed',
+			'ironsworn.dialog.rollKindHints.action' => '1d6 + stat vs 2d10',
+			'ironsworn.dialog.rollKindHints.progress' => 'Progress vs 2d10',
+			'ironsworn.dialog.rollKindHints.oracle' => 'd6/d20/d100 lookup',
+			'ironsworn.dialog.rollKindHints.yesNo' => 'Ask the Oracle',
+			'ironsworn.dialog.rollKindHints.cursed' => 'Sundered Isles d10',
+			'ironsworn.dialog.stat' => 'Stat',
+			'ironsworn.dialog.adds' => 'Adds',
+			'ironsworn.dialog.actionInfo' => 'Roll 1d6 + Stat + Adds vs 2d10 challenge dice.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither\n• Match: Both challenge dice show same value',
+			'ironsworn.dialog.momentumBurn' => 'Momentum Burn',
+			'ironsworn.dialog.decreaseMomentum' => 'Decrease momentum',
+			'ironsworn.dialog.increaseMomentum' => 'Increase momentum',
+			'ironsworn.dialog.momentumHint' => 'Burn momentum to replace action score with momentum value.',
+			'ironsworn.dialog.progressScore' => 'Progress Score',
+			'ironsworn.dialog.progressInfo' => 'Compare your progress score (0-10) vs 2d10 challenge dice.\nUsed for Fulfill Your Vow, Reach a Milestone, etc.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither',
+			'ironsworn.dialog.oracleDice.d6' => 'Simple oracles',
+			'ironsworn.dialog.oracleDice.d20' => 'Character oracles',
+			'ironsworn.dialog.oracleDice.d100' => 'Standard oracles',
+			'ironsworn.dialog.oracleInfo' => 'Roll for Ironsworn/Starforged oracle tables.\n• d6: Simple result tables (1-6)\n• d20: Character/creature oracles\n• d100: Standard percentile oracles',
+			'ironsworn.dialog.selectOdds' => 'Select Odds',
+			'ironsworn.dialog.yesOnThreshold' => ({required Object threshold}) => 'Yes on ${threshold}+',
+			'ironsworn.dialog.yesNoInfo' => 'Ask the Oracle a yes/no question.\nRoll d100 and compare against the threshold based on odds.',
+			'ironsworn.dialog.sunderedIsles' => 'Sundered Isles',
+			'ironsworn.dialog.cursedTagline' => 'Cursed Die adds danger to oracle rolls',
+			'ironsworn.dialog.cursedInfo' => 'Roll d100 for the oracle + d10 cursed die.\n• 10 on cursed die = Curse triggers!\n• Draw from your curse deck or consult curse table.\nUsed in Sundered Isles for supernatural peril.',
+			'ironsworn.dialog.preview.action' => ({required Object dice}) => '${dice} vs 2d10',
+			'ironsworn.dialog.preview.actionWithMomentum' => ({required Object dice, required Object momentum}) => '${dice} vs 2d10 (M:${momentum})',
+			'ironsworn.dialog.preview.progress' => ({required Object progress}) => '${progress} vs 2d10',
+			'ironsworn.dialog.preview.yesNo' => ({required Object odds}) => 'd100 ${odds}',
+			'ironsworn.dialog.preview.cursed' => 'd100 + Cursed d10',
 			'location.directions.north' => 'North',
 			'location.directions.northEast' => 'North-East',
 			'location.directions.east' => 'East',
@@ -9122,6 +9898,8 @@ extension on Translations {
 			'npcAction.results.complexTitle' => 'Complex NPC',
 			'npcAction.results.dualPersonality' => ({required Object primary, required Object secondary}) => '${primary}, yet ${secondary}',
 			'npcAction.results.samePersonality' => ({required Object personality}) => 'Very ${personality}',
+			_ => null,
+		} ?? switch (path) {
 			'npcAction.results.followUp' => ({required Object from, required Object to}) => '${from} → ${to}',
 			'npcAction.results.profile' => ({required Object personality, required Object need, required Object motive}) => '${personality} / ${need} / ${motive}',
 			'npcAction.results.namedProfile' => ({required Object name, required Object profile}) => '${name}: ${profile}',
@@ -9244,8 +10022,6 @@ extension on Translations {
 			'plotPoint.categories.mystery' => 'Mystery',
 			'plotPoint.categories.social' => 'Social',
 			'plotPoint.categories.personal' => 'Personal',
-			_ => null,
-		} ?? switch (path) {
 			'plotPoint.events.action.0' => 'Abduction',
 			'plotPoint.events.action.1' => 'Barrier',
 			'plotPoint.events.action.2' => 'Battle',
@@ -9636,6 +10412,8 @@ extension on Translations {
 			'treasure.tables.treasure.qualities.4' => 'New',
 			'treasure.tables.treasure.qualities.5' => 'Ornate',
 			'treasure.tables.treasure.containers.0' => 'None',
+			_ => null,
+		} ?? switch (path) {
 			'treasure.tables.treasure.containers.1' => 'Pouch',
 			'treasure.tables.treasure.containers.2' => 'Box',
 			'treasure.tables.treasure.containers.3' => 'Satchel',
@@ -9758,8 +10536,6 @@ extension on Translations {
 			'wilderness.environments.2' => 'Cavern',
 			'wilderness.environments.3' => 'Hills',
 			'wilderness.environments.4' => 'Grassland',
-			_ => null,
-		} ?? switch (path) {
 			'wilderness.environments.5' => 'Forest',
 			'wilderness.environments.6' => 'Swamp',
 			'wilderness.environments.7' => 'Water',

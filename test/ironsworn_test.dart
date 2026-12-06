@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/results/ironsworn_result.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'test_utils.dart';
@@ -245,13 +246,13 @@ void main() {
     group('IronswornOutcome', () {
       test('all outcomes have display text', () {
         for (final outcome in IronswornOutcome.values) {
-          expect(outcome.displayText.isNotEmpty, isTrue);
+          expect(outcome.label(AppLocale.en.translations).isNotEmpty, isTrue);
         }
       });
 
       test('all outcomes have descriptions', () {
         for (final outcome in IronswornOutcome.values) {
-          expect(outcome.description.isNotEmpty, isTrue);
+          expect(outcome.description(AppLocale.en.translations).isNotEmpty, isTrue);
         }
       });
 

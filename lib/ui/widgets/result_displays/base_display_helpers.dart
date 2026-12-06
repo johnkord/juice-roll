@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../i18n/strings.g.dart';
+import '../../../models/results/ironsworn_result.dart';
 import '../../theme/juice_theme.dart';
 
 /// Shared helper methods and widgets for result displays.
@@ -181,19 +182,12 @@ Widget buildIronswornDieBox(
   );
 }
 
-/// Get outcome color for Ironsworn/challenge results.
-Color getChallengeColor(String outcome) {
-  switch (outcome.toLowerCase()) {
-    case 'strong hit':
-      return JuiceTheme.success;
-    case 'weak hit':
-      return JuiceTheme.gold;
-    case 'miss':
-      return JuiceTheme.danger;
-    default:
-      return JuiceTheme.parchment;
-  }
-}
+/// Get outcome color for Ironsworn results.
+Color getChallengeColor(IronswornOutcome outcome) => switch (outcome) {
+      IronswornOutcome.strongHit => JuiceTheme.success,
+      IronswornOutcome.weakHit => JuiceTheme.gold,
+      IronswornOutcome.miss => JuiceTheme.danger,
+    };
 
 /// Build a standard divider line.
 Widget buildDivider() {

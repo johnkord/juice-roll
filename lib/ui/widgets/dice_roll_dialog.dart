@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/roll_engine.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/results/ironsworn_result.dart';
 import '../../models/roll_result.dart';
 import '../theme/juice_theme.dart';
@@ -20,7 +21,7 @@ class DiceRollDialog extends StatefulWidget {
   /// Initial dice mode: 0 = Standard, 1 = Fate, 2 = Ironsworn
   final int initialDiceMode;
 
-  /// Initial Ironsworn roll type: 'action', 'progress', 'oracle', 'yesno', 'cursed'
+  /// Initial Ironsworn roll type: an [IronswornRollKind] name.
   final String initialIronswornRollType;
 
   /// Initial oracle die type: 6, 20, or 100
@@ -69,8 +70,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   int _ironswornStat = 0;
   int _ironswornAdds = 0;
   int _ironswornProgress = 5;
-  late String
-      _ironswornRollType; // 'action', 'progress', 'oracle', 'yesno', 'cursed'
+  late IronswornRollKind _ironswornRollKind;
 
   // Oracle type selection
   late int _oracleDieType; // 6, 20, or 100 for table oracles
@@ -85,7 +85,8 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
     super.initState();
     // Initialize from widget properties (persisted state)
     _diceMode = widget.initialDiceMode;
-    _ironswornRollType = widget.initialIronswornRollType;
+    _ironswornRollKind =
+        IronswornRollKind.parse(widget.initialIronswornRollType);
     _oracleDieType = widget.initialOracleDieType;
   }
 
@@ -93,26 +94,32 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   void _notifyStateChanged() {
     widget.onStateChanged?.call(
       mode: _diceMode,
-      ironswornRollType: _ironswornRollType,
+      ironswornRollType: _ironswornRollKind.name,
       oracleDieType: _oracleDieType,
     );
   }
 
   // Quick preset definitions
-  static const List<_DicePreset> _standardPresets = [
-    _DicePreset('1d6', 1, 6, 'Oracle, simple checks'),
-    _DicePreset('2d6', 2, 6, 'PbtA, reaction rolls'),
-    _DicePreset('1d10', 1, 10, 'Half-tables, icons row'),
-    _DicePreset('1d100', 1, 100, 'Table lookups'),
-    _DicePreset('1d20', 1, 20, 'D&D 5e checks'),
-    _DicePreset('3d6', 3, 6, 'Stat generation'),
-  ];
+  static List<_DicePreset> _standardPresets(Translations t) {
+    final p = t.dice.dialog.standardPresets;
+    return [
+      _DicePreset('1d6', 1, 6, p.d6),
+      _DicePreset('2d6', 2, 6, p.twoD6),
+      _DicePreset('1d10', 1, 10, p.d10),
+      _DicePreset('1d100', 1, 100, p.d100),
+      _DicePreset('1d20', 1, 20, p.d20),
+      _DicePreset('3d6', 3, 6, p.threeD6),
+    ];
+  }
 
-  static const List<_DicePreset> _fatePresets = [
-    _DicePreset('2dF', 2, 0, 'Fate Check (Juice)'),
-    _DicePreset('4dF', 4, 0, 'Fate Core/Accelerated'),
-    _DicePreset('1dF', 1, 0, 'Single Fate die'),
-  ];
+  static List<_DicePreset> _fatePresets(Translations t) {
+    final p = t.dice.dialog.fatePresets;
+    return [
+      _DicePreset('2dF', 2, 0, p.twoDF),
+      _DicePreset('4dF', 4, 0, p.fourDF),
+      _DicePreset('1dF', 1, 0, p.oneDF),
+    ];
+  }
 
   // Helper to check current mode
   bool get _useFateDice => _diceMode == 1;
@@ -123,6 +130,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
     final themeColor = _useIronsworn
         ? _ironswornColor
         : (_useFateDice ? _fateColor : _standardColor);
+    final d = context.t.dice.dialog;
 
     return Dialog(
       backgroundColor: JuiceTheme.surface,
@@ -157,7 +165,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
 
                     // Quick Presets
                     _buildSectionHeader(
-                      'Quick Roll',
+                      d.quickRoll,
                       Icons.flash_on,
                       color: _primaryColor,
                     ),
@@ -167,7 +175,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
 
                     // Custom Configuration
                     _buildSectionHeader(
-                      'Custom Configuration',
+                      d.customConfiguration,
                       Icons.tune,
                       color: themeColor,
                     ),
@@ -191,6 +199,8 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildHeader(Color themeColor) {
+    final t = context.t;
+    final subtitle = t.dice.dialog.subtitle;
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -229,7 +239,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Roll Dice',
+                  t.dice.dialog.title,
                   style: TextStyle(
                     fontFamily: JuiceTheme.fontFamilySerif,
                     fontSize: 20,
@@ -239,10 +249,8 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 ),
                 Text(
                   _useIronsworn
-                      ? 'Ironsworn/Starforged dice'
-                      : (_useFateDice
-                          ? 'Fate dice for oracle checks'
-                          : 'Standard polyhedral dice'),
+                      ? subtitle.ironsworn
+                      : (_useFateDice ? subtitle.fate : subtitle.standard),
                   style: TextStyle(
                     fontSize: 12,
                     color: JuiceTheme.parchmentDark,
@@ -254,7 +262,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           IconButton(
             onPressed: () => Navigator.pop(context),
             icon: Icon(Icons.close, color: JuiceTheme.parchmentDark),
-            tooltip: 'Close',
+            tooltip: t.common.close,
           ),
         ],
       ),
@@ -262,6 +270,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildDiceTypeToggle(Color themeColor) {
+    final modes = context.t.dice.dialog.modes;
     return Container(
       decoration: BoxDecoration(
         color: JuiceTheme.ink30,
@@ -272,7 +281,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
         children: [
           Expanded(
             child: _buildToggleOption(
-              'Standard',
+              modes.standard,
               Icons.casino,
               _diceMode == 0,
               _standardColor,
@@ -288,7 +297,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ),
           Expanded(
             child: _buildToggleOption(
-              'Fate',
+              modes.fate,
               Icons.auto_awesome,
               _diceMode == 1,
               _fateColor,
@@ -303,7 +312,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ),
           Expanded(
             child: _buildToggleOption(
-              'Ironsworn',
+              modes.ironsworn,
               Icons.shield_outlined,
               _diceMode == 2,
               _ironswornColor,
@@ -330,7 +339,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: '$label dice mode',
+      label: context.t.dice.dialog.modeSemantics(mode: label),
       onTap: onTap,
       excludeSemantics: true,
       child: InkWell(
@@ -408,7 +417,8 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
       return _buildIronswornRollTypeSelector();
     }
 
-    final presets = _useFateDice ? _fatePresets : _standardPresets;
+    final t = context.t;
+    final presets = _useFateDice ? _fatePresets(t) : _standardPresets(t);
 
     return Wrap(
       spacing: 8,
@@ -418,26 +428,19 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildIronswornRollTypeSelector() {
-    final rollTypes = [
-      ('action', 'Action', '1d6 + stat vs 2d10'),
-      ('progress', 'Progress', 'Progress vs 2d10'),
-      ('oracle', 'Oracle', 'd6/d20/d100 lookup'),
-      ('yesno', 'Yes/No', 'Ask the Oracle'),
-      ('cursed', 'Cursed', 'Sundered Isles d10'),
-    ];
+    final t = context.t;
 
     return Wrap(
       spacing: 6,
       runSpacing: 6,
-      children: rollTypes.map((type) {
-        final (value, label, desc) = type;
-        final isSelected = _ironswornRollType == value;
+      children: IronswornRollKind.values.map((value) {
+        final isSelected = _ironswornRollKind == value;
 
         return Tooltip(
-          message: desc,
+          message: value.hint(t),
           child: InkWell(
             onTap: () {
-              setState(() => _ironswornRollType = value);
+              setState(() => _ironswornRollKind = value);
               _notifyStateChanged();
             },
             borderRadius: BorderRadius.circular(8),
@@ -470,7 +473,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                     : null,
               ),
               child: Text(
-                label,
+                value.label(t),
                 style: TextStyle(
                   fontFamily: JuiceTheme.fontFamilyMono,
                   fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
@@ -548,6 +551,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildCustomConfiguration(Color themeColor) {
+    final d = context.t.dice.dialog;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -567,7 +571,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 // Dice count
                 Expanded(
                   child: _buildNumberControl(
-                    label: 'Count',
+                    label: d.count,
                     value: _diceCount,
                     min: 1,
                     max: 20,
@@ -599,7 +603,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ] else ...[
             // Fate Dice Count
             _buildNumberControl(
-              label: 'Fate Dice',
+              label: d.fateDice,
               value: _diceCount,
               min: 1,
               max: 10,
@@ -608,11 +612,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
             ),
             const SizedBox(height: 12),
             // Fate dice explanation
-            _buildInfoBox(
-              'Fate dice have 3 faces: [+] Plus, [ ] Blank, [−] Minus. '
-              'Juice uses 2dF for Fate Checks.',
-              color: _fateColor,
-            ),
+            _buildInfoBox(d.fateInfo, color: _fateColor),
 
             // Modifier (fate mode)
             const SizedBox(height: 12),
@@ -624,23 +624,17 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildIronswornConfiguration(Color themeColor) {
-    switch (_ironswornRollType) {
-      case 'action':
-        return _buildIronswornActionConfig(themeColor);
-      case 'progress':
-        return _buildIronswornProgressConfig(themeColor);
-      case 'oracle':
-        return _buildIronswornTableOracleConfig(themeColor);
-      case 'yesno':
-        return _buildIronswornYesNoConfig(themeColor);
-      case 'cursed':
-        return _buildIronswornCursedConfig(themeColor);
-      default:
-        return _buildIronswornActionConfig(themeColor);
-    }
+    return switch (_ironswornRollKind) {
+      IronswornRollKind.action => _buildIronswornActionConfig(themeColor),
+      IronswornRollKind.progress => _buildIronswornProgressConfig(themeColor),
+      IronswornRollKind.oracle => _buildIronswornTableOracleConfig(themeColor),
+      IronswornRollKind.yesno => _buildIronswornYesNoConfig(themeColor),
+      IronswornRollKind.cursed => _buildIronswornCursedConfig(themeColor),
+    };
   }
 
   Widget _buildIronswornActionConfig(Color themeColor) {
+    final d = context.t.ironsworn.dialog;
     return Column(
       children: [
         // Stat and Adds row
@@ -648,7 +642,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           children: [
             Expanded(
               child: _buildNumberControl(
-                label: 'Stat',
+                label: d.stat,
                 value: _ironswornStat,
                 min: 0,
                 max: 5,
@@ -659,7 +653,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
             const SizedBox(width: 12),
             Expanded(
               child: _buildNumberControl(
-                label: 'Adds',
+                label: d.adds,
                 value: _ironswornAdds,
                 min: 0,
                 max: 10,
@@ -673,14 +667,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
         // Momentum burn option
         _buildMomentumBurnControl(themeColor),
         const SizedBox(height: 12),
-        _buildInfoBox(
-          'Roll 1d6 + Stat + Adds vs 2d10 challenge dice.\n'
-          '• Strong Hit: Beat both dice\n'
-          '• Weak Hit: Beat one die\n'
-          '• Miss: Beat neither\n'
-          '• Match: Both challenge dice show same value',
-          color: themeColor,
-        ),
+        _buildInfoBox(d.actionInfo, color: themeColor),
       ],
     );
   }
@@ -688,6 +675,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   Widget _buildMomentumBurnControl(Color themeColor) {
     final momentumColor =
         _useMomentumBurn ? JuiceTheme.gold : JuiceTheme.parchmentDark;
+    final d = context.t.ironsworn.dialog;
 
     return Container(
       padding: const EdgeInsets.all(10),
@@ -718,7 +706,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      'Momentum Burn',
+                      d.momentumBurn,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -734,7 +722,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                   Icons.remove,
                   _momentum > -6 ? () => setState(() => _momentum--) : null,
                   momentumColor,
-                  semanticLabel: 'Decrease momentum',
+                  semanticLabel: d.decreaseMomentum,
                 ),
                 Container(
                   constraints: const BoxConstraints(minWidth: 36),
@@ -754,7 +742,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                   Icons.add,
                   _momentum < 10 ? () => setState(() => _momentum++) : null,
                   momentumColor,
-                  semanticLabel: 'Increase momentum',
+                  semanticLabel: d.increaseMomentum,
                 ),
               ],
             ],
@@ -762,7 +750,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           if (_useMomentumBurn) ...[
             const SizedBox(height: 6),
             Text(
-              'Burn momentum to replace action score with momentum value.',
+              d.momentumHint,
               style: TextStyle(
                 fontSize: 10,
                 fontStyle: FontStyle.italic,
@@ -776,10 +764,11 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   Widget _buildIronswornProgressConfig(Color themeColor) {
+    final d = context.t.ironsworn.dialog;
     return Column(
       children: [
         _buildNumberControl(
-          label: 'Progress Score',
+          label: d.progressScore,
           value: _ironswornProgress,
           min: 0,
           max: 10,
@@ -787,23 +776,18 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           onChanged: (v) => setState(() => _ironswornProgress = v),
         ),
         const SizedBox(height: 12),
-        _buildInfoBox(
-          'Compare your progress score (0-10) vs 2d10 challenge dice.\n'
-          'Used for Fulfill Your Vow, Reach a Milestone, etc.\n'
-          '• Strong Hit: Beat both dice\n'
-          '• Weak Hit: Beat one die\n'
-          '• Miss: Beat neither',
-          color: themeColor,
-        ),
+        _buildInfoBox(d.progressInfo, color: themeColor),
       ],
     );
   }
 
   Widget _buildIronswornTableOracleConfig(Color themeColor) {
+    final t = context.t;
+    final d = t.ironsworn.dialog;
     final dieOptions = [
-      (6, 'd6', 'Simple oracles'),
-      (20, 'd20', 'Character oracles'),
-      (100, 'd100', 'Standard oracles'),
+      (6, 'd6', d.oracleDice.d6),
+      (20, 'd20', d.oracleDice.d20),
+      (100, 'd100', d.oracleDice.d100),
     ];
 
     return Column(
@@ -812,7 +796,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
         Row(
           children: [
             Text(
-              'Die Type',
+              t.dice.dialog.dieType,
               style: TextStyle(
                 fontSize: 11,
                 color: JuiceTheme.parchmentDark,
@@ -868,35 +852,19 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           }).toList(),
         ),
         const SizedBox(height: 12),
-        _buildInfoBox(
-          'Roll for Ironsworn/Starforged oracle tables.\n'
-          '• d6: Simple result tables (1-6)\n'
-          '• d20: Character/creature oracles\n'
-          '• d100: Standard percentile oracles',
-          color: themeColor,
-        ),
+        _buildInfoBox(d.oracleInfo, color: themeColor),
       ],
     );
   }
 
   Widget _buildIronswornYesNoConfig(Color themeColor) {
-    final oddsOptions = [
-      (
-        IronswornOdds.almostCertain,
-        'Almost Certain',
-        '11+',
-        JuiceTheme.success
-      ),
-      (IronswornOdds.likely, 'Likely', '26+', Color(0xFF8BC34A)),
-      (IronswornOdds.fiftyFifty, '50/50', '51+', JuiceTheme.gold),
-      (IronswornOdds.unlikely, 'Unlikely', '76+', JuiceTheme.juiceOrange),
-      (IronswornOdds.smallChance, 'Small Chance', '91+', JuiceTheme.danger),
-    ];
+    final t = context.t;
+    final d = t.ironsworn.dialog;
 
     return Column(
       children: [
         Text(
-          'Select Odds',
+          d.selectOdds,
           style: TextStyle(
             fontSize: 11,
             color: JuiceTheme.parchmentDark,
@@ -904,8 +872,14 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ),
         ),
         const SizedBox(height: 8),
-        ...oddsOptions.map((option) {
-          final (value, label, threshold, color) = option;
+        ...IronswornOdds.values.map((value) {
+          final color = switch (value) {
+            IronswornOdds.almostCertain => JuiceTheme.success,
+            IronswornOdds.likely => const Color(0xFF8BC34A),
+            IronswornOdds.fiftyFifty => JuiceTheme.gold,
+            IronswornOdds.unlikely => JuiceTheme.juiceOrange,
+            IronswornOdds.smallChance => JuiceTheme.danger,
+          };
           final isSelected = _yesNoOdds == value;
 
           return Padding(
@@ -937,7 +911,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        label,
+                        value.label(t),
                         style: TextStyle(
                           fontWeight:
                               isSelected ? FontWeight.bold : FontWeight.w500,
@@ -954,7 +928,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        'Yes on $threshold',
+                        d.yesOnThreshold(threshold: value.yesThreshold),
                         style: TextStyle(
                           fontFamily: JuiceTheme.fontFamilyMono,
                           fontSize: 11,
@@ -970,17 +944,14 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           );
         }),
         const SizedBox(height: 8),
-        _buildInfoBox(
-          'Ask the Oracle a yes/no question.\n'
-          'Roll d100 and compare against the threshold based on odds.',
-          color: themeColor,
-        ),
+        _buildInfoBox(d.yesNoInfo, color: themeColor),
       ],
     );
   }
 
   Widget _buildIronswornCursedConfig(Color themeColor) {
     final cursedColor = const Color(0xFFca5cff); // Purple for cursed
+    final d = context.t.ironsworn.dialog;
 
     return Column(
       children: [
@@ -1005,7 +976,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Sundered Isles',
+                      d.sunderedIsles,
                       style: TextStyle(
                         fontFamily: JuiceTheme.fontFamilySerif,
                         fontSize: 14,
@@ -1014,7 +985,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                       ),
                     ),
                     Text(
-                      'Cursed Die adds danger to oracle rolls',
+                      d.cursedTagline,
                       style: TextStyle(
                         fontSize: 11,
                         color: JuiceTheme.parchmentDark,
@@ -1027,13 +998,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ),
         ),
         const SizedBox(height: 12),
-        _buildInfoBox(
-          'Roll d100 for the oracle + d10 cursed die.\n'
-          '• 10 on cursed die = Curse triggers!\n'
-          '• Draw from your curse deck or consult curse table.\n'
-          'Used in Sundered Isles for supernatural peril.',
-          color: cursedColor,
-        ),
+        _buildInfoBox(d.cursedInfo, color: cursedColor),
       ],
     );
   }
@@ -1071,7 +1036,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 Icons.remove,
                 value > min ? () => onChanged(value - 1) : null,
                 color,
-                semanticLabel: 'Decrease $label',
+                semanticLabel: context.t.dice.dialog.decrease(label: label),
               ),
               Expanded(
                 child: Center(
@@ -1090,7 +1055,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 Icons.add,
                 value < max ? () => onChanged(value + 1) : null,
                 color,
-                semanticLabel: 'Increase $label',
+                semanticLabel: context.t.dice.dialog.increase(label: label),
               ),
             ],
           ),
@@ -1149,7 +1114,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Die Type',
+          context.t.dice.dialog.dieType,
           style: TextStyle(
             fontSize: 11,
             color: JuiceTheme.parchmentDark,
@@ -1222,16 +1187,17 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
 
   Widget _buildSkewControl(Color themeColor) {
     // Skew labels for context
+    final d = context.t.dice.dialog;
     String skewLabel;
     Color skewColor;
     if (_skew == 0) {
-      skewLabel = 'No skew';
+      skewLabel = d.noSkew;
       skewColor = JuiceTheme.parchmentDark;
     } else if (_skew > 0) {
-      skewLabel = 'High (+$_skew)';
+      skewLabel = d.highSkew(skew: '+$_skew');
       skewColor = _successColor;
     } else {
-      skewLabel = 'Low ($_skew)';
+      skewLabel = d.lowSkew(skew: '$_skew');
       skewColor = _dangerColor;
     }
 
@@ -1244,7 +1210,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 size: 14, color: JuiceTheme.parchmentDark),
             const SizedBox(width: 4),
             Text(
-              'Skew',
+              context.t.dice.dialog.skew,
               style: TextStyle(
                 fontSize: 11,
                 color: JuiceTheme.parchmentDark,
@@ -1303,7 +1269,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           ],
         ),
         Text(
-          'Skew shifts d6 results toward lower or higher values',
+          context.t.dice.dialog.skewHint,
           style: TextStyle(
             fontSize: 10,
             fontStyle: FontStyle.italic,
@@ -1319,7 +1285,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
       children: [
         Expanded(
           child: _buildAdvantageChip(
-            'Advantage',
+            context.t.dice.dialog.advantage,
             Icons.thumb_up_outlined,
             _advantage,
             _successColor,
@@ -1332,7 +1298,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
         const SizedBox(width: 8),
         Expanded(
           child: _buildAdvantageChip(
-            'Disadvantage',
+            context.t.dice.dialog.disadvantage,
             Icons.thumb_down_outlined,
             _disadvantage,
             _dangerColor,
@@ -1403,7 +1369,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
             size: 14, color: JuiceTheme.parchmentDark),
         const SizedBox(width: 4),
         Text(
-          'Modifier',
+          context.t.dice.dialog.modifier,
           style: TextStyle(
             fontSize: 11,
             color: JuiceTheme.parchmentDark,
@@ -1424,7 +1390,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 Icons.remove,
                 _modifier > -20 ? () => setState(() => _modifier--) : null,
                 modColor,
-                semanticLabel: 'Decrease modifier',
+                semanticLabel: context.t.dice.dialog.decreaseModifier,
               ),
               Container(
                 constraints: const BoxConstraints(minWidth: 48),
@@ -1445,7 +1411,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                 Icons.add,
                 _modifier < 20 ? () => setState(() => _modifier++) : null,
                 modColor,
-                semanticLabel: 'Increase modifier',
+                semanticLabel: context.t.dice.dialog.increaseModifier,
               ),
             ],
           ),
@@ -1512,7 +1478,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
       child: Column(
         children: [
           Text(
-            'Roll Preview',
+            context.t.dice.dialog.rollPreview,
             style: TextStyle(
               fontSize: 10,
               color: JuiceTheme.parchmentDark,
@@ -1553,11 +1519,16 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
               runSpacing: 4,
               alignment: WrapAlignment.center,
               children: [
-                if (_advantage) _buildPreviewTag('ADV', _successColor),
-                if (_disadvantage) _buildPreviewTag('DIS', _dangerColor),
+                if (_advantage)
+                  _buildPreviewTag(
+                      context.t.results.dice.advantage, _successColor),
+                if (_disadvantage)
+                  _buildPreviewTag(
+                      context.t.results.dice.disadvantage, _dangerColor),
                 if (_skew != 0 && _diceSides == 6)
                   _buildPreviewTag(
-                    'SKEW ${_skew > 0 ? '+$_skew' : '$_skew'}',
+                    context.t.results.dice
+                        .skew(skew: _skew > 0 ? '+$_skew' : '$_skew'),
                     _skew > 0 ? _successColor : _dangerColor,
                   ),
               ],
@@ -1601,7 +1572,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: Text(
-              'Cancel',
+              context.t.common.cancel,
               style: TextStyle(color: JuiceTheme.parchmentDark),
             ),
           ),
@@ -1641,7 +1612,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        'Roll!',
+                        context.t.dice.dialog.roll,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -1663,37 +1634,23 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
     final buffer = StringBuffer();
 
     if (_useIronsworn) {
-      switch (_ironswornRollType) {
-        case 'action':
-          buffer.write('1d6');
+      final t = context.t;
+      final preview = t.ironsworn.dialog.preview;
+      switch (_ironswornRollKind) {
+        case IronswornRollKind.action:
           final total = _ironswornStat + _ironswornAdds;
-          if (total > 0) {
-            buffer.write('+$total');
-          }
-          buffer.write(' vs 2d10');
-          if (_useMomentumBurn) {
-            buffer.write(' (M:$_momentum)');
-          }
-          break;
-        case 'progress':
-          buffer.write('$_ironswornProgress vs 2d10');
-          break;
-        case 'oracle':
+          final dice = total > 0 ? '1d6+$total' : '1d6';
+          buffer.write(_useMomentumBurn
+              ? preview.actionWithMomentum(dice: dice, momentum: _momentum)
+              : preview.action(dice: dice));
+        case IronswornRollKind.progress:
+          buffer.write(preview.progress(progress: _ironswornProgress));
+        case IronswornRollKind.oracle:
           buffer.write('1d$_oracleDieType');
-          break;
-        case 'yesno':
-          final oddsLabels = {
-            IronswornOdds.almostCertain: 'AC',
-            IronswornOdds.likely: 'L',
-            IronswornOdds.fiftyFifty: '50/50',
-            IronswornOdds.unlikely: 'UL',
-            IronswornOdds.smallChance: 'SC',
-          };
-          buffer.write('d100 ${oddsLabels[_yesNoOdds]}');
-          break;
-        case 'cursed':
-          buffer.write('d100 + Cursed d10');
-          break;
+        case IronswornRollKind.yesno:
+          buffer.write(preview.yesNo(odds: _yesNoOdds.shortLabel(t)));
+        case IronswornRollKind.cursed:
+          buffer.write(preview.cursed);
       }
     } else if (_useFateDice) {
       buffer.write('${_diceCount}dF');
@@ -1725,59 +1682,37 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
         diceResults: dice,
         total: sum,
       );
-    } else if (_advantage) {
-      final advResult =
-          widget.rollEngine.rollWithAdvantage(_diceCount, _diceSides);
-      result = RollResult(
-        type: RollType.advantage,
-        description: '${_diceCount}d$_diceSides (advantage)',
-        diceResults: advResult.chosenRoll,
-        total: advResult.chosenSum + _modifier,
-        interpretation:
-            'Chose ${advResult.chosenSum} over ${advResult.discardedSum}',
-        metadata: {
-          'discarded': advResult.discardedRoll,
-          'discardedSum': advResult.discardedSum,
-        },
-      );
-    } else if (_disadvantage) {
-      final disResult =
-          widget.rollEngine.rollWithDisadvantage(_diceCount, _diceSides);
-      result = RollResult(
-        type: RollType.disadvantage,
-        description: '${_diceCount}d$_diceSides (disadvantage)',
-        diceResults: disResult.chosenRoll,
-        total: disResult.chosenSum + _modifier,
-        interpretation:
-            'Chose ${disResult.chosenSum} over ${disResult.discardedSum}',
-        metadata: {
-          'discarded': disResult.discardedRoll,
-          'discardedSum': disResult.discardedSum,
-        },
+    } else if (_advantage || _disadvantage) {
+      final pick = _advantage
+          ? widget.rollEngine.rollWithAdvantage(_diceCount, _diceSides)
+          : widget.rollEngine.rollWithDisadvantage(_diceCount, _diceSides);
+      result = DiceRollResult(
+        type: _advantage ? RollType.advantage : RollType.disadvantage,
+        diceCount: _diceCount,
+        diceSides: _diceSides,
+        dice: pick.chosenRoll,
+        modifier: _modifier,
+        discardedRoll: pick.discardedRoll,
       );
     } else if (_skew != 0 && _diceSides == 6) {
       // Skewed d6 - roll each die with skew
       final dice = List.generate(
           _diceCount, (_) => widget.rollEngine.rollSkewedD6(_skew));
-      final sum = dice.reduce((a, b) => a + b) + _modifier;
-      result = RollResult(
+      result = DiceRollResult(
         type: RollType.skewed,
-        description:
-            '${_diceCount}d6 (skew ${_skew > 0 ? '+$_skew' : '$_skew'})',
-        diceResults: dice,
-        total: sum,
-        metadata: {'skew': _skew},
+        diceCount: _diceCount,
+        diceSides: 6,
+        dice: dice,
+        modifier: _modifier,
+        skew: _skew,
       );
     } else {
-      // Standard roll
-      final dice = widget.rollEngine.rollDice(_diceCount, _diceSides);
-      final sum = dice.reduce((a, b) => a + b) + _modifier;
-      result = RollResult(
+      result = DiceRollResult(
         type: RollType.standard,
-        description:
-            '${_diceCount}d$_diceSides${_modifier != 0 ? (_modifier >= 0 ? '+$_modifier' : '$_modifier') : ''}',
-        diceResults: dice,
-        total: sum,
+        diceCount: _diceCount,
+        diceSides: _diceSides,
+        dice: widget.rollEngine.rollDice(_diceCount, _diceSides),
+        modifier: _modifier,
       );
     }
 
@@ -1786,8 +1721,8 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
   }
 
   RollResult _performIronswornRoll() {
-    switch (_ironswornRollType) {
-      case 'action':
+    switch (_ironswornRollKind) {
+      case IronswornRollKind.action:
         // Roll 1d6 action die + 2d10 challenge dice
         final actionDie = widget.rollEngine.rollDie(6);
         final challengeDice = widget.rollEngine.rollDice(2, 10);
@@ -1810,7 +1745,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           adds: _ironswornAdds,
         );
 
-      case 'progress':
+      case IronswornRollKind.progress:
         // Roll 2d10 challenge dice vs progress score
         final challengeDice = widget.rollEngine.rollDice(2, 10);
         return IronswornProgressResult(
@@ -1818,7 +1753,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           challengeDice: challengeDice,
         );
 
-      case 'oracle':
+      case IronswornRollKind.oracle:
         // Roll specified die type for oracle lookup
         final oracleRoll = widget.rollEngine.rollDie(_oracleDieType);
         return IronswornOracleResult(
@@ -1826,7 +1761,7 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           dieType: _oracleDieType,
         );
 
-      case 'yesno':
+      case IronswornRollKind.yesno:
         // Roll d100 for yes/no oracle
         final yesNoRoll = widget.rollEngine.rollDie(100);
         return IronswornYesNoResult(
@@ -1834,24 +1769,13 @@ class _DiceRollDialogState extends State<DiceRollDialog> {
           odds: _yesNoOdds,
         );
 
-      case 'cursed':
+      case IronswornRollKind.cursed:
         // Roll d100 + cursed d10 for Sundered Isles
         final oracleRoll = widget.rollEngine.rollDie(100);
         final cursedDie = widget.rollEngine.rollDie(10);
         return IronswornCursedOracleResult(
           oracleRoll: oracleRoll,
           cursedDie: cursedDie,
-        );
-
-      default:
-        // Fallback to action roll
-        final actionDie = widget.rollEngine.rollDie(6);
-        final challengeDice = widget.rollEngine.rollDice(2, 10);
-        return IronswornActionResult(
-          actionDie: actionDie,
-          challengeDice: challengeDice,
-          statBonus: _ironswornStat,
-          adds: _ironswornAdds,
         );
     }
   }

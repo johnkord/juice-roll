@@ -1,0 +1,73 @@
+{
+  "@@locale": "en",
+  "results": {
+    "advantage": "{dice} (advantage)",
+    "@advantage": "History card title for a roll with advantage (best of two rolls). {dice} is dice notation like 2d6.",
+    "disadvantage": "{dice} (disadvantage)",
+    "@disadvantage": "History card title for a roll with disadvantage (worst of two rolls). {dice} is dice notation like 2d6.",
+    "skewed": "{dice} (skew {skew})",
+    "@skewed": "History card title for a skewed d6 roll. {dice} is dice notation like 2d6, {skew} a signed number like +2 or -1.",
+    "chose": "Chose {chosen} over {discarded}",
+    "@chose": "Result line of an advantage or disadvantage roll. Both are dice sums: the kept roll and the discarded one."
+  },
+  "display": {},
+  "dialog": {
+    "title": "Roll Dice",
+    "subtitle": {
+      "standard": "Standard polyhedral dice",
+      "fate": "Fate dice for oracle checks",
+      "ironsworn": "Ironsworn/Starforged dice"
+    },
+    "@subtitle": "Line under the dialog title, depends on the selected dice mode.",
+    "modes": {
+      "standard": "Standard",
+      "fate": "Fate",
+      "ironsworn": "Ironsworn"
+    },
+    "@modes": "Dice mode toggle at the top of the dialog. Keep them short: three share one row.",
+    "modeSemantics": "{mode} dice mode",
+    "@modeSemantics": "Screen reader label of a dice mode toggle. {mode} is one of the modes above.",
+    "quickRoll": "Quick Roll",
+    "customConfiguration": "Custom Configuration",
+    "@quickRoll": "Section headers.",
+    "standardPresets": {
+      "d6": "Oracle, simple checks",
+      "twoD6": "PbtA, reaction rolls",
+      "d10": "Half-tables, icons row",
+      "d100": "Table lookups",
+      "d20": "D&D 5e checks",
+      "threeD6": "Stat generation"
+    },
+    "@standardPresets": "Tooltips of the quick roll chips 1d6, 2d6, 1d10, 1d100, 1d20 and 3d6: what each roll is used for.",
+    "fatePresets": {
+      "twoDF": "Fate Check (Juice)",
+      "fourDF": "Fate Core/Accelerated",
+      "oneDF": "Single Fate die"
+    },
+    "@fatePresets": "Tooltips of the quick roll chips 2dF, 4dF and 1dF. Fate Core and Fate Accelerated are game names.",
+    "count": "Count",
+    "@count": "Number of dice to roll.",
+    "dieType": "Die Type",
+    "fateDice": "Fate Dice",
+    "@fateDice": "Number of Fate dice to roll.",
+    "fateInfo": "Fate dice have 3 faces: [+] Plus, [ ] Blank, [−] Minus. Juice uses 2dF for Fate Checks.",
+    "@fateInfo": "Keep the symbols [+], [ ] and [−].",
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}",
+    "@decrease": "Screen reader label and tooltip of a - or + stepper button. {label} is the stepper's label, like Count.",
+    "decreaseModifier": "Decrease modifier",
+    "increaseModifier": "Increase modifier",
+    "skew": "Skew",
+    "noSkew": "No skew",
+    "highSkew": "High ({skew})",
+    "lowSkew": "Low ({skew})",
+    "@highSkew": "Badge of the skew slider. {skew} is a signed number like +2 or -1.",
+    "skewHint": "Skew shifts d6 results toward lower or higher values",
+    "advantage": "Advantage",
+    "disadvantage": "Disadvantage",
+    "modifier": "Modifier",
+    "rollPreview": "Roll Preview",
+    "roll": "Roll!",
+    "@roll": "Main button that rolls the dice."
+  }
+}
