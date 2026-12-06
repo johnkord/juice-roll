@@ -41,19 +41,23 @@ void registerMiscDisplays() {
   ResultDisplayRegistry.registerLocalized<QuestResult>(buildQuestDisplay);
   ResultDisplayRegistry.registerLocalized<InterruptPlotPointResult>(
       buildInterruptDisplay);
-  ResultDisplayRegistry.register<SimpleNpcResult>(buildSimpleNpcDisplay);
+  ResultDisplayRegistry.registerLocalized<SimpleNpcResult>(
+      buildSimpleNpcDisplay);
   ResultDisplayRegistry.registerLocalized<ItemCreationResult>(
       buildItemCreationDisplay);
   ResultDisplayRegistry.registerLocalized<ObjectTreasureResult>(
       buildObjectTreasureDisplay);
   ResultDisplayRegistry.registerLocalized<FateRollResult>(buildFateRollDisplay);
-  ResultDisplayRegistry.register<DialogResult>(buildDialogDisplay);
-  ResultDisplayRegistry.register<AbstractIconResult>(buildAbstractIconDisplay);
-  ResultDisplayRegistry.register<InformationResult>(buildInformationDisplay);
-  ResultDisplayRegistry.register<CompanionResponseResult>(
+  ResultDisplayRegistry.registerLocalized<DialogResult>(buildDialogDisplay);
+  ResultDisplayRegistry.registerLocalized<AbstractIconResult>(
+      buildAbstractIconDisplay);
+  ResultDisplayRegistry.registerLocalized<InformationResult>(
+      buildInformationDisplay);
+  ResultDisplayRegistry.registerLocalized<CompanionResponseResult>(
       buildCompanionResponseDisplay);
-  ResultDisplayRegistry.register<DialogTopicResult>(buildDialogTopicDisplay);
-  ResultDisplayRegistry.register<NameResult>(buildNameResultDisplay);
+  ResultDisplayRegistry.registerLocalized<DialogTopicResult>(
+      buildDialogTopicDisplay);
+  ResultDisplayRegistry.registerLocalized<NameResult>(buildNameResultDisplay);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -383,8 +387,8 @@ Widget buildInterruptDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for SimpleNpcResult - shows NPC name and profile chips.
-Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
-  final result = r as SimpleNpcResult;
+Widget buildSimpleNpcDisplay(
+    SimpleNpcResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -393,13 +397,16 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
         decoration: BoxDecoration(
             color: JuiceTheme.categoryCharacter10,
             borderRadius: BorderRadius.circular(8)),
-        child: Text('Name: ${result.name.rolls.length}d10, Profile: 3d10',
+        child: Text(
+            t.settlement.display.simpleNpcDice(
+                nameDice: '${result.name.rolls.length}d10',
+                profileDice: '3d10'),
             style: theme.textTheme.bodySmall?.copyWith(
                 fontFamily: JuiceTheme.fontFamilyMono,
                 color: JuiceTheme.categoryCharacter)),
       ),
       const SizedBox(height: 6),
-      Text(result.name.name,
+      Text(result.name.nameText(t),
           style: theme.textTheme.titleMedium
               ?.copyWith(fontWeight: FontWeight.bold)),
       const SizedBox(height: 4),
@@ -409,7 +416,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
         children: [
           Chip(
             avatar: const Icon(Icons.psychology, size: 14),
-            label: Text(result.profile.personality),
+            label: Text(result.profile.personalityName(t)),
             backgroundColor:
                 const Color.fromARGB(255, 206, 101, 255).withOpacity(0.1),
             side: BorderSide(
@@ -421,7 +428,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
           ),
           Chip(
             avatar: const Icon(Icons.favorite, size: 14),
-            label: Text(result.profile.need),
+            label: Text(result.profile.needName(t)),
             backgroundColor: Colors.red.withOpacity(0.1),
             side: BorderSide(color: Colors.red.withOpacity(0.3)),
             padding: EdgeInsets.zero,
@@ -430,7 +437,7 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
           ),
           Chip(
             avatar: const Icon(Icons.trending_up, size: 14),
-            label: Text(result.profile.motive),
+            label: Text(result.profile.motiveName(t)),
             backgroundColor: Colors.blue.withOpacity(0.1),
             side: BorderSide(color: Colors.blue.withOpacity(0.3)),
             padding: EdgeInsets.zero,
@@ -510,13 +517,13 @@ Widget buildItemCreationDisplay(
             const SizedBox(height: 6),
             Text(
                 t.treasure.display.property(
-                    intensity: result.property1.intensityDescription,
-                    property: result.property1.property),
+                    intensity: result.property1.intensityName(t),
+                    property: result.property1.propertyName(t)),
                 style: theme.textTheme.bodySmall),
             Text(
                 t.treasure.display.property(
-                    intensity: result.property2.intensityDescription,
-                    property: result.property2.property),
+                    intensity: result.property2.intensityName(t),
+                    property: result.property2.propertyName(t)),
                 style: theme.textTheme.bodySmall),
           ],
         ),
@@ -533,7 +540,7 @@ Widget buildItemCreationDisplay(
             children: [
               Icon(Icons.palette, size: 14, color: JuiceTheme.juiceOrange),
               const SizedBox(width: 6),
-              Text(result.color!.result,
+              Text(result.color!.text(t),
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -787,8 +794,9 @@ Widget buildFateRollDisplay(
 /// - Subject: Who the NPC is referring to - Them, Me, You, Us (based on second d10)
 /// - Tense: Past (rows 0-1) or Present (rows 2-4)
 /// - Doubles: If both dice match, the conversation ends
-Widget buildDialogDisplay(RollResult r, ThemeData theme) {
+Widget buildDialogDisplay(RollResult r, ThemeData theme, Translations t) {
   final result = r as DialogResult;
+  final l = t.dialogGenerator.display;
   final hasDoubles = result.isDoubles;
   final accentColor = hasDoubles ? JuiceTheme.gold : JuiceTheme.info;
   final tenseColor =
@@ -821,7 +829,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Icon(Icons.star, size: 12, color: JuiceTheme.gold),
                 const SizedBox(width: 4),
-                Text('DOUBLES!',
+                Text(l.doubles,
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -850,7 +858,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
                   size: 28, color: JuiceTheme.gold),
               const SizedBox(height: 6),
               Text(
-                'Conversation Ends',
+                l.conversationEnds,
                 style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
@@ -858,7 +866,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
               ),
               const SizedBox(height: 4),
               Text(
-                'The NPC wants to stop. They might be done talking, walk away, or retreat.',
+                l.conversationEndsHint,
                 style: TextStyle(
                     fontSize: 11,
                     color: JuiceTheme.parchmentDark,
@@ -885,7 +893,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    result.oldFragment,
+                    result.oldFragment.label(t),
                     style: TextStyle(
                         fontSize: 14, color: JuiceTheme.parchmentDark80),
                   ),
@@ -898,7 +906,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
                     ),
                   ),
                   Text(
-                    result.newFragment,
+                    result.newFragment.label(t),
                     style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -909,7 +917,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
               const SizedBox(height: 8),
               // Fragment description
               Text(
-                result.fragmentDescription,
+                result.fragmentDescription(t),
                 style: TextStyle(
                     fontSize: 12,
                     color: JuiceTheme.parchmentDark,
@@ -925,7 +933,7 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  result.isPast ? '📜 About the Past' : '📍 About the Present',
+                  result.isPast ? l.aboutPast : l.aboutPresent,
                   style: TextStyle(
                       fontSize: 10,
                       color: tenseColor,
@@ -944,9 +952,9 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
         spacing: 8,
         runSpacing: 8,
         children: [
-          _buildDialogComponentChip(
-              'Tone', result.tone, _getToneIcon(result.tone), accentColor),
-          _buildDialogComponentChip('Subject', result.subject,
+          _buildDialogComponentChip(l.tone, result.tone.label(t),
+              _getToneIcon(result.tone), accentColor),
+          _buildDialogComponentChip(l.subject, result.subject.label(t),
               _getSubjectIcon(result.subject), accentColor),
         ],
       ),
@@ -955,36 +963,20 @@ Widget buildDialogDisplay(RollResult r, ThemeData theme) {
 }
 
 /// Get an appropriate icon for the dialog tone.
-IconData _getToneIcon(String tone) {
-  switch (tone.toLowerCase()) {
-    case 'neutral':
-      return Icons.sentiment_neutral;
-    case 'defensive':
-      return Icons.shield;
-    case 'aggressive':
-      return Icons.local_fire_department;
-    case 'helpful':
-      return Icons.favorite;
-    default:
-      return Icons.mood;
-  }
-}
+IconData _getToneIcon(DialogTone tone) => switch (tone) {
+      DialogTone.neutral => Icons.sentiment_neutral,
+      DialogTone.defensive => Icons.shield,
+      DialogTone.aggressive => Icons.local_fire_department,
+      DialogTone.helpful => Icons.favorite,
+    };
 
 /// Get an appropriate icon for the dialog subject.
-IconData _getSubjectIcon(String subject) {
-  switch (subject.toLowerCase()) {
-    case 'you':
-      return Icons.person_outline; // Referring to the PC
-    case 'me':
-      return Icons.record_voice_over; // NPC talking about themselves
-    case 'them':
-      return Icons.groups; // Third parties
-    case 'us':
-      return Icons.handshake; // Mutual/shared
-    default:
-      return Icons.person;
-  }
-}
+IconData _getSubjectIcon(DialogSubject subject) => switch (subject) {
+      DialogSubject.you => Icons.person_outline, // Referring to the PC
+      DialogSubject.me => Icons.record_voice_over, // NPC talking about themselves
+      DialogSubject.them => Icons.groups, // Third parties
+      DialogSubject.us => Icons.handshake, // Mutual/shared
+    };
 
 /// Helper to build dialog component chip.
 Widget _buildDialogComponentChip(
@@ -1027,7 +1019,7 @@ Widget _buildDialogComponentChip(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for AbstractIconResult - shows icon grid lookup.
-Widget buildAbstractIconDisplay(RollResult r, ThemeData theme) {
+Widget buildAbstractIconDisplay(RollResult r, ThemeData theme, Translations t) {
   final result = r as AbstractIconResult;
 
   return Column(
@@ -1039,7 +1031,8 @@ Widget buildAbstractIconDisplay(RollResult r, ThemeData theme) {
         decoration: BoxDecoration(
             color: JuiceTheme.juiceOrange10,
             borderRadius: BorderRadius.circular(8)),
-        child: Text('Grid: (${result.rowLabel}, ${result.colLabel})',
+        child: Text(
+            t.icons.display.grid(row: result.rowLabel, column: result.colLabel),
             style: TextStyle(
                 fontFamily: JuiceTheme.fontFamilyMono,
                 fontSize: 14,
@@ -1071,7 +1064,7 @@ Widget buildAbstractIconDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for InformationResult - shows type and topic.
-Widget buildInformationDisplay(RollResult r, ThemeData theme) {
+Widget buildInformationDisplay(RollResult r, ThemeData theme, Translations t) {
   final result = r as InformationResult;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1088,14 +1081,14 @@ Widget buildInformationDisplay(RollResult r, ThemeData theme) {
       Row(
         children: [
           Chip(
-              label: Text(result.informationType),
+              label: Text(result.informationType(t)),
               backgroundColor: JuiceTheme.info15,
               side: BorderSide(color: JuiceTheme.info),
               padding: EdgeInsets.zero,
               visualDensity: VisualDensity.compact),
           const SizedBox(width: 8),
           Expanded(
-              child: Text(result.topic, style: theme.textTheme.bodyMedium)),
+              child: Text(result.topic(t), style: theme.textTheme.bodyMedium)),
         ],
       ),
     ],
@@ -1107,11 +1100,11 @@ Widget buildInformationDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for CompanionResponseResult - shows response.
-Widget buildCompanionResponseDisplay(RollResult r, ThemeData theme) {
+Widget buildCompanionResponseDisplay(
+    RollResult r, ThemeData theme, Translations t) {
   final result = r as CompanionResponseResult;
-  final isPositive = result.response.contains('Agree') ||
-      result.response.contains('Supportive');
-  final color = isPositive ? JuiceTheme.success : JuiceTheme.danger;
+  // Always red, as on main: its English text check matched no row (#35).
+  const color = JuiceTheme.danger;
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -1134,7 +1127,7 @@ Widget buildCompanionResponseDisplay(RollResult r, ThemeData theme) {
             border: Border.all(color: color),
           ),
           child: Text(
-            result.response,
+            result.response(t),
             style: TextStyle(fontSize: 13, color: color),
           ),
         ),
@@ -1148,7 +1141,7 @@ Widget buildCompanionResponseDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for DialogTopicResult - shows topic.
-Widget buildDialogTopicDisplay(RollResult r, ThemeData theme) {
+Widget buildDialogTopicDisplay(RollResult r, ThemeData theme, Translations t) {
   final result = r as DialogTopicResult;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1166,7 +1159,7 @@ Widget buildDialogTopicDisplay(RollResult r, ThemeData theme) {
               children: [
                 Icon(Icons.forum, size: 12, color: JuiceTheme.juiceOrange),
                 const SizedBox(width: 4),
-                Text('DIALOG TOPIC',
+                Text(t.conversation.display.dialogTopic,
                     style: TextStyle(
                         fontSize: 9,
                         fontWeight: FontWeight.bold,
@@ -1204,7 +1197,7 @@ Widget buildDialogTopicDisplay(RollResult r, ThemeData theme) {
                 size: 16, color: JuiceTheme.juiceOrange70),
             const SizedBox(width: 8),
             Expanded(
-                child: Text(result.topic,
+                child: Text(result.topic(t),
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -1223,38 +1216,27 @@ Widget buildDialogTopicDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for NameResult - shows generated name with syllable breakdown.
-Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
+Widget buildNameResultDisplay(RollResult r, ThemeData theme, Translations t) {
   final result = r as NameResult;
   final characterColor = JuiceTheme.categoryCharacter;
+  final l = t.names.display;
+  final syllables = result.syllableTexts(t);
 
   // Determine column labels based on method
-  List<String> columnLabels;
+  List<int> columns;
   int rollOffset = 0;
 
   if (result.method == NameMethod.pattern && result.pattern != null) {
-    columnLabels = [];
-    for (final char in result.pattern!.split('')) {
-      if (char == '1' || char == '2' || char == '3') {
-        columnLabels.add('C$char');
-      }
-    }
+    columns = NameGenerator.patternColumns(result.pattern!);
     rollOffset = 1;
   } else if (result.method == NameMethod.column1) {
-    columnLabels = ['C1', 'C1', 'C1'];
+    columns = [1, 1, 1];
   } else {
-    columnLabels = ['C1', 'C2', 'C3'];
+    columns = [1, 2, 3];
   }
+  final columnLabels = [for (final c in columns) l.column(column: c)];
 
-  // Get suffix from pattern if present
-  String? suffix;
-  if (result.pattern != null) {
-    for (final char in ['o', 'a', 'i']) {
-      if (result.pattern!.contains(char)) {
-        suffix = char;
-        break;
-      }
-    }
-  }
+  final suffix = result.suffixText(t);
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1274,7 +1256,7 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                result.name,
+                result.nameText(t),
                 style: theme.textTheme.titleLarge?.copyWith(
                     fontWeight: FontWeight.bold,
                     fontFamily: JuiceTheme.fontFamilySerif,
@@ -1291,7 +1273,9 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
                   border: Border.all(color: characterColor.withOpacity(0.4)),
                 ),
                 child: Text(
-                    result.style == NameStyle.masculine ? '♂ Masc' : '♀ Fem',
+                    result.style == NameStyle.masculine
+                        ? l.masculine
+                        : l.feminine,
                     style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -1332,7 +1316,7 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
                 decoration: BoxDecoration(
                     color: JuiceTheme.juiceOrange15,
                     borderRadius: BorderRadius.circular(4)),
-                child: Text('Pattern: ${result.pattern}',
+                child: Text(l.pattern(pattern: result.pattern!),
                     style: TextStyle(
                         fontFamily: JuiceTheme.fontFamilyMono,
                         fontSize: 11,
@@ -1355,7 +1339,7 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
         ),
         child: Row(
           children: [
-            for (int i = 0; i < result.syllables.length; i++) ...[
+            for (int i = 0; i < syllables.length; i++) ...[
               if (i > 0)
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 6),
@@ -1383,7 +1367,7 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
                                 color: characterColor.withOpacity(0.6),
                                 letterSpacing: 0.5)),
                       const SizedBox(height: 2),
-                      Text(result.syllables[i],
+                      Text(syllables[i],
                           style: TextStyle(
                               fontFamily: JuiceTheme.fontFamilySerif,
                               fontWeight: FontWeight.bold,
@@ -1426,7 +1410,7 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text('SUFFIX',
+                    Text(l.suffix,
                         style: TextStyle(
                             fontSize: 8,
                             fontWeight: FontWeight.bold,
@@ -1452,8 +1436,8 @@ Widget buildNameResultDisplay(RollResult r, ThemeData theme) {
         const SizedBox(height: 4),
         Text(
           result.method == NameMethod.simple
-              ? 'Method: 3d20 across columns 1-2-3'
-              : 'Method: 3d20 on column 1 only',
+              ? l.methodSimple
+              : l.methodColumn1,
           style: theme.textTheme.bodySmall?.copyWith(
               fontStyle: FontStyle.italic,
               color: JuiceTheme.parchment50,

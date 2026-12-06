@@ -6,6 +6,12 @@ import 'npc_action.dart';
 import 'name_generator.dart';
 
 // Re-export result classes for backward compatibility
+export '../data/settlement_data.dart'
+    show
+        SettlementEstablishment,
+        SettlementArtisan,
+        SettlementNews,
+        SettlementDetailKind;
 export '../models/results/settlement_result.dart';
 
 import '../models/results/settlement_result.dart';
@@ -26,40 +32,14 @@ import '../models/results/settlement_result.dart';
 /// (e.g., "Major Style" and "Minimal Weight")
 /// 
 /// **Data Separation:**
-/// Static table data is stored in data/settlement_data.dart.
-/// This class provides backward-compatible static accessors.
+/// Table order lives in data/settlement_data.dart, display text in
+/// lib/i18n/<locale>/settlement.i18n.json.
 class Settlement {
   final RollEngine _rollEngine;
   late final Details _details;
   late final RandomEvent _randomEvent;
   late final NpcAction _npcAction;
   late final NameGenerator _nameGenerator;
-
-  // ========== Static Accessors (delegate to data file) ==========
-
-  /// Name prefixes - d10
-  static List<String> get namePrefixes => data.settlementNamePrefixes;
-
-  /// Name suffixes - d10
-  static List<String> get nameSuffixes => data.settlementNameSuffixes;
-
-  /// Establishments - d10 (d6 for villages, d10 for cities)
-  static List<String> get establishments => data.settlementEstablishments;
-  
-  /// Establishment descriptions for display.
-  static Map<String, String> get establishmentDescriptions => data.settlementEstablishmentDescriptions;
-
-  /// Artisans - d10
-  static List<String> get artisans => data.settlementArtisans;
-  
-  /// Artisan descriptions.
-  static Map<String, String> get artisanDescriptions => data.settlementArtisanDescriptions;
-
-  /// News/Events - d10
-  static List<String> get news => data.settlementNews;
-  
-  /// News descriptions.
-  static Map<String, String> get newsDescriptions => data.settlementNewsDescriptions;
 
   Settlement([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine() {
@@ -75,22 +55,13 @@ class Settlement {
   EstablishmentNameResult generateEstablishmentName() {
     final colorResult = _details.rollColor();
     final objectResult = _randomEvent.rollObject();
-    
-    // Extract just the color name (without the full description)
-    // e.g., "Crimson Red" -> "Crimson", "Cobalt Blue" -> "Cobalt"
-    final colorParts = colorResult.result.split(' ');
-    final shortColor = colorParts.isNotEmpty ? colorParts[0] : colorResult.result;
-    
-    final name = 'The $shortColor ${objectResult.result}';
-    
+
     return EstablishmentNameResult(
       colorRoll: colorResult.roll,
-      color: colorResult.result,
-      shortColor: shortColor,
+      colorRow: colorResult.row,
       colorEmoji: colorResult.emoji ?? '',
       objectRoll: objectResult.roll,
-      object: objectResult.result,
-      name: name,
+      objectWord: objectResult.word,
     );
   }
 
@@ -120,17 +91,12 @@ class Settlement {
 
   /// Generate a settlement name.
   SettlementNameResult generateName() {
-    final prefixRoll = _rollEngine.rollDie(10);
-    final suffixRoll = _rollEngine.rollDie(10);
-
-    final prefix = namePrefixes[prefixRoll == 10 ? 9 : prefixRoll - 1];
-    final suffix = nameSuffixes[suffixRoll == 10 ? 9 : suffixRoll - 1];
+    final prefixRoll = _rollEngine.rollDie(data.settlementNameRowCount);
+    final suffixRoll = _rollEngine.rollDie(data.settlementNameRowCount);
 
     return SettlementNameResult(
       prefixRoll: prefixRoll,
-      prefix: prefix,
       suffixRoll: suffixRoll,
-      suffix: suffix,
     );
   }
 
@@ -139,60 +105,42 @@ class Settlement {
   SettlementDetailResult rollEstablishment({bool isVillage = false}) {
     final dieSize = isVillage ? 6 : 10;
     final roll = _rollEngine.rollDie(dieSize);
-    final index = roll == dieSize ? dieSize - 1 : roll - 1;
-    var establishment = establishments[index];
-    final description = establishmentDescriptions[establishment];
+    final establishment = data.SettlementEstablishment.fromRoll(roll);
 
-    // If artisan, roll on artisan table
-    String? artisan;
     int? artisanRoll;
-    String? artisanDescription;
-    if (establishment == 'Artisan') {
+    data.SettlementArtisan? artisan;
+    if (establishment == data.SettlementEstablishment.artisan) {
       artisanRoll = _rollEngine.rollDie(10);
-      final artisanIndex = artisanRoll == 10 ? 9 : artisanRoll - 1;
-      artisan = artisans[artisanIndex];
-      artisanDescription = artisanDescriptions[artisan];
-      establishment = '$artisan (Artisan)';
+      artisan = data.SettlementArtisan.fromRoll(artisanRoll);
     }
 
     return SettlementDetailResult(
-      detailType: 'Establishment',
+      kind: data.SettlementDetailKind.establishment,
       roll: roll,
-      result: establishment,
       subRoll: artisanRoll,
-      subResult: artisan,
-      detailDescription: artisanDescription ?? description,
       dieSize: dieSize,
+      establishment: establishment,
+      artisan: artisan,
     );
   }
 
   /// Roll for an artisan.
   SettlementDetailResult rollArtisan() {
     final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final artisan = artisans[index];
-    final description = artisanDescriptions[artisan];
-
     return SettlementDetailResult(
-      detailType: 'Artisan',
+      kind: data.SettlementDetailKind.artisan,
       roll: roll,
-      result: artisan,
-      detailDescription: description,
+      artisan: data.SettlementArtisan.fromRoll(roll),
     );
   }
 
   /// Roll for settlement news.
   SettlementDetailResult rollNews() {
     final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final newsItem = news[index];
-    final description = newsDescriptions[newsItem];
-
     return SettlementDetailResult(
-      detailType: 'News',
+      kind: data.SettlementDetailKind.news,
       roll: roll,
-      result: newsItem,
-      detailDescription: description,
+      news: data.SettlementNews.fromRoll(roll),
     );
   }
   
@@ -201,24 +149,17 @@ class Settlement {
   /// Cities: 1d6@advantage (larger, more)
   EstablishmentCountResult rollEstablishmentCount({required SettlementType type}) {
     final dice = [_rollEngine.rollDie(6), _rollEngine.rollDie(6)];
-    final int count;
-    final String skewUsed;
-    
-    if (type == SettlementType.village) {
+    final count = switch (type) {
       // Disadvantage: take lower
-      count = dice[0] < dice[1] ? dice[0] : dice[1];
-      skewUsed = '@- (disadvantage)';
-    } else {
+      SettlementType.village => dice[0] < dice[1] ? dice[0] : dice[1],
       // Advantage: take higher
-      count = dice[0] > dice[1] ? dice[0] : dice[1];
-      skewUsed = '@+ (advantage)';
-    }
-    
+      SettlementType.city => dice[0] > dice[1] ? dice[0] : dice[1],
+    };
+
     return EstablishmentCountResult(
       count: count,
       dice: dice,
       settlementType: type,
-      skewUsed: skewUsed,
     );
   }
   

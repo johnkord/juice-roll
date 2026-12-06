@@ -249,7 +249,7 @@ class ItemCreationResult extends RollResult {
 
   @override
   String toString() {
-    final colorStr = color != null ? ' [${color!.result}]' : '';
-    return 'Item: ${baseItem.category.name} ${baseItem.rolls}$colorStr (${property1.intensityDescription} ${property1.property}, ${property2.intensityDescription} ${property2.property})';
+    final colorStr = color != null ? ' [${color!.text(AppLocale.en.translations)}]' : '';
+    return 'Item: ${baseItem.category.name} ${baseItem.rolls}$colorStr (${property1.intensityName(AppLocale.en.translations)} ${property1.propertyName(AppLocale.en.translations)}, ${property2.intensityName(AppLocale.en.translations)} ${property2.propertyName(AppLocale.en.translations)})';
   }
 }

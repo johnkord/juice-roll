@@ -1,81 +1,116 @@
 /// Static table data for NPC Action generator.
 /// Extracted from npc_action.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/npcAction.i18n.json.
+/// This file keeps only the identifiers that logic checks.
+///
 /// Reference: npc-action.md tables
 /// Header notation: Disp: d 10A/6P; Ctx: @+A/-P; WH: ΔCtx, SH: ΔCtx & +/-1
 library;
 
-/// Personality traits - d10 (0-9 mapped to 1-10)
-const List<String> npcPersonalities = [
-  'Cautious',      // 1
-  'Curious',       // 2
-  'Careless',      // 3
-  'Organized',     // 4
-  'Reserved',      // 5
-  'Outgoing',      // 6
-  'Critical',      // 7
-  'Compassionate', // 8
-  'Confident',     // 9
-  'Sensitive',     // 0/10
-];
+import '../i18n/strings.g.dart';
+import 'next_scene_data.dart';
 
-/// NPC needs - d10
-const List<String> npcNeeds = [
-  'Sustenance',   // 1
-  'Shelter',      // 2
-  'Recovery',     // 3
-  'Security',     // 4
-  'Stability',    // 5
-  'Friendship',   // 6
-  'Acceptance',   // 7
-  'Status',       // 8
-  'Recognition',  // 9
-  'Fulfillment',  // 0/10
-];
+/// Rows in every NPC table. A d10 roll is the row; d6 rolls reach rows 1-6.
+const int npcTableRowCount = 10;
 
-/// Motive/Topic - d10
-const List<String> npcMotives = [
-  'History',      // 1 (italic in original - past)
-  'Family',       // 2
-  'Experience',   // 3
-  'Flaws',        // 4
-  'Reputation',   // 5
-  'Superiors',    // 6
-  'Wealth',       // 7
-  'Equipment',    // 8
-  'Treasure',     // 9
-  'Focus',        // 0/10 (italic - context)
-];
+/// Motive/Topic table (d10), in roll order.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum NpcMotive {
+  history,
+  family,
+  experience,
+  flaws,
+  reputation,
+  superiors,
+  wealth,
+  equipment,
+  treasure,
+  focus;
 
-/// Actions - d10
-const List<String> npcActions = [
-  'Ambiguous Action', // 1
-  'Talks',            // 2
-  'Continues',        // 3
-  'Act: PC Interest', // 4
-  'Next Most Logical',// 5
-  'Gives Something',  // 6
-  'End Encounter',    // 7
-  'Act: Self Interest',// 8
-  'Takes Something',  // 9
-  'Enters Combat',    // 0/10
-];
+  /// Motive for a d10 roll.
+  static NpcMotive fromRoll(int roll) => values[roll - 1];
 
-/// Combat actions - d10
-const List<String> npcCombatActions = [
-  'Defend',      // 1
-  'Shift Focus', // 2
-  'Seize',       // 3
-  'Intimidate',  // 4
-  'Advantage',   // 5
-  'Coordinate',  // 6
-  'Lure',        // 7
-  'Destroy',     // 8
-  'Precision',   // 9
-  'Power',       // 0/10
-];
+  /// Italic in the reference table: rolls on another table.
+  bool get requiresFollowUp => this == history || this == focus;
 
-/// Focus entries that require sub-rolls (italic in the original table)
-const Set<String> npcItalicFocuses = {
-  'Monster', 'Event', 'Environment', 'Person', 'Location', 'Object'
-};
+  String label(Translations t) {
+    final m = t.npcAction.motives;
+    return switch (this) {
+      history => m.history,
+      family => m.family,
+      experience => m.experience,
+      flaws => m.flaws,
+      reputation => m.reputation,
+      superiors => m.superiors,
+      wealth => m.wealth,
+      equipment => m.equipment,
+      treasure => m.treasure,
+      focus => m.focus,
+    };
+  }
+
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before motives were stored by name.
+  static NpcMotive? parse({String? name, String? legacyLabel}) {
+    if (name != null) {
+      for (final value in values) {
+        if (value.name == name) return value;
+      }
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}
+
+/// Focus table entries (Next Scene, d10) that are italic in the reference
+/// table: NPC Action rolls once more on the table each one names.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum NpcFocusExpansion {
+  monster,
+  event,
+  environment,
+  person,
+  location,
+  object;
+
+  /// Expansion for a Focus table entry, or null when the entry needs none.
+  static NpcFocusExpansion? fromFocus(SceneFocus focus) => switch (focus) {
+        SceneFocus.monster => monster,
+        SceneFocus.event => event,
+        SceneFocus.environment => environment,
+        SceneFocus.person => person,
+        SceneFocus.location => location,
+        SceneFocus.object => object,
+        SceneFocus.enemy ||
+        SceneFocus.community ||
+        SceneFocus.information ||
+        SceneFocus.ally =>
+          null,
+      };
+
+  /// Table of words this expansion rolls on (d10), or null for [location],
+  /// which rolls a settlement name.
+  List<String>? table(Translations t) => switch (this) {
+        monster => t.dungeon.monster.descriptors,
+        event => t.randomEvent.events,
+        environment => t.wilderness.environments,
+        person => t.randomEvent.people,
+        location => null,
+        object => t.randomEvent.objects,
+      };
+
+  static NpcFocusExpansion? parse(String? name) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    return null;
+  }
+}

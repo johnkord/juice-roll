@@ -1,7 +1,9 @@
 import '../../data/quest_data.dart';
 import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
+import 'dungeon_result.dart';
 import 'json_utils.dart';
+import 'settlement_result.dart';
 
 export '../../data/quest_data.dart'
     show QuestExpansion, QuestFocus, QuestLocation;
@@ -15,31 +17,41 @@ export '../../data/quest_data.dart'
 class QuestResult extends RollResult {
   final int objectiveRoll;
   final int descriptionRoll;
-  final int? descriptionSubRoll;
 
-  /// Text rolled on another generator's table for an italic entry. See
-  /// [_subText].
-  final String? descriptionSubText;
+  /// Row of the table an italic entry rolls on. See [_subText].
+  final int? descriptionSubRoll;
   final int focusRoll;
   final int? focusSubRoll;
-  final String? focusSubText;
+
+  /// Settlement name rolled for a Location focus.
+  final SettlementNameResult? focusName;
   final int prepositionRoll;
   final int locationRoll;
   final int? locationSubRoll;
-  final String? locationSubText;
+
+  /// Dungeon or settlement name rolled for a Dungeon or Settlement location.
+  final RollResult? locationName;
+
+  /// Expansion text from sessions saved before it could be rebuilt from
+  /// rows. Shown as-is.
+  final String? legacyDescriptionText;
+  final String? legacyFocusText;
+  final String? legacyLocationText;
 
   QuestResult({
     required this.objectiveRoll,
     required this.descriptionRoll,
     this.descriptionSubRoll,
-    this.descriptionSubText,
     required this.focusRoll,
     this.focusSubRoll,
-    this.focusSubText,
+    this.focusName,
     required this.prepositionRoll,
     required this.locationRoll,
     this.locationSubRoll,
-    this.locationSubText,
+    this.locationName,
+    this.legacyDescriptionText,
+    this.legacyFocusText,
+    this.legacyLocationText,
     DateTime? timestamp,
   }) : super(
           type: RollType.quest,
@@ -86,6 +98,8 @@ class QuestResult extends RollResult {
       'prepositionRoll': prepositionRoll,
       'locationRoll': locationRoll,
       if (locationSubRoll != null) 'locationSubRoll': locationSubRoll,
+      if (focusName case final name?) 'focusName': name.toJson(),
+      if (locationName case final name?) 'locationName': name.toJson(),
       // English text is kept for older app versions reading this data.
       'objective': objective(en),
       'description': descriptionEntry(en),
@@ -118,30 +132,51 @@ class QuestResult extends RollResult {
       t,
       questDescriptionExpansion(descriptionRoll),
       descriptionSubRoll,
-      descriptionSubText);
+      null,
+      legacyDescriptionText);
 
   /// Word rolled for an italic focus entry, or null.
   String? focusExpanded(Translations t) =>
-      _subText(t, focus.expansion, focusSubRoll, focusSubText);
+      _subText(t, focus.expansion, focusSubRoll, focusName, legacyFocusText);
 
   /// Word rolled for an italic location entry, or null.
-  String? locationExpanded(Translations t) =>
-      _subText(t, location.expansion, locationSubRoll, locationSubText);
+  String? locationExpanded(Translations t) => _subText(
+      t, location.expansion, locationSubRoll, locationName, legacyLocationText);
 
-  /// Wilderness tables are localized, so they render from the sub-roll.
-  /// Other generators' tables are not yet: their text is stored as rolled.
+  /// Table words render from the sub-roll, names from the embedded name
+  /// result. Old sessions without them show [legacyText].
   static String? _subText(
     Translations t,
     QuestExpansion? expansion,
     int? subRoll,
-    String? storedText,
+    RollResult? name,
+    String? legacyText,
   ) {
-    if (expansion == null || subRoll == null) return storedText;
+    if (expansion == null || subRoll == null) return legacyText;
+    final row = subRoll - 1;
     return switch (expansion) {
-      QuestExpansion.environment => t.wilderness.environments[subRoll - 1],
-      QuestExpansion.naturalHazard => t.wilderness.naturalHazards[subRoll - 1],
-      QuestExpansion.wildernessFeature => t.wilderness.features[subRoll - 1],
-      _ => storedText,
+      QuestExpansion.color => t.details.colors[row].full,
+      QuestExpansion.monsterDescriptor => t.dungeon.monster.descriptors[row],
+      QuestExpansion.event => t.randomEvent.events[row],
+      QuestExpansion.person => t.randomEvent.people[row],
+      QuestExpansion.object => t.randomEvent.objects[row],
+      QuestExpansion.dungeonFeature => t.dungeon.features[row],
+      QuestExpansion.environment => t.wilderness.environments[row],
+      QuestExpansion.naturalHazard => t.wilderness.naturalHazards[row],
+      QuestExpansion.wildernessFeature => t.wilderness.features[row],
+      QuestExpansion.dungeonName ||
+      QuestExpansion.settlementName =>
+        name?.summary(t) ?? legacyText,
+    };
+  }
+
+  static RollResult? _readName(QuestExpansion? expansion, Object? json) {
+    final map = safeMap(json);
+    if (map == null) return null;
+    return switch (expansion) {
+      QuestExpansion.dungeonName => DungeonNameResult.fromJson(map),
+      QuestExpansion.settlementName => SettlementNameResult.fromJson(map),
+      _ => null,
     };
   }
 
@@ -150,6 +185,12 @@ class QuestResult extends RollResult {
     final en = AppLocale.en.translations;
     final focusLabels = [for (final f in QuestFocus.values) f.label(en)];
     final locationLabels = [for (final l in QuestLocation.values) l.label(en)];
+    final focusRoll = meta['focusRoll'] as int? ??
+        legacyRow(focusLabels, meta['focus']) ??
+        1;
+    final locationRoll = meta['locationRoll'] as int? ??
+        legacyRow(locationLabels, meta['location']) ??
+        1;
     return QuestResult(
       objectiveRoll: meta['objectiveRoll'] as int? ??
           legacyRow(en.quest.objectives, meta['objective']) ??
@@ -158,20 +199,21 @@ class QuestResult extends RollResult {
           legacyRow(en.quest.descriptions, meta['description']) ??
           1,
       descriptionSubRoll: meta['descriptionSubRoll'] as int?,
-      descriptionSubText: meta['descriptionExpanded'] as String?,
-      focusRoll: meta['focusRoll'] as int? ??
-          legacyRow(focusLabels, meta['focus']) ??
-          1,
+      focusRoll: focusRoll,
       focusSubRoll: meta['focusSubRoll'] as int?,
-      focusSubText: meta['focusExpanded'] as String?,
+      focusName: _readName(
+              QuestFocus.fromRoll(focusRoll).expansion, meta['focusName'])
+          as SettlementNameResult?,
       prepositionRoll: meta['prepositionRoll'] as int? ??
           legacyRow(en.quest.prepositions, meta['preposition']) ??
           1,
-      locationRoll: meta['locationRoll'] as int? ??
-          legacyRow(locationLabels, meta['location']) ??
-          1,
+      locationRoll: locationRoll,
       locationSubRoll: meta['locationSubRoll'] as int?,
-      locationSubText: meta['locationExpanded'] as String?,
+      locationName: _readName(
+          QuestLocation.fromRoll(locationRoll).expansion, meta['locationName']),
+      legacyDescriptionText: meta['descriptionExpanded'] as String?,
+      legacyFocusText: meta['focusExpanded'] as String?,
+      legacyLocationText: meta['locationExpanded'] as String?,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }

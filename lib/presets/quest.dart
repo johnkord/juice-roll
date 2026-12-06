@@ -1,6 +1,6 @@
 import '../core/roll_engine.dart';
 import '../data/quest_data.dart';
-import 'details.dart';
+import '../models/roll_result.dart';
 import 'dungeon_generator.dart';
 import 'random_event.dart';
 import 'settlement.dart';
@@ -47,28 +47,16 @@ class Quest {
 
   /// Roll on the table an italic entry refers to.
   ///
-  /// Returns the sub-roll and the text rolled on another generator's table.
-  /// Wilderness tables return no text: the result renders them from the
-  /// sub-roll in the current language.
-  (int, String?) _expand(QuestExpansion expansion) {
+  /// Returns the sub-roll, which is the row of a table word. Name entries
+  /// also roll a name, returned as its result.
+  (int, RollResult?) _expand(QuestExpansion expansion) {
     final subRoll = _rollEngine.rollDie(10);
-    final subIndex = subRoll - 1;
-    final text = switch (expansion) {
-      QuestExpansion.color => Details.colors[subIndex],
-      QuestExpansion.monsterDescriptor =>
-        DungeonGenerator.monsterDescriptors[subIndex],
-      QuestExpansion.event => RandomEvent.eventWords[subIndex],
-      QuestExpansion.person => RandomEvent.personWords[subIndex],
-      QuestExpansion.object => RandomEvent.objectWords[subIndex],
-      QuestExpansion.dungeonFeature => DungeonGenerator.featureTypes[subIndex],
-      QuestExpansion.dungeonName => _dungeon.generateName().name,
-      QuestExpansion.settlementName => _settlement.generateName().name,
-      QuestExpansion.environment ||
-      QuestExpansion.naturalHazard ||
-      QuestExpansion.wildernessFeature =>
-        null,
+    final name = switch (expansion) {
+      QuestExpansion.dungeonName => _dungeon.generateName(),
+      QuestExpansion.settlementName => _settlement.generateName(),
+      _ => null,
     };
-    return (subRoll, text);
+    return (subRoll, name);
   }
 
   /// Generate a complete quest with expanded sub-table references.
@@ -98,14 +86,13 @@ class Quest {
       objectiveRoll: objRoll,
       descriptionRoll: descRoll,
       descriptionSubRoll: descriptionExpansion?.$1,
-      descriptionSubText: descriptionExpansion?.$2,
       focusRoll: focusRoll,
       focusSubRoll: focusExpansion?.$1,
-      focusSubText: focusExpansion?.$2,
+      focusName: focusExpansion?.$2 as SettlementNameResult?,
       prepositionRoll: prepRoll,
       locationRoll: locRoll,
       locationSubRoll: locationExpansion?.$1,
-      locationSubText: locationExpansion?.$2,
+      locationName: locationExpansion?.$2,
     );
   }
 }

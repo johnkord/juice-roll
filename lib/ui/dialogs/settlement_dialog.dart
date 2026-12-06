@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/settlement.dart';
 import '../shared/dialog_components.dart';
@@ -20,12 +21,13 @@ class SettlementDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final settlementColor = JuiceTheme.categoryWorld;
+    final l = context.t.settlement.dialog;
 
     return OracleDialog(
       icon: Icons.location_city,
       accentColor: settlementColor,
-      title: 'Settlement',
-      closeButtonText: 'Close',
+      title: l.title,
+      closeButtonText: context.t.common.close,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,15 +38,14 @@ class SettlementDialog extends StatelessWidget {
             iconColor: settlementColor,
             backgroundColor: settlementColor.withOpacity(0.1),
             borderColor: settlementColor.withOpacity(0.3),
-            text:
-                'Settlements are places to rest, stock up on supplies, collect quests, or chat with NPCs.',
+            text: l.intro,
           ),
           const SizedBox(height: 12),
 
           // Generate Settlement section - prominent
           OracleDialogSection(
             icon: Icons.add_location_alt,
-            title: 'Generate Settlement',
+            title: l.generateSection,
             color: settlementColor,
           ),
           const SizedBox(height: 8),
@@ -55,9 +56,10 @@ class SettlementDialog extends StatelessWidget {
               Expanded(
                 child: _SettlementTypeCard(
                   icon: Icons.house,
-                  title: 'Village',
-                  subtitle: 'Smaller, rural',
-                  mechanics: '1d6@- count\nd6 establishments',
+                  title: l.village,
+                  subtitle: l.villageSubtitle,
+                  mechanics: l.villageMechanics,
+                  rollLabel: l.roll,
                   color: JuiceTheme.sepia,
                   onTap: () {
                     onRoll(settlement.generateVillage());
@@ -69,9 +71,10 @@ class SettlementDialog extends StatelessWidget {
               Expanded(
                 child: _SettlementTypeCard(
                   icon: Icons.location_city,
-                  title: 'City',
-                  subtitle: 'Larger, urban',
-                  mechanics: '1d6@+ count\nd10 establishments',
+                  title: l.city,
+                  subtitle: l.citySubtitle,
+                  mechanics: l.cityMechanics,
+                  rollLabel: l.roll,
                   color: JuiceTheme.gold,
                   onTap: () {
                     onRoll(settlement.generateCity());
@@ -89,40 +92,38 @@ class SettlementDialog extends StatelessWidget {
           // Individual Rolls section
           OracleDialogSection(
             icon: Icons.casino,
-            title: 'Individual Rolls',
+            title: l.individualSection,
             color: settlementColor,
           ),
           const SizedBox(height: 8),
 
           DialogOption(
-            title: 'Name (2d10)',
-            subtitle: 'Also usable for NPC last names',
+            title: l.name,
+            subtitle: l.nameHint,
             onTap: () {
               onRoll(settlement.generateName());
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Establishment (d6)',
-            subtitle:
-                'Village: Stable, Tavern, Inn, Entertainment, General Store, Artisan',
+            title: l.villageEstablishment,
+            subtitle: l.villageEstablishmentHint,
             onTap: () {
               onRoll(settlement.rollEstablishment(isVillage: true));
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Establishment (d10)',
-            subtitle: 'City: +Courier, Temple, Guild Hall, Magic Shop',
+            title: l.cityEstablishment,
+            subtitle: l.cityEstablishmentHint,
             onTap: () {
               onRoll(settlement.rollEstablishment(isVillage: false));
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Artisan (d10)',
-            subtitle:
-                'Artist, Baker, Tailor, Tanner, Archer, Blacksmith, Carpenter, Apothecary, Jeweler, Scribe',
+            title: l.artisan,
+            subtitle: l.artisanHint,
             onTap: () {
               onRoll(settlement.rollArtisan());
               Navigator.pop(context);
@@ -136,7 +137,7 @@ class SettlementDialog extends StatelessWidget {
           // Naming & Description section
           OracleDialogSection(
             icon: Icons.edit_note,
-            title: 'Naming & Description',
+            title: l.namingSection,
             color: JuiceTheme.mystic,
           ),
           const SizedBox(height: 6),
@@ -157,8 +158,7 @@ class SettlementDialog extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Use Color + Object for establishment names (e.g., "The Crimson Hourglass"). '
-                    'The color helps mark on maps, the object is their emblem.',
+                    l.namingTip,
                     style: TextStyle(
                       fontSize: 9,
                       fontStyle: FontStyle.italic,
@@ -171,26 +171,24 @@ class SettlementDialog extends StatelessWidget {
           ),
 
           DialogOption(
-            title: 'Establishment Name',
-            subtitle: 'Color + Object → "The [Color] [Object]"',
+            title: l.establishmentName,
+            subtitle: l.establishmentNameHint,
             onTap: () {
               onRoll(settlement.generateEstablishmentName());
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Settlement Properties',
-            subtitle:
-                'Two properties with intensity (e.g., "Major Style" + "Minimal Weight")',
+            title: l.properties,
+            subtitle: l.propertiesHint,
             onTap: () {
               onRoll(settlement.generateProperties());
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Simple NPC',
-            subtitle:
-                'Name + Personality + Need + Motive (for establishment owners)',
+            title: l.simpleNpc,
+            subtitle: l.simpleNpcHint,
             onTap: () {
               onRoll(settlement.generateSimpleNpc());
               Navigator.pop(context);
@@ -204,7 +202,7 @@ class SettlementDialog extends StatelessWidget {
           // News section
           OracleDialogSection(
             icon: Icons.campaign,
-            title: 'News',
+            title: l.newsSection,
             color: JuiceTheme.juiceOrange,
           ),
           const SizedBox(height: 6),
@@ -226,8 +224,7 @@ class SettlementDialog extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Roll when entering a settlement or on "Advance Time" random event. '
-                    'With a Courier, ask for news from other settlements.',
+                    l.newsTip,
                     style: TextStyle(
                       fontSize: 9,
                       fontStyle: FontStyle.italic,
@@ -240,9 +237,8 @@ class SettlementDialog extends StatelessWidget {
           ),
 
           DialogOption(
-            title: 'News (d10)',
-            subtitle:
-                'War, Sickness, Disaster, Crime, Succession, Remote Event, Arrival, Mail, Sale, Celebration',
+            title: l.news,
+            subtitle: l.newsHint,
             onTap: () {
               onRoll(settlement.rollNews());
               Navigator.pop(context);
@@ -266,6 +262,7 @@ class _SettlementTypeCard extends StatelessWidget {
   final String title;
   final String subtitle;
   final String mechanics;
+  final String rollLabel;
   final Color color;
   final VoidCallback onTap;
 
@@ -274,6 +271,7 @@ class _SettlementTypeCard extends StatelessWidget {
     required this.title,
     required this.subtitle,
     required this.mechanics,
+    required this.rollLabel,
     required this.color,
     required this.onTap,
   });
@@ -345,7 +343,7 @@ class _SettlementTypeCard extends StatelessWidget {
                         Icon(Icons.casino, size: 11, color: color),
                         const SizedBox(width: 3),
                         Text(
-                          'Roll',
+                          rollLabel,
                           style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,

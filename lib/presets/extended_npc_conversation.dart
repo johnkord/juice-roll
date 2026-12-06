@@ -1,46 +1,55 @@
 import '../core/roll_engine.dart';
 import '../data/extended_npc_conversation_data.dart' as data;
+import '../i18n/strings.g.dart';
 import 'details.dart' show SkewType;
 
 // Re-export result classes for backward compatibility
 export '../models/results/extended_npc_conversation_result.dart'
     show InformationResult, CompanionResponseResult, DialogTopicResult;
+export '../data/extended_npc_conversation_data.dart' show CompanionFavor;
 
 // Import result classes for internal use
 import '../models/results/extended_npc_conversation_result.dart';
 
 /// Extended NPC Conversation Tables preset for the Juice Oracle.
-/// 
+///
 /// Alternative to the Dialog Grid mini-game for NPC conversations.
 /// Provides tables for:
 /// - Information (2d100): Type of Information + Topic of Information
 /// - Companion Response (1d100): Ordered responses to "the plan"
 /// - Extended NPC Dialog Topic (1d100): What NPCs are talking about
-/// 
+///
 /// From the Juice instructions:
 /// "NPCs make the world feel alive. Talking with them can help you world-build,
 /// give you side quests, or give information that your character would otherwise
 /// not have access to."
-/// 
+///
 /// **Data Separation:**
-/// Static table data is stored in data/extended_npc_conversation_data.dart.
-/// This class provides backward-compatible static accessors.
+/// Table text is stored in lib/i18n/<locale>/conversation.i18n.json.
+/// The accessors below expand it to one entry per die face.
 class ExtendedNpcConversation {
   final RollEngine _rollEngine;
 
-  // ========== Static Accessors (delegate to data file) ==========
+  // ========== Static Accessors (one entry per d100 face) ==========
+
+  static List<String> _byRoll(String Function(int roll) lookup) =>
+      List.generate(100, (i) => lookup(i + 1));
 
   /// Type of Information (1d100) - What kind of information the NPC provides
-  static List<String> get informationTypes => data.informationTypes;
+  static List<String> informationTypes(Translations t) =>
+      _byRoll((roll) => data.informationTypeForRoll(t, roll));
 
   /// Topic of Information (1d100) - What the information is about
-  static List<String> get informationTopics => data.informationTopics;
+  static List<String> informationTopics(Translations t) =>
+      _byRoll((roll) => data.informationTopicForRoll(t, roll));
 
   /// Companion Response (1d100) - Ordered from opposed (1) to in favor (100)
-  static List<String> get companionResponses => data.companionResponses;
+  static List<String> companionResponses(Translations t) =>
+      _byRoll((roll) => data.companionResponseForRoll(t, roll));
 
   /// Extended NPC Dialog Topic (1d100) - What NPCs are talking about
-  static List<String> get dialogTopics => data.dialogTopics;
+  static List<String> dialogTopics(Translations t) =>
+      _byRoll((roll) => data.dialogTopicForRoll(t, roll));
 
   ExtendedNpcConversation([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -50,15 +59,10 @@ class ExtendedNpcConversation {
   InformationResult rollInformation() {
     final typeRoll = _rollEngine.rollDie(100);
     final topicRoll = _rollEngine.rollDie(100);
-    
-    final informationType = informationTypes[typeRoll - 1];
-    final topic = informationTopics[topicRoll - 1];
 
     return InformationResult(
       typeRoll: typeRoll,
       topicRoll: topicRoll,
-      informationType: informationType,
-      topic: topic,
     );
   }
 
@@ -68,7 +72,7 @@ class ExtendedNpcConversation {
   CompanionResponseResult rollCompanionResponse({SkewType skew = SkewType.none}) {
     int roll;
     List<int> allRolls = [];
-    
+
     switch (skew) {
       case SkewType.advantage:
         final result = _rollEngine.rollWithAdvantage(1, 100);
@@ -84,12 +88,9 @@ class ExtendedNpcConversation {
         roll = _rollEngine.rollDie(100);
         allRolls = [roll];
     }
-    
-    final response = companionResponses[roll - 1];
 
     return CompanionResponseResult(
       roll: roll,
-      response: response,
       skew: skew,
       allRolls: allRolls,
     );
@@ -99,12 +100,7 @@ class ExtendedNpcConversation {
   /// Can also be used for News, letters, books, writing on walls, etc.
   DialogTopicResult rollDialogTopic() {
     final roll = _rollEngine.rollDie(100);
-    final topic = dialogTopics[roll - 1];
 
-    return DialogTopicResult(
-      roll: roll,
-      topic: topic,
-    );
+    return DialogTopicResult(roll: roll);
   }
 }
-

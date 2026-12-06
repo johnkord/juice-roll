@@ -163,9 +163,6 @@ class DetailResult extends RollResult {
     return text(t);
   }
 
-  // English until the NPC, settlement and treasure generators are localized.
-  String get result => text(AppLocale.en.translations);
-
   factory DetailResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
@@ -228,7 +225,7 @@ class DetailResult extends RollResult {
 
   @override
   String toString() =>
-      '${detailType.label(AppLocale.en.translations)}: ${emoji != null ? '$emoji ' : ''}$result';
+      '${detailType.label(AppLocale.en.translations)}: ${emoji != null ? '$emoji ' : ''}${text(AppLocale.en.translations)}';
 }
 
 /// Result of a property roll with intensity.
@@ -313,12 +310,6 @@ class PropertyResult extends RollResult {
 
   String intensityName(Translations t) => _intensity(t, intensityRoll);
 
-  // English until the NPC, settlement and treasure generators are localized.
-  String get property => propertyName(AppLocale.en.translations);
-
-  // English until the NPC, settlement and treasure generators are localized.
-  String get intensityDescription => intensityName(AppLocale.en.translations);
-
   factory PropertyResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
@@ -332,7 +323,7 @@ class PropertyResult extends RollResult {
   }
 
   @override
-  String toString() => 'Property: $property ($intensityDescription)';
+  String toString() => 'Property: ${propertyName(AppLocale.en.translations)} (${intensityName(AppLocale.en.translations)})';
 }
 
 /// Result of rolling two properties (the standard way per instructions).
@@ -358,11 +349,11 @@ class DualPropertyResult extends RollResult {
           timestamp: timestamp,
           metadata: {
             // English text is kept for older app versions reading this data.
-            'property1': property1.property,
+            'property1': property1.propertyName(AppLocale.en.translations),
             'property1Roll': property1.propertyRoll,
             if (property1.row != null) 'property1Row': property1.row,
             'intensity1': property1.intensityRoll,
-            'property2': property2.property,
+            'property2': property2.propertyName(AppLocale.en.translations),
             'property2Roll': property2.propertyRoll,
             if (property2.row != null) 'property2Row': property2.row,
             'intensity2': property2.intensityRoll,
@@ -403,7 +394,7 @@ class DualPropertyResult extends RollResult {
 
   @override
   String toString() =>
-      'Properties: ${property1.property} (${property1.intensityDescription}) + ${property2.property} (${property2.intensityDescription})';
+      'Properties: ${property1.propertyName(AppLocale.en.translations)} (${property1.intensityName(AppLocale.en.translations)}) + ${property2.propertyName(AppLocale.en.translations)} (${property2.intensityName(AppLocale.en.translations)})';
 }
 
 /// Result of a detail roll with automatic follow-up for History/Property.
@@ -438,11 +429,11 @@ class DetailWithFollowUpResult extends RollResult {
           timestamp: timestamp,
           metadata: {
             // English text is kept for older app versions reading this data.
-            'detail': detailResult.result,
+            'detail': detailResult.text(AppLocale.en.translations),
             'detailRoll': detailResult.roll,
             if (detailResult.skew != SkewType.none) 'skew': detailResult.skew.name,
-            if (historyResult != null) 'history': historyResult.result,
-            if (propertyResult != null) 'property': propertyResult.property,
+            if (historyResult != null) 'history': historyResult.text(AppLocale.en.translations),
+            if (propertyResult != null) 'property': propertyResult.propertyName(AppLocale.en.translations),
             if (propertyResult != null) 'propertyIntensity': propertyResult.intensityRoll,
             'detailResult': detailResult.toJson(),
             if (historyResult != null) 'historyResult': historyResult.toJson(),
@@ -543,11 +534,11 @@ class DetailWithFollowUpResult extends RollResult {
   @override
   String toString() {
     if (historyResult != null) {
-      return 'Detail: ${detailResult.result} → ${historyResult!.result}';
+      return 'Detail: ${detailResult.text(AppLocale.en.translations)} → ${historyResult!.text(AppLocale.en.translations)}';
     }
     if (propertyResult != null) {
-      return 'Detail: ${detailResult.result} → ${propertyResult!.property} (${propertyResult!.intensityDescription})';
+      return 'Detail: ${detailResult.text(AppLocale.en.translations)} → ${propertyResult!.propertyName(AppLocale.en.translations)} (${propertyResult!.intensityName(AppLocale.en.translations)})';
     }
-    return 'Detail: ${detailResult.result}';
+    return 'Detail: ${detailResult.text(AppLocale.en.translations)}';
   }
 }

@@ -56,6 +56,7 @@ class RollResultFactory {
   static final Map<String, RollResult Function(Map<String, dynamic>)> _registry = {
     // Base
     'RollResult': RollResult.fromJson,
+    'DiceRollResult': DiceRollResult.fromJson,
     
     // Fate Check
     'FateRollResult': FateRollResult.fromJson,

@@ -64,7 +64,10 @@ class _HomeScreenState extends State<HomeScreen> {
     } else {
       _notifier = HomeStateNotifier();
       _ownsNotifier = true;
-      _notifier.init();
+      // The name is stored once, so the current language is read once.
+      _notifier.init(
+          defaultSessionName:
+              LocaleSettings.currentLocale.translations.sessions.defaultName);
     }
 
     // Create button callbacks once - these never change

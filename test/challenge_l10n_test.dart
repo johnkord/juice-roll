@@ -197,19 +197,6 @@ void main() {
       expect(meta['mentalSkill'], 'Language');
       expect(meta['dcMethod'], 'Random (1d10)');
     });
-
-    test('English getters stay English for the Wilderness follow-up', () {
-      final result = FullChallengeResult(
-        physicalRoll: 10,
-        physicalDc: 8,
-        mentalRoll: 10,
-        mentalDc: 8,
-        dcMethod: DcMethod.random,
-      );
-
-      expect(result.physicalSkill, 'Athletics');
-      expect(result.mentalSkill, 'Insight');
-    });
   });
 
   testWidgets('dialog shows table text in English', (tester) async {

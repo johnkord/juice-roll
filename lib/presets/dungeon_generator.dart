@@ -1,4 +1,3 @@
-import '../i18n/strings.g.dart';
 import '../core/roll_engine.dart';
 import '../data/dungeon_data.dart';
 
@@ -31,14 +30,6 @@ import '../models/results/dungeon_result.dart';
 
 class DungeonGenerator {
   final RollEngine _rollEngine;
-
-  // English until Quest and NPC Action are localized.
-  static List<String> get monsterDescriptors =>
-      AppLocale.en.translations.dungeon.monster.descriptors;
-
-  // English until Quest is localized.
-  static List<String> get featureTypes =>
-      AppLocale.en.translations.dungeon.features;
 
   DungeonGenerator([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();

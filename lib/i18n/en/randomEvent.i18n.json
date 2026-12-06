@@ -1,0 +1,243 @@
+{
+  "@@locale": "en",
+  "focuses": {
+    "advanceTime": "Advance Time",
+    "closeThread": "Close Thread",
+    "convergeThread": "Converge Thread",
+    "divergeThread": "Diverge Thread",
+    "immersion": "Immersion",
+    "keyedEvent": "Keyed Event",
+    "newCharacter": "New Character",
+    "npcAction": "NPC Action",
+    "plotArmor": "Plot Armor",
+    "remoteEvent": "Remote Event"
+  },
+  "@focuses": "Random Event focus table, d10. Shown on a chip and before the event phrase: \"{focus}: {phrase}\".",
+  "focusDescriptions": {
+    "advanceTime": "Time in-game has advanced. Day turns to night, seasons change, guards change patrol, rituals complete. Do bookkeeping: roll weather, check torches, eat rations. If in a settlement, roll News.",
+    "closeThread": "Roll on your thread list. That thread has ended without your intervention. Determine WHY it ended and what it means for the story, then remove it.",
+    "convergeThread": "Roll on your thread list. Something moves you closer to that thread, intertwining with your current storyline. What connection was just revealed?",
+    "divergeThread": "Roll on your thread list. Something moves you away from that thread. If current thread: perhaps it splits into two. What obstacle or distraction appeared?",
+    "immersion": "Roll on the Immersion table and incorporate the sensory details into what is currently happening. What do you see, hear, smell, or feel?",
+    "keyedEvent": "Something you WANT to happen, happens! Check your Keyed Event list. No keyed events prepared? Roll a Plot Point instead.",
+    "newCharacter": "A new NPC is present in the scene. Roll on NPC and Name tables, add to your character list. Could be person, creature, or important item.",
+    "npcAction": "Roll on your Character list. That NPC performs an action. If not present: flashback, scene change, or default to your companion.",
+    "plotArmor": "✨ Whatever issue you are dealing with is SOLVED. ✨ This is your lifeline in an unforgiving world. No follow-up needed—accept this gift!",
+    "remoteEvent": "Something happens in a far away place that you don't yet know about. Roll Locations list or Location Grid. Add to News for next Settlement visit."
+  },
+  "@focusDescriptions": "How to use each Random Event focus. Shown under the focus chip (two lines at most) and in the dialog reference.",
+  "focusPrompts": {
+    "advanceTime": "What has changed while time passed?",
+    "closeThread": "Why did this thread end? What does it mean for the story?",
+    "convergeThread": "What connection between these threads was just revealed?",
+    "divergeThread": "What obstacle or distraction pulls you away?",
+    "immersion": "What sensory detail draws your attention right now?",
+    "keyedEvent": "Which prepared event happens now?",
+    "newCharacter": "Who or what appears in the scene?",
+    "npcAction": "What does this character do? Why now?",
+    "plotArmor": "How is your current problem suddenly solved?",
+    "remoteEvent": "What happens far away that you don't yet know about?"
+  },
+  "@focusPrompts": "A question that helps interpret each focus. Shown at the bottom of the result card.",
+  "focusGuidance": {
+    "advanceTime": "This is a bookkeeping prompt—don't just skip it! Time passing affects the world: weather changes, NPCs complete tasks, villains progress their plans.",
+    "closeThread": "New threads will naturally form through play. It's only natural for threads to end without your intervention as time passes. This keeps your list manageable.",
+    "convergeThread": "Sometimes, seemingly unrelated storylines become more connected than you first thought. When this is revealed, it can produce an exciting and complex plot.",
+    "divergeThread": "Bad things happen. Sometimes your character gets distracted, outside forces intervene, or you come to a fork in the road. If current thread: maybe it splits into two threads.",
+    "immersion": "Roll for a sense (See, Hear, Smell, Feel), a location (behind, in front, etc.), and optionally \"what it causes\" from the Emotion table. The darker emotions often present more interesting situations to overcome.",
+    "keyedEvent": "Think of it like a timer—things you want to happen eventually. Examples: \"Random Zombie Attack\", \"The BBEG appears\", \"Earthquake!\"",
+    "newCharacter": "Characters don't need to be people—could be a sentient sword, a dragon, or an extremely important plot-based item. NPCs make the world come alive!",
+    "npcAction": "The NPC should act on their own—they aren't sitting around idle. Consider their personality, needs, and motives from the NPC tables.",
+    "plotArmor": "This is rare—accept the gift! The oracle leans towards challenges and setbacks. Plot Armor is your lifeline. No need to explain it—just take the win.",
+    "remoteEvent": "The rest of the world is still progressing forward. This event may become known or relevant later—track it for future News rolls."
+  },
+  "@focusGuidance": "Longer guidance for each focus, beyond the short description.",
+  "actions": {
+    "weather": "Roll Weather",
+    "news": "Roll News",
+    "threadList": "Roll on Thread List",
+    "discoverMeaning": "Discover Meaning",
+    "immersion": "Roll Immersion",
+    "keyedEventList": "Check Keyed Events",
+    "plotPoint": "Roll Plot Point",
+    "npc": "Generate NPC",
+    "name": "Generate Name",
+    "characterList": "Roll on Character List",
+    "npcAction": "NPC Action",
+    "companion": "Use Companion",
+    "locationList": "Roll on Location List",
+    "locationGrid": "Location Grid"
+  },
+  "@actions": "Suggested follow-up actions after a Random Event focus.",
+  "actionHints": {
+    "advanceTime": {
+      "weather": "Update conditions",
+      "news": "If in settlement"
+    },
+    "closeThread": {
+      "threadList": "Which thread ends",
+      "discoverMeaning": "Why did it end?"
+    },
+    "convergeThread": {
+      "threadList": "Which thread converges",
+      "discoverMeaning": "How are they connected?"
+    },
+    "divergeThread": {
+      "threadList": "Which thread diverges",
+      "discoverMeaning": "What causes the split?"
+    },
+    "immersion": {
+      "immersion": "Sensory detail"
+    },
+    "keyedEvent": {
+      "keyedEventList": "Your prepared events",
+      "plotPoint": "Fallback if no keyed events"
+    },
+    "newCharacter": {
+      "npc": "Roll on NPC tables",
+      "name": "Roll 3d20"
+    },
+    "npcAction": {
+      "characterList": "Which NPC acts",
+      "npcAction": "What they do",
+      "companion": "If NPC not present"
+    },
+    "remoteEvent": {
+      "locationList": "Where it happens",
+      "locationGrid": "Alternative if no list",
+      "discoverMeaning": "What happened there?"
+    }
+  },
+  "@actionHints": "Short hint under each suggested action, grouped by focus. Plot Armor has no follow-up.",
+  "keyedEventExamples": [
+    "Random Zombie Attack",
+    "The BBEG appears",
+    "Earthquake!",
+    "The Ritual is Complete"
+  ],
+  "@keyedEventExamples": "Example keyed events from the Juice instructions, used as inspiration.",
+  "modifierIdeaGuidance": "Use this result to alter the current scene or determine what happens next. Interpret the pairing creatively based on your current context.",
+  "@modifierIdeaGuidance": "How to read a Modifier + Idea pair in Simple Mode.",
+  "tables": {
+    "modifier": "Modifier",
+    "idea": "Idea",
+    "event": "Event",
+    "person": "Person",
+    "object": "Object"
+  },
+  "@tables": "Names of the Random Event word tables. Also the Idea categories: a Modifier + Idea pair draws its second word from Idea, Event, Person or Object.",
+  "modifiers": [
+    "Change",
+    "Continue",
+    "Decrease",
+    "Extra",
+    "Increase",
+    "Mundane",
+    "Mysterious",
+    "Start",
+    "Stop",
+    "Strange"
+  ],
+  "@modifiers": "Modifier table, d10, rows 1-10 (0 is row 10). Shown before an idea word: \"{modifier} {idea}\", e.g. \"Strange Resource\".",
+  "ideas": [
+    "Attention",
+    "Communication",
+    "Danger",
+    "Element",
+    "Food",
+    "Home",
+    "Resource",
+    "Rumor",
+    "Secret",
+    "Vow"
+  ],
+  "@ideas": "Idea table, d10. Abstract concepts. Shown after a modifier: \"{modifier} {idea}\".",
+  "events": [
+    "Ambush",
+    "Anomaly",
+    "Blessing",
+    "Caravan",
+    "Curse",
+    "Discovery",
+    "Escape",
+    "Journey",
+    "Prophecy",
+    "Ritual"
+  ],
+  "@events": "Event table, d10. Things that happen. Shown after a modifier like ideas. Quest and NPC Action also roll on it.",
+  "people": [
+    "Criminal",
+    "Entertainer",
+    "Expert",
+    "Mage",
+    "Mercenary",
+    "Noble",
+    "Priest",
+    "Ranger",
+    "Soldier",
+    "Transporter"
+  ],
+  "@people": "Person table, d10. NPC archetypes. Shown after a modifier like ideas. Quest and NPC Action also roll on it.",
+  "objects": [
+    "Arrow",
+    "Candle",
+    "Cauldron",
+    "Chain",
+    "Claw",
+    "Hook",
+    "Hourglass",
+    "Quill",
+    "Rose",
+    "Skull"
+  ],
+  "@objects": "Object table, d10. Symbolic items. Shown after a modifier like ideas. Settlement uses it in establishment names (\"The Crimson Candle\"); Quest and NPC Action also roll on it.",
+  "categoryDescriptions": {
+    "idea": "Abstract concepts—things to think about, motivations, or intangible elements.",
+    "event": "Something that happens—plot triggers, occurrences, or changes in the story.",
+    "person": "An NPC archetype—consider rolling on the NPC tables for more detail.",
+    "object": "A symbolic item—could be literal or represent something thematically."
+  },
+  "@categoryDescriptions": "What each Idea category means. Shown under a Modifier + Idea result.",
+  "phrase": "{modifier} {idea}",
+  "@phrase": "A Modifier + Idea pair, e.g. \"Strange Resource\". Words come from different tables at random and may not agree grammatically.",
+  "results": {
+    "eventTitle": "Random Event",
+    "focusTitle": "Random Event Focus",
+    "event": "{focus}: {phrase}",
+    "@event": "A full random event: focus and Modifier + Idea phrase, e.g. \"Plot Armor: Strange Resource\"."
+  },
+  "display": {
+    "simpleModeTip": "Simple Mode: Use this in place of the Random Event Focus table."
+  },
+  "dialog": {
+    "title": "Random Tables",
+    "intro": "\"Discover Meaning\" provides abstract concepts. These tables provide something more concrete for nouns.",
+    "simpleMode": "Simple Mode / Alter Scene",
+    "modifierPlusIdea": "Modifier + Idea",
+    "modifierPlusIdeaHint": "Replaces Random Event table • 2d10",
+    "individualTables": "Individual Tables (d10)",
+    "modifierPlusCategory": "Modifier + Category",
+    "randomCategory": "Random",
+    "randomCategoryHint": "1-3: {idea}, 4-6: {event}\n7-8: {person}, 9-0: {object}",
+    "@randomCategoryHint": "Which d10 rolls pick which Idea category. Placeholders are the category names.",
+    "eventHint": "Scene triggers",
+    "personHint": "NPC generation",
+    "objectHint": "Items & things",
+    "plusCategory": "+ {category}",
+    "@plusCategory": "Button label: a modifier word plus a word from this category.",
+    "modifierPlus": "Modifier + {category}",
+    "@modifierPlus": "Tooltip of the same button.",
+    "examples": "{words}...",
+    "@examples": "A few words from a table, then an ellipsis meaning there are more.",
+    "exampleSeparator": ", ",
+    "@exampleSeparator": "Goes between example words in a list.",
+    "focusHeader": "Random Event Focus",
+    "focusHint": "For double blanks on Fate Check (primary die left)",
+    "focusOnly": "Focus Only",
+    "fullEvent": "Full Event",
+    "focusReference": "Event Focus Reference",
+    "focusReferenceCompact": "1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote",
+    "@focusReferenceCompact": "Compact list of the 10 focuses with their d10 faces, in a small monospace font. Two lines; shorten names to fit.",
+    "tip": "Tip: Use Color + Object for naming Establishments!"
+  }
+}

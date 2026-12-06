@@ -1,3 +1,5 @@
+import '../../data/dialog_generator_data.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 
 /// Result of a dialog generation.
@@ -5,18 +7,17 @@ import '../roll_result.dart';
 class DialogResult extends RollResult {
   final int directionRoll;
   final int subjectRoll;
-  final String direction;
-  final String tone;
-  final String subject;
+  final DialogDirection direction;
+  final DialogTone tone;
+  final DialogSubject subject;
   final int oldRow;
   final int oldCol;
-  final String oldFragment;
+  final DialogFragment oldFragment;
   final int newRow;
   final int newCol;
-  final String newFragment;
+  final DialogFragment newFragment;
   final bool isPast;
   final bool isDoubles;
-  final String fragmentDescription;
 
   DialogResult({
     required this.directionRoll,
@@ -32,15 +33,14 @@ class DialogResult extends RollResult {
     required this.newFragment,
     required this.isPast,
     required this.isDoubles,
-    required this.fragmentDescription,
     DateTime? timestamp,
   }) : super(
           type: RollType.dialog,
-          description: 'Dialog',
+          description: AppLocale.en.translations.dialogGenerator.results.title,
           diceResults: [directionRoll, subjectRoll],
           total: directionRoll + subjectRoll,
           interpretation: _buildInterpretation(
-            direction,
+            AppLocale.en.translations,
             tone,
             subject,
             newFragment,
@@ -49,78 +49,121 @@ class DialogResult extends RollResult {
           ),
           timestamp: timestamp,
           metadata: {
-            'direction': direction,
+            'direction': direction.name,
             'directionRoll': directionRoll,
-            'tone': tone,
-            'subject': subject,
+            'toneId': tone.name,
+            'subjectId': subject.name,
             'subjectRoll': subjectRoll,
-            'oldFragment': oldFragment,
+            'oldFragmentId': oldFragment.name,
             'oldRow': oldRow,
             'oldCol': oldCol,
-            'newFragment': newFragment,
+            'newFragmentId': newFragment.name,
             'isPast': isPast,
             'isDoubles': isDoubles,
             'row': newRow,
             'col': newCol,
-            'fragmentDescription': fragmentDescription,
+            // English text is kept for older app versions reading this data.
+            'tone': tone.label(AppLocale.en.translations),
+            'subject': subject.label(AppLocale.en.translations),
+            'oldFragment': oldFragment.label(AppLocale.en.translations),
+            'newFragment': newFragment.label(AppLocale.en.translations),
+            'fragmentDescription':
+                newFragment.description(AppLocale.en.translations),
           },
         );
 
   @override
   String get className => 'DialogResult';
 
+  @override
+  String title(Translations t) => t.dialogGenerator.results.title;
+
+  @override
+  String summary(Translations t) =>
+      _buildInterpretation(t, tone, subject, newFragment, isPast, isDoubles);
+
   factory DialogResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
+    final directionRoll = meta['directionRoll'] as int? ?? diceResults[0];
+    final subjectRoll = meta['subjectRoll'] as int? ?? diceResults[1];
+    final oldRow = meta['oldRow'] as int? ?? 2;
+    final oldCol = meta['oldCol'] as int? ?? 2;
+    final newRow = meta['row'] as int;
+    final newCol = meta['col'] as int;
     return DialogResult(
-      directionRoll: meta['directionRoll'] as int? ?? diceResults[0],
-      subjectRoll: meta['subjectRoll'] as int? ?? diceResults[1],
-      direction: meta['direction'] as String,
-      tone: meta['tone'] as String,
-      subject: meta['subject'] as String,
-      oldRow: meta['oldRow'] as int? ?? 2,
-      oldCol: meta['oldCol'] as int? ?? 2,
-      oldFragment: meta['oldFragment'] as String,
-      newRow: meta['row'] as int,
-      newCol: meta['col'] as int,
-      newFragment: meta['newFragment'] as String,
+      directionRoll: directionRoll,
+      subjectRoll: subjectRoll,
+      direction: DialogDirection.parse(meta['direction'] as String?) ??
+          DialogDirection.fromRoll(directionRoll),
+      tone: DialogTone.parse(
+            name: meta['toneId'] as String?,
+            legacyLabel: meta['tone'] as String?,
+          ) ??
+          DialogTone.fromRoll(directionRoll),
+      subject: DialogSubject.parse(
+            name: meta['subjectId'] as String?,
+            legacyLabel: meta['subject'] as String?,
+          ) ??
+          DialogSubject.fromRoll(subjectRoll),
+      oldRow: oldRow,
+      oldCol: oldCol,
+      oldFragment: DialogFragment.parse(
+            name: meta['oldFragmentId'] as String?,
+            legacyLabel: meta['oldFragment'] as String?,
+          ) ??
+          grid[oldRow][oldCol],
+      newRow: newRow,
+      newCol: newCol,
+      newFragment: DialogFragment.parse(
+            name: meta['newFragmentId'] as String?,
+            legacyLabel: meta['newFragment'] as String?,
+          ) ??
+          grid[newRow][newCol],
       isPast: meta['isPast'] as bool,
       isDoubles: meta['isDoubles'] as bool,
-      fragmentDescription:
-          meta['fragmentDescription'] as String? ?? meta['newFragment'] as String,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
   static String _buildInterpretation(
-    String direction,
-    String tone,
-    String subject,
-    String fragment,
+    Translations t,
+    DialogTone tone,
+    DialogSubject subject,
+    DialogFragment fragment,
     bool isPast,
     bool isDoubles,
   ) {
+    final r = t.dialogGenerator.results;
     if (isDoubles) {
-      return '[$tone tone about $subject] DOUBLES - Conversation Ends';
+      return r.doubles(tone: tone.label(t), subject: subject.label(t));
     }
-    final tense = isPast ? 'Past' : 'Present';
-    return '→ $fragment ($tense) [$tone tone about $subject]';
+    return r.move(
+      fragment: fragment.label(t),
+      tense: tenseLabel(t, isPast),
+      tone: tone.label(t),
+      subject: subject.label(t),
+    );
   }
+
+  static String tenseLabel(Translations t, bool isPast) =>
+      isPast ? t.dialogGenerator.tenses.past : t.dialogGenerator.tenses.present;
+
+  /// Explains the fragment the conversation moved to.
+  String fragmentDescription(Translations t) => newFragment.description(t);
 
   /// Whether the conversation should end.
   bool get conversationEnds => isDoubles;
 
   /// Get a movement description
-  String get movementDescription {
-    if (isDoubles) return 'Conversation ends (doubles)';
-    final moved = direction == 'up'
-        ? '↑'
-        : direction == 'down'
-            ? '↓'
-            : direction == 'left'
-                ? '←'
-                : '→';
-    return '$oldFragment $moved $newFragment';
+  String movementDescription(Translations t) {
+    final r = t.dialogGenerator.results;
+    if (isDoubles) return r.movementEnds;
+    return r.movement(
+      from: oldFragment.label(t),
+      arrow: direction.arrow,
+      to: newFragment.label(t),
+    );
   }
 
   @override
@@ -130,8 +173,8 @@ class DialogResult extends RollResult {
     if (isDoubles) {
       buffer.write('DOUBLES - Conversation Ends');
     } else {
-      buffer.write('$oldFragment → $newFragment');
-      buffer.write(' [$tone/$subject]');
+      buffer.write('${oldFragment.name} → ${newFragment.name}');
+      buffer.write(' [${tone.name}/${subject.name}]');
       if (isPast) buffer.write(' (Past)');
     }
     return buffer.toString();

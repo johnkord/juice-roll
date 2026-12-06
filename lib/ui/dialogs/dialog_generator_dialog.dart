@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/dialog_generator.dart';
 import '../shared/oracle_dialog.dart';
@@ -78,7 +79,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
         ),
         child: Center(
           child: Text(
-            fragment,
+            fragment.label(context.t),
             style: TextStyle(
               fontSize: 9,
               fontFamily: JuiceTheme.fontFamilySerif,
@@ -103,20 +104,21 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
         // Row labels for Past/Present with sepia styling
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text('Top 2 rows = ',
-                  style: TextStyle(fontSize: 10, color: Colors.grey.shade400)),
-              Text('Past',
+          child: Text.rich(
+            context.t.dialogGenerator.dialog.gridLegend(
+              past: (text) => TextSpan(
+                  text: text,
                   style: TextStyle(
-                      fontSize: 10,
                       fontStyle: FontStyle.italic,
                       color: JuiceTheme.parchment80)),
-              Text(' / Bottom 3 = ',
-                  style: TextStyle(fontSize: 10, color: Colors.grey.shade400)),
-              const Text('Present', style: TextStyle(fontSize: 10)),
-            ],
+              present: (text) => TextSpan(
+                  text: text,
+                  style: DefaultTextStyle.of(context)
+                      .style
+                      .copyWith(fontSize: 10)),
+            ),
+            style: TextStyle(fontSize: 10, color: Colors.grey.shade400),
+            textAlign: TextAlign.center,
           ),
         ),
         // The 5x5 grid
@@ -173,13 +175,15 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
   @override
   Widget build(BuildContext context) {
     final isActive = widget.dialogGenerator.isConversationActive;
-    final currentFragment = widget.dialogGenerator.currentPositionLabel;
+    final currentFragment = widget.dialogGenerator.currentFragment;
     final isPast = widget.dialogGenerator.isCurrentPast;
     final dialogColor = JuiceTheme.mystic;
+    final t = context.t;
+    final l = t.dialogGenerator.dialog;
 
     return OracleDialog(
       icon: Icons.forum,
-      title: 'NPC Dialog Grid',
+      title: l.title,
       accentColor: dialogColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -201,7 +205,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                     Icon(Icons.tips_and_updates, size: 14, color: dialogColor),
                     const SizedBox(width: 4),
                     Text(
-                      'A mini-game to generate NPC conversations.',
+                      l.intro,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -212,10 +216,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '• Tap any cell to set your starting position\n'
-                  '• Roll 2d10: 1st = Direction + Tone, 2nd = Subject\n'
-                  '• Doubles = Conversation ends\n'
-                  '• Edges wrap around',
+                  l.rules,
                   style: TextStyle(
                     fontSize: 10,
                     color: Colors.grey.shade300,
@@ -256,7 +257,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      isActive ? 'Conversation Active' : 'Conversation Ended',
+                      isActive ? l.conversationActive : l.conversationEnded,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: isActive
@@ -270,7 +271,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                 Row(
                   children: [
                     Text(
-                      'Current: ',
+                      l.current,
                       style:
                           TextStyle(fontSize: 12, color: Colors.grey.shade400),
                     ),
@@ -282,7 +283,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        currentFragment,
+                        currentFragment.label(t),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -304,7 +305,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        isPast ? 'Past' : 'Present',
+                        DialogResult.tenseLabel(t, isPast),
                         style: TextStyle(
                           fontSize: 10,
                           fontStyle:
@@ -316,18 +317,15 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                     ),
                   ],
                 ),
-                if (DialogGenerator.fragmentDescriptions[currentFragment] !=
-                    null) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    DialogGenerator.fragmentDescriptions[currentFragment]!,
-                    style: TextStyle(
-                      fontSize: 10,
-                      fontStyle: FontStyle.italic,
-                      color: Colors.grey.shade400,
-                    ),
+                const SizedBox(height: 4),
+                Text(
+                  currentFragment.description(t),
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontStyle: FontStyle.italic,
+                    color: Colors.grey.shade400,
                   ),
-                ],
+                ),
               ],
             ),
           ),
@@ -340,7 +338,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                 child: ElevatedButton.icon(
                   onPressed: _rollDialog,
                   icon: const Icon(Icons.casino, size: 18),
-                  label: Text(isActive ? 'Roll 2d10' : 'Roll (New)'),
+                  label: Text(isActive ? l.roll : l.rollNew),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: dialogColor,
                     foregroundColor: Colors.black,
@@ -352,7 +350,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
               IconButton(
                 onPressed: _startNewConversation,
                 icon: const Icon(Icons.refresh),
-                tooltip: 'Reset to Fact (center)',
+                tooltip: l.reset,
                 style: IconButton.styleFrom(
                   backgroundColor: JuiceTheme.success20,
                   foregroundColor: JuiceTheme.success,
@@ -373,7 +371,7 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '1st Die (Direction + Tone):',
+                  l.firstDie,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
@@ -385,19 +383,19 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                   spacing: 6,
                   runSpacing: 4,
                   children: [
-                    _buildToneLegendChip(
-                        'Neutral', '↑', '1-2', JuiceTheme.info),
-                    _buildToneLegendChip(
-                        'Defensive', '←', '3-5', JuiceTheme.rust),
-                    _buildToneLegendChip(
-                        'Aggressive', '→', '6-8', JuiceTheme.danger),
-                    _buildToneLegendChip(
-                        'Helpful', '↓', '9-0', JuiceTheme.success),
+                    _buildToneLegendChip(DialogTone.neutral.label(t),
+                        DialogDirection.up.arrow, '1-2', JuiceTheme.info),
+                    _buildToneLegendChip(DialogTone.defensive.label(t),
+                        DialogDirection.left.arrow, '3-5', JuiceTheme.rust),
+                    _buildToneLegendChip(DialogTone.aggressive.label(t),
+                        DialogDirection.right.arrow, '6-8', JuiceTheme.danger),
+                    _buildToneLegendChip(DialogTone.helpful.label(t),
+                        DialogDirection.down.arrow, '9-0', JuiceTheme.success),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '2nd Die (Subject):',
+                  l.secondDie,
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     fontSize: 10,
@@ -406,7 +404,12 @@ class _DialogGeneratorDialogState extends State<DialogGeneratorDialog> {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '1-2: Them  •  3-5: Me  •  6-8: You  •  9-0: Us',
+                  l.subjectLegend(
+                    them: DialogSubject.them.label(t),
+                    me: DialogSubject.me.label(t),
+                    you: DialogSubject.you.label(t),
+                    us: DialogSubject.us.label(t),
+                  ),
                   style: TextStyle(
                     fontSize: 10,
                     fontFamily: JuiceTheme.fontFamilyMono,

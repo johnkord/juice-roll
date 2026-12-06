@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/random_event_data.dart' as random_event_data;
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/random_event.dart';
 import '../shared/dialog_components.dart';
@@ -26,11 +26,25 @@ class RandomTablesDialog extends StatefulWidget {
 class _RandomTablesDialogState extends State<RandomTablesDialog> {
   bool _showDetailedReference = false;
 
+  /// Example words from [table] at the given 1-based [rows], with an
+  /// ellipsis for the rest.
+  String _examples(Translations t, RandomTable table, List<int> rows) {
+    final l = t.randomEvent.dialog;
+    final words = table.words(t);
+    return l.examples(
+        words: rows.map((row) => words[row - 1]).join(l.exampleSeparator));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.randomEvent.dialog;
+    final tables = t.randomEvent.tables;
+    final modifiers = t.randomEvent.modifiers;
+    final ideas = t.randomEvent.ideas;
     return SimpleOracleDialog(
-      title: 'Random Tables',
-      closeButtonText: 'Close',
+      title: l.title,
+      closeButtonText: t.common.close,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -40,22 +54,25 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
             icon: Icons.auto_awesome,
             iconColor: JuiceTheme.gold,
             backgroundColor: JuiceTheme.sepia12,
-            text:
-                '"Discover Meaning" provides abstract concepts. These tables provide something more concrete for nouns.',
+            text: l.intro,
           ),
           const SizedBox(height: 14),
 
           // Simple Mode / Alter Scene - primary action
           SectionHeader(
             icon: Icons.tune,
-            title: 'Simple Mode / Alter Scene',
+            title: l.simpleMode,
             iconSize: 14,
           ),
           const SizedBox(height: 4),
           _RandomPrimaryOption(
-            title: 'Modifier + Idea',
-            subtitle: 'Replaces Random Event table • 2d10',
-            examples: 'Stop Food, Strange Resource, Increase Attention',
+            title: l.modifierPlusIdea,
+            subtitle: l.modifierPlusIdeaHint,
+            examples: [
+              t.randomEvent.phrase(modifier: modifiers[8], idea: ideas[4]),
+              t.randomEvent.phrase(modifier: modifiers[9], idea: ideas[6]),
+              t.randomEvent.phrase(modifier: modifiers[4], idea: ideas[0]),
+            ].join(l.exampleSeparator),
             onTap: () {
               widget.onRoll(widget.randomEvent.rollModifierPlusIdea());
               Navigator.pop(context);
@@ -66,14 +83,14 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           // Individual Tables section
           SectionHeader(
             icon: Icons.view_list,
-            title: 'Individual Tables (d10)',
+            title: l.individualTables,
             iconSize: 14,
           ),
           const SizedBox(height: 6),
           _RandomIndividualTable(
-            label: 'Modifier',
+            label: tables.modifier,
             examples:
-                'Change, Continue, Decrease, Extra, Increase, Stop, Strange...',
+                _examples(t, RandomTable.modifier, [1, 2, 3, 4, 5, 9, 10]),
             color: JuiceTheme.rust,
             onTap: () {
               widget.onRoll(widget.randomEvent.rollModifier());
@@ -82,9 +99,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           ),
           const SizedBox(height: 4),
           _RandomIndividualTable(
-            label: 'Idea',
-            examples:
-                'Attention, Communication, Danger, Element, Food, Home...',
+            label: tables.idea,
+            examples: _examples(t, RandomTable.idea, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.mystic,
             onTap: () {
               widget.onRoll(widget.randomEvent.rollIdea());
@@ -93,8 +109,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           ),
           const SizedBox(height: 4),
           _RandomIndividualTable(
-            label: 'Event',
-            examples: 'Ambush, Anomaly, Blessing, Caravan, Curse, Discovery...',
+            label: tables.event,
+            examples: _examples(t, RandomTable.event, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.danger,
             onTap: () {
               widget.onRoll(widget.randomEvent.rollEvent());
@@ -103,9 +119,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           ),
           const SizedBox(height: 4),
           _RandomIndividualTable(
-            label: 'Person',
-            examples:
-                'Criminal, Entertainer, Expert, Mage, Mercenary, Noble...',
+            label: tables.person,
+            examples: _examples(t, RandomTable.person, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.info,
             onTap: () {
               widget.onRoll(widget.randomEvent.rollPerson());
@@ -114,9 +129,9 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           ),
           const SizedBox(height: 4),
           _RandomIndividualTable(
-            label: 'Object',
+            label: tables.object,
             examples:
-                'Arrow, Candle, Cauldron, Chain, Claw, Hook, Quill, Skull...',
+                _examples(t, RandomTable.object, [1, 2, 3, 4, 5, 6, 8, 10]),
             color: JuiceTheme.success,
             onTap: () {
               widget.onRoll(widget.randomEvent.rollObject());
@@ -128,7 +143,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           // Modifier + Category section (combined options)
           SectionHeader(
             icon: Icons.merge_type,
-            title: 'Modifier + Category',
+            title: l.modifierPlusCategory,
             iconSize: 14,
           ),
           const SizedBox(height: 6),
@@ -137,8 +152,13 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
             children: [
               Expanded(
                 child: _RandomModifierCombo(
-                  label: 'Random',
-                  hint: '1-3: Idea, 4-6: Event\n7-8: Person, 9-0: Object',
+                  label: l.randomCategory,
+                  hint: l.randomCategoryHint(
+                    idea: tables.idea,
+                    event: tables.event,
+                    person: tables.person,
+                    object: tables.object,
+                  ),
                   color: JuiceTheme.parchmentDark,
                   onTap: () {
                     widget.onRoll(widget.randomEvent.generateIdea());
@@ -149,8 +169,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _RandomModifierCombo(
-                  label: 'Event',
-                  hint: 'Scene triggers',
+                  label: tables.event,
+                  hint: l.eventHint,
                   color: JuiceTheme.danger,
                   onTap: () {
                     widget.onRoll(widget.randomEvent
@@ -166,8 +186,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
             children: [
               Expanded(
                 child: _RandomModifierCombo(
-                  label: 'Person',
-                  hint: 'NPC generation',
+                  label: tables.person,
+                  hint: l.personHint,
                   color: JuiceTheme.info,
                   onTap: () {
                     widget.onRoll(widget.randomEvent
@@ -179,8 +199,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _RandomModifierCombo(
-                  label: 'Object',
-                  hint: 'Items & things',
+                  label: tables.object,
+                  hint: l.objectHint,
                   color: JuiceTheme.success,
                   onTap: () {
                     widget.onRoll(widget.randomEvent
@@ -196,12 +216,12 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           // Random Event Focus section
           SectionHeader(
             icon: Icons.shuffle,
-            title: 'Random Event Focus',
+            title: l.focusHeader,
             iconSize: 14,
           ),
           const SizedBox(height: 4),
           Text(
-            'For double blanks on Fate Check (primary die left)',
+            l.focusHint,
             style: TextStyle(
                 fontSize: 9,
                 fontStyle: FontStyle.italic,
@@ -212,7 +232,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
             children: [
               Expanded(
                 child: _RandomFocusButton(
-                  title: 'Focus Only',
+                  title: l.focusOnly,
                   subtitle: '1d10',
                   onTap: () {
                     widget.onRoll(widget.randomEvent.generateFocus());
@@ -223,7 +243,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
               const SizedBox(width: 8),
               Expanded(
                 child: _RandomFocusButton(
-                  title: 'Full Event',
+                  title: l.fullEvent,
                   subtitle: '3d10',
                   isPrimary: true,
                   onTap: () {
@@ -251,12 +271,14 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
               children: [
                 Icon(Icons.lightbulb_outline, size: 11, color: JuiceTheme.gold),
                 const SizedBox(width: 6),
-                Text(
-                  'Tip: Use Color + Object for naming Establishments!',
-                  style: TextStyle(
-                    fontSize: 9,
-                    fontStyle: FontStyle.italic,
-                    color: JuiceTheme.gold,
+                Expanded(
+                  child: Text(
+                    l.tip,
+                    style: TextStyle(
+                      fontSize: 9,
+                      fontStyle: FontStyle.italic,
+                      color: JuiceTheme.gold,
+                    ),
                   ),
                 ),
               ],
@@ -268,6 +290,8 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
   }
 
   Widget _buildEventFocusReference() {
+    final t = context.t;
+    final l = t.randomEvent.dialog;
     return Container(
       decoration: BoxDecoration(
         color: JuiceTheme.parchmentDark06,
@@ -295,7 +319,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
                     ),
                     const SizedBox(width: 6),
                     Text(
-                      'Event Focus Reference',
+                      l.focusReference,
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 10,
@@ -321,8 +345,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
             Padding(
               padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
               child: Text(
-                '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n'
-                '6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote',
+                l.focusReferenceCompact,
                 style: TextStyle(
                   fontSize: 8,
                   fontFamily: JuiceTheme.fontFamilyMono,
@@ -340,15 +363,10 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Divider(height: 8, thickness: 0.5),
-                  ...random_event_data.eventFocusTypes
-                      .asMap()
-                      .entries
-                      .map((entry) {
-                    final index = entry.key;
-                    final focus = entry.value;
+                  ...EventFocus.values.map((focus) {
+                    final index = focus.index;
                     final roll = index == 9 ? 0 : index + 1;
-                    final description =
-                        random_event_data.eventFocusDescriptions[focus] ?? '';
+                    final description = focus.description(t);
 
                     return Padding(
                       padding: const EdgeInsets.symmetric(vertical: 3),
@@ -382,7 +400,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  focus,
+                                  focus.label(t),
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w600,
@@ -570,8 +588,9 @@ class _RandomModifierCombo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.randomEvent.dialog;
     return Tooltip(
-      message: 'Modifier + $label',
+      message: l.modifierPlus(category: label),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -590,7 +609,7 @@ class _RandomModifierCombo extends StatelessWidget {
                 Row(
                   children: [
                     Text(
-                      '+ $label',
+                      l.plusCategory(category: label),
                       style: TextStyle(
                         fontWeight: FontWeight.w600,
                         fontSize: 11,
@@ -649,12 +668,15 @@ class _RandomFocusButton extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(
-                title,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: isPrimary ? color : JuiceTheme.parchment,
+              Flexible(
+                child: Text(
+                  title,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w600,
+                    color: isPrimary ? color : JuiceTheme.parchment,
+                  ),
                 ),
               ),
               const SizedBox(width: 6),

@@ -1,5 +1,7 @@
 {
   "@@locale": "en",
+  "defaultName": "Default Session",
+  "@defaultName": "Name of the session created on first launch. Stored once; the user can rename it.",
   "selector": {
     "title": "Sessions",
     "importButton": "Import",

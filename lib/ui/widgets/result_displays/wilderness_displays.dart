@@ -29,13 +29,14 @@ void registerWildernessDisplays() {
       _buildWildernessEncounterDisplay);
   ResultDisplayRegistry.registerLocalized<WildernessWeatherResult>(
       _buildWildernessWeatherDisplay);
-  ResultDisplayRegistry.register<FullMonsterEncounterResult>(
+  ResultDisplayRegistry.registerLocalized<FullMonsterEncounterResult>(
       _buildFullMonsterEncounterDisplay);
-  ResultDisplayRegistry.register<MonsterEncounterResult>(
+  ResultDisplayRegistry.registerLocalized<MonsterEncounterResult>(
       _buildMonsterEncounterDisplay);
-  ResultDisplayRegistry.register<MonsterTracksResult>(
+  ResultDisplayRegistry.registerLocalized<MonsterTracksResult>(
       _buildMonsterTracksDisplay);
-  ResultDisplayRegistry.register<LocationResult>(_buildLocationDisplay);
+  ResultDisplayRegistry.registerLocalized<LocationResult>(
+      _buildLocationDisplay);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -545,7 +546,7 @@ Widget _buildWildernessEncounterDisplay(
                         ),
                       ],
                     ),
-                    if (result.bossMonster case final boss?) ...[
+                    if (result.bossName(t) case final boss?) ...[
                       const SizedBox(height: 4),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -657,8 +658,9 @@ Widget _buildWildernessWeatherDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildFullMonsterEncounterDisplay(
-    FullMonsterEncounterResult result, ThemeData theme) {
+    FullMonsterEncounterResult result, ThemeData theme, Translations t) {
   final combatColor = JuiceTheme.categoryCombat;
+  final d = t.monster.display;
 
   final difficultyColor = switch (result.difficulty) {
     MonsterDifficulty.easy => JuiceTheme.success,
@@ -698,7 +700,7 @@ Widget _buildFullMonsterEncounterDisplay(
                 Icon(Icons.groups, size: 12, color: combatColor),
                 const SizedBox(width: 4),
                 Text(
-                  'FULL ENCOUNTER',
+                  d.fullEncounter,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: combatColor,
                     fontWeight: FontWeight.bold,
@@ -726,7 +728,7 @@ Widget _buildFullMonsterEncounterDisplay(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Row $rowDiceLabel: ',
+                    d.rowDice(dice: rowDiceLabel),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontFamily: JuiceTheme.fontFamilyMono,
                       color: JuiceTheme.categoryExplore,
@@ -758,7 +760,7 @@ Widget _buildFullMonsterEncounterDisplay(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Diff 2d10: ',
+                    d.difficultyDice(dice: '2d10'),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontFamily: JuiceTheme.fontFamilyMono,
                       color: difficultyColor,
@@ -795,7 +797,7 @@ Widget _buildFullMonsterEncounterDisplay(
                     size: 12, color: JuiceTheme.categoryExplore),
                 const SizedBox(width: 4),
                 Text(
-                  MonsterEncounter.environmentNames[
+                  t.wilderness.environments[
                       (result.environmentRow - 1).clamp(0, 9)],
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
@@ -840,7 +842,7 @@ Widget _buildFullMonsterEncounterDisplay(
                   Icon(Icons.eco, size: 10, color: JuiceTheme.categoryExplore),
                   const SizedBox(width: 3),
                   Text(
-                    'FOREST→BLIGHTS',
+                    d.forestBlights,
                     style: TextStyle(
                       fontSize: 9,
                       color: JuiceTheme.categoryExplore,
@@ -868,7 +870,7 @@ Widget _buildFullMonsterEncounterDisplay(
                 if (result.difficulty == MonsterDifficulty.boss)
                   const SizedBox(width: 4),
                 Text(
-                  MonsterEncounter.difficultyName(result.difficulty),
+                  result.difficulty.label(t),
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: difficultyColor,
@@ -892,7 +894,7 @@ Widget _buildFullMonsterEncounterDisplay(
                   Icon(Icons.auto_awesome, size: 10, color: JuiceTheme.mystic),
                   const SizedBox(width: 3),
                   Text(
-                    'DOUBLES!',
+                    d.doubles,
                     style: TextStyle(
                       fontSize: 9,
                       color: JuiceTheme.mystic,
@@ -917,7 +919,7 @@ Widget _buildFullMonsterEncounterDisplay(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (result.hasBoss && result.bossMonster != null) ...[
+            if (result.bossName(t) case final boss?) ...[
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: BoxDecoration(
@@ -931,7 +933,7 @@ Widget _buildFullMonsterEncounterDisplay(
                     Icon(Icons.star, size: 14, color: JuiceTheme.mystic),
                     const SizedBox(width: 6),
                     Text(
-                      '1× ${result.bossMonster} (Boss)',
+                      t.monster.results.boss(name: boss),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontFamily: JuiceTheme.fontFamilySerif,
@@ -954,7 +956,8 @@ Widget _buildFullMonsterEncounterDisplay(
                               size: 12, color: combatColor.withOpacity(0.6)),
                           const SizedBox(width: 6),
                           Text(
-                            '${monster.count}× ${monster.name}',
+                            t.monster.results.count(
+                                count: monster.count, name: monster.name(t)),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontFamily: JuiceTheme.fontFamilySerif,
                             ),
@@ -969,7 +972,7 @@ Widget _buildFullMonsterEncounterDisplay(
                       size: 14, color: JuiceTheme.sepia),
                   const SizedBox(width: 6),
                   Text(
-                    'No monsters appeared (all rolled 0)',
+                    d.noMonsters,
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontStyle: FontStyle.italic,
                       color: JuiceTheme.sepia,
@@ -989,8 +992,9 @@ Widget _buildFullMonsterEncounterDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildMonsterEncounterDisplay(
-    MonsterEncounterResult result, ThemeData theme) {
+    MonsterEncounterResult result, ThemeData theme, Translations t) {
   final combatColor = JuiceTheme.categoryCombat;
+  final d = t.monster.display;
 
   final difficultyColor = switch (result.difficulty) {
     MonsterDifficulty.easy => JuiceTheme.success,
@@ -1018,7 +1022,7 @@ Widget _buildMonsterEncounterDisplay(
                 Icon(Icons.casino, size: 12, color: combatColor),
                 const SizedBox(width: 4),
                 Text(
-                  'ENCOUNTER',
+                  d.encounter,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: combatColor,
                     fontWeight: FontWeight.bold,
@@ -1067,7 +1071,7 @@ Widget _buildMonsterEncounterDisplay(
                 if (result.difficulty == MonsterDifficulty.boss)
                   const SizedBox(width: 4),
                 Text(
-                  MonsterEncounter.difficultyName(result.difficulty),
+                  result.difficulty.label(t),
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: difficultyColor,
@@ -1093,7 +1097,7 @@ Widget _buildMonsterEncounterDisplay(
                   Icon(Icons.auto_awesome, size: 10, color: JuiceTheme.mystic),
                   const SizedBox(width: 3),
                   Text(
-                    'DOUBLES!',
+                    d.doubles,
                     style: TextStyle(
                       fontSize: 9,
                       color: JuiceTheme.mystic,
@@ -1122,7 +1126,7 @@ Widget _buildMonsterEncounterDisplay(
                   ),
                   const SizedBox(width: 3),
                   Text(
-                    'DEADLY',
+                    d.deadly,
                     style: TextStyle(
                       fontSize: 9,
                       color: JuiceTheme.danger,
@@ -1150,7 +1154,7 @@ Widget _buildMonsterEncounterDisplay(
             Icon(Icons.pest_control, size: 16, color: combatColor),
             const SizedBox(width: 8),
             Text(
-              result.monster,
+              result.monsterName(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: JuiceTheme.fontFamilySerif,
@@ -1168,7 +1172,8 @@ Widget _buildMonsterEncounterDisplay(
 // MONSTER TRACKS DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildMonsterTracksDisplay(MonsterTracksResult result, ThemeData theme) {
+Widget _buildMonsterTracksDisplay(
+    MonsterTracksResult result, ThemeData theme, Translations t) {
   final trackColor = JuiceTheme.sepia;
 
   return Column(
@@ -1190,7 +1195,7 @@ Widget _buildMonsterTracksDisplay(MonsterTracksResult result, ThemeData theme) {
                 Icon(Icons.pets, size: 12, color: trackColor),
                 const SizedBox(width: 4),
                 Text(
-                  'TRACKS',
+                  t.monster.display.tracks,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: trackColor,
                     fontWeight: FontWeight.bold,
@@ -1237,7 +1242,9 @@ Widget _buildMonsterTracksDisplay(MonsterTracksResult result, ThemeData theme) {
                     size: 12, color: JuiceTheme.info),
                 const SizedBox(width: 4),
                 Text(
-                  'Modifier: ${result.modifier >= 0 ? '+' : ''}${result.modifier}',
+                  t.monster.display.modifier(
+                      modifier:
+                          '${result.modifier >= 0 ? '+' : ''}${result.modifier}'),
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontFamily: JuiceTheme.fontFamilyMono,
                     color: JuiceTheme.info,
@@ -1263,7 +1270,7 @@ Widget _buildMonsterTracksDisplay(MonsterTracksResult result, ThemeData theme) {
             Icon(Icons.pets, size: 16, color: trackColor),
             const SizedBox(width: 8),
             Text(
-              result.tracks,
+              result.tracksName(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: JuiceTheme.fontFamilySerif,
@@ -1281,9 +1288,11 @@ Widget _buildMonsterTracksDisplay(MonsterTracksResult result, ThemeData theme) {
 // LOCATION DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
+Widget _buildLocationDisplay(
+    LocationResult result, ThemeData theme, Translations t) {
   final exploreColor = JuiceTheme.categoryExplore;
   final compassColor = JuiceTheme.info;
+  final letters = t.location.compassLetters;
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1303,7 +1312,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                result.compassDescription,
+                result.compassDescription(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: exploreColor,
@@ -1344,7 +1353,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
             mainAxisSize: MainAxisSize.min,
             children: [
               // North label
-              Text('N',
+              Text(letters.north,
                   style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -1357,7 +1366,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
                   // West label
                   Padding(
                     padding: const EdgeInsets.only(right: 4),
-                    child: Text('W',
+                    child: Text(letters.west,
                         style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -1428,7 +1437,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
                   // East label
                   Padding(
                     padding: const EdgeInsets.only(left: 4),
-                    child: Text('E',
+                    child: Text(letters.east,
                         style: TextStyle(
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
@@ -1439,7 +1448,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
               ),
               const SizedBox(height: 2),
               // South label
-              Text('S',
+              Text(letters.south,
                   style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -1454,7 +1463,7 @@ Widget _buildLocationDisplay(LocationResult result, ThemeData theme) {
       // Grid position footer
       Center(
         child: Text(
-          'Grid [${result.row},${result.column}]',
+          t.location.display.grid(row: result.row, column: result.column),
           style: TextStyle(
             fontSize: 10,
             fontFamily: JuiceTheme.fontFamilyMono,

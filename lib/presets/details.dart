@@ -12,24 +12,10 @@ import '../models/results/details_result.dart';
 class Details {
   final RollEngine _rollEngine;
 
-  // ========== Static Accessors (delegate to data file) ==========
-  // Table text here is English, see details_data.dart. Localized text
-  // comes from `Translations.details`.
-
-  /// Colors - d10
-  static List<String> get colors => data.colors;
+  // Table text lives in `Translations.details`.
 
   /// Color emoji (for display)
   static List<String> get colorEmoji => data.colorEmoji;
-
-  /// Properties - d10
-  static List<String> get properties => data.properties;
-
-  /// Detail modifiers - d10
-  static List<String> get detailModifiers => data.detailModifiers;
-
-  /// History context - d10
-  static List<String> get histories => data.histories;
 
   Details([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();

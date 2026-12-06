@@ -38,16 +38,18 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.monster.dialog;
+    final environments = t.wilderness.environments;
     final hasWildernessState = widget.wildernessState != null;
-    final envName = MonsterEncounter
-        .environmentNames[(_selectedEnvironment - 1).clamp(0, 9)];
+    final envName = environments[(_selectedEnvironment - 1).clamp(0, 9)];
     final envFormula =
         MonsterEncounter.getEnvironmentFormula(_selectedEnvironment);
     final combatColor = JuiceTheme.categoryCombat;
 
     return OracleDialog(
       icon: Icons.pest_control,
-      title: 'Monster Encounter',
+      title: l.title,
       accentColor: combatColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -71,7 +73,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Environment: $envName ($envFormula)',
+                        l.environment(name: envName, formula: envFormula),
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 13,
@@ -97,7 +99,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                             size: 10, color: JuiceTheme.categoryExplore),
                         const SizedBox(width: 4),
                         Text(
-                          'From wilderness: ${widget.wildernessState!.fullDescription(context.t)}',
+                          l.fromWilderness(
+                              area: widget.wildernessState!.fullDescription(t)),
                           style: TextStyle(
                             fontSize: 10,
                             fontStyle: FontStyle.italic,
@@ -113,7 +116,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                 DropdownButtonFormField<int>(
                   value: _selectedEnvironment,
                   decoration: InputDecoration(
-                    labelText: 'Select Environment',
+                    labelText: l.selectEnvironment,
                     labelStyle: TextStyle(
                         color: JuiceTheme.parchmentDark, fontSize: 12),
                     isDense: true,
@@ -135,13 +138,15 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                   style: TextStyle(color: JuiceTheme.parchment, fontSize: 12),
                   selectedItemBuilder: (context) {
                     return List.generate(10, (i) {
-                      final name = MonsterEncounter.environmentNames[i];
                       final formula =
                           MonsterEncounter.getEnvironmentFormula(i + 1);
                       return Align(
                         alignment: Alignment.centerLeft,
                         child: Text(
-                          '${i + 1}. $name ($formula)',
+                          l.environmentOption(
+                              number: i + 1,
+                              name: environments[i],
+                              formula: formula),
                           style: TextStyle(
                               fontSize: 12, color: JuiceTheme.parchment),
                         ),
@@ -149,7 +154,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                     });
                   },
                   items: List.generate(10, (i) {
-                    final name = MonsterEncounter.environmentNames[i];
+                    final name = environments[i];
                     final formula =
                         MonsterEncounter.getEnvironmentFormula(i + 1);
                     return DropdownMenuItem(
@@ -203,8 +208,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
 
           // Full Encounter button - primary action
           _MonsterPrimaryButton(
-            title: 'Full Encounter (By Environment)',
-            subtitle: 'Row ($envFormula) + Difficulty (2d10) + Counts (1d6-1@)',
+            title: l.fullEncounter,
+            subtitle: l.fullEncounterHint(formula: envFormula),
             icon: Icons.groups,
             onTap: () {
               widget.onRoll(
@@ -218,7 +223,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
           // Quick Rolls section
           SectionHeader(
               icon: Icons.flash_on,
-              title: 'Quick Rolls',
+              title: l.quickRolls,
               color: JuiceTheme.categoryCombat,
               iconSize: 14,
               showDivider: true),
@@ -235,7 +240,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    MonsterEncounter.deadlyExplanation,
+                    l.deadlyExplanation,
                     style: TextStyle(
                       fontSize: 9,
                       fontStyle: FontStyle.italic,
@@ -251,8 +256,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
             children: [
               Expanded(
                 child: _MonsterQuickButton(
-                  title: 'Roll Encounter',
-                  subtitle: '2d10 for row + difficulty\ndoubles = boss',
+                  title: l.rollEncounter,
+                  subtitle: l.rollEncounterHint,
                   icon: Icons.casino,
                   color: combatColor,
                   onTap: () {
@@ -264,8 +269,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
               const SizedBox(width: 8),
               Expanded(
                 child: _MonsterQuickButton(
-                  title: 'Roll Tracks',
-                  subtitle: '1d6-1@ with disadvantage',
+                  title: l.rollTracks,
+                  subtitle: l.rollTracksHint,
                   icon: Icons.pets,
                   color: JuiceTheme.sepia,
                   onTap: () {
@@ -282,7 +287,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
           // By Difficulty section
           SectionHeader(
               icon: Icons.trending_up,
-              title: 'By Difficulty',
+              title: l.byDifficulty,
               color: JuiceTheme.categoryCombat,
               iconSize: 14,
               showDivider: true),
@@ -292,8 +297,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
             children: [
               Expanded(
                 child: _MonsterDifficultyChip(
-                  label: 'Easy (1-4)',
-                  subtitle: 'Lower CR monsters',
+                  label: MonsterDifficulty.easy.label(t),
+                  subtitle: l.easyHint,
                   color: JuiceTheme.success,
                   onTap: () {
                     widget.onRoll(MonsterEncounter.rollEncounter(
@@ -305,8 +310,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _MonsterDifficultyChip(
-                  label: 'Medium (5-8)',
-                  subtitle: 'Standard CR',
+                  label: MonsterDifficulty.medium.label(t),
+                  subtitle: l.mediumHint,
                   color: JuiceTheme.juiceOrange,
                   onTap: () {
                     widget.onRoll(MonsterEncounter.rollEncounter(
@@ -322,8 +327,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
             children: [
               Expanded(
                 child: _MonsterDifficultyChip(
-                  label: 'Hard (9-0)',
-                  subtitle: 'Higher CR monsters',
+                  label: MonsterDifficulty.hard.label(t),
+                  subtitle: l.hardHint,
                   color: JuiceTheme.danger,
                   onTap: () {
                     widget.onRoll(MonsterEncounter.rollEncounter(
@@ -335,8 +340,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _MonsterDifficultyChip(
-                  label: 'Boss',
-                  subtitle: 'Legendary monster',
+                  label: l.boss,
+                  subtitle: l.bossHint,
                   color: JuiceTheme.mystic,
                   icon: Icons.star,
                   onTap: () {
@@ -354,7 +359,7 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
           // Special Rows section
           SectionHeader(
               icon: Icons.star_border,
-              title: 'Special Rows',
+              title: l.specialRows,
               color: JuiceTheme.categoryCombat,
               iconSize: 14,
               showDivider: true),
@@ -363,8 +368,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
             children: [
               Expanded(
                 child: _MonsterSpecialRowButton(
-                  label: '* (Nature/Plants)',
-                  subtitle: 'Blights, hags, plant creatures',
+                  label: l.naturePlants,
+                  subtitle: l.naturePlantsHint,
                   icon: Icons.eco,
                   color: JuiceTheme.categoryExplore,
                   onTap: () {
@@ -377,8 +382,8 @@ class _MonsterEncounterDialogState extends State<MonsterEncounterDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _MonsterSpecialRowButton(
-                  label: '** (Humanoids)',
-                  subtitle: 'Bandits, scouts, veterans',
+                  label: l.humanoids,
+                  subtitle: l.humanoidsHint,
                   icon: Icons.person,
                   color: JuiceTheme.rust,
                   onTap: () {
