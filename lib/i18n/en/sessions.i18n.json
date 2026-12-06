@@ -1,0 +1,89 @@
+{
+  "@@locale": "en",
+  "selector": {
+    "title": "Sessions",
+    "importButton": "Import",
+    "@importButton": "Button: import one session from the clipboard",
+    "backupOptions": "Session backup options",
+    "backupAll": "Backup All Sessions",
+    "importBackup": "Import Session Backup",
+    "newSession": "New Session",
+    "newSessionSubtitle": "Start a fresh adventure",
+    "settingsTooltip": "Settings",
+    "detailsTooltip": "Details",
+    "rollsAndDate": {
+      "one": "{n} rolls • {date}",
+      "other": "{n} rolls • {date}"
+    },
+    "@rollsAndDate": "Session list subtitle: roll count, then when the session was last played. {date} is a relative time like \"5m ago\" or a short date.",
+    "sessionCount": {
+      "one": "{n} session",
+      "other": "{n} sessions"
+    }
+  },
+  "delete": {
+    "title": "Delete Session?",
+    "confirmCurrent": {
+      "one": "This is your current session. Deleting it will create a new empty session. Are you sure you want to delete \"{name}\" with {n} rolls?",
+      "other": "This is your current session. Deleting it will create a new empty session. Are you sure you want to delete \"{name}\" with {n} rolls?"
+    },
+    "confirm": {
+      "one": "Are you sure you want to delete \"{name}\"? This will permanently remove all {n} rolls.",
+      "other": "Are you sure you want to delete \"{name}\"? This will permanently remove all {n} rolls."
+    },
+    "button": "Delete"
+  },
+  "details": {
+    "nameLabel": "Session Name",
+    "statsTitle": "Session Stats",
+    "rolls": "Rolls",
+    "maxRolls": "Max Rolls",
+    "unlimited": "Unlimited",
+    "created": "Created",
+    "lastPlayed": "Last Played",
+    "notesTitle": "Notes",
+    "notesHint": "Add notes about this session...",
+    "noNotes": "No notes yet",
+    "export": "Export",
+    "settings": "Settings",
+    "currentSession": "This is your current session",
+    "save": "Save",
+    "updated": "Session updated",
+    "notUpdated": "Session was not updated"
+  },
+  "settings": {
+    "title": "Session Settings",
+    "historyTitle": "History Settings",
+    "maxRollsTitle": "Max Rolls in History",
+    "maxRollsSubtitle": "Keep only the newest rolls in this session",
+    "maxRollsLabel": "Maximum Rolls",
+    "maxRollsHint": "e.g., 1000",
+    "rollsSuffix": "rolls",
+    "@rollsSuffix": "Unit shown after the number in the maximum rolls field",
+    "lowerLimitWarning": "Saving a lower limit permanently removes older rolls.",
+    "unlimitedHistory": "Unlimited history (no limit)",
+    "usageTitle": "Current Usage",
+    "rollsInHistory": "Rolls in History",
+    "currentLimit": "Current Limit",
+    "unlimited": "Unlimited",
+    "usage": "Usage",
+    "usagePercent": "{percent}%",
+    "save": "Save",
+    "saved": "Session settings saved",
+    "notSaved": "Session settings were not saved"
+  },
+  "persistenceError": {
+    "loadFailed": "Session data could not be loaded. Your stored data was left unchanged.",
+    "sessionNotFound": "The selected session could not be found.",
+    "switchFailed": "The selected session could not be loaded.",
+    "createFailed": "The new session could not be saved.",
+    "deleteFailed": "The session could not be deleted.",
+    "updateFailed": "The session changes could not be saved.",
+    "settingsFailed": "The session settings could not be saved.",
+    "importFailed": "The session could not be imported.",
+    "backupFailed": "Sessions could not be copied to the clipboard.",
+    "backupImportFailed": "The session backup could not be imported.",
+    "detailsLoadFailed": "The session could not be loaded.",
+    "saveFailed": "Session changes could not be saved. Retry before closing the app."
+  }
+}

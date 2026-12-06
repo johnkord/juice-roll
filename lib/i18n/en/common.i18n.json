@@ -1,0 +1,33 @@
+{
+  "@@locale": "en",
+  "cancel": "Cancel",
+  "close": "Close",
+  "retry": "Retry",
+  "clear": "Clear",
+  "create": "Create",
+  "switchTo": "Switch",
+  "@switchTo": "Snackbar action: switch to the session that was just imported",
+  "languageName": "English",
+  "@languageName": "This language's own name, written in this language. Shown in the language picker.",
+  "language": "Language",
+  "systemLanguage": "System default",
+  "@systemLanguage": "Language picker option: follow the device language",
+  "relativeTime": {
+    "justNow": "Just now",
+    "minutesAgo": {
+      "one": "{n}m ago",
+      "other": "{n}m ago"
+    },
+    "hoursAgo": {
+      "one": "{n}h ago",
+      "other": "{n}h ago"
+    },
+    "daysAgo": {
+      "one": "{n}d ago",
+      "other": "{n}d ago"
+    }
+  },
+  "@relativeTime": "How long ago something happened. Shown in tight spaces: keep it short.",
+  "dateAtTime": "{date} at {time}",
+  "@dateAtTime": "Full timestamp. {date} and {time} are already formatted for the current language."
+}

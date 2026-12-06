@@ -6,6 +6,7 @@
 // tree, read text, and verify that the values of widget properties are correct.
 
 import 'package:flutter_test/flutter_test.dart';
+import 'test_utils.dart';
 import 'package:flutter/material.dart';
 
 import 'package:juice_roll/main.dart';
@@ -31,7 +32,7 @@ void main() {
     await notifier.init();
 
     await tester.pumpWidget(
-      MaterialApp(home: HomeScreen(stateNotifier: notifier)),
+      withTranslations(MaterialApp(home: HomeScreen(stateNotifier: notifier))),
     );
 
     expect(find.text('Session data is unavailable'), findsOneWidget);

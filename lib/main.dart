@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'i18n/strings.g.dart';
+import 'services/locale_service.dart';
 import 'ui/home_screen.dart';
 import 'ui/theme/juice_theme.dart';
 import 'ui/widgets/result_displays/result_displays.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await LocaleService.init();
+
   // Initialize display builders registry
   // This enables the new modular display system for roll results
   registerAllDisplayBuilders();
@@ -20,11 +26,18 @@ class JuiceRollApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Juice Roll',
-      theme: JuiceTheme.themeData,
-      home: const PhoneFrame(child: HomeScreen()),
-      debugShowCheckedModeBanner: false,
+    return TranslationProvider(
+      child: Builder(
+        builder: (context) => MaterialApp(
+          title: 'Juice Roll',
+          theme: JuiceTheme.themeData,
+          locale: TranslationProvider.of(context).flutterLocale,
+          supportedLocales: AppLocaleUtils.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          home: const PhoneFrame(child: HomeScreen()),
+          debugShowCheckedModeBanner: false,
+        ),
+      ),
     );
   }
 }

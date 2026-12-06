@@ -50,6 +50,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../i18n/strings.g.dart';
 import 'home_state.dart';
 import 'theme/juice_theme.dart';
 import 'widgets/roll_button.dart';
@@ -79,6 +80,7 @@ class OracleButtonGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final buttons = context.t.home.buttons;
     return SingleChildScrollView(
       padding: const EdgeInsets.only(left: 12, right: 12, top: 4, bottom: 12),
       child: Column(
@@ -87,25 +89,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 1: Front Page (Details, Immersion) + Left Page (Fate, Scene)
           _ButtonRow(children: [
             RollButton(
-              label: 'Details',
+              label: buttons.details,
               icon: Icons.palette,
               onPressed: callbacks.showDetailsDialog,
               color: JuiceTheme.parchmentDark,
             ),
             RollButton(
-              label: 'Immerse',
+              label: buttons.immerse,
               icon: Icons.visibility,
               onPressed: callbacks.showImmersionDialog,
               color: JuiceTheme.juiceOrange,
             ),
             RollButton(
-              label: 'Fate',
+              label: buttons.fate,
               icon: Icons.help_outline,
               onPressed: callbacks.showFateCheckDialog,
               color: JuiceTheme.mystic,
             ),
             RollButton(
-              label: 'Scene',
+              label: buttons.scene,
               icon: Icons.theaters,
               onPressed: callbacks.showNextSceneDialog,
               color: JuiceTheme.info,
@@ -115,25 +117,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 2: Left Page (Expect, Scale, Interrupt) + Right Page (Meaning)
           _ButtonRow(children: [
             RollButton(
-              label: 'Expect',
+              label: buttons.expect,
               icon: Icons.psychology,
               onPressed: callbacks.showExpectationCheckDialog,
               color: JuiceTheme.mystic,
             ),
             RollButton(
-              label: 'Scale',
+              label: buttons.scale,
               icon: Icons.swap_vert,
               onPressed: callbacks.rollScale,
               color: JuiceTheme.categoryCharacter,
             ),
             RollButton(
-              label: 'Interrupt',
+              label: buttons.interrupt,
               icon: Icons.bolt,
               onPressed: callbacks.rollInterruptPlotPoint,
               color: JuiceTheme.juiceOrange,
             ),
             RollButton(
-              label: 'Meaning',
+              label: buttons.meaning,
               icon: Icons.lightbulb_outline,
               onPressed: callbacks.rollDiscoverMeaning,
               color: JuiceTheme.gold,
@@ -143,25 +145,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 3: Second Inside Folded (Name, Random) + Back Page (Quest, Challenge)
           _ButtonRow(children: [
             RollButton(
-              label: 'Name',
+              label: buttons.name,
               icon: Icons.badge,
               onPressed: callbacks.showNameGeneratorDialog,
               color: JuiceTheme.categoryCharacter,
             ),
             RollButton(
-              label: 'Random',
+              label: buttons.random,
               icon: Icons.casino,
               onPressed: callbacks.showRandomTablesDialog,
               color: JuiceTheme.gold,
             ),
             RollButton(
-              label: 'Quest',
+              label: buttons.quest,
               icon: Icons.map,
               onPressed: callbacks.rollQuest,
               color: JuiceTheme.rust,
             ),
             RollButton(
-              label: 'Challenge',
+              label: buttons.challenge,
               icon: Icons.fitness_center,
               onPressed: callbacks.showChallengeDialog,
               color: JuiceTheme.categoryCombat,
@@ -171,25 +173,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 4: Back Page (Price) + First Inside Unfolded (Wilderness, Monster) + Second Inside Unfolded (NPC)
           _ButtonRow(children: [
             RollButton(
-              label: 'Price',
+              label: buttons.price,
               icon: Icons.warning,
               onPressed: callbacks.showPayThePriceDialog,
               color: JuiceTheme.danger,
             ),
             RollButton(
-              label: 'Wilderness',
+              label: buttons.wilderness,
               icon: Icons.forest,
               onPressed: callbacks.showWildernessDialog,
               color: JuiceTheme.categoryExplore,
             ),
             RollButton(
-              label: 'Monster',
+              label: buttons.monster,
               icon: Icons.pest_control,
               onPressed: callbacks.showMonsterDialog,
               color: JuiceTheme.danger,
             ),
             RollButton(
-              label: 'NPC',
+              label: buttons.npc,
               icon: Icons.person,
               onPressed: callbacks.showNpcActionDialog,
               color: JuiceTheme.categoryCharacter,
@@ -199,25 +201,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 5: Second Inside Unfolded (Dialog, Settlement) + Third Inside Unfolded (Treasure) + Fourth Inside Unfolded (Dungeon)
           _ButtonRow(children: [
             RollButton(
-              label: 'Dialog',
+              label: buttons.dialog,
               icon: Icons.chat,
               onPressed: callbacks.showDialogGeneratorDialog,
               color: JuiceTheme.categoryCharacter,
             ),
             RollButton(
-              label: 'Settlement',
+              label: buttons.settlement,
               icon: Icons.location_city,
               onPressed: callbacks.showSettlementDialog,
               color: JuiceTheme.categoryWorld,
             ),
             RollButton(
-              label: 'Treasure',
+              label: buttons.treasure,
               icon: Icons.diamond,
               onPressed: callbacks.showTreasureDialog,
               color: JuiceTheme.gold,
             ),
             RollButton(
-              label: 'Dungeon',
+              label: buttons.dungeon,
               icon: Icons.castle,
               onPressed: callbacks.showDungeonDialog,
               color: JuiceTheme.categoryUtility,
@@ -227,25 +229,25 @@ class OracleButtonGrid extends StatelessWidget {
           // Row 6: Fourth Inside Unfolded (Location) + Left Extension (NPC Talk) + Right Extension (Abstract) + Dice Utility
           _ButtonRow(children: [
             RollButton(
-              label: 'Location',
+              label: buttons.location,
               icon: Icons.grid_on,
               onPressed: callbacks.showLocationDialog,
               color: JuiceTheme.rust,
             ),
             RollButton(
-              label: 'NPC Talk',
+              label: buttons.npcTalk,
               icon: Icons.record_voice_over,
               onPressed: callbacks.showExtendedNpcDialog,
               color: JuiceTheme.mystic,
             ),
             RollButton(
-              label: 'Abstract',
+              label: buttons.abstract,
               icon: Icons.image,
               onPressed: callbacks.showAbstractIconsDialog,
               color: JuiceTheme.success,
             ),
             RollButton(
-              label: 'Dice',
+              label: buttons.dice,
               icon: Icons.casino,
               onPressed: callbacks.showDiceRollDialog,
               color: JuiceTheme.categoryUtility,
@@ -369,10 +371,11 @@ class SessionAppBarTitle extends StatelessWidget {
     return ListenableBuilder(
       listenable: notifier,
       builder: (context, _) {
-        final sessionName = notifier.state.currentSession?.name ?? 'JuiceRoll';
+        final sessionName =
+            notifier.state.currentSession?.name ?? context.t.home.appTitle;
         return Semantics(
           button: true,
-          label: 'Select session: $sessionName',
+          label: context.t.home.selectSession(name: sessionName),
           onTap: onTap,
           excludeSemantics: true,
           child: InkWell(
@@ -429,11 +432,11 @@ class ClearHistoryButton extends StatelessWidget {
           return const SizedBox.shrink();
         }
         return Semantics(
-          label: 'Clear roll history',
+          label: context.t.home.history.clearButton,
           button: true,
           child: IconButton(
             icon: const Icon(Icons.delete_sweep, size: 18),
-            tooltip: 'Clear History',
+            tooltip: context.t.home.history.clearTooltip,
             padding: const EdgeInsets.all(4),
             constraints: const BoxConstraints(),
             onPressed: onPressed,
@@ -481,7 +484,7 @@ class HistorySection extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
                 Text(
-                  'No rolls yet',
+                  context.t.home.history.empty,
                   style: TextStyle(
                     fontFamily: JuiceTheme.fontFamilySerif,
                     color: JuiceTheme.parchmentDark,
@@ -490,7 +493,7 @@ class HistorySection extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Tap an oracle button to begin',
+                  context.t.home.history.emptyHint,
                   style: TextStyle(
                     color: JuiceTheme.parchmentDark80,
                     fontSize: 12,
@@ -542,7 +545,7 @@ class HistorySectionHeader extends StatelessWidget {
           ),
           const SizedBox(width: 6),
           Text(
-            'Roll History',
+            context.t.home.history.title,
             style: TextStyle(
               fontSize: 11,
               color: JuiceTheme.parchmentDark80,
