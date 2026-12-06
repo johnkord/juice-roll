@@ -1,200 +1,159 @@
 /// Static table data for Dungeon Generator.
 /// Extracted from dungeon_generator.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/dungeon.i18n.json.
+/// This file keeps only the structure that drives the rolls.
+///
 /// Reference: Dungeon tables from juice-oracle docs
 /// Heading: NA: 1d10@- Until Doubles, Then NA: 1d10@+
 library;
 
+import '../i18n/strings.g.dart';
+
 /// Next Area results - d10
 /// Disadvantage = Sprawling, Branching Dungeons
 /// Advantage = Interconnected Dungeons with many Exits
-const List<String> dungeonAreaTypes = [
-  'Passage',                       // 1
-  'Small Chamber: 3 Doors',        // 2
-  'Large Chamber: 3 Doors',        // 3
-  'Small Chamber: 2 Doors',        // 4
-  'Small Chamber: 1 Door',         // 5 (dead end!)
-  'Locked Door',                   // 6
-  'Known / Expected',              // 7
-  'Exit / Stairs',                 // 8
-  'Connection to Previous Area',   // 9
-  'Passage',                       // 0/10
-];
+enum DungeonAreaType {
+  passage,
+  smallChamber3Doors,
+  largeChamber3Doors,
+  smallChamber2Doors,
+  smallChamber1Door,
+  lockedDoor,
+  knownExpected,
+  exitStairs,
+  connection;
 
-/// Passage details - d10
-/// Die Size: d6 = Linear Dungeons, d10 = Branching Dungeons
-/// Skew: Disadvantage = Smaller Dungeons, Advantage = Larger Dungeons
-const List<String> dungeonPassageTypes = [
-  'Dead End',            // 1
-  'Narrow Crawlspace',   // 2
-  'Bridge',              // 3
-  'Long',                // 4
-  'Wide',                // 5
-  'Expected',            // 6
-  'Right Angle Turn',    // 7
-  'Side Passage',        // 8
-  '3-Way Intersection',  // 9
-  '4-Way Intersection',  // 0/10
-];
+  /// Next Area table rows 1-10, in roll order.
+  static const List<DungeonAreaType> rows = [
+    passage, // 1
+    smallChamber3Doors, // 2
+    largeChamber3Doors, // 3
+    smallChamber2Doors, // 4
+    smallChamber1Door, // 5 (dead end!)
+    lockedDoor, // 6
+    knownExpected, // 7
+    exitStairs, // 8
+    connection, // 9
+    passage, // 0/10
+  ];
 
-/// Room condition - d10
-/// Die Size: d6 = Unoccupied, d10 = Occupied
-/// Skew: Disadvantage = Worse Conditions, Advantage = Better Conditions
-const List<String> dungeonRoomConditions = [
-  'Partially Collapsed',    // 1
-  'Holes in Floor',         // 2
-  'Flooded',                // 3
-  'Ashes / Burned',         // 4
-  'Damaged',                // 5
-  'Expected',               // 6
-  'Stripped Bare',          // 7
-  'Used as Campsite',       // 8
-  'Converted to Other Use', // 9
-  'Pristine',               // 0/10
-];
+  static DungeonAreaType fromRoll(int roll) => rows[roll - 1];
 
-/// Dungeon types - d10 (from natural-hazard-feature-dungeon.md)
-/// Format: "[Dungeon] of the [Description] [Subject]"
-const List<String> dungeonTypes = [
-  'Catacombs',   // 1
-  'Cavern',      // 2
-  'Crypt',       // 3
-  'Fortress',    // 4
-  'Hideout',     // 5
-  'Lair',        // 6
-  'Mine',        // 7
-  'Ruins',       // 8
-  'Sanctuary',   // 9
-  'Temple',      // 0/10
-];
+  String label(Translations t) {
+    final a = t.dungeon.areaTypes;
+    return switch (this) {
+      passage => a.passage,
+      smallChamber3Doors => a.smallChamber3Doors,
+      largeChamber3Doors => a.largeChamber3Doors,
+      smallChamber2Doors => a.smallChamber2Doors,
+      smallChamber1Door => a.smallChamber1Door,
+      lockedDoor => a.lockedDoor,
+      knownExpected => a.knownExpected,
+      exitStairs => a.exitStairs,
+      connection => a.connection,
+    };
+  }
+}
 
-/// Dungeon name descriptions - d10 (from natural-hazard-feature-dungeon.md)
-const List<String> dungeonDescriptions = [
-  'Bloodstained',  // 1
-  'Chaotic',       // 2
-  'Endless',       // 3
-  'Fallen',        // 4
-  'Forbidden',     // 5
-  'Forgotten',     // 6
-  'Shattered',     // 7
-  'Shrouded',      // 8
-  'Silent',        // 9
-  'Unknown',       // 0/10
-];
-
-/// Dungeon name subjects - d10 (from natural-hazard-feature-dungeon.md)
-const List<String> dungeonSubjects = [
-  'Blades',     // 1
-  'Blight',     // 2
-  'Darkness',   // 3
-  'Fury',       // 4
-  'Lies',       // 5
-  'Madness',    // 6
-  'Mist',       // 7
-  'Prophecy',   // 8
-  'Runes',      // 9
-  'Terror',     // 0/10
-];
-
-// ============ DUNGEON ENCOUNTER TABLES ============
-
-/// Dungeon encounter types - d10
+/// Dungeon encounter types - d10, in roll order.
 /// Die Size: d6 = Lingering (10+ min in unsafe area), d10 = First entry
 /// Skew: Advantage = Better Encounters, Disadvantage = Worse Encounters
-/// 
+///
 /// Heading: 10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T
-const List<String> dungeonEncounterTypes = [
-  'Monster',         // 1
-  'Natural Hazard',  // 2
-  'Challenge',       // 3
-  'Immersion',       // 4
-  'Safety',          // 5
-  'Known',           // 6
-  'Trap',            // 7
-  'Feature',         // 8
-  'Key',             // 9
-  'Treasure',        // 0/10
-];
+enum DungeonEncounterType {
+  monster,
+  naturalHazard,
+  challenge,
+  immersion,
+  safety,
+  known,
+  trap,
+  feature,
+  key,
+  treasure;
 
-/// Monster descriptors - Column 1 of Monster table (d10)
-const List<String> dungeonMonsterDescriptors = [
-  'Agile',        // 1
-  'Beast',        // 2
-  'Clothed',      // 3
-  'Composite',    // 4
-  'Decayed',      // 5
-  'Elemental',    // 6
-  'Inscribed',    // 7
-  'Intimidating', // 8
-  'Levitating',   // 9
-  'Nightmarish',  // 0/10
-];
+  static DungeonEncounterType fromRoll(int roll) => values[roll - 1];
 
-/// Monster special abilities - Column 2 of Monster table (d10)
-const List<String> dungeonMonsterAbilities = [
-  'Climb',     // 1
-  'Detect',    // 2
-  'Drain',     // 3
-  'Entangle',  // 4
-  'Illusion',  // 5
-  'Immune',    // 6
-  'Magic',     // 7
-  'Paralyze',  // 8
-  'Pierce',    // 9
-  'Ranged',    // 0/10
-];
+  String label(Translations t) {
+    final e = t.dungeon.encounters;
+    return switch (this) {
+      monster => e.monster,
+      naturalHazard => e.naturalHazard,
+      challenge => e.challenge,
+      immersion => e.immersion,
+      safety => e.safety,
+      known => e.known,
+      trap => e.trap,
+      feature => e.feature,
+      key => e.key,
+      treasure => e.treasure,
+    };
+  }
+}
 
-/// Trap actions - Column 1 of Trap table (d10)
-const List<String> dungeonTrapActions = [
-  'Ambush',    // 1
-  'Collapse',  // 2
-  'Divert',    // 3
-  'Imitate',   // 4
-  'Lure',      // 5
-  'Obscure',   // 6
-  'Summon',    // 7
-  'Surprise',  // 8
-  'Surround',  // 9
-  'Trigger',   // 0/10
-];
+/// Single dungeon tables rolled by [DungeonDetailResult].
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum DungeonDetailKind {
+  passage,
+  condition,
+  encounter,
+  feature,
+  // Dungeons share the Wilderness natural hazard table.
+  naturalHazard;
 
-/// Trap subjects - Column 2 of Trap table (d10)
-const List<String> dungeonTrapSubjects = [
-  'Alarm',      // 1
-  'Barrier',    // 2
-  'Decay',      // 3
-  'Denizen',    // 4
-  'Fall',       // 5
-  'Fire',       // 6
-  'Light',      // 7
-  'Path',       // 8
-  'Poison',     // 9
-  'Projectile', // 0/10
-];
+  String label(Translations t) {
+    final k = t.dungeon.detailKinds;
+    return switch (this) {
+      passage => k.passage,
+      condition => k.condition,
+      encounter => k.encounter,
+      feature => k.feature,
+      naturalHazard => k.naturalHazard,
+    };
+  }
 
-/// Feature types - d10
-const List<String> dungeonFeatureTypes = [
-  'Library',    // 1
-  'Mural',      // 2
-  'Mushrooms',  // 3
-  'Prison',     // 4
-  'Runes',      // 5
-  'Shrine',     // 6
-  'Storage',    // 7
-  'Vault',      // 8
-  'Well',       // 9
-  'Workshop',   // 0/10
-];
+  /// Table rows in roll order.
+  List<String> table(Translations t) => switch (this) {
+        passage => t.dungeon.passages,
+        condition => t.dungeon.conditions,
+        encounter => [for (final e in DungeonEncounterType.values) e.label(t)],
+        feature => t.dungeon.features,
+        naturalHazard => t.wilderness.naturalHazards,
+      };
 
-/// Trap procedure info from heading:
-/// "10m AP@+ A/L, PP L/T"
-/// - Spend 10 minutes for Active Perception check with advantage
-/// - Pass: Avoid, Fail: Locate
-/// - Passive Perception: Pass: Locate, Fail: Trigger
-const String dungeonTrapProcedure = '''
-Trap Procedure:
-• Active Perception (10 min, @+): Pass = Avoid, Fail = Locate
-• Passive Perception: Pass = Locate, Fail = Trigger
-  - Avoid: Find and completely bypass the trap
-  - Locate: Find the trap, must disarm or bypass
-  - Trigger: Suffer the consequences''';
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before kinds were stored by name.
+  static DungeonDetailKind? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}
+
+/// Outcome of a trap perception check.
+enum TrapOutcome {
+  avoid,
+  locate,
+  trigger;
+
+  String label(Translations t) => switch (this) {
+        avoid => t.dungeon.trapOutcomes.avoid,
+        locate => t.dungeon.trapOutcomes.locate,
+        trigger => t.dungeon.trapOutcomes.trigger,
+      };
+
+  String description(Translations t) => switch (this) {
+        avoid => t.dungeon.trapOutcomeDescriptions.avoid,
+        locate => t.dungeon.trapOutcomeDescriptions.locate,
+        trigger => t.dungeon.trapOutcomeDescriptions.trigger,
+      };
+}
