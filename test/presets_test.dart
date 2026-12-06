@@ -963,7 +963,7 @@ void main() {
           expect(result.historyResult, isNotNull);
           expect(result.propertyResult, isNull);
           expect(result.historyResult!.result.isNotEmpty, isTrue);
-          expect(result.followUpText, equals(result.historyResult!.result));
+          expect(result.followUpText(t), equals(result.historyResult!.result));
           foundHistory = true;
         }
       }
@@ -1003,7 +1003,7 @@ void main() {
           expect(result.hasFollowUp, isFalse);
           expect(result.historyResult, isNull);
           expect(result.propertyResult, isNull);
-          expect(result.followUpText, isNull);
+          expect(result.followUpText(t), isNull);
           foundOther = true;
         }
       }
@@ -1017,26 +1017,26 @@ void main() {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateSensoryDetail();
 
-      expect(result.sense.isNotEmpty, isTrue);
-      expect(result.detail.isNotEmpty, isTrue);
+      expect(result.senseLabel(t).isNotEmpty, isTrue);
+      expect(result.detail(t).isNotEmpty, isTrue);
     });
 
     test('generateEmotionalAtmosphere returns complete atmosphere', () {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateEmotionalAtmosphere();
 
-      expect(result.negativeEmotion.isNotEmpty, isTrue);
-      expect(result.positiveEmotion.isNotEmpty, isTrue);
-      expect(result.cause.isNotEmpty, isTrue);
+      expect(result.negativeEmotion(t).isNotEmpty, isTrue);
+      expect(result.positiveEmotion(t).isNotEmpty, isTrue);
+      expect(result.cause(t).isNotEmpty, isTrue);
     });
 
     test('generateSensoryDetail includes where location', () {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateSensoryDetail();
 
-      expect(result.sense.isNotEmpty, isTrue);
-      expect(result.detail.isNotEmpty, isTrue);
-      expect(result.where.isNotEmpty, isTrue);
+      expect(result.senseLabel(t).isNotEmpty, isTrue);
+      expect(result.detail(t).isNotEmpty, isTrue);
+      expect(result.where(t).isNotEmpty, isTrue);
     });
 
     test('generateFullImmersion returns both sensory and emotional', () {
@@ -1647,8 +1647,8 @@ void main() {
       final restored = FullImmersionResult.fromJson(json);
 
       expect(restored.sensory.sense, equals(original.sensory.sense));
-      expect(restored.sensory.detail, equals(original.sensory.detail));
-      expect(restored.emotional.selectedEmotion, equals(original.emotional.selectedEmotion));
+      expect(restored.sensory.detail(t), equals(original.sensory.detail(t)));
+      expect(restored.emotional.selectedEmotion(t), equals(original.emotional.selectedEmotion(t)));
     });
 
     test('FullImmersionResult factory deserialization returns correct type', () {
