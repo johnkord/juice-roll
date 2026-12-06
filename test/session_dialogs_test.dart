@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'test_utils.dart';
 import 'package:juice_roll/models/session.dart';
 import 'package:juice_roll/ui/dialogs/session_dialogs.dart';
 
@@ -14,7 +15,7 @@ void main() {
     });
 
     await tester.pumpWidget(
-      MaterialApp(
+      withTranslations(MaterialApp(
         home: Scaffold(
           body: SessionSelectorSheet(
             sessions: [session],
@@ -29,7 +30,7 @@ void main() {
             onImportBackup: () async {},
           ),
         ),
-      ),
+      )),
     );
 
     expect(find.textContaining('7 rolls'), findsOneWidget);

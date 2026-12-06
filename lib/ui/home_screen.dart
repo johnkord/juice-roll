@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import '../i18n/strings.g.dart';
 import '../models/session.dart';
 import 'home_state.dart';
 import 'home_screen_components.dart';
@@ -133,7 +134,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           if (deleted && mounted) {
             ScaffoldMessenger.of(this.context).showSnackBar(
-              SnackBar(content: Text('Deleted session: ${session.name}')),
+              SnackBar(content: Text(this.context.t.home.snackbar.sessionDeleted(name: session.name))),
             );
           }
         },
@@ -153,24 +154,24 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('New Session'),
+        title: Text(context.t.home.newSession.title),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: nameController,
-              decoration: const InputDecoration(
-                labelText: 'Session Name',
-                hintText: 'e.g., Dungeon Crawl',
+              decoration: InputDecoration(
+                labelText: context.t.home.newSession.nameLabel,
+                hintText: context.t.home.newSession.nameHint,
               ),
               autofocus: true,
             ),
             const SizedBox(height: 12),
             TextField(
               controller: notesController,
-              decoration: const InputDecoration(
-                labelText: 'Notes (optional)',
-                hintText: 'e.g., Level 3 fighter',
+              decoration: InputDecoration(
+                labelText: context.t.home.newSession.notesLabel,
+                hintText: context.t.home.newSession.notesHint,
               ),
               maxLines: 2,
             ),
@@ -179,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.t.common.cancel),
           ),
           ElevatedButton(
             onPressed: () async {
@@ -197,11 +198,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
               if (created != null && mounted) {
                 ScaffoldMessenger.of(this.context).showSnackBar(
-                  SnackBar(content: Text('Created session: $name')),
+                  SnackBar(content: Text(this.context.t.home.snackbar.sessionCreated(name: name))),
                 );
               }
             },
-            child: const Text('Create'),
+            child: Text(context.t.common.create),
           ),
         ],
       ),
@@ -222,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
           if (deleted && mounted) {
             ScaffoldMessenger.of(this.context).showSnackBar(
-              SnackBar(content: Text('Deleted session: ${session.name}')),
+              SnackBar(content: Text(this.context.t.home.snackbar.sessionDeleted(name: session.name))),
             );
           }
           return deleted;
@@ -232,18 +233,17 @@ class _HomeScreenState extends State<HomeScreen> {
             await fullSession.copyToClipboard();
             if (mounted) {
               ScaffoldMessenger.of(this.context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                      'Session copied to clipboard! Paste it somewhere safe to back up.'),
-                  duration: Duration(seconds: 3),
+                SnackBar(
+                  content: Text(this.context.t.home.snackbar.sessionCopied),
+                  duration: const Duration(seconds: 3),
                 ),
               );
             }
           } catch (_) {
             if (mounted) {
               ScaffoldMessenger.of(this.context).showSnackBar(
-                const SnackBar(
-                  content: Text('Session could not be copied'),
+                SnackBar(
+                  content: Text(this.context.t.home.snackbar.sessionCopyFailed),
                   backgroundColor: Colors.red,
                 ),
               );
@@ -289,21 +289,22 @@ class _HomeScreenState extends State<HomeScreen> {
     if (!mounted) return;
 
     final messenger = ScaffoldMessenger.of(context);
+    final t = context.t;
 
     if (session != null) {
       messenger.showSnackBar(
         SnackBar(
-          content: Text('Imported session: ${session.name}'),
+          content: Text(t.home.snackbar.sessionImported(name: session.name)),
           action: SnackBarAction(
-            label: 'Switch',
+            label: t.common.switchTo,
             onPressed: () => unawaited(_notifier.switchSession(session)),
           ),
         ),
       );
     } else {
       messenger.showSnackBar(
-        const SnackBar(
-          content: Text('No valid session data found in clipboard'),
+        SnackBar(
+          content: Text(t.home.snackbar.noSessionInClipboard),
           backgroundColor: Colors.red,
         ),
       );
@@ -318,8 +319,8 @@ class _HomeScreenState extends State<HomeScreen> {
       SnackBar(
         content: Text(
           succeeded
-              ? 'All sessions copied to the clipboard'
-              : 'Sessions could not be copied',
+              ? context.t.home.snackbar.allSessionsCopied
+              : context.t.home.snackbar.sessionsCopyFailed,
         ),
         backgroundColor: succeeded ? null : Colors.red,
       ),
@@ -334,8 +335,8 @@ class _HomeScreenState extends State<HomeScreen> {
       SnackBar(
         content: Text(
           importedCount == null
-              ? 'No valid Juice Roll backup found in the clipboard'
-              : 'Imported $importedCount session${importedCount == 1 ? '' : 's'}',
+              ? context.t.home.snackbar.noBackupInClipboard
+              : context.t.home.snackbar.sessionsImported(n: importedCount),
         ),
         backgroundColor: importedCount == null ? Colors.red : null,
       ),
@@ -572,16 +573,16 @@ class _HomeScreenState extends State<HomeScreen> {
     final shouldRetry = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Session Not Saved'),
+        title: Text(context.t.home.sessionNotSaved),
         content: Text(_notifier.state.persistenceError ?? ''),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Close'),
+            child: Text(context.t.common.close),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Retry'),
+            child: Text(context.t.common.retry),
           ),
         ],
       ),
@@ -605,16 +606,16 @@ class _HomeScreenState extends State<HomeScreen> {
         if (_notifier.state.isLoading) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('JuiceRoll'),
+              title: Text(context.t.home.appTitle),
               centerTitle: true,
             ),
-            body: const Center(
+            body: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircularProgressIndicator(),
-                  SizedBox(height: 16),
-                  Text('Loading session...'),
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(context.t.home.loadingSession),
                 ],
               ),
             ),
@@ -625,7 +626,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _notifier.state.currentSession == null) {
           return Scaffold(
             appBar: AppBar(
-              title: const Text('JuiceRoll'),
+              title: Text(context.t.home.appTitle),
               centerTitle: true,
             ),
             body: Center(
@@ -636,9 +637,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     const Icon(Icons.storage_rounded, size: 48),
                     const SizedBox(height: 16),
-                    const Text(
-                      'Session data is unavailable',
-                      style: TextStyle(
+                    Text(
+                      context.t.home.sessionUnavailable,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -653,7 +654,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     FilledButton.icon(
                       onPressed: _notifier.retryPersistence,
                       icon: const Icon(Icons.refresh),
-                      label: const Text('Retry'),
+                      label: Text(context.t.common.retry),
                     ),
                   ],
                 ),
@@ -684,7 +685,7 @@ class _HomeScreenState extends State<HomeScreen> {
         excludeHeaderSemantics: true,
         leading: Semantics(
           button: true,
-          label: 'About Juice Roll',
+          label: context.t.home.aboutButton,
           onTap: _showAboutDialog,
           excludeSemantics: true,
           child: InkWell(
@@ -701,12 +702,12 @@ class _HomeScreenState extends State<HomeScreen> {
                     size: 18,
                   ),
                   const SizedBox(width: 2),
-                  const Flexible(
+                  Flexible(
                     child: Text(
-                      'Juice',
+                      context.t.home.brandShort,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: JuiceTheme.fontFamilySerif,
                         fontWeight: FontWeight.bold,
                         fontSize: 13,
@@ -732,7 +733,7 @@ class _HomeScreenState extends State<HomeScreen> {
             IconButton(
               onPressed: _showPersistenceError,
               icon: const Icon(Icons.sync_problem),
-              tooltip: 'Session storage error',
+              tooltip: context.t.home.storageErrorTooltip,
             ),
           // TARGETED REBUILD: Only rebuilds when history empty state changes
           ClearHistoryButton(
@@ -768,20 +769,19 @@ class _HomeScreenState extends State<HomeScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Clear History?'),
-        content:
-            const Text('This will remove all roll history for this session.'),
+        title: Text(context.t.home.clearHistory.title),
+        content: Text(context.t.home.clearHistory.message),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(context.t.common.cancel),
           ),
           TextButton(
             onPressed: () {
               _notifier.clearHistory();
               Navigator.pop(context);
             },
-            child: const Text('Clear'),
+            child: Text(context.t.common.clear),
           ),
         ],
       ),

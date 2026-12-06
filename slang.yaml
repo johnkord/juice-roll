@@ -1,0 +1,12 @@
+base_locale: en
+fallback_strategy: base_locale
+input_directory: lib/i18n
+input_file_pattern: .i18n.json
+output_directory: lib/i18n
+output_file_name: strings.g.dart
+namespaces: true
+string_interpolation: braces
+# Translations are small enough to ship in the main bundle. Sync loading
+# lets the saved language apply before the first frame, so English never flashes.
+lazy: false
+timestamp: false

@@ -3,6 +3,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../shared/dialog_components.dart';
 import '../theme/juice_theme.dart';
+import '../widgets/language_picker.dart';
 
 /// Dialog displaying information about Juice Oracle and the app.
 class AboutJuiceDialog extends StatelessWidget {
@@ -227,6 +228,8 @@ class AboutJuiceDialog extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 16),
+
+              const LanguagePicker(),
 
               // Footer note
               Center(
