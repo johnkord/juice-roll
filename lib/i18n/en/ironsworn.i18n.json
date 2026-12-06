@@ -1,0 +1,135 @@
+{
+  "@@locale": "en",
+  "outcomes": {
+    "strongHit": "Strong Hit",
+    "weakHit": "Weak Hit",
+    "miss": "Miss"
+  },
+  "@outcomes": "Outcome of an Ironsworn/Starforged action or progress roll. Use the official translation of the game if there is one.",
+  "outcomeDescriptions": {
+    "strongHit": "Your action score beats both challenge dice. You succeed!",
+    "weakHit": "Your action score beats one challenge die. Success with a cost or complication.",
+    "miss": "Your action score beats neither die. You fail or face a serious setback."
+  },
+  "odds": {
+    "almostCertain": "Almost Certain",
+    "likely": "Likely",
+    "fiftyFifty": "50/50",
+    "unlikely": "Unlikely",
+    "smallChance": "Small Chance"
+  },
+  "@odds": "Odds for Ask the Oracle (yes/no question on d100).",
+  "oddsShort": {
+    "almostCertain": "AC",
+    "likely": "L",
+    "fiftyFifty": "50/50",
+    "unlikely": "UL",
+    "smallChance": "SC"
+  },
+  "@oddsShort": "Abbreviations of the odds above, shown in the roll preview like \"d100 AC\". Keep them very short.",
+  "yesOnRange": "Yes on {from}-100",
+  "@yesOnRange": "Range of d100 rolls that answer Yes. {from} is a number like 26.",
+  "results": {
+    "actionTitle": "Action Roll",
+    "actionTitleWithBonus": "Action Roll {bonus}",
+    "@actionTitleWithBonus": "{bonus} is stat plus adds as a signed number like +3.",
+    "progressTitle": "Progress Roll",
+    "oracleTitle": "Oracle Roll",
+    "oracleTableTitle": "Oracle: {table}",
+    "@oracleTableTitle": "{table} is the name of the oracle table that was rolled.",
+    "yesNoTitle": "Ask the Oracle ({odds})",
+    "@yesNoTitle": "{odds} is one of the odds above, like Likely.",
+    "cursedTitle": "Cursed Oracle Roll",
+    "cursedTableTitle": "Cursed Oracle: {table}",
+    "momentumBurnTitle": "Action Roll (Momentum Burn)",
+    "withMatch": "{outcome} with a Match!",
+    "@withMatch": "An outcome when both challenge dice show the same number. {outcome} is the outcome text, like Strong Hit.",
+    "oracleMatch": "{roll} (Match - Twist!)",
+    "@oracleMatch": "A d100 oracle roll with doubles, like 44. {roll} is the number.",
+    "answers": {
+      "yes": "Yes",
+      "no": "No",
+      "extremeYes": "Yes! (Extreme/Twist)",
+      "extremeNo": "No! (Extreme/Twist)"
+    },
+    "@answers": "Answer of Ask the Oracle. Extreme answers come from doubles on d100.",
+    "cursedMatch": "{roll} + Match",
+    "cursedTriggered": "{roll} + CURSED!",
+    "cursedMatchTriggered": "{roll} + Match + CURSED!",
+    "@cursedMatch": "Sundered Isles cursed oracle. {roll} is the d100 roll. Match: the roll has doubles. CURSED: the cursed d10 shows 10.",
+    "burnUpgraded": "{original} → {burned} (Momentum Burned!)",
+    "@burnUpgraded": "Burning momentum improved the outcome. Both are outcomes, like Weak Hit → Strong Hit.",
+    "burnKept": "{outcome} (Momentum: {momentum})",
+    "@burnKept": "Burning momentum didn't improve the outcome. {momentum} is a number."
+  },
+  "display": {
+    "versus": "vs",
+    "@versus": "Between the player's score and the challenge dice, like 7 vs 3 9.",
+    "progress": "Progress",
+    "@progress": "Label above the progress score.",
+    "yes": "YES",
+    "no": "NO",
+    "@yes": "Big answer badge of Ask the Oracle.",
+    "extremeResult": "Extreme Result!",
+    "cursedDie": "Cursed d10:",
+    "@cursedDie": "Label before the cursed die value. Keep d10.",
+    "curseTriggered": "CURSE TRIGGERED!",
+    "curseHint": "Draw from curse deck or consult curse table",
+    "burned": "Burned!",
+    "@burned": "Badge: burning momentum improved the outcome.",
+    "match": "Match!",
+    "@match": "Badge: both challenge dice show the same number."
+  },
+  "dialog": {
+    "rollKinds": {
+      "action": "Action",
+      "progress": "Progress",
+      "oracle": "Oracle",
+      "yesNo": "Yes/No",
+      "cursed": "Cursed"
+    },
+    "@rollKinds": "Ironsworn roll type chips. Keep them short: they share one row.",
+    "rollKindHints": {
+      "action": "1d6 + stat vs 2d10",
+      "progress": "Progress vs 2d10",
+      "oracle": "d6/d20/d100 lookup",
+      "yesNo": "Ask the Oracle",
+      "cursed": "Sundered Isles d10"
+    },
+    "@rollKindHints": "Tooltips of the roll type chips. Keep the dice notation.",
+    "stat": "Stat",
+    "adds": "Adds",
+    "@adds": "Ironsworn term: bonuses added to the action roll.",
+    "actionInfo": "Roll 1d6 + Stat + Adds vs 2d10 challenge dice.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither\n• Match: Both challenge dice show same value",
+    "momentumBurn": "Momentum Burn",
+    "decreaseMomentum": "Decrease momentum",
+    "increaseMomentum": "Increase momentum",
+    "momentumHint": "Burn momentum to replace action score with momentum value.",
+    "progressScore": "Progress Score",
+    "progressInfo": "Compare your progress score (0-10) vs 2d10 challenge dice.\nUsed for Fulfill Your Vow, Reach a Milestone, etc.\n• Strong Hit: Beat both dice\n• Weak Hit: Beat one die\n• Miss: Beat neither",
+    "@progressInfo": "Fulfill Your Vow and Reach a Milestone are Ironsworn move names.",
+    "oracleDice": {
+      "d6": "Simple oracles",
+      "d20": "Character oracles",
+      "d100": "Standard oracles"
+    },
+    "@oracleDice": "Tooltips of the d6, d20 and d100 oracle die chips.",
+    "oracleInfo": "Roll for Ironsworn/Starforged oracle tables.\n• d6: Simple result tables (1-6)\n• d20: Character/creature oracles\n• d100: Standard percentile oracles",
+    "selectOdds": "Select Odds",
+    "yesOnThreshold": "Yes on {threshold}+",
+    "@yesOnThreshold": "Badge next to each odds option. {threshold} is the lowest d100 roll that answers Yes.",
+    "yesNoInfo": "Ask the Oracle a yes/no question.\nRoll d100 and compare against the threshold based on odds.",
+    "sunderedIsles": "Sundered Isles",
+    "@sunderedIsles": "Name of a Starforged expansion.",
+    "cursedTagline": "Cursed Die adds danger to oracle rolls",
+    "cursedInfo": "Roll d100 for the oracle + d10 cursed die.\n• 10 on cursed die = Curse triggers!\n• Draw from your curse deck or consult curse table.\nUsed in Sundered Isles for supernatural peril.",
+    "preview": {
+      "action": "{dice} vs 2d10",
+      "actionWithMomentum": "{dice} vs 2d10 (M:{momentum})",
+      "progress": "{progress} vs 2d10",
+      "yesNo": "d100 {odds}",
+      "cursed": "d100 + Cursed d10"
+    },
+    "@preview": "Roll preview in large monospace text. {dice} is notation like 1d6+3, {progress} and {momentum} are numbers, {odds} is a short odds label. M stands for momentum."
+  }
+}

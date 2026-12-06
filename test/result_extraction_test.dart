@@ -61,6 +61,16 @@ final List<ResultTestCase> allResultClasses = [
     ),
   ),
   ResultTestCase(
+    className: 'DiceRollResult',
+    createInstance: () => DiceRollResult(
+      type: RollType.advantage,
+      diceCount: 2,
+      diceSides: 6,
+      dice: [3, 4],
+      discardedRoll: [1, 2],
+    ),
+  ),
+  ResultTestCase(
     className: 'FateRollResult',
     createInstance: () => FateRollResult(
       description: '2dF',
@@ -586,6 +596,7 @@ void main() {
         // or are known to not have dedicated display builders pre-refactor
         final expectedMissing = <String>{
           'RollResult',  // Base class uses generic display
+          'DiceRollResult',  // Uses generic dice display
           'FateRollResult',  // Uses generic display
           // Pre-existing: these classes use parent/fallback displays
           'FocusResult',
