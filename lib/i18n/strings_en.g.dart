@@ -50,6 +50,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
+	late final Translations$location$en location = Translations$location$en.internal(_root);
+	late final Translations$monster$en monster = Translations$monster$en.internal(_root);
 	late final Translations$npcAction$en npcAction = Translations$npcAction$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
@@ -525,6 +527,157 @@ class Translations$immersion$en {
 	late final Translations$immersion$results$en results = Translations$immersion$results$en.internal(_root);
 	late final Translations$immersion$display$en display = Translations$immersion$display$en.internal(_root);
 	late final Translations$immersion$dialog$en dialog = Translations$immersion$dialog$en.internal(_root);
+}
+
+// Path: location
+class Translations$location$en {
+	Translations$location$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Compass direction of a cell on the 5×5 location grid, seen from the center cell.
+	late final Translations$location$directions$en directions = Translations$location$directions$en.internal(_root);
+
+	/// Ring of the location grid: the center cell, the ring around it, the outer ring. Also the grid legend.
+	late final Translations$location$distances$en distances = Translations$location$distances$en.internal(_root);
+
+	/// One-letter compass labels around the grid picture.
+	late final Translations$location$compassLetters$en compassLetters = Translations$location$compassLetters$en.internal(_root);
+
+	/// Result when the roll lands on the center cell.
+	///
+	/// en: 'Here (Center)'
+	String get here => 'Here (Center)';
+
+	/// Compass method result, e.g. "North-East, Far".
+	///
+	/// en: '{direction}, {distance}'
+	String compass({required Object direction, required Object distance}) => '${direction}, ${distance}';
+
+	/// Zoom method result. {row} and {column} are numbers 1-5.
+	///
+	/// en: 'Grid position [{row},{column}]'
+	String zoom({required Object row, required Object column}) => 'Grid position [${row},${column}]';
+
+	late final Translations$location$results$en results = Translations$location$results$en.internal(_root);
+	late final Translations$location$display$en display = Translations$location$display$en.internal(_root);
+	late final Translations$location$dialog$en dialog = Translations$location$dialog$en.internal(_root);
+}
+
+// Path: monster
+class Translations$monster$en {
+	Translations$monster$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Monster table: 12 rows (1-9, 0, then * nature/plants, then ** humanoids), 5 columns each: tracks, easy, medium, hard, boss. Names of D&D 5e monsters: use the official names of your language's edition if there is one. Shown alone or in halfCr/doubleCr, results.count and results.summaryCount.
+	List<List<String>> get monsters => [
+		[
+			'Wolf',
+			'Ice Mephit',
+			'Winter Wolf',
+			'Yeti',
+			'Werebear',
+		],
+		[
+			'Skeleton',
+			'Warhorse Skeleton',
+			'Wight',
+			'Nightmare',
+			'Wraith',
+		],
+		[
+			'Drow',
+			'Giant Spider',
+			'Quaggoth',
+			'Phase Spider',
+			'Drider',
+		],
+		[
+			'Goblin',
+			'Worg',
+			'Hobgoblin',
+			'Bugbear',
+			'Hobgoblin Captain',
+		],
+		[
+			'Orc',
+			'Orog',
+			'Orc Eye of Gruumsh',
+			'Troll',
+			'Orc War Chief',
+		],
+		[
+			'Kobold',
+			'Giant Weasel',
+			'Winged Kobold',
+			'Stirge',
+			'Young Dragon',
+		],
+		[
+			'Lizardfolk',
+			'Giant Lizard',
+			'Lizardfolk Shaman',
+			'Giant Crocodile',
+			'Lizard King',
+		],
+		[
+			'Zombie',
+			'Ghoul',
+			'Mummy',
+			'Ogre Zombie',
+			'Vampire Spawn',
+		],
+		[
+			'Yuan-ti Pureblood',
+			'Cockatrice',
+			'Yuan-ti Malison',
+			'Basilisk',
+			'Medusa',
+		],
+		[
+			'Gnoll',
+			'Giant Hyena',
+			'Gnoll Pack Lord',
+			'Jackalwere',
+			'Lamia',
+		],
+		[
+			'Twig Blight',
+			'Needle Blight',
+			'Vine Blight',
+			'Shambling Mound',
+			'Green Hag',
+		],
+		[
+			'Bandit',
+			'Thug',
+			'Scout',
+			'Veteran',
+			'Bandit Captain',
+		],
+	];
+
+	/// A monster at half its challenge rating. Keep "CR" unless your language's D&D edition uses another abbreviation.
+	///
+	/// en: '{name} (½ CR)'
+	String halfCr({required Object name}) => '${name} (½ CR)';
+
+	/// A monster at double its challenge rating.
+	///
+	/// en: '{name} (2× CR)'
+	String doubleCr({required Object name}) => '${name} (2× CR)';
+
+	/// Encounter difficulty with the d10 faces that pick it. Keep the numbers. Boss comes from rolling doubles on 2d10.
+	late final Translations$monster$difficulties$en difficulties = Translations$monster$difficulties$en.internal(_root);
+
+	late final Translations$monster$results$en results = Translations$monster$results$en.internal(_root);
+	late final Translations$monster$display$en display = Translations$monster$display$en.internal(_root);
+	late final Translations$monster$dialog$en dialog = Translations$monster$dialog$en.internal(_root);
 }
 
 // Path: npcAction
@@ -3120,6 +3273,353 @@ class Translations$immersion$dialog$en {
 
 	/// en: '"You see something discarded behind you, and it causes joy because you were warned about it"'
 	String get example => '"You see something discarded behind you, and it causes joy because you were warned about it"';
+}
+
+// Path: location.directions
+class Translations$location$directions$en {
+	Translations$location$directions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'North'
+	String get north => 'North';
+
+	/// en: 'North-East'
+	String get northEast => 'North-East';
+
+	/// en: 'East'
+	String get east => 'East';
+
+	/// en: 'South-East'
+	String get southEast => 'South-East';
+
+	/// en: 'South'
+	String get south => 'South';
+
+	/// en: 'South-West'
+	String get southWest => 'South-West';
+
+	/// en: 'West'
+	String get west => 'West';
+
+	/// en: 'North-West'
+	String get northWest => 'North-West';
+
+	/// en: 'Center'
+	String get center => 'Center';
+}
+
+// Path: location.distances
+class Translations$location$distances$en {
+	Translations$location$distances$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Center'
+	String get center => 'Center';
+
+	/// en: 'Close'
+	String get close => 'Close';
+
+	/// en: 'Far'
+	String get far => 'Far';
+}
+
+// Path: location.compassLetters
+class Translations$location$compassLetters$en {
+	Translations$location$compassLetters$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'N'
+	String get north => 'N';
+
+	/// en: 'E'
+	String get east => 'E';
+
+	/// en: 'S'
+	String get south => 'S';
+
+	/// en: 'W'
+	String get west => 'W';
+}
+
+// Path: location.results
+class Translations$location$results$en {
+	Translations$location$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Location Grid'
+	String get title => 'Location Grid';
+}
+
+// Path: location.display
+class Translations$location$display$en {
+	Translations$location$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Grid [{row},{column}]'
+	String grid({required Object row, required Object column}) => 'Grid [${row},${column}]';
+}
+
+// Path: location.dialog
+class Translations$location$dialog$en {
+	Translations$location$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Location Grid'
+	String get title => 'Location Grid';
+
+	/// en: 'A 5×5 bullseye grid. Roll 1d100 to get both a direction and a distance.'
+	String get intro => 'A 5×5 bullseye grid. Roll 1d100 to get both a direction and a distance.';
+
+	/// en: 'Compass Method'
+	String get compassTitle => 'Compass Method';
+
+	/// en: 'Imagine your PC at the center. Roll to get: • Direction (N, S, E, W, NE, NW, SE, SW) • Distance (Close or Far based on ring)'
+	String get compassDescription => 'Imagine your PC at the center. Roll to get:\n• Direction (N, S, E, W, NE, NW, SE, SW)\n• Distance (Close or Far based on ring)';
+
+	/// en: 'Next town, hex population, travel days, roads'
+	String get compassUseFor => 'Next town, hex population, travel days, roads';
+
+	/// en: 'Zoom Method'
+	String get zoomTitle => 'Zoom Method';
+
+	/// en: 'Use iterative zooming: 1. Grid overlays world map → roll to zoom in 2. Grid overlays region → roll again 3. Grid overlays settlement → roll for building 4. Keep zooming until you have your answer'
+	String get zoomDescription => 'Use iterative zooming:\n1. Grid overlays world map → roll to zoom in\n2. Grid overlays region → roll again\n3. Grid overlays settlement → roll for building\n4. Keep zooming until you have your answer';
+
+	/// en: 'Remote Events, hidden treasure locations'
+	String get zoomUseFor => 'Remote Events, hidden treasure locations';
+
+	/// en: 'Roll 1d100'
+	String get roll => 'Roll 1d100';
+}
+
+// Path: monster.difficulties
+class Translations$monster$difficulties$en {
+	Translations$monster$difficulties$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Easy (1-4)'
+	String get easy => 'Easy (1-4)';
+
+	/// en: 'Medium (5-8)'
+	String get medium => 'Medium (5-8)';
+
+	/// en: 'Hard (9-0)'
+	String get hard => 'Hard (9-0)';
+
+	/// en: 'Boss (Doubles)'
+	String get boss => 'Boss (Doubles)';
+}
+
+// Path: monster.results
+class Translations$monster$results$en {
+	Translations$monster$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Monster Encounter'
+	String get encounterTitle => 'Monster Encounter';
+
+	/// en: 'Monster Tracks'
+	String get tracksTitle => 'Monster Tracks';
+
+	/// Tracks found and the encounter modifier, a number.
+	///
+	/// en: '{tracks} (modifier: {modifier})'
+	String tracks({required Object tracks, required Object modifier}) => '${tracks} (modifier: ${modifier})';
+
+	/// A monster that can make the encounter deadly. Keep the skull.
+	///
+	/// en: '{monster} 💀'
+	String deadly({required Object monster}) => '${monster} 💀';
+
+	/// Doubles were rolled on 2d10. {monster} may already carry the deadly mark.
+	///
+	/// en: '{monster} (Doubles!)'
+	String doubles({required Object monster}) => '${monster} (Doubles!)';
+
+	/// en: '1× {name} (Boss)'
+	String boss({required Object name}) => '1× ${name} (Boss)';
+
+	/// How many of a monster appear, e.g. "3× Goblin (½ CR)". {count} is a number.
+	///
+	/// en: '{count}× {name}'
+	String count({required Object count, required Object name}) => '${count}× ${name}';
+
+	/// Joins the boss and count lines in one line of history text.
+	///
+	/// en: ', '
+	String get listSeparator => ', ';
+
+	/// en: 'No monsters'
+	String get noMonsters => 'No monsters';
+
+	/// Same as boss, in the multi-line summary under a wilderness encounter.
+	///
+	/// en: '1 {name} (Boss)'
+	String summaryBoss({required Object name}) => '1 ${name} (Boss)';
+
+	/// Same as count, in the multi-line summary under a wilderness encounter.
+	///
+	/// en: '{count} {name}'
+	String summaryCount({required Object count, required Object name}) => '${count} ${name}';
+
+	/// en: 'No monsters appeared'
+	String get noMonstersAppeared => 'No monsters appeared';
+}
+
+// Path: monster.display
+class Translations$monster$display$en {
+	Translations$monster$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'FULL ENCOUNTER'
+	String get fullEncounter => 'FULL ENCOUNTER';
+
+	/// en: 'ENCOUNTER'
+	String get encounter => 'ENCOUNTER';
+
+	/// en: 'TRACKS'
+	String get tracks => 'TRACKS';
+
+	/// Label before the dice that picked the table row. {dice} is a formula like 1d6 or 2d6.
+	///
+	/// en: 'Row {dice}: '
+	String rowDice({required Object dice}) => 'Row ${dice}: ';
+
+	/// Short for difficulty. Label before the 2d10 that picked the difficulty.
+	///
+	/// en: 'Diff {dice}: '
+	String difficultyDice({required Object dice}) => 'Diff ${dice}: ';
+
+	/// Badge: a forest turned row 6 into the blights row.
+	///
+	/// en: 'FOREST→BLIGHTS'
+	String get forestBlights => 'FOREST→BLIGHTS';
+
+	/// en: 'DOUBLES!'
+	String get doubles => 'DOUBLES!';
+
+	/// en: 'DEADLY'
+	String get deadly => 'DEADLY';
+
+	/// en: 'No monsters appeared (all rolled 0)'
+	String get noMonsters => 'No monsters appeared (all rolled 0)';
+
+	/// {modifier} is a signed number like +2 or 0.
+	///
+	/// en: 'Modifier: {modifier}'
+	String modifier({required Object modifier}) => 'Modifier: ${modifier}';
+}
+
+// Path: monster.dialog
+class Translations$monster$dialog$en {
+	Translations$monster$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Monster Encounter'
+	String get title => 'Monster Encounter';
+
+	/// {formula} is dice notation like +2@0. Keep it as is.
+	///
+	/// en: 'Environment: {name} ({formula})'
+	String environment({required Object name, required Object formula}) => 'Environment: ${name} (${formula})';
+
+	/// en: 'From wilderness: {area}'
+	String fromWilderness({required Object area}) => 'From wilderness: ${area}';
+
+	/// en: 'Select Environment'
+	String get selectEnvironment => 'Select Environment';
+
+	/// en: '{number}. {name} ({formula})'
+	String environmentOption({required Object number, required Object name, required Object formula}) => '${number}. ${name} (${formula})';
+
+	/// en: 'Full Encounter (By Environment)'
+	String get fullEncounter => 'Full Encounter (By Environment)';
+
+	/// en: 'Row ({formula}) + Difficulty (2d10) + Counts (1d6-1@)'
+	String fullEncounterHint({required Object formula}) => 'Row (${formula}) + Difficulty (2d10) + Counts (1d6-1@)';
+
+	/// en: 'Quick Rolls'
+	String get quickRolls => 'Quick Rolls';
+
+	/// en: 'Deadly if: Total CR > Total Level ÷ (2 if level > 4, else 4), or any single CR > Level'
+	String get deadlyExplanation => 'Deadly if: Total CR > Total Level ÷ (2 if level > 4, else 4), or any single CR > Level';
+
+	/// en: 'Roll Encounter'
+	String get rollEncounter => 'Roll Encounter';
+
+	/// en: '2d10 for row + difficulty doubles = boss'
+	String get rollEncounterHint => '2d10 for row + difficulty\ndoubles = boss';
+
+	/// en: 'Roll Tracks'
+	String get rollTracks => 'Roll Tracks';
+
+	/// en: '1d6-1@ with disadvantage'
+	String get rollTracksHint => '1d6-1@ with disadvantage';
+
+	/// en: 'By Difficulty'
+	String get byDifficulty => 'By Difficulty';
+
+	/// en: 'Boss'
+	String get boss => 'Boss';
+
+	/// en: 'Lower CR monsters'
+	String get easyHint => 'Lower CR monsters';
+
+	/// en: 'Standard CR'
+	String get mediumHint => 'Standard CR';
+
+	/// en: 'Higher CR monsters'
+	String get hardHint => 'Higher CR monsters';
+
+	/// en: 'Legendary monster'
+	String get bossHint => 'Legendary monster';
+
+	/// en: 'Special Rows'
+	String get specialRows => 'Special Rows';
+
+	/// en: '* (Nature/Plants)'
+	String get naturePlants => '* (Nature/Plants)';
+
+	/// en: 'Blights, hags, plant creatures'
+	String get naturePlantsHint => 'Blights, hags, plant creatures';
+
+	/// en: '** (Humanoids)'
+	String get humanoids => '** (Humanoids)';
+
+	/// en: 'Bandits, scouts, veterans'
+	String get humanoidsHint => 'Bandits, scouts, veterans';
 }
 
 // Path: npcAction.motives
@@ -7026,6 +7526,148 @@ extension on Translations {
 			'immersion.dialog.basicEmotions' => 'Basic Emotions Only',
 			'immersion.dialog.basicEmotionsHint' => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
 			'immersion.dialog.example' => '"You see something discarded behind you, and it causes joy because you were warned about it"',
+			'location.directions.north' => 'North',
+			'location.directions.northEast' => 'North-East',
+			'location.directions.east' => 'East',
+			'location.directions.southEast' => 'South-East',
+			'location.directions.south' => 'South',
+			'location.directions.southWest' => 'South-West',
+			'location.directions.west' => 'West',
+			'location.directions.northWest' => 'North-West',
+			'location.directions.center' => 'Center',
+			'location.distances.center' => 'Center',
+			'location.distances.close' => 'Close',
+			'location.distances.far' => 'Far',
+			'location.compassLetters.north' => 'N',
+			'location.compassLetters.east' => 'E',
+			'location.compassLetters.south' => 'S',
+			'location.compassLetters.west' => 'W',
+			'location.here' => 'Here (Center)',
+			'location.compass' => ({required Object direction, required Object distance}) => '${direction}, ${distance}',
+			'location.zoom' => ({required Object row, required Object column}) => 'Grid position [${row},${column}]',
+			'location.results.title' => 'Location Grid',
+			'location.display.grid' => ({required Object row, required Object column}) => 'Grid [${row},${column}]',
+			'location.dialog.title' => 'Location Grid',
+			'location.dialog.intro' => 'A 5×5 bullseye grid. Roll 1d100 to get both a direction and a distance.',
+			'location.dialog.compassTitle' => 'Compass Method',
+			'location.dialog.compassDescription' => 'Imagine your PC at the center. Roll to get:\n• Direction (N, S, E, W, NE, NW, SE, SW)\n• Distance (Close or Far based on ring)',
+			'location.dialog.compassUseFor' => 'Next town, hex population, travel days, roads',
+			'location.dialog.zoomTitle' => 'Zoom Method',
+			'location.dialog.zoomDescription' => 'Use iterative zooming:\n1. Grid overlays world map → roll to zoom in\n2. Grid overlays region → roll again\n3. Grid overlays settlement → roll for building\n4. Keep zooming until you have your answer',
+			'location.dialog.zoomUseFor' => 'Remote Events, hidden treasure locations',
+			'location.dialog.roll' => 'Roll 1d100',
+			'monster.monsters.0.0' => 'Wolf',
+			'monster.monsters.0.1' => 'Ice Mephit',
+			'monster.monsters.0.2' => 'Winter Wolf',
+			'monster.monsters.0.3' => 'Yeti',
+			'monster.monsters.0.4' => 'Werebear',
+			'monster.monsters.1.0' => 'Skeleton',
+			'monster.monsters.1.1' => 'Warhorse Skeleton',
+			'monster.monsters.1.2' => 'Wight',
+			'monster.monsters.1.3' => 'Nightmare',
+			'monster.monsters.1.4' => 'Wraith',
+			'monster.monsters.2.0' => 'Drow',
+			'monster.monsters.2.1' => 'Giant Spider',
+			'monster.monsters.2.2' => 'Quaggoth',
+			'monster.monsters.2.3' => 'Phase Spider',
+			'monster.monsters.2.4' => 'Drider',
+			'monster.monsters.3.0' => 'Goblin',
+			'monster.monsters.3.1' => 'Worg',
+			'monster.monsters.3.2' => 'Hobgoblin',
+			'monster.monsters.3.3' => 'Bugbear',
+			'monster.monsters.3.4' => 'Hobgoblin Captain',
+			'monster.monsters.4.0' => 'Orc',
+			'monster.monsters.4.1' => 'Orog',
+			'monster.monsters.4.2' => 'Orc Eye of Gruumsh',
+			'monster.monsters.4.3' => 'Troll',
+			'monster.monsters.4.4' => 'Orc War Chief',
+			'monster.monsters.5.0' => 'Kobold',
+			'monster.monsters.5.1' => 'Giant Weasel',
+			'monster.monsters.5.2' => 'Winged Kobold',
+			'monster.monsters.5.3' => 'Stirge',
+			'monster.monsters.5.4' => 'Young Dragon',
+			'monster.monsters.6.0' => 'Lizardfolk',
+			'monster.monsters.6.1' => 'Giant Lizard',
+			'monster.monsters.6.2' => 'Lizardfolk Shaman',
+			'monster.monsters.6.3' => 'Giant Crocodile',
+			'monster.monsters.6.4' => 'Lizard King',
+			'monster.monsters.7.0' => 'Zombie',
+			'monster.monsters.7.1' => 'Ghoul',
+			'monster.monsters.7.2' => 'Mummy',
+			'monster.monsters.7.3' => 'Ogre Zombie',
+			'monster.monsters.7.4' => 'Vampire Spawn',
+			'monster.monsters.8.0' => 'Yuan-ti Pureblood',
+			'monster.monsters.8.1' => 'Cockatrice',
+			'monster.monsters.8.2' => 'Yuan-ti Malison',
+			'monster.monsters.8.3' => 'Basilisk',
+			'monster.monsters.8.4' => 'Medusa',
+			'monster.monsters.9.0' => 'Gnoll',
+			'monster.monsters.9.1' => 'Giant Hyena',
+			'monster.monsters.9.2' => 'Gnoll Pack Lord',
+			'monster.monsters.9.3' => 'Jackalwere',
+			'monster.monsters.9.4' => 'Lamia',
+			'monster.monsters.10.0' => 'Twig Blight',
+			'monster.monsters.10.1' => 'Needle Blight',
+			'monster.monsters.10.2' => 'Vine Blight',
+			'monster.monsters.10.3' => 'Shambling Mound',
+			'monster.monsters.10.4' => 'Green Hag',
+			'monster.monsters.11.0' => 'Bandit',
+			'monster.monsters.11.1' => 'Thug',
+			'monster.monsters.11.2' => 'Scout',
+			'monster.monsters.11.3' => 'Veteran',
+			'monster.monsters.11.4' => 'Bandit Captain',
+			'monster.halfCr' => ({required Object name}) => '${name} (½ CR)',
+			'monster.doubleCr' => ({required Object name}) => '${name} (2× CR)',
+			'monster.difficulties.easy' => 'Easy (1-4)',
+			'monster.difficulties.medium' => 'Medium (5-8)',
+			'monster.difficulties.hard' => 'Hard (9-0)',
+			'monster.difficulties.boss' => 'Boss (Doubles)',
+			'monster.results.encounterTitle' => 'Monster Encounter',
+			'monster.results.tracksTitle' => 'Monster Tracks',
+			'monster.results.tracks' => ({required Object tracks, required Object modifier}) => '${tracks} (modifier: ${modifier})',
+			'monster.results.deadly' => ({required Object monster}) => '${monster} 💀',
+			'monster.results.doubles' => ({required Object monster}) => '${monster} (Doubles!)',
+			'monster.results.boss' => ({required Object name}) => '1× ${name} (Boss)',
+			'monster.results.count' => ({required Object count, required Object name}) => '${count}× ${name}',
+			'monster.results.listSeparator' => ', ',
+			'monster.results.noMonsters' => 'No monsters',
+			'monster.results.summaryBoss' => ({required Object name}) => '1 ${name} (Boss)',
+			'monster.results.summaryCount' => ({required Object count, required Object name}) => '${count} ${name}',
+			'monster.results.noMonstersAppeared' => 'No monsters appeared',
+			'monster.display.fullEncounter' => 'FULL ENCOUNTER',
+			'monster.display.encounter' => 'ENCOUNTER',
+			'monster.display.tracks' => 'TRACKS',
+			'monster.display.rowDice' => ({required Object dice}) => 'Row ${dice}: ',
+			'monster.display.difficultyDice' => ({required Object dice}) => 'Diff ${dice}: ',
+			'monster.display.forestBlights' => 'FOREST→BLIGHTS',
+			'monster.display.doubles' => 'DOUBLES!',
+			'monster.display.deadly' => 'DEADLY',
+			'monster.display.noMonsters' => 'No monsters appeared (all rolled 0)',
+			'monster.display.modifier' => ({required Object modifier}) => 'Modifier: ${modifier}',
+			'monster.dialog.title' => 'Monster Encounter',
+			'monster.dialog.environment' => ({required Object name, required Object formula}) => 'Environment: ${name} (${formula})',
+			'monster.dialog.fromWilderness' => ({required Object area}) => 'From wilderness: ${area}',
+			'monster.dialog.selectEnvironment' => 'Select Environment',
+			'monster.dialog.environmentOption' => ({required Object number, required Object name, required Object formula}) => '${number}. ${name} (${formula})',
+			'monster.dialog.fullEncounter' => 'Full Encounter (By Environment)',
+			'monster.dialog.fullEncounterHint' => ({required Object formula}) => 'Row (${formula}) + Difficulty (2d10) + Counts (1d6-1@)',
+			'monster.dialog.quickRolls' => 'Quick Rolls',
+			'monster.dialog.deadlyExplanation' => 'Deadly if: Total CR > Total Level ÷ (2 if level > 4, else 4), or any single CR > Level',
+			'monster.dialog.rollEncounter' => 'Roll Encounter',
+			'monster.dialog.rollEncounterHint' => '2d10 for row + difficulty\ndoubles = boss',
+			'monster.dialog.rollTracks' => 'Roll Tracks',
+			'monster.dialog.rollTracksHint' => '1d6-1@ with disadvantage',
+			'monster.dialog.byDifficulty' => 'By Difficulty',
+			'monster.dialog.boss' => 'Boss',
+			'monster.dialog.easyHint' => 'Lower CR monsters',
+			'monster.dialog.mediumHint' => 'Standard CR',
+			'monster.dialog.hardHint' => 'Higher CR monsters',
+			'monster.dialog.bossHint' => 'Legendary monster',
+			'monster.dialog.specialRows' => 'Special Rows',
+			'monster.dialog.naturePlants' => '* (Nature/Plants)',
+			'monster.dialog.naturePlantsHint' => 'Blights, hags, plant creatures',
+			'monster.dialog.humanoids' => '** (Humanoids)',
+			'monster.dialog.humanoidsHint' => 'Bandits, scouts, veterans',
 			'npcAction.personalities.0' => 'Cautious',
 			'npcAction.personalities.1' => 'Curious',
 			'npcAction.personalities.2' => 'Careless',
@@ -7079,6 +7721,8 @@ extension on Translations {
 			'npcAction.columns.personality' => 'Personality',
 			'npcAction.columns.need' => 'Need',
 			'npcAction.columns.motive' => 'Motive/Topic',
+			_ => null,
+		} ?? switch (path) {
 			'npcAction.columns.action' => 'Action',
 			'npcAction.columns.combat' => 'Combat',
 			'npcAction.needSkews.none' => 'None',
@@ -7221,8 +7865,6 @@ extension on Translations {
 			'plotPoint.events.action.0' => 'Abduction',
 			'plotPoint.events.action.1' => 'Barrier',
 			'plotPoint.events.action.2' => 'Battle',
-			_ => null,
-		} ?? switch (path) {
 			'plotPoint.events.action.3' => 'Chase',
 			'plotPoint.events.action.4' => 'Collateral',
 			'plotPoint.events.action.5' => 'Crash',
@@ -7593,6 +8235,8 @@ extension on Translations {
 			'treasure.tables.trinket.qualities.5' => 'Magic',
 			'treasure.tables.trinket.materials.0' => 'Wood',
 			'treasure.tables.trinket.materials.1' => 'Bone',
+			_ => null,
+		} ?? switch (path) {
 			'treasure.tables.trinket.materials.2' => 'Leather',
 			'treasure.tables.trinket.materials.3' => 'Silver',
 			'treasure.tables.trinket.materials.4' => 'Gold',
@@ -7735,8 +8379,6 @@ extension on Translations {
 			'wilderness.environments.5' => 'Forest',
 			'wilderness.environments.6' => 'Swamp',
 			'wilderness.environments.7' => 'Water',
-			_ => null,
-		} ?? switch (path) {
 			'wilderness.environments.8' => 'Coast',
 			'wilderness.environments.9' => 'Desert',
 			'wilderness.types.0' => 'Snowy',

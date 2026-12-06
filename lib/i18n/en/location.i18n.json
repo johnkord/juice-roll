@@ -1,0 +1,51 @@
+{
+  "@@locale": "en",
+  "directions": {
+    "north": "North",
+    "northEast": "North-East",
+    "east": "East",
+    "southEast": "South-East",
+    "south": "South",
+    "southWest": "South-West",
+    "west": "West",
+    "northWest": "North-West",
+    "center": "Center"
+  },
+  "@directions": "Compass direction of a cell on the 5×5 location grid, seen from the center cell.",
+  "distances": {
+    "center": "Center",
+    "close": "Close",
+    "far": "Far"
+  },
+  "@distances": "Ring of the location grid: the center cell, the ring around it, the outer ring. Also the grid legend.",
+  "compassLetters": {
+    "north": "N",
+    "east": "E",
+    "south": "S",
+    "west": "W"
+  },
+  "@compassLetters": "One-letter compass labels around the grid picture.",
+  "here": "Here (Center)",
+  "@here": "Result when the roll lands on the center cell.",
+  "compass": "{direction}, {distance}",
+  "@compass": "Compass method result, e.g. \"North-East, Far\".",
+  "zoom": "Grid position [{row},{column}]",
+  "@zoom": "Zoom method result. {row} and {column} are numbers 1-5.",
+  "results": {
+    "title": "Location Grid"
+  },
+  "display": {
+    "grid": "Grid [{row},{column}]"
+  },
+  "dialog": {
+    "title": "Location Grid",
+    "intro": "A 5×5 bullseye grid. Roll 1d100 to get both a direction and a distance.",
+    "compassTitle": "Compass Method",
+    "compassDescription": "Imagine your PC at the center. Roll to get:\n• Direction (N, S, E, W, NE, NW, SE, SW)\n• Distance (Close or Far based on ring)",
+    "compassUseFor": "Next town, hex population, travel days, roads",
+    "zoomTitle": "Zoom Method",
+    "zoomDescription": "Use iterative zooming:\n1. Grid overlays world map → roll to zoom in\n2. Grid overlays region → roll again\n3. Grid overlays settlement → roll for building\n4. Keep zooming until you have your answer",
+    "zoomUseFor": "Remote Events, hidden treasure locations",
+    "roll": "Roll 1d100"
+  }
+}
