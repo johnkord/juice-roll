@@ -11,6 +11,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
@@ -57,6 +58,16 @@ final List<ResultTestCase> allResultClasses = [
       description: 'Test roll',
       diceResults: [3, 4],
       total: 7,
+    ),
+  ),
+  ResultTestCase(
+    className: 'DiceRollResult',
+    createInstance: () => DiceRollResult(
+      type: RollType.advantage,
+      diceCount: 2,
+      diceSides: 6,
+      dice: [3, 4],
+      discardedRoll: [1, 2],
     ),
   ),
   ResultTestCase(
@@ -503,15 +514,6 @@ void main() {
     });
     
     group('JSON Serialization Round-Trip', () {
-      // Classes with known serialization issues that exist pre-refactor
-      // These are bugs in the original fromJson implementations, not refactor issues
-      const classesWithKnownSerializationIssues = {
-        'ExpectationCheckResult',  // diceResults not fully preserved (meaning rolls embedded differently)
-        'NpcProfileResult',         // diceResults recomputed on restore  
-        'SimpleNpcResult',          // diceResults recomputed on restore
-        'DungeonDetailResult',      // description reconstructed differently
-      };
-      
       for (final testCase in allResultClasses) {
         test('${testCase.className} serializes and deserializes correctly', () {
           final original = testCase.createInstance();
@@ -539,16 +541,12 @@ void main() {
           expect(restored.type, equals(original.type),
               reason: 'type should be preserved');
           
-          // Skip strict field comparison for classes with known issues
-          // These are pre-existing bugs, not refactor issues
-          if (!classesWithKnownSerializationIssues.contains(testCase.className)) {
-            expect(restored.description, equals(original.description),
-                reason: 'description should be preserved');
-            expect(restored.diceResults, equals(original.diceResults),
-                reason: 'diceResults should be preserved');
-            expect(restored.total, equals(original.total),
-                reason: 'total should be preserved');
-          }
+          expect(restored.description, equals(original.description),
+              reason: 'description should be preserved');
+          expect(restored.diceResults, equals(original.diceResults),
+              reason: 'diceResults should be preserved');
+          expect(restored.total, equals(original.total),
+              reason: 'total should be preserved');
         });
       }
     });
@@ -586,6 +584,7 @@ void main() {
         // or are known to not have dedicated display builders pre-refactor
         final expectedMissing = <String>{
           'RollResult',  // Base class uses generic display
+          'DiceRollResult',  // Uses generic dice display
           'FateRollResult',  // Uses generic display
           // Pre-existing: these classes use parent/fallback displays
           'FocusResult',
@@ -617,7 +616,7 @@ void main() {
           try {
             final instance = testCase.createInstance();
             // Call build to verify it doesn't throw
-            ResultDisplayRegistry.build(instance, theme);
+            ResultDisplayRegistry.build(instance, theme, AppLocale.en.translations);
             // Success if we got here without throwing
           } catch (e) {
             failures.add('${testCase.className}: builder threw: $e');

@@ -1,0 +1,79 @@
+{
+  "@@locale": "en",
+  "fragments": {
+    "fact": "Fact",
+    "query": "Query",
+    "need": "Need",
+    "want": "Want",
+    "action": "Action",
+    "denial": "Denial",
+    "support": "Support"
+  },
+  "@fragments": "Dialog Grid cells: the kind of thing the NPC says. Shown in a small grid cell, keep them to one short word.",
+  "fragmentDescriptions": {
+    "fact": "NPC states a fact or observation",
+    "query": "NPC asks a question",
+    "need": "NPC expresses a need or requirement",
+    "want": "NPC expresses a desire or wish",
+    "action": "NPC describes or suggests an action",
+    "denial": "NPC denies, refuses, or disagrees",
+    "support": "NPC offers support or agreement"
+  },
+  "@fragmentDescriptions": "One line under the fragment name, explaining it.",
+  "tones": {
+    "neutral": "Neutral",
+    "defensive": "Defensive",
+    "aggressive": "Aggressive",
+    "helpful": "Helpful"
+  },
+  "@tones": "Tone of the NPC, from the first d10. Inserted into results.move and results.doubles as {tone}.",
+  "subjects": {
+    "them": "Them",
+    "me": "Me",
+    "you": "You",
+    "us": "Us"
+  },
+  "@subjects": "Who the NPC talks about, from the second d10. You = the PC, Me = the NPC itself, Them = third parties, Us = both. Inserted into results.move and results.doubles as {subject}.",
+  "tenses": {
+    "past": "Past",
+    "present": "Present"
+  },
+  "@tenses": "Whether the NPC talks about the past (top two grid rows) or the present.",
+  "results": {
+    "title": "Dialog",
+    "move": "→ {fragment} ({tense}) [{tone} tone about {subject}]",
+    "@move": "History line for a move on the grid, e.g. \"→ Query (Past) [Helpful tone about Them]\".",
+    "doubles": "[{tone} tone about {subject}] DOUBLES - Conversation Ends",
+    "movement": "{from} {arrow} {to}",
+    "@movement": "Move from one grid cell to another. {arrow} is ↑, ↓, ← or →.",
+    "movementEnds": "Conversation ends (doubles)"
+  },
+  "display": {
+    "doubles": "DOUBLES!",
+    "conversationEnds": "Conversation Ends",
+    "conversationEndsHint": "The NPC wants to stop. They might be done talking, walk away, or retreat.",
+    "aboutPast": "📜 About the Past",
+    "aboutPresent": "📍 About the Present",
+    "tone": "Tone",
+    "subject": "Subject"
+  },
+  "dialog": {
+    "title": "NPC Dialog Grid",
+    "intro": "A mini-game to generate NPC conversations.",
+    "rules": "• Tap any cell to set your starting position\n• Roll 2d10: 1st = Direction + Tone, 2nd = Subject\n• Doubles = Conversation ends\n• Edges wrap around",
+    "gridLegend(rich)": "Top 2 rows = {past(Past)} / Bottom 3 = {present(Present)}",
+    "@gridLegend": "Legend above the grid. The part inside past(...) is shown in italics, like the past rows.",
+    "conversationActive": "Conversation Active",
+    "conversationEnded": "Conversation Ended",
+    "current": "Current: ",
+    "@current": "Label before the current grid cell. Keep the trailing space if your language needs one.",
+    "roll": "Roll 2d10",
+    "rollNew": "Roll (New)",
+    "reset": "Reset to Fact (center)",
+    "@reset": "Tooltip of the reset button. \"Fact\" is the center cell, see fragments.fact.",
+    "firstDie": "1st Die (Direction + Tone):",
+    "secondDie": "2nd Die (Subject):",
+    "subjectLegend": "1-2: {them}  •  3-5: {me}  •  6-8: {you}  •  9-0: {us}",
+    "@subjectLegend": "Die ranges of the second d10. {them}, {me}, {you}, {us} are the subjects labels."
+  }
+}

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../theme/juice_theme.dart';
 
 /// A consistent base dialog widget for all Oracle dialogs.
@@ -55,8 +56,8 @@ class OracleDialog extends StatelessWidget {
   /// Custom content padding.
   final EdgeInsetsGeometry? contentPadding;
 
-  /// Text for the close/cancel button.
-  final String closeButtonText;
+  /// Text for the close/cancel button. Defaults to the localized "Cancel".
+  final String? closeButtonText;
 
   /// Optional icon color override (defaults to accentColor).
   final Color? iconColor;
@@ -74,7 +75,7 @@ class OracleDialog extends StatelessWidget {
     this.maxHeightFraction = 0.75,
     this.insetPadding,
     this.contentPadding,
-    this.closeButtonText = 'Cancel',
+    this.closeButtonText,
     this.iconColor,
   });
 
@@ -99,7 +100,7 @@ class OracleDialog extends StatelessWidget {
         if (extraActions != null) ...extraActions!,
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(closeButtonText),
+          child: Text(closeButtonText ?? context.t.common.cancel),
         ),
       ],
     );
@@ -188,7 +189,7 @@ class SimpleOracleDialog extends StatelessWidget {
   final Widget content;
   final List<Widget>? extraActions;
   final double maxHeightFraction;
-  final String closeButtonText;
+  final String? closeButtonText;
 
   const SimpleOracleDialog({
     super.key,
@@ -196,7 +197,7 @@ class SimpleOracleDialog extends StatelessWidget {
     required this.content,
     this.extraActions,
     this.maxHeightFraction = 0.75,
-    this.closeButtonText = 'Cancel',
+    this.closeButtonText,
   });
 
   @override
@@ -224,7 +225,7 @@ class SimpleOracleDialog extends StatelessWidget {
         if (extraActions != null) ...extraActions!,
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(closeButtonText),
+          child: Text(closeButtonText ?? context.t.common.cancel),
         ),
       ],
     );

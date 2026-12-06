@@ -1,0 +1,82 @@
+{
+  "@@locale": "en",
+  "objectives": [
+    "Attain",
+    "Create",
+    "Deliver",
+    "Destroy",
+    "Fetch",
+    "Infiltrate",
+    "Investigate",
+    "Negotiate",
+    "Protect",
+    "Survive"
+  ],
+  "@objectives": "Quest table, objective column, d10 rows 1-10 in roll order. A verb that starts the quest sentence, see \"sentence\".",
+  "descriptions": [
+    "Abandoned",
+    "Cold",
+    "Colorful",
+    "Connected",
+    "Dark",
+    "Friendly",
+    "Hidden",
+    "Mystical",
+    "Remote",
+    "Wounded"
+  ],
+  "@descriptions": "Quest table, description column, d10 rows 1-10. An adjective placed before the focus. Row 3 (Colorful) also rolls a color, shown as \"expanded\".",
+  "focuses": {
+    "enemy": "Enemy",
+    "monster": "Monster",
+    "event": "Event",
+    "environment": "Environment",
+    "community": "Community",
+    "person": "Person",
+    "information": "Information",
+    "location": "Location",
+    "object": "Object",
+    "ally": "Ally"
+  },
+  "@focuses": "Quest table, focus column, d10. A noun after the description. Monster, Event, Environment, Person, Location and Object also roll a word on another table, shown as \"expanded\".",
+  "prepositions": [
+    "Around",
+    "Behind",
+    "In Front Of",
+    "Near",
+    "On Top Of",
+    "At",
+    "From",
+    "Inside Of",
+    "Outside Of",
+    "Under"
+  ],
+  "@prepositions": "Quest table, preposition column, d10 rows 1-10. Joins the focus and the location in the quest sentence.",
+  "locations": {
+    "community": "Community",
+    "dungeonFeature": "Dungeon Feature",
+    "dungeon": "Dungeon",
+    "environment": "Environment",
+    "event": "Event",
+    "naturalHazard": "Natural Hazard",
+    "outpost": "Outpost",
+    "settlement": "Settlement",
+    "transportation": "Transportation",
+    "wildernessFeature": "Wilderness Feature"
+  },
+  "@locations": "Quest table, location column, d10. Ends the quest sentence. All rows except Community, Outpost and Transportation also roll a word on another table, shown as \"expanded\".",
+  "sentence": "{objective} the {description} {focus} {preposition} the {location}",
+  "@sentence": "The quest hook, e.g. \"Protect the Hidden Ally Near the Outpost\". Each part may be an \"expanded\" entry. Reorder freely; the parts are single table entries.",
+  "expanded": "{value} ({entry})",
+  "@expanded": "A table entry with the word rolled for it on another table, e.g. \"Crimson (Colorful)\" or \"Forest (Environment)\".",
+  "results": {
+    "title": "Quest"
+  },
+  "display": {
+    "hook": "Quest Hook",
+    "objective": "Objective",
+    "@objective": "Caption under the objective chip on the result card.",
+    "chipCaption": "({caption})",
+    "@chipCaption": "Caption under a chip on the result card: \"Objective\" or the table entry an expanded word was rolled for."
+  }
+}

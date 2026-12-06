@@ -1,13 +1,20 @@
 /// Static table data for Monster Encounter generator.
 /// Extracted from monster_encounter.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/monster.i18n.json.
+///
 /// Reference: Monster tables from wilderness exploration
 library;
+
+import '../i18n/strings.g.dart';
 
 /// Monster table rows (index 0-11)
 /// Rows 0-9 are standard, 10 is *, 11 is **
 /// Each entry: [Tracks, Easy, Medium, Hard, Boss]
 /// + prefix = half CR, - prefix = double CR
+///
+/// Codes identify monsters in saved sessions and are never shown.
+/// Names come from `t.monster.monsters` at the same row and column.
 const List<List<String>> monsterTable = [
   // Row 1 (index 0)
   ['+ Wolf', '- Ice Mephit', '- Winter Wolf', 'Yeti', 'Werebear'],
@@ -35,70 +42,6 @@ const List<List<String>> monsterTable = [
   ['+ Bandit', 'Thug', 'Scout', '- Veteran', 'Bandit C'],
 ];
 
-/// Full monster names for display
-const Map<String, String> monsterFullNames = {
-  '+ Wolf': 'Wolf (½ CR)',
-  '- Ice Mephit': 'Ice Mephit (2× CR)',
-  '- Winter Wolf': 'Winter Wolf (2× CR)',
-  'Yeti': 'Yeti',
-  'Werebear': 'Werebear',
-  '+ Skeleton': 'Skeleton (½ CR)',
-  '- Warhorse S': 'Warhorse Skeleton (2× CR)',
-  '- Wight': 'Wight (2× CR)',
-  '- Nightmare': 'Nightmare (2× CR)',
-  'Wraith': 'Wraith',
-  '+ Drow': 'Drow (½ CR)',
-  '- G Spider': 'Giant Spider (2× CR)',
-  '- Quaggoth': 'Quaggoth (2× CR)',
-  '- Phase Spider': 'Phase Spider (2× CR)',
-  'Drider': 'Drider',
-  '+ Goblin': 'Goblin (½ CR)',
-  '- Worg': 'Worg (2× CR)',
-  '+ Hobgoblin': 'Hobgoblin (½ CR)',
-  '+ Bugbear': 'Bugbear (½ CR)',
-  'Hob C': 'Hobgoblin Captain',
-  'Orc': 'Orc',
-  '- Orog': 'Orog (2× CR)',
-  'Orc EoG': 'Orc Eye of Gruumsh',
-  '- Troll': 'Troll (2× CR)',
-  'Orc WC': 'Orc War Chief',
-  'Kobold': 'Kobold',
-  '+ G Weasel': 'Giant Weasel (½ CR)',
-  '+ W Kobold': 'Winged Kobold (½ CR)',
-  '+ Stirge': 'Stirge (½ CR)',
-  'Y Dragon': 'Young Dragon',
-  'Lizardfolk': 'Lizardfolk',
-  'G Lizard': 'Giant Lizard',
-  'L Shaman': 'Lizardfolk Shaman',
-  '- G Crocodile': 'Giant Crocodile (2× CR)',
-  'L King': 'Lizard King',
-  '+ Zombie': 'Zombie (½ CR)',
-  'Ghoul': 'Ghoul',
-  '- Mummy': 'Mummy (2× CR)',
-  'Ogre Z': 'Ogre Zombie',
-  'V Spawn': 'Vampire Spawn',
-  'Yuan-ti PB': 'Yuan-ti Pureblood',
-  '- Cockatrice': 'Cockatrice (2× CR)',
-  '- Yuan-ti M': 'Yuan-ti Malison (2× CR)',
-  'Basilisk': 'Basilisk',
-  'Medusa': 'Medusa',
-  'Gnoll': 'Gnoll',
-  '- G Hyena': 'Giant Hyena (2× CR)',
-  'Gnoll PL': 'Gnoll Pack Lord',
-  '+ Jackalwere': 'Jackalwere (½ CR)',
-  'Lamia': 'Lamia',
-  '+ T Blight': 'Twig Blight (½ CR)',
-  '+ N Blight': 'Needle Blight (½ CR)',
-  '+ V Blight': 'Vine Blight (½ CR)',
-  '- S Mound': 'Shambling Mound (2× CR)',
-  'G Hag': 'Green Hag',
-  '+ Bandit': 'Bandit (½ CR)',
-  'Thug': 'Thug',
-  'Scout': 'Scout',
-  '- Veteran': 'Veteran (2× CR)',
-  'Bandit C': 'Bandit Captain',
-};
-
 /// Environment-based monster formulas from the wilderness table
 /// Format: {'modifier': int, 'advantage': String} where advantage is '+', '-', or '0'
 const List<Map<String, dynamic>> environmentFormulas = [
@@ -114,8 +57,21 @@ const List<Map<String, dynamic>> environmentFormulas = [
   {'modifier': 4, 'advantage': '+'},  // 10: Desert +4@+
 ];
 
-/// Environment names for display
-const List<String> environmentNames = [
-  'Arctic', 'Mountains', 'Cavern', 'Hills', 'Grassland',
-  'Forest', 'Swamp', 'Water', 'Coast', 'Desert'
-];
+/// Skew symbol of a monster code: '+' (half CR), '-' (double CR) or ''.
+String monsterSkew(int row, int column) {
+  final code = monsterTable[row][column];
+  if (code.startsWith('+ ')) return '+';
+  if (code.startsWith('- ')) return '-';
+  return '';
+}
+
+/// Display name of the monster at [row] (0-11) and [column] (0-4),
+/// with its CR marker.
+String monsterName(Translations t, int row, int column) {
+  final name = t.monster.monsters[row][column];
+  return switch (monsterSkew(row, column)) {
+    '+' => t.monster.halfCr(name: name),
+    '-' => t.monster.doubleCr(name: name),
+    _ => name,
+  };
+}

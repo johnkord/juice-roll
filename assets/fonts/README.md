@@ -1,7 +1,8 @@
 # Bundled Fonts
 
 These fonts are packaged so Juice Roll does not request Google-hosted fonts at
-runtime.
+runtime. Where Georgia is unavailable, headings and session names can use
+bundled Roboto for Cyrillic before falling back to the symbol fonts.
 
 | Files | Source | License |
 |---|---|---|

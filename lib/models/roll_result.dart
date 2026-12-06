@@ -1,3 +1,5 @@
+import '../i18n/strings.g.dart';
+
 /// Types of rolls that can be performed.
 enum RollType {
   // Basic dice
@@ -104,6 +106,15 @@ class RollResult {
     this.imagePath,
   }) : timestamp = timestamp ?? DateTime.now();
 
+  /// Title in the current language.
+  ///
+  /// Results that store table rows and IDs override this. Others show the
+  /// English [description] they were created with.
+  String title(Translations t) => description;
+
+  /// Result text in the current language. See [title].
+  String? summary(Translations t) => interpretation;
+
   /// Get the class name for serialization.
   /// Subclasses should override this to return their specific class name.
   String get className => 'RollResult';
@@ -198,5 +209,98 @@ class FateRollResult extends RollResult {
   @override
   String toString() {
     return '$description: [$symbols] = $total${interpretation != null ? ' ($interpretation)' : ''}';
+  }
+}
+
+/// A roll from the dice roller: NdX plus a modifier, rolled straight, with
+/// advantage, with disadvantage, or skewed (d6 only).
+///
+/// [type] is one of [RollType.standard], [RollType.advantage],
+/// [RollType.disadvantage] or [RollType.skewed].
+class DiceRollResult extends RollResult {
+  final int diceCount;
+  final int diceSides;
+  final int modifier;
+
+  /// Skew of a [RollType.skewed] roll, -3 to +3.
+  final int skew;
+
+  /// Dice of the other roll for advantage and disadvantage.
+  final List<int>? discardedRoll;
+
+  DiceRollResult({
+    required super.type,
+    required this.diceCount,
+    required this.diceSides,
+    required List<int> dice,
+    this.modifier = 0,
+    this.skew = 0,
+    this.discardedRoll,
+    super.timestamp,
+  }) : super(
+          description: _titleFor(AppLocale.en.translations, type, diceCount,
+              diceSides, modifier, skew),
+          diceResults: dice,
+          total: _sum(dice) + modifier,
+          interpretation:
+              _summaryFor(AppLocale.en.translations, dice, discardedRoll),
+          metadata: {
+            'diceCount': diceCount,
+            'diceSides': diceSides,
+            'modifier': modifier,
+            if (type == RollType.skewed) 'skew': skew,
+            if (discardedRoll != null) ...{
+              'discarded': discardedRoll,
+              'discardedSum': _sum(discardedRoll),
+            },
+          },
+        );
+
+  static int _sum(List<int> dice) => dice.fold(0, (a, b) => a + b);
+
+  static String _signed(int value) => value >= 0 ? '+$value' : '$value';
+
+  static String _titleFor(Translations t, RollType type, int count, int sides,
+      int modifier, int skew) {
+    final dice = '${count}d$sides';
+    final r = t.dice.results;
+    return switch (type) {
+      RollType.advantage => r.advantage(dice: dice),
+      RollType.disadvantage => r.disadvantage(dice: dice),
+      RollType.skewed => r.skewed(dice: dice, skew: _signed(skew)),
+      _ => modifier == 0 ? dice : '$dice${_signed(modifier)}',
+    };
+  }
+
+  static String? _summaryFor(
+      Translations t, List<int> dice, List<int>? discardedRoll) {
+    if (discardedRoll == null) return null;
+    return t.dice.results
+        .chose(chosen: _sum(dice), discarded: _sum(discardedRoll));
+  }
+
+  @override
+  String get className => 'DiceRollResult';
+
+  @override
+  String title(Translations t) =>
+      _titleFor(t, type, diceCount, diceSides, modifier, skew);
+
+  @override
+  String? summary(Translations t) => _summaryFor(t, diceResults, discardedRoll);
+
+  factory DiceRollResult.fromJson(Map<String, dynamic> json) {
+    final meta = Map<String, dynamic>.from(json['metadata'] as Map);
+    final dice = (json['diceResults'] as List<dynamic>).cast<int>();
+    return DiceRollResult(
+      type: RollType.values.byName(json['type'] as String),
+      diceCount: meta['diceCount'] as int? ?? dice.length,
+      diceSides: meta['diceSides'] as int? ?? 6,
+      dice: dice,
+      modifier: meta['modifier'] as int? ?? 0,
+      skew: meta['skew'] as int? ?? 0,
+      discardedRoll: (meta['discarded'] as List<dynamic>?)?.cast<int>(),
+      timestamp: DateTime.parse(json['timestamp'] as String),
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/challenge.dart';
 import '../shared/dialog_components.dart';
@@ -19,8 +20,12 @@ class ChallengeDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.challenge.dialog;
+    final physicalSkills = ChallengeType.physical.skills(context.t);
+    final mentalSkills = ChallengeType.mental.skills(context.t);
+
     return SimpleOracleDialog(
-      title: 'Challenge',
+      title: l.title,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,7 +47,7 @@ class ChallengeDialog extends StatelessWidget {
                         size: 14, color: JuiceTheme.categoryCombat),
                     const SizedBox(width: 6),
                     Text(
-                      'Challenge Procedure',
+                      l.procedureTitle,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -54,10 +59,7 @@ class ChallengeDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '1. Roll Physical + Mental challenge with DCs\n'
-                  '2. Create a situation where both make sense\n'
-                  '3. Choose ONE path - only need to pass one!\n'
-                  '4. Fail = Pay The Price (may lock out other option)',
+                  l.procedure,
                   style: TextStyle(
                     fontSize: 10,
                     color: JuiceTheme.parchment85,
@@ -72,13 +74,13 @@ class ChallengeDialog extends StatelessWidget {
           // Full Challenge section - primary action
           SectionHeader(
             icon: Icons.fitness_center,
-            title: 'Full Challenge',
+            title: l.fullChallenge,
             color: JuiceTheme.categoryCombat,
             iconSize: 14,
           ),
           const SizedBox(height: 4),
           Text(
-            'Rolls 1 Physical + 1 Mental with separate DCs for each:',
+            l.fullChallengeHint,
             style: TextStyle(
               fontSize: 10,
               fontStyle: FontStyle.italic,
@@ -91,8 +93,8 @@ class ChallengeDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: _ChallengeDifficultyChip(
-                  label: 'Random DCs',
-                  hint: '1d10 each',
+                  label: l.randomDcs,
+                  hint: l.randomDcsHint,
                   color: JuiceTheme.parchmentDark,
                   onTap: () {
                     onRoll(challenge.rollFullChallenge());
@@ -103,8 +105,8 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _ChallengeDifficultyChip(
-                  label: 'Easy DCs',
-                  hint: 'advantage',
+                  label: l.easyDcs,
+                  hint: l.easyDcsHint,
                   color: JuiceTheme.success,
                   onTap: () {
                     onRoll(
@@ -116,8 +118,8 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _ChallengeDifficultyChip(
-                  label: 'Hard DCs',
-                  hint: 'disadvantage',
+                  label: l.hardDcs,
+                  hint: l.hardDcsHint,
                   color: JuiceTheme.danger,
                   onTap: () {
                     onRoll(challenge.rollFullChallenge(
@@ -133,13 +135,13 @@ class ChallengeDialog extends StatelessWidget {
           // DC Methods section
           SectionHeader(
             icon: Icons.gavel,
-            title: 'DC Methods',
+            title: l.dcMethods,
             color: JuiceTheme.categoryCombat,
             iconSize: 14,
           ),
           const SizedBox(height: 4),
           Text(
-            '5 ways to generate a DC:',
+            l.dcMethodsHint,
             style: TextStyle(
               fontSize: 10,
               fontStyle: FontStyle.italic,
@@ -152,7 +154,7 @@ class ChallengeDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: _ChallengeDcOption(
-                  title: 'Quick DC',
+                  title: l.quickDc,
                   subtitle: '2d6+6',
                   range: '8-18',
                   color: JuiceTheme.gold,
@@ -165,7 +167,7 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _ChallengeDcOption(
-                  title: 'Random DC',
+                  title: l.randomDc,
                   subtitle: '1d10',
                   range: '8-17',
                   color: JuiceTheme.parchmentDark,
@@ -182,9 +184,9 @@ class ChallengeDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: _ChallengeDcOption(
-                  title: 'Balanced DC',
-                  subtitle: '1d100 bell',
-                  range: 'middle DCs',
+                  title: l.balancedDc,
+                  subtitle: l.balancedDcHint,
+                  range: l.middleDcs,
                   color: JuiceTheme.info,
                   onTap: () {
                     onRoll(challenge.rollBalancedDc());
@@ -195,9 +197,9 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _ChallengeDcOption(
-                  title: 'Easy DC',
+                  title: l.easyDc,
                   subtitle: '1d10@+',
-                  range: 'lower DC',
+                  range: l.lowerDc,
                   color: JuiceTheme.success,
                   onTap: () {
                     onRoll(challenge.rollDc(skew: DcSkew.advantage));
@@ -208,9 +210,9 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _ChallengeDcOption(
-                  title: 'Hard DC',
+                  title: l.hardDc,
                   subtitle: '1d10@−',
-                  range: 'higher DC',
+                  range: l.higherDc,
                   color: JuiceTheme.danger,
                   onTap: () {
                     onRoll(challenge.rollDc(skew: DcSkew.disadvantage));
@@ -225,7 +227,7 @@ class ChallengeDialog extends StatelessWidget {
           // Individual Skills section
           SectionHeader(
             icon: Icons.sports_martial_arts,
-            title: 'Individual Skills',
+            title: l.individualSkills,
             color: JuiceTheme.categoryCombat,
             iconSize: 14,
           ),
@@ -234,9 +236,13 @@ class ChallengeDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: _ChallengeSkillButton(
-                  title: 'Physical',
+                  type: ChallengeType.physical,
                   color: JuiceTheme.rust,
-                  skills: 'Medicine, Survival, Athletics...',
+                  skills: l.skillsHint(
+                    first: physicalSkills[0],
+                    second: physicalSkills[1],
+                    third: physicalSkills[9],
+                  ),
                   onTap: () {
                     onRoll(challenge.rollPhysicalChallenge());
                     Navigator.pop(context);
@@ -246,9 +252,13 @@ class ChallengeDialog extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: _ChallengeSkillButton(
-                  title: 'Mental',
+                  type: ChallengeType.mental,
                   color: JuiceTheme.mystic,
-                  skills: 'Nature, Arcana, Insight...',
+                  skills: l.skillsHint(
+                    first: mentalSkills[1],
+                    second: mentalSkills[7],
+                    third: mentalSkills[9],
+                  ),
                   onTap: () {
                     onRoll(challenge.rollMentalChallenge());
                     Navigator.pop(context);
@@ -262,7 +272,7 @@ class ChallengeDialog extends StatelessWidget {
           // Examples section (compact)
           SectionHeader(
             icon: Icons.lightbulb_outline,
-            title: 'Examples',
+            title: l.examples,
             color: JuiceTheme.categoryCombat,
             iconSize: 14,
           ),
@@ -273,28 +283,25 @@ class ChallengeDialog extends StatelessWidget {
               color: JuiceTheme.sepia10,
               borderRadius: BorderRadius.circular(6),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _ChallengeExample(
-                  rolls: '8,2',
-                  physical: 'Stealth',
-                  mental: 'Nature',
-                  scenario: 'Capture an elusive creature',
+                  physicalRoll: 8,
+                  mentalRoll: 2,
+                  scenario: l.scenarios.elusiveCreature,
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 _ChallengeExample(
-                  rolls: '7,6',
-                  physical: 'Sleight of Hand',
-                  mental: 'Language',
-                  scenario: 'Communicate with natives',
+                  physicalRoll: 7,
+                  mentalRoll: 6,
+                  scenario: l.scenarios.natives,
                 ),
-                SizedBox(height: 4),
+                const SizedBox(height: 4),
                 _ChallengeExample(
-                  rolls: '9,7',
-                  physical: 'Acrobatics',
-                  mental: 'Religion',
-                  scenario: 'Display martial arts/tai chi',
+                  physicalRoll: 9,
+                  mentalRoll: 7,
+                  scenario: l.scenarios.martialArts,
                 ),
               ],
             ),
@@ -429,13 +436,13 @@ class _ChallengeDcOption extends StatelessWidget {
 }
 
 class _ChallengeSkillButton extends StatelessWidget {
-  final String title;
+  final ChallengeType type;
   final Color color;
   final String skills;
   final VoidCallback onTap;
 
   const _ChallengeSkillButton({
-    required this.title,
+    required this.type,
     required this.color,
     required this.skills,
     required this.onTap,
@@ -461,15 +468,16 @@ class _ChallengeSkillButton extends StatelessWidget {
               Row(
                 children: [
                   Icon(
-                    title == 'Physical'
-                        ? Icons.directions_run
-                        : Icons.psychology,
+                    switch (type) {
+                      ChallengeType.physical => Icons.directions_run,
+                      ChallengeType.mental => Icons.psychology,
+                    },
                     size: 14,
                     color: color,
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    title,
+                    type.label(context.t),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
@@ -495,20 +503,19 @@ class _ChallengeSkillButton extends StatelessWidget {
 }
 
 class _ChallengeExample extends StatelessWidget {
-  final String rolls;
-  final String physical;
-  final String mental;
+  final int physicalRoll;
+  final int mentalRoll;
   final String scenario;
 
   const _ChallengeExample({
-    required this.rolls,
-    required this.physical,
-    required this.mental,
+    required this.physicalRoll,
+    required this.mentalRoll,
     required this.scenario,
   });
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -519,7 +526,7 @@ class _ChallengeExample extends StatelessWidget {
             borderRadius: BorderRadius.circular(3),
           ),
           child: Text(
-            rolls,
+            '$physicalRoll,$mentalRoll',
             style: TextStyle(
               fontSize: 8,
               fontFamily: JuiceTheme.fontFamilyMono,
@@ -534,20 +541,21 @@ class _ChallengeExample extends StatelessWidget {
             text: TextSpan(
               style: TextStyle(fontSize: 9, color: JuiceTheme.parchment),
               children: [
-                TextSpan(
-                  text: physical,
-                  style: TextStyle(
-                      color: JuiceTheme.rust, fontWeight: FontWeight.w600),
-                ),
-                const TextSpan(text: ' or '),
-                TextSpan(
-                  text: mental,
-                  style: TextStyle(
-                      color: JuiceTheme.mystic, fontWeight: FontWeight.w600),
-                ),
-                TextSpan(
-                  text: ' - $scenario',
-                  style: const TextStyle(fontStyle: FontStyle.italic),
+                t.challenge.dialog.example(
+                  physical: TextSpan(
+                    text: ChallengeType.physical.skill(t, physicalRoll),
+                    style: TextStyle(
+                        color: JuiceTheme.rust, fontWeight: FontWeight.w600),
+                  ),
+                  mental: TextSpan(
+                    text: ChallengeType.mental.skill(t, mentalRoll),
+                    style: TextStyle(
+                        color: JuiceTheme.mystic, fontWeight: FontWeight.w600),
+                  ),
+                  scenario: TextSpan(
+                    text: scenario,
+                    style: const TextStyle(fontStyle: FontStyle.italic),
+                  ),
                 ),
               ],
             ),

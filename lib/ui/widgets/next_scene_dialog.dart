@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../presets/next_scene.dart';
 import '../../presets/random_event.dart';
 import '../../models/roll_result.dart';
@@ -28,9 +29,10 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.nextScene.dialog;
     return AlertDialog(
       title: Text(
-        'Next Scene',
+        l.title,
         style: TextStyle(
           fontFamily: JuiceTheme.fontFamilySerif,
           color: JuiceTheme.parchment,
@@ -50,10 +52,9 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
                 color: JuiceTheme.info10,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Text(
-                'Challenge your expected next scene. Roll 2dF to see if the scene '
-                'proceeds normally, is altered, or is interrupted.',
-                style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
+              child: Text(
+                l.intro,
+                style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
               ),
             ),
             const SizedBox(height: 12),
@@ -68,12 +69,11 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
             const Divider(height: 16),
 
             // Main Actions Section
-            const _SectionHeader(
-                title: 'Roll Scene Transition', icon: Icons.movie_filter),
+            _SectionHeader(title: l.rollTransition, icon: Icons.movie_filter),
             const SizedBox(height: 4),
             _DialogOption(
-              title: 'Quick Roll (2dF)',
-              subtitle: 'Scene type only, roll follow-up manually',
+              title: l.quickRoll,
+              subtitle: l.quickRollHint,
               icon: Icons.bolt,
               iconColor: JuiceTheme.gold,
               onTap: () {
@@ -88,14 +88,13 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
             const Divider(height: 16),
 
             // Follow-up Tables Section
-            const _SectionHeader(
-                title: 'Follow-up Tables', icon: Icons.table_chart),
+            _SectionHeader(title: l.followUpTables, icon: Icons.table_chart),
             const SizedBox(height: 4),
             Row(
               children: [
                 Expanded(
                   child: _CompactOption(
-                    title: 'Focus',
+                    title: l.focus,
                     subtitle: 'd10',
                     icon: Icons.center_focus_strong,
                     iconColor: JuiceTheme.categoryWorld,
@@ -109,7 +108,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
                 const SizedBox(width: 6),
                 Expanded(
                   child: _CompactOption(
-                    title: 'Mod + Idea',
+                    title: l.modPlusIdea,
                     subtitle: '2d10',
                     icon: Icons.lightbulb_outline,
                     iconColor: JuiceTheme.juiceOrange,
@@ -133,14 +132,15 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child:
-              Text('Close', style: TextStyle(color: JuiceTheme.parchmentDark)),
+          child: Text(context.t.common.close,
+              style: TextStyle(color: JuiceTheme.parchmentDark)),
         ),
       ],
     );
   }
 
   Widget _buildOutcomeReference() {
+    final l = context.t.nextScene.dialog;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -156,7 +156,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
               Icon(Icons.casino, size: 12, color: JuiceTheme.gold),
               const SizedBox(width: 4),
               Text(
-                '2dF Scene Transitions',
+                l.transitions,
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -174,17 +174,15 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
                   children: [
                     _OutcomeRow(
                       symbols: '+ +',
-                      label: 'Alter (Add)',
+                      label: l.alterAdd,
                       color: JuiceTheme.success,
-                      tooltip:
-                          'Roll Focus: Introduce or emphasize this element in the scene',
+                      tooltip: l.alterAddHint,
                     ),
                     _OutcomeRow(
                       symbols: '+ −',
-                      label: 'Alter (Remove)',
+                      label: l.alterRemove,
                       color: JuiceTheme.categoryWorld,
-                      tooltip:
-                          'Roll Focus: Diminish or remove this element\'s influence from the scene',
+                      tooltip: l.alterRemoveHint,
                     ),
                   ],
                 ),
@@ -196,12 +194,12 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
                   children: [
                     _OutcomeRow(
                       symbols: '− +',
-                      label: 'Interrupt (+)',
+                      label: l.interruptFavorable,
                       color: JuiceTheme.info,
                     ),
                     _OutcomeRow(
                       symbols: '− −',
-                      label: 'Interrupt (−)',
+                      label: l.interruptUnfavorable,
                       color: JuiceTheme.danger,
                     ),
                   ],
@@ -219,7 +217,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(
-                  'Any ○',
+                  l.anyBlank,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.bold,
@@ -230,7 +228,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
               ),
               const SizedBox(width: 6),
               Text(
-                '= Normal (proceeds as expected)',
+                l.normalOutcome,
                 style: TextStyle(fontSize: 10, color: JuiceTheme.parchmentDark),
               ),
             ],
@@ -241,6 +239,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
   }
 
   Widget _buildSimpleModeToggle() {
+    final l = context.t.nextScene.dialog;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -282,7 +281,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Simple Mode: Use Modifier + Idea instead of Focus for Alter',
+                  l.simpleMode,
                   style: TextStyle(
                     fontSize: 10,
                     color: _useSimpleMode
@@ -299,11 +298,10 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
   }
 
   Widget _buildFullRollOption() {
+    final l = context.t.nextScene.dialog;
     return _DialogOption(
-      title: 'Full Roll (Auto)',
-      subtitle: _useSimpleMode
-          ? 'Auto-rolls Modifier+Idea (Alter) or Plot Point (Interrupt)'
-          : 'Auto-rolls Focus (Alter) or Plot Point (Interrupt)',
+      title: l.fullRoll,
+      subtitle: _useSimpleMode ? l.fullRollSimpleHint : l.fullRollHint,
       icon: Icons.auto_awesome,
       iconColor: JuiceTheme.mystic,
       highlighted: true,
@@ -324,6 +322,9 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
   }
 
   Widget _buildExamplesSection() {
+    final l = context.t.nextScene.dialog;
+    final types = l.exampleTypes;
+    final results = l.exampleResults;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -339,7 +340,7 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
               Icon(Icons.lightbulb, size: 12, color: JuiceTheme.parchmentDark),
               const SizedBox(width: 4),
               Text(
-                'Example: PC rents a room, expects to wake in morning',
+                l.exampleTitle,
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -350,29 +351,29 @@ class _NextSceneDialogState extends State<NextSceneDialog> {
           ),
           const SizedBox(height: 6),
           _ExampleRow(
-            type: 'Normal',
+            type: types.normal,
             typeColor: JuiceTheme.parchmentDark,
-            result: 'Wake up as expected.',
+            result: results.normal,
           ),
           _ExampleRow(
-            type: 'Alter+',
+            type: types.alterAdd,
             typeColor: JuiceTheme.success,
-            result: '"Ally" → Friend knocks on door.',
+            result: results.alterAdd,
           ),
           _ExampleRow(
-            type: 'Alter−',
+            type: types.alterRemove,
             typeColor: JuiceTheme.categoryWorld,
-            result: '"Arctic" → Hot, stalls closed.',
+            result: results.alterRemove,
           ),
           _ExampleRow(
-            type: 'Int (+)',
+            type: types.interruptFavorable,
             typeColor: JuiceTheme.info,
-            result: '"Reinforcements" → Sheriff catches thief.',
+            result: results.interruptFavorable,
           ),
           _ExampleRow(
-            type: 'Int (−)',
+            type: types.interruptUnfavorable,
             typeColor: JuiceTheme.danger,
-            result: '"Battle" → Assassin visits!',
+            result: results.interruptUnfavorable,
           ),
         ],
       ),

@@ -1,3 +1,4 @@
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 
 /// Result of an Abstract Icon roll.
@@ -17,7 +18,7 @@ class AbstractIconResult extends RollResult {
     DateTime? timestamp,
   }) : super(
           type: RollType.abstractIcons,
-          description: 'Abstract Icons',
+          description: AppLocale.en.translations.icons.results.title,
           diceResults: [d10Roll, d6Roll],
           total: d10Roll + d6Roll,
           interpretation: '($rowLabel, $colLabel)',
@@ -34,6 +35,9 @@ class AbstractIconResult extends RollResult {
 
   @override
   String get className => 'AbstractIconResult';
+
+  @override
+  String title(Translations t) => t.icons.results.title;
 
   factory AbstractIconResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;

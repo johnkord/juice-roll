@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../presets/fate_check.dart';
 import '../../models/roll_result.dart';
 import '../theme/juice_theme.dart';
@@ -21,9 +22,11 @@ class FateCheckDialog extends StatefulWidget {
 class _FateCheckDialogState extends State<FateCheckDialog> {
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.fateCheck.dialog;
     return AlertDialog(
       title: Text(
-        'Fate Check',
+        l.title,
         style: TextStyle(
           fontFamily: JuiceTheme.fontFamilySerif,
           color: JuiceTheme.parchment,
@@ -43,17 +46,16 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
                 color: JuiceTheme.mystic10,
                 borderRadius: BorderRadius.circular(8),
               ),
-              child: const Text(
-                'Ask a Yes/No question about the world. '
-                'The dice will answer with intensity and nuance.',
-                style: TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
+              child: Text(
+                l.intro,
+                style: const TextStyle(fontSize: 11, fontStyle: FontStyle.italic),
               ),
             ),
             const SizedBox(height: 12),
 
             // Likelihood selection
             Text(
-              'How likely is it?',
+              l.howLikely,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: JuiceTheme.parchment,
@@ -63,27 +65,27 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
 
             // Likelihood options as styled tiles
             _LikelihoodTile(
-              title: 'Unlikely',
-              subtitle: 'If either die is −, result is No-like',
+              title: Likelihood.unlikely.label(t),
+              subtitle: l.unlikelyHint,
               icon: Icons.remove_circle_outline,
               iconColor: JuiceTheme.danger,
-              onTap: () => _performCheck('Unlikely'),
+              onTap: () => _performCheck(Likelihood.unlikely),
             ),
             const SizedBox(height: 6),
             _LikelihoodTile(
-              title: 'Even Odds',
-              subtitle: 'Standard 50/50 interpretation',
+              title: Likelihood.evenOdds.label(t),
+              subtitle: l.evenOddsHint,
               icon: Icons.balance,
               iconColor: JuiceTheme.gold,
-              onTap: () => _performCheck('Even Odds'),
+              onTap: () => _performCheck(Likelihood.evenOdds),
             ),
             const SizedBox(height: 6),
             _LikelihoodTile(
-              title: 'Likely',
-              subtitle: 'If either die is +, result is Yes-like',
+              title: Likelihood.likely.label(t),
+              subtitle: l.likelyHint,
               icon: Icons.add_circle_outline,
               iconColor: JuiceTheme.success,
-              onTap: () => _performCheck('Likely'),
+              onTap: () => _performCheck(Likelihood.likely),
             ),
 
             const Divider(height: 20),
@@ -99,9 +101,9 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Quick Reference',
-                    style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
+                  Text(
+                    l.quickReference,
+                    style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
                   Row(
@@ -110,19 +112,19 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _ReferenceRow(symbol: '++', result: 'Yes And'),
+                            _ReferenceRow(symbol: '++', result: l.reference.yesAnd),
                             _ReferenceRow(
                               symbol: '+0',
-                              result: 'Yes Because*',
-                              tooltip: 'Use Intensity to scale the reason WHY',
+                              result: l.reference.yesBecause,
+                              tooltip: l.tooltips.because,
                             ),
-                            _ReferenceRow(symbol: '+-', result: 'Yes But'),
+                            _ReferenceRow(symbol: '+-', result: l.reference.yesBut),
                             _ReferenceRow(
                               symbol: '0+',
-                              result: 'Favorable*',
-                              tooltip: 'Answer = what HELPS your character',
+                              result: l.reference.favorable,
+                              tooltip: l.tooltips.favorable,
                             ),
-                            _ReferenceRow(symbol: '<0', result: 'Random Event'),
+                            _ReferenceRow(symbol: '<0', result: l.reference.randomEvent),
                           ],
                         ),
                       ),
@@ -133,21 +135,21 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
                           children: [
                             _ReferenceRow(
                               symbol: '>0',
-                              result: 'Invalid*',
-                              tooltip: 'Your question has a false assumption',
+                              result: l.reference.invalid,
+                              tooltip: l.tooltips.invalid,
                             ),
                             _ReferenceRow(
                               symbol: '0-',
-                              result: 'Unfavorable*',
-                              tooltip: 'Answer = what HURTS your character',
+                              result: l.reference.unfavorable,
+                              tooltip: l.tooltips.unfavorable,
                             ),
-                            _ReferenceRow(symbol: '-+', result: 'No But'),
+                            _ReferenceRow(symbol: '-+', result: l.reference.noBut),
                             _ReferenceRow(
                               symbol: '-0',
-                              result: 'No Because*',
-                              tooltip: 'Use Intensity to scale the reason WHY',
+                              result: l.reference.noBecause,
+                              tooltip: l.tooltips.because,
                             ),
-                            _ReferenceRow(symbol: '--', result: 'No And'),
+                            _ReferenceRow(symbol: '--', result: l.reference.noAnd),
                           ],
                         ),
                       ),
@@ -163,12 +165,14 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
               children: [
                 Icon(Icons.casino, size: 14, color: JuiceTheme.parchmentDark),
                 const SizedBox(width: 4),
-                Text(
-                  '2dF (Primary + Secondary) + 1d6 Intensity',
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic,
-                    color: JuiceTheme.parchmentDark,
+                Expanded(
+                  child: Text(
+                    l.diceInfo,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontStyle: FontStyle.italic,
+                      color: JuiceTheme.parchmentDark,
+                    ),
                   ),
                 ),
               ],
@@ -180,7 +184,7 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
         TextButton(
           onPressed: () => Navigator.pop(context),
           child: Text(
-            'Cancel',
+            t.common.cancel,
             style: TextStyle(color: JuiceTheme.parchmentDark),
           ),
         ),
@@ -188,7 +192,7 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
     );
   }
 
-  void _performCheck(String likelihood) {
+  void _performCheck(Likelihood likelihood) {
     final result = widget.fateCheck.check(likelihood: likelihood);
     widget.onRoll(result);
     Navigator.pop(context);

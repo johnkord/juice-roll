@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import '../i18n/strings.g.dart';
 import '../models/roll_result.dart';
 import '../models/roll_result_factory.dart';
 import '../models/session.dart';
@@ -29,6 +30,42 @@ import '../presets/scale.dart';
 import '../presets/settlement.dart';
 import '../presets/wilderness.dart';
 
+/// Local storage failure the home screen reports to the user.
+enum PersistenceError {
+  loadFailed,
+  sessionNotFound,
+  switchFailed,
+  createFailed,
+  deleteFailed,
+  updateFailed,
+  settingsFailed,
+  importFailed,
+  backupFailed,
+  backupImportFailed,
+  detailsLoadFailed,
+  saveFailed,
+}
+
+extension PersistenceErrorText on PersistenceError {
+  String message(Translations t) {
+    final strings = t.sessions.persistenceError;
+    return switch (this) {
+      PersistenceError.loadFailed => strings.loadFailed,
+      PersistenceError.sessionNotFound => strings.sessionNotFound,
+      PersistenceError.switchFailed => strings.switchFailed,
+      PersistenceError.createFailed => strings.createFailed,
+      PersistenceError.deleteFailed => strings.deleteFailed,
+      PersistenceError.updateFailed => strings.updateFailed,
+      PersistenceError.settingsFailed => strings.settingsFailed,
+      PersistenceError.importFailed => strings.importFailed,
+      PersistenceError.backupFailed => strings.backupFailed,
+      PersistenceError.backupImportFailed => strings.backupImportFailed,
+      PersistenceError.detailsLoadFailed => strings.detailsLoadFailed,
+      PersistenceError.saveFailed => strings.saveFailed,
+    };
+  }
+}
+
 /// Immutable state snapshot for the HomeScreen.
 ///
 /// This class holds all the state that was previously scattered
@@ -47,7 +84,7 @@ class HomeState {
   final bool isLoading;
 
   /// Recoverable local persistence error shown by the home screen.
-  final String? persistenceError;
+  final PersistenceError? persistenceError;
 
   /// Dungeon exploration phase: true = Entering, false = Exploring
   final bool isDungeonEntering;
@@ -92,7 +129,7 @@ class HomeState {
     bool clearCurrentSession = false,
     List<Session>? sessions,
     bool? isLoading,
-    String? persistenceError,
+    PersistenceError? persistenceError,
     bool clearPersistenceError = false,
     bool? isDungeonEntering,
     bool? isDungeonTwoPassMode,
@@ -221,13 +258,15 @@ class HomeStateNotifier extends ChangeNotifier {
   Immersion get immersion => presets.immersion;
   AbstractIcons get abstractIcons => presets.abstractIcons;
 
-  /// Initialize by loading the active session
-  Future<void> init() async {
+  /// Initialize by loading the active session. [defaultSessionName] names
+  /// the session created on first launch.
+  Future<void> init({String? defaultSessionName}) async {
     _updateState(_state.copyWith(isLoading: true));
 
     try {
       await _sessionService.init();
-      final session = await _sessionService.loadActiveSession();
+      final session = await _sessionService.loadActiveSession(
+          defaultName: defaultSessionName);
       final sessions = await _sessionService.getSessions();
 
       // Load history from session
@@ -264,8 +303,7 @@ class HomeStateNotifier extends ChangeNotifier {
       _updateState(_state.copyWith(
         isLoading: false,
         clearCurrentSession: true,
-        persistenceError:
-            'Session data could not be loaded. Your stored data was left unchanged.',
+        persistenceError: PersistenceError.loadFailed,
       ));
     }
   }
@@ -284,7 +322,7 @@ class HomeStateNotifier extends ChangeNotifier {
     try {
       final fullSession = await _sessionService.getSession(session.id);
       if (fullSession == null) {
-        _reportPersistenceError('The selected session could not be found.');
+        _reportPersistenceError(PersistenceError.sessionNotFound);
         return false;
       }
 
@@ -325,7 +363,7 @@ class HomeStateNotifier extends ChangeNotifier {
       ));
       return true;
     } catch (_) {
-      _reportPersistenceError('The selected session could not be loaded.');
+      _reportPersistenceError(PersistenceError.switchFailed);
       return false;
     }
   }
@@ -342,7 +380,7 @@ class HomeStateNotifier extends ChangeNotifier {
       // Switch to the new session
       return await switchSession(session) ? session : null;
     } catch (_) {
-      _reportPersistenceError('The new session could not be saved.');
+      _reportPersistenceError(PersistenceError.createFailed);
       return null;
     }
   }
@@ -361,7 +399,7 @@ class HomeStateNotifier extends ChangeNotifier {
       }
       return true;
     } catch (_) {
-      _reportPersistenceError('The session could not be deleted.');
+      _reportPersistenceError(PersistenceError.deleteFailed);
       return false;
     }
   }
@@ -387,7 +425,7 @@ class HomeStateNotifier extends ChangeNotifier {
       }
       return true;
     } catch (_) {
-      _reportPersistenceError('The session changes could not be saved.');
+      _reportPersistenceError(PersistenceError.updateFailed);
       return false;
     }
   }
@@ -433,7 +471,7 @@ class HomeStateNotifier extends ChangeNotifier {
       }
       return true;
     } catch (_) {
-      _reportPersistenceError('The session settings could not be saved.');
+      _reportPersistenceError(PersistenceError.settingsFailed);
       return false;
     }
   }
@@ -450,7 +488,7 @@ class HomeStateNotifier extends ChangeNotifier {
 
       return session;
     } catch (_) {
-      _reportPersistenceError('The session could not be imported.');
+      _reportPersistenceError(PersistenceError.importFailed);
       return null;
     }
   }
@@ -461,7 +499,7 @@ class HomeStateNotifier extends ChangeNotifier {
       return true;
     } catch (_) {
       _updateState(_state.copyWith(
-        persistenceError: 'Sessions could not be copied to the clipboard.',
+        persistenceError: PersistenceError.backupFailed,
       ));
       return false;
     }
@@ -480,7 +518,7 @@ class HomeStateNotifier extends ChangeNotifier {
       return imported.length;
     } catch (_) {
       _updateState(_state.copyWith(
-        persistenceError: 'The session backup could not be imported.',
+        persistenceError: PersistenceError.backupImportFailed,
       ));
       return null;
     }
@@ -491,7 +529,7 @@ class HomeStateNotifier extends ChangeNotifier {
     try {
       return await _sessionService.getSession(id);
     } catch (_) {
-      _reportPersistenceError('The session could not be loaded.');
+      _reportPersistenceError(PersistenceError.detailsLoadFailed);
       return null;
     }
   }
@@ -648,8 +686,8 @@ class HomeStateNotifier extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _reportPersistenceError(String message) {
-    _updateState(_state.copyWith(persistenceError: message));
+  void _reportPersistenceError(PersistenceError error) {
+    _updateState(_state.copyWith(persistenceError: error));
   }
 
   List<Session> _summariesWith(Session session) {
@@ -700,9 +738,7 @@ class HomeStateNotifier extends ChangeNotifier {
         _updateState(_state.copyWith(clearPersistenceError: true));
       }
     } catch (_) {
-      _reportPersistenceError(
-        'Session changes could not be saved. Retry before closing the app.',
-      );
+      _reportPersistenceError(PersistenceError.saveFailed);
     }
   }
 }

@@ -24,6 +24,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../theme/juice_theme.dart';
 import 'result_display_registry.dart';
@@ -36,13 +37,14 @@ import 'result_display_registry.dart';
 /// Falls back to generic dice display for standard roll types.
 class ResultDisplayBuilder {
   final ThemeData theme;
+  final Translations t;
 
-  const ResultDisplayBuilder(this.theme);
+  const ResultDisplayBuilder(this.theme, this.t);
 
   /// Build the display widget for any result type.
   Widget buildDisplay(RollResult result) {
     // PRIMARY: Use registry pattern for all specific result types
-    final registryWidget = ResultDisplayRegistry.build(result, theme);
+    final registryWidget = ResultDisplayRegistry.build(result, theme, t);
     if (registryWidget != null) {
       return registryWidget;
     }
@@ -86,18 +88,18 @@ class ResultDisplayBuilder {
       case RollType.advantage:
         themeColor = JuiceTheme.success;
         typeIcon = Icons.thumb_up;
-        typeLabel = 'ADV';
+        typeLabel = t.results.dice.advantage;
         break;
       case RollType.disadvantage:
         themeColor = JuiceTheme.danger;
         typeIcon = Icons.thumb_down;
-        typeLabel = 'DIS';
+        typeLabel = t.results.dice.disadvantage;
         break;
       case RollType.skewed:
         final skew = result.metadata?['skew'] as int? ?? 0;
         themeColor = skew > 0 ? JuiceTheme.success : JuiceTheme.danger;
         typeIcon = skew > 0 ? Icons.arrow_upward : Icons.arrow_downward;
-        typeLabel = 'SKEW ${skew > 0 ? '+$skew' : '$skew'}';
+        typeLabel = t.results.dice.skew(skew: skew > 0 ? '+$skew' : '$skew');
         break;
       default:
         themeColor = JuiceTheme.rust;
@@ -226,7 +228,7 @@ class ResultDisplayBuilder {
               ),
               const SizedBox(width: 6),
               Text(
-                'Discarded: ',
+                t.results.dice.discarded,
                 style: TextStyle(
                   fontSize: 11,
                   color: JuiceTheme.parchmentDark70,
@@ -304,11 +306,11 @@ class ResultDisplayBuilder {
             color: JuiceTheme.gold,
           ),
         ),
-        if (result.interpretation != null) ...[
+        if (result.summary(t) case final summary?) ...[
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              result.interpretation!,
+              summary,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: JuiceTheme.parchment,
               ),

@@ -348,8 +348,10 @@ The offline release in this repository is automatically tested in desktop
 Chromium and a Pixel 7 Android browser profile. The tests:
 
 - disable normal HTTP caching;
+- wait for the service worker to finish activating and take control of the page;
 - take the browser fully offline;
 - open all 24 Home Screen actions;
+- start in Russian from either the device language or the About picker, then reload offline;
 - verify zero third-party runtime requests;
 - fetch every offline package URL;
 - verify all 60 Abstract images;

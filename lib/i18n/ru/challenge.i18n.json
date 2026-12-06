@@ -1,0 +1,97 @@
+{
+  "@@locale": "ru",
+  "physicalSkills": [
+    "Медицина",
+    "Выживание",
+    "Уход за животными",
+    "Выступление",
+    "Запугивание",
+    "Внимательность",
+    "Ловкость рук",
+    "Скрытность",
+    "Акробатика",
+    "Атлетика"
+  ],
+  "mentalSkills": [
+    "Инструменты",
+    "Природа",
+    "Анализ",
+    "Убеждение",
+    "Обман",
+    "Языки",
+    "Религия",
+    "Магия",
+    "История",
+    "Проницательность"
+  ],
+  "types": {
+    "physical": "Физическое",
+    "mental": "Умственное"
+  },
+  "dcMethods": {
+    "random": "Случайная",
+    "easy": "Лёгкая",
+    "hard": "Трудная",
+    "balanced": "Средняя"
+  },
+  "chances": {
+    "veryUnlikely": "Почти невероятно",
+    "unlikely": "Маловероятно",
+    "possible": "Возможно",
+    "evenOdds": "50 на 50",
+    "likely": "Вероятно",
+    "veryLikely": "Очень вероятно",
+    "almostCertain": "Почти наверняка"
+  },
+  "results": {
+    "fullTitle": "Испытание",
+    "dcTitle": "DC",
+    "quickDcTitle": "Быстрая DC",
+    "physicalTitle": "Физическое испытание",
+    "mentalTitle": "Умственное испытание",
+    "percentTitle": "Шанс в %",
+    "dc": "DC {dc}",
+    "dcMethod": "{method} ({dice})",
+    "dcWithMethod": "DC {dc} ({method})",
+    "skill": "{skill} (DC {dc})",
+    "full": "{physical} (DC {physicalDc}) ИЛИ {mental} (DC {mentalDc})",
+    "percentRange": "{min}–{max}%"
+  },
+  "display": {
+    "roll": "Бросок: {roll}",
+    "method": "({method})"
+  },
+  "dialog": {
+    "title": "Испытание",
+    "procedureTitle": "Как проводить испытание",
+    "procedure": "1. Бросьте физическое и умственное испытание с DC\n2. Придумайте ситуацию, где уместны оба\n3. Выберите ОДИН путь — достаточно пройти один!\n4. Провал — Плата за провал (может закрыть другой путь)",
+    "fullChallenge": "Полное испытание",
+    "fullChallengeHint": "1 физическое + 1 умственное, у каждого своя DC:",
+    "randomDcs": "Случайные DC",
+    "randomDcsHint": "1d10 на каждую",
+    "easyDcs": "Лёгкие DC",
+    "easyDcsHint": "преимущество",
+    "hardDcs": "Трудные DC",
+    "hardDcsHint": "помеха",
+    "dcMethods": "Способы DC",
+    "dcMethodsHint": "5 способов получить DC:",
+    "quickDc": "Быстрая DC",
+    "randomDc": "Случайная DC",
+    "balancedDc": "Средняя DC",
+    "balancedDcHint": "1d100, колокол",
+    "easyDc": "Лёгкая DC",
+    "hardDc": "Трудная DC",
+    "middleDcs": "средние DC",
+    "lowerDc": "DC пониже",
+    "higherDc": "DC повыше",
+    "individualSkills": "Отдельные навыки",
+    "skillsHint": "{first}, {second}, {third}…",
+    "examples": "Примеры",
+    "example(rich)": "{physical} или {mental} — {scenario}",
+    "scenarios": {
+      "elusiveCreature": "Поймать неуловимое существо",
+      "natives": "Объясниться с местными",
+      "martialArts": "Показать боевое искусство или тайцзи"
+    }
+  }
+}

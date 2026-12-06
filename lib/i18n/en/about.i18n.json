@@ -1,0 +1,29 @@
+{
+  "@@locale": "en",
+  "title": "About Juice",
+  "@title": "About dialog title. \"Juice\" is the oracle's brand name, usually not translated.",
+  "whatIsJuice": {
+    "title": "What is Juice?",
+    "body": "Juice is a solo roleplaying oracle designed to be travel-friendly and minimal, yet versatile and complete. It is a dense collection of generic tables that can be used to enhance your roleplaying experience.\n\nThere is a large focus on immersion and NPC interaction, as these are often the most enjoyable parts of a solo session.\n\nIf you are familiar with the Mythic system, this oracle will feel intuitive. It provides alternative variations of major Mythic components such as Fate Checks, Meaning Tables, Random Events, and Scene Transitions.",
+    "@body": "\"Mythic\" is another solo RPG system. Fate Checks, Meaning Tables, Random Events and Scene Transitions are its component names."
+  },
+  "creator": {
+    "title": "Juice Oracle Creator",
+    "body": "The Juice Oracle was created by {name}, who has been iterating on this oracle for a long time to bring together the best concepts from various solo roleplaying systems.",
+    "@body": "{name} is the creator's handle (thunder9861). Names are not translated.",
+    "getPdfs": "Get the Juice Oracle PDFs",
+    "@getPdfs": "Button that opens the oracle's itch.io page in the browser",
+    "license": "Juice Oracle is licensed under CC BY-NC-SA 4.0. Translations of the oracle tables use the same license.",
+    "@license": "License line under the creator text. Keep \"CC BY-NC-SA 4.0\" as is. In a translation, say that this language's translation of the oracle tables uses the same license."
+  },
+  "developer": {
+    "title": "App Developer",
+    "body": "This app was independently created by {name}, an artist and software engineer who loves all types of games. Built just for fun to make the Juice Oracle more accessible!",
+    "@body": "{name} is the app developer's full name (John Kordich). Names are not translated.",
+    "github": "GitHub",
+    "@github": "Button that opens the developer's GitHub profile. Brand name, usually not translated.",
+    "source": "Source",
+    "@source": "Button that opens the app's source code repository"
+  },
+  "footer": "Happy adventuring!"
+}

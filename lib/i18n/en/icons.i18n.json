@@ -1,0 +1,26 @@
+{
+  "@@locale": "en",
+  "results": {
+    "title": "Abstract Icons"
+  },
+  "display": {
+    "grid": "Grid: ({row}, {column})",
+    "@grid": "Row and column of the icon in the icon grid."
+  },
+  "dialog": {
+    "title": "Abstract Icons",
+    "tagline": "Visual Inspiration • Symbol Interpretation",
+    "intro": "Roll 1d10 + 1d6 to pick an icon. These abstract images can be used for inspiration instead of words. Inspired by Rory's Story Cubes.",
+    "iconGrid": "Icon Grid",
+    "gridSize": "10 × 6 = 60 icons",
+    "rowDie": "1d10 → Row",
+    "columnDie": "1d6 → Col",
+    "uses": "Uses",
+    "useMeaning": "Alternative to word-based meaning tables",
+    "useInspiration": "Visual inspiration for scenes or encounters",
+    "useInterpret": "Interpret the symbol in your current context",
+    "useMultiple": "Use multiple icons for complex situations",
+    "roll": "Roll 1d10 + 1d6",
+    "gridReference": "Rows: 1-9, 0  •  Columns: 1-6"
+  }
+}

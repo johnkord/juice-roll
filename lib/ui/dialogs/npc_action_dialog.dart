@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:juice_roll/ui/theme/juice_theme.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/npc_action.dart';
 import '../shared/shared.dart';
@@ -39,21 +40,32 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
   String _getCombatDieLabel() => _focus == NpcFocus.passive ? 'd6' : 'd10';
   String _getCombatSkewLabel() =>
       _objective == NpcObjective.offensive ? '@+' : '@-';
-  String _getNeedSkewLabel() {
-    switch (_needSkew) {
-      case NeedSkew.none:
-        return '';
-      case NeedSkew.primitive:
-        return ' @- Primitive';
-      case NeedSkew.complex:
-        return ' @+ Complex';
-    }
+
+  String _needLabel(Translations t) => _needSkew == NeedSkew.none
+      ? t.npcAction.dialog.need
+      : t.npcAction.dialog.needWithSkew(skew: _needSkew.label(t));
+
+  String _needDiceLabel(Translations t) => _needSkew == NeedSkew.none
+      ? 'd10'
+      : t.npcAction.dialog.dieWithSkew(die: 'd10', skew: _needSkew.label(t));
+
+  String _modeLabel(Translations t, Enum mode) {
+    final m = t.npcAction.dialog.modes;
+    return switch (mode) {
+      NpcDisposition.passive || NpcContext.passive || NpcFocus.passive =>
+        m.passive,
+      NpcObjective.defensive => m.defensive,
+      NpcObjective.offensive => m.offensive,
+      _ => m.active,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.npcAction.dialog;
     return SimpleOracleDialog(
-      title: 'NPC',
+      title: l.title,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -65,20 +77,20 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
               color: Colors.teal.withOpacity(0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Disp: d10A/6P; Ctx: @+A/-P',
-                  style: TextStyle(
+                  l.headerFormula,
+                  style: const TextStyle(
                       fontSize: 11,
                       fontFamily: 'monospace',
                       fontWeight: FontWeight.bold),
                 ),
-                SizedBox(height: 2),
+                const SizedBox(height: 2),
                 Text(
-                  'WH: Ctx change; SH: Ctx change & +/-1',
-                  style: TextStyle(fontSize: 11, fontFamily: 'monospace'),
+                  l.headerHits,
+                  style: const TextStyle(fontSize: 11, fontFamily: 'monospace'),
                 ),
               ],
             ),
@@ -86,7 +98,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           const Divider(),
 
           // NPC Creation Section
-          const SectionHeader(title: 'NPC Creation', icon: Icons.person_add),
+          SectionHeader(title: l.creation, icon: Icons.person_add),
           const SizedBox(height: 4),
           // Need skew setting
           Container(
@@ -99,8 +111,8 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Need Skew (for people use @+, for monsters use @-)',
+                Text(
+                  l.needSkewHint,
                   style: TextStyle(fontSize: 10, fontStyle: FontStyle.italic),
                 ),
                 const SizedBox(height: 4),
@@ -108,7 +120,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                   spacing: 6,
                   children: [
                     ChoiceChip(
-                      label: const Text('None'),
+                      label: Text(NeedSkew.none.label(t)),
                       selected: _needSkew == NeedSkew.none,
                       onSelected: (s) =>
                           setState(() => _needSkew = NeedSkew.none),
@@ -120,7 +132,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                       ),
                     ),
                     ChoiceChip(
-                      label: const Text('@- Primitive'),
+                      label: Text(NeedSkew.primitive.label(t)),
                       selected: _needSkew == NeedSkew.primitive,
                       onSelected: (s) =>
                           setState(() => _needSkew = NeedSkew.primitive),
@@ -132,7 +144,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                       ),
                     ),
                     ChoiceChip(
-                      label: const Text('@+ Complex'),
+                      label: Text(NeedSkew.complex.label(t)),
                       selected: _needSkew == NeedSkew.complex,
                       onSelected: (s) =>
                           setState(() => _needSkew = NeedSkew.complex),
@@ -157,18 +169,15 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
               borderRadius: BorderRadius.circular(8),
               border: Border.all(color: Colors.purple.withOpacity(0.4)),
             ),
-            child: const Text(
-              'Complex NPCs (sidekicks, important characters):\n'
-              'Name + 2 Personalities + Need + Motive + Color + 2 Properties.\n'
-              'Use @+ for people, @- for monsters.',
+            child: Text(
+              l.complexInfo,
               style: TextStyle(fontSize: 10, fontStyle: FontStyle.italic),
             ),
           ),
           const SizedBox(height: 4),
           DialogOption(
-            title: 'Complex NPC (Person)',
-            subtitle:
-                'Name + 2 Personalities + Need@+ + Motive + Color + Properties',
+            title: l.complexPerson,
+            subtitle: l.complexPersonHint,
             onTap: () {
               widget.onRoll(widget.npcAction.generateComplexNpc(
                 needSkew: NeedSkew.complex,
@@ -179,9 +188,8 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             },
           ),
           DialogOption(
-            title: 'Complex NPC (Monster)',
-            subtitle:
-                'Name + 2 Personalities + Need@- + Motive + Color + Properties',
+            title: l.complexMonster,
+            subtitle: l.complexMonsterHint,
             onTap: () {
               widget.onRoll(widget.npcAction.generateComplexNpc(
                 needSkew: NeedSkew.primitive,
@@ -192,9 +200,8 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             },
           ),
           DialogOption(
-            title: 'Profile Only (No Name)',
-            subtitle:
-                '2 Personalities + Need${_getNeedSkewLabel()} + Motive + Color + Properties',
+            title: l.profileOnly,
+            subtitle: l.profileOnlyHint(need: _needLabel(t)),
             onTap: () {
               widget.onRoll(
                   widget.npcAction.generateProfile(needSkew: _needSkew));
@@ -204,36 +211,35 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           const Divider(),
 
           // Individual Rolls Section
-          const SectionHeader(title: 'Individual Rolls', icon: Icons.casino),
+          SectionHeader(title: l.individualRolls, icon: Icons.casino),
           const SizedBox(height: 4),
           DialogOption(
-            title: 'Personality',
-            subtitle: 'd10 - Roll 2 for primary/secondary traits',
+            title: l.personality,
+            subtitle: l.personalityHint,
             onTap: () {
               widget.onRoll(widget.npcAction.rollPersonality());
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Dual Personality',
-            subtitle:
-                '2d10 - "Primary, yet Secondary" (e.g., "Confident, yet Reserved")',
+            title: l.dualPersonality,
+            subtitle: l.dualPersonalityHint,
             onTap: () {
               widget.onRoll(widget.npcAction.rollDualPersonality());
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Need',
-            subtitle: 'd10${_getNeedSkewLabel()}',
+            title: t.npcAction.columns.need,
+            subtitle: _needDiceLabel(t),
             onTap: () {
               widget.onRoll(widget.npcAction.rollNeed(skew: _needSkew));
               Navigator.pop(context);
             },
           ),
           DialogOption(
-            title: 'Motive / Topic',
-            subtitle: 'd10 - Auto-rolls History/Focus tables',
+            title: l.motive,
+            subtitle: l.motiveHint,
             onTap: () {
               widget.onRoll(widget.npcAction.rollMotiveWithFollowUp());
               Navigator.pop(context);
@@ -242,8 +248,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           const Divider(),
 
           // Action Table Section
-          const SectionHeader(
-              title: 'Action Table', icon: Icons.directions_run),
+          SectionHeader(title: l.actionTable, icon: Icons.directions_run),
           const SizedBox(height: 4),
           Container(
             padding: const EdgeInsets.all(6),
@@ -255,17 +260,17 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Disposition (static): Passive=d6, Active=d10\n'
-                  'Context (changeable): Active=@+, Passive=@-',
+                Text(
+                  l.actionInfo,
                   style: TextStyle(fontSize: 10, fontStyle: FontStyle.italic),
                 ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Text('Disp: ', style: TextStyle(fontSize: 12)),
+                    Text(l.dispositionLabel,
+                        style: const TextStyle(fontSize: 12)),
                     ChoiceChip(
-                      label: const Text('Passive (d6)'),
+                      label: Text(l.passiveD6),
                       selected: _disposition == NpcDisposition.passive,
                       onSelected: (s) =>
                           setState(() => _disposition = NpcDisposition.passive),
@@ -278,7 +283,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                     ),
                     const SizedBox(width: 4),
                     ChoiceChip(
-                      label: const Text('Active (d10)'),
+                      label: Text(l.activeD10),
                       selected: _disposition == NpcDisposition.active,
                       onSelected: (s) =>
                           setState(() => _disposition = NpcDisposition.active),
@@ -294,9 +299,9 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Text('Ctx: ', style: TextStyle(fontSize: 12)),
+                    Text(l.contextLabel, style: const TextStyle(fontSize: 12)),
                     ChoiceChip(
-                      label: const Text('Passive (@-)'),
+                      label: Text(l.passiveDisadvantage),
                       selected: _context == NpcContext.passive,
                       onSelected: (s) =>
                           setState(() => _context = NpcContext.passive),
@@ -309,7 +314,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                     ),
                     const SizedBox(width: 4),
                     ChoiceChip(
-                      label: const Text('Active (@+)'),
+                      label: Text(l.activeAdvantage),
                       selected: _context == NpcContext.active,
                       onSelected: (s) =>
                           setState(() => _context = NpcContext.active),
@@ -327,9 +332,12 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           ),
           const SizedBox(height: 4),
           DialogOption(
-            title: 'Roll Action',
-            subtitle:
-                '${_getActionDieLabel()}${_getActionSkewLabel()} - ${_disposition.name} / ${_context.name}',
+            title: l.rollAction,
+            subtitle: l.rollHint(
+              dice: '${_getActionDieLabel()}${_getActionSkewLabel()}',
+              first: _modeLabel(t, _disposition),
+              second: _modeLabel(t, _context),
+            ),
             onTap: () {
               widget.onRoll(widget.npcAction.rollAction(
                 disposition: _disposition,
@@ -341,8 +349,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           const Divider(),
 
           // Combat Table Section
-          const SectionHeader(
-              title: 'Combat Table', icon: Icons.sports_kabaddi),
+          SectionHeader(title: l.combatTable, icon: Icons.sports_kabaddi),
           const SizedBox(height: 4),
           Container(
             padding: const EdgeInsets.all(6),
@@ -354,17 +361,16 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Focus: Passive=d6 (warnings), Active=d10 (full combat)\n'
-                  'Objective: Defensive=@-, Offensive=@+',
+                Text(
+                  l.combatInfo,
                   style: TextStyle(fontSize: 10, fontStyle: FontStyle.italic),
                 ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
-                    const Text('Focus: ', style: TextStyle(fontSize: 12)),
+                    Text(l.focusLabel, style: const TextStyle(fontSize: 12)),
                     ChoiceChip(
-                      label: const Text('Passive (d6)'),
+                      label: Text(l.passiveD6),
                       selected: _focus == NpcFocus.passive,
                       onSelected: (s) =>
                           setState(() => _focus = NpcFocus.passive),
@@ -377,7 +383,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                     ),
                     const SizedBox(width: 4),
                     ChoiceChip(
-                      label: const Text('Active (d10)'),
+                      label: Text(l.activeD10),
                       selected: _focus == NpcFocus.active,
                       onSelected: (s) =>
                           setState(() => _focus = NpcFocus.active),
@@ -393,9 +399,10 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                 const SizedBox(height: 4),
                 Row(
                   children: [
-                    const Text('Obj: ', style: TextStyle(fontSize: 12)),
+                    Text(l.objectiveLabel,
+                        style: const TextStyle(fontSize: 12)),
                     ChoiceChip(
-                      label: const Text('Defensive (@-)'),
+                      label: Text(l.defensive),
                       selected: _objective == NpcObjective.defensive,
                       onSelected: (s) =>
                           setState(() => _objective = NpcObjective.defensive),
@@ -408,7 +415,7 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
                     ),
                     const SizedBox(width: 4),
                     ChoiceChip(
-                      label: const Text('Offensive (@+)'),
+                      label: Text(l.offensive),
                       selected: _objective == NpcObjective.offensive,
                       onSelected: (s) =>
                           setState(() => _objective = NpcObjective.offensive),
@@ -426,9 +433,12 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
           ),
           const SizedBox(height: 4),
           DialogOption(
-            title: 'Roll Combat',
-            subtitle:
-                '${_getCombatDieLabel()}${_getCombatSkewLabel()} - ${_focus.name} / ${_objective.name}',
+            title: l.rollCombat,
+            subtitle: l.rollHint(
+              dice: '${_getCombatDieLabel()}${_getCombatSkewLabel()}',
+              first: _modeLabel(t, _focus),
+              second: _modeLabel(t, _objective),
+            ),
             onTap: () {
               widget.onRoll(widget.npcAction.rollCombatAction(
                 focus: _focus,
@@ -446,16 +456,15 @@ class _NpcActionDialogState extends State<NpcActionDialog> {
               color: Colors.purple.withOpacity(0.15),
               borderRadius: BorderRadius.circular(8),
             ),
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Social Check Effects:',
-                    style:
-                        TextStyle(fontWeight: FontWeight.bold, fontSize: 10)),
+                Text(l.socialCheckTitle,
+                    style: const TextStyle(
+                        fontWeight: FontWeight.bold, fontSize: 10)),
                 Text(
-                  '• Weak Hit: Change Context (Active<->Passive)\n'
-                  '• Strong Hit: Change Context AND +/-1 to roll',
-                  style: TextStyle(fontSize: 9),
+                  l.socialCheckEffects,
+                  style: const TextStyle(fontSize: 9),
                 ),
               ],
             ),

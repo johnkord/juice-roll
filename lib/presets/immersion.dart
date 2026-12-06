@@ -1,10 +1,9 @@
 import '../core/roll_engine.dart';
-import '../data/immersion_data.dart' as data;
 import 'details.dart' show SkewType;
 
 // Re-export result classes for backward compatibility
 export '../models/results/immersion_result.dart'
-    show SensoryDetailResult, EmotionalAtmosphereResult, FullImmersionResult;
+    show SensoryDetailResult, EmotionalAtmosphereResult, FullImmersionResult, Sense;
 
 // Import result classes for internal use
 import '../models/results/immersion_result.dart';
@@ -21,35 +20,6 @@ import '../models/results/immersion_result.dart';
 /// - Cause (d10): Why it causes that emotion
 class Immersion {
   final RollEngine _rollEngine;
-
-  // ========== Static Accessors (delegate to data file) ==========
-
-  /// Senses categories (first d10 determines column)
-  static Map<int, String> get senseCategories => data.senseCategories;
-
-  /// See details - d10
-  static List<String> get seeDetails => data.seeDetails;
-
-  /// Hear details - d10
-  static List<String> get hearDetails => data.hearDetails;
-
-  /// Smell details - d10
-  static List<String> get smellDetails => data.smellDetails;
-
-  /// Feel details - d10
-  static List<String> get feelDetails => data.feelDetails;
-
-  /// Where? locations - d10
-  static List<String> get whereLocations => data.whereLocations;
-
-  /// Negative emotions - d10
-  static List<String> get negativeEmotions => data.negativeEmotions;
-
-  /// Positive emotions (opposites) - d10
-  static List<String> get positiveEmotions => data.positiveEmotions;
-
-  /// Causes - d10
-  static List<String> get causes => data.causes;
 
   Immersion([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -76,41 +46,11 @@ class Immersion {
             ? whereRolls.reduce((a, b) => a > b ? a : b)
             : whereRolls[0];
 
-    // Determine sense category
-    final senseKey = senseRoll == 10 ? 0 : senseRoll;
-    final sense = senseCategories[senseKey] ?? 'See';
-
-    // Get detail from appropriate list
-    final detailIndex = detailRoll == 10 ? 9 : detailRoll - 1;
-    String detail;
-    switch (sense) {
-      case 'See':
-        detail = seeDetails[detailIndex];
-        break;
-      case 'Hear':
-        detail = hearDetails[detailIndex];
-        break;
-      case 'Smell':
-        detail = smellDetails[detailIndex];
-        break;
-      case 'Feel':
-        detail = feelDetails[detailIndex];
-        break;
-      default:
-        detail = seeDetails[detailIndex];
-    }
-    
-    // Get where location
-    final whereIndex = whereRoll == 10 ? 9 : whereRoll - 1;
-    final where = whereLocations[whereIndex];
-
     return SensoryDetailResult(
       senseRoll: senseRoll,
-      sense: sense,
+      sense: Sense.fromRoll(senseRoll),
       detailRoll: detailRoll,
-      detail: detail,
       whereRoll: whereRoll,
-      where: where,
       skew: skew,
     );
   }
@@ -142,22 +82,10 @@ class Immersion {
     final fateDieRoll = _rollEngine.rollFateDie();
     final isPositive = fateDieRoll == 1; // + result
 
-    final emotionIndex = emotionRoll == 10 ? 9 : emotionRoll - 1;
-    final causeIndex = causeRoll == 10 ? 9 : causeRoll - 1;
-
-    final negativeEmotion = negativeEmotions[emotionIndex];
-    final positiveEmotion = positiveEmotions[emotionIndex];
-    final cause = causes[causeIndex];
-    final selectedEmotion = isPositive ? positiveEmotion : negativeEmotion;
-
     return EmotionalAtmosphereResult(
       emotionRoll: emotionRoll,
-      negativeEmotion: negativeEmotion,
-      positiveEmotion: positiveEmotion,
-      selectedEmotion: selectedEmotion,
       isPositive: isPositive,
       causeRoll: causeRoll,
-      cause: cause,
       skew: skew,
     );
   }

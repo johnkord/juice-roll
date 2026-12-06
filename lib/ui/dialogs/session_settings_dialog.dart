@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/session.dart';
 import '../../services/session_service.dart';
 import '../theme/juice_theme.dart';
@@ -66,8 +67,8 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
         SnackBar(
           content: Text(
             saved
-                ? 'Session settings saved'
-                : 'Session settings were not saved',
+                ? context.t.sessions.settings.saved
+                : context.t.sessions.settings.notSaved,
           ),
           backgroundColor: saved ? null : Colors.red,
         ),
@@ -80,6 +81,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
     return AlertDialog(
       title: Row(
         children: [
@@ -89,9 +91,9 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Session Settings',
-                  style: TextStyle(
+                Text(
+                  t.sessions.settings.title,
+                  style: const TextStyle(
                     fontFamily: JuiceTheme.fontFamilySerif,
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -123,9 +125,9 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // History Settings Section
-              const SectionHeader(
+              SectionHeader(
                 icon: Icons.history,
-                title: 'History Settings',
+                title: t.sessions.settings.historyTitle,
               ),
               const SizedBox(height: 8),
 
@@ -146,15 +148,15 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Max Rolls in History',
-                                style: TextStyle(
+                              Text(
+                                t.sessions.settings.maxRollsTitle,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w600,
                                   fontSize: 13,
                                 ),
                               ),
                               Text(
-                                'Keep only the newest rolls in this session',
+                                t.sessions.settings.maxRollsSubtitle,
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: JuiceTheme.parchmentDark,
@@ -188,8 +190,8 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                             child: TextField(
                               controller: _maxRollsController,
                               decoration: InputDecoration(
-                                labelText: 'Maximum Rolls',
-                                hintText: 'e.g., 1000',
+                                labelText: t.sessions.settings.maxRollsLabel,
+                                hintText: t.sessions.settings.maxRollsHint,
                                 isDense: true,
                                 contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 12,
@@ -198,7 +200,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                                 border: OutlineInputBorder(
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                suffixText: 'rolls',
+                                suffixText: t.sessions.settings.rollsSuffix,
                               ),
                               keyboardType: TextInputType.number,
                               inputFormatters: [
@@ -210,7 +212,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'Saving a lower limit permanently removes older rolls.',
+                        t.sessions.settings.lowerLimitWarning,
                         style: TextStyle(
                           fontSize: 10,
                           color: JuiceTheme.danger,
@@ -264,7 +266,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                             const SizedBox(width: 8),
                             Expanded(
                               child: Text(
-                                'Unlimited history (no limit)',
+                                t.sessions.settings.unlimitedHistory,
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: JuiceTheme.info,
@@ -282,9 +284,9 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
               const SizedBox(height: 16),
 
               // Current session info
-              const SectionHeader(
+              SectionHeader(
                 icon: Icons.analytics,
-                title: 'Current Usage',
+                title: t.sessions.settings.usageTitle,
               ),
               const SizedBox(height: 8),
 
@@ -298,16 +300,16 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
                   children: [
                     DetailRow(
                       icon: Icons.casino,
-                      label: 'Rolls in History',
+                      label: t.sessions.settings.rollsInHistory,
                       value: '${widget.session.rollCount}',
                     ),
                     const SizedBox(height: 8),
                     DetailRow(
                       icon: Icons.storage,
-                      label: 'Current Limit',
+                      label: t.sessions.settings.currentLimit,
                       value: widget.session.maxRollsPerSession != null
                           ? '${widget.session.maxRollsPerSession}'
-                          : 'Unlimited',
+                          : t.sessions.settings.unlimited,
                     ),
                     if (widget.session.maxRollsPerSession != null) ...[
                       const SizedBox(height: 8),
@@ -328,7 +330,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('Cancel'),
+          child: Text(t.common.cancel),
         ),
         if (_isSaving)
           const SizedBox(
@@ -339,7 +341,7 @@ class _SessionSettingsDialogState extends State<SessionSettingsDialog> {
         else
           ElevatedButton(
             onPressed: _saveSettings,
-            child: const Text('Save'),
+            child: Text(t.sessions.settings.save),
           ),
       ],
     );
@@ -405,14 +407,16 @@ class _UsageBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Usage',
+              context.t.sessions.settings.usage,
               style: TextStyle(
                 fontSize: 10,
                 color: Colors.grey[400],
               ),
             ),
             Text(
-              '${(percentage * 100).toStringAsFixed(1)}%',
+              context.t.sessions.settings.usagePercent(
+                percent: (percentage * 100).toStringAsFixed(1),
+              ),
               style: TextStyle(
                 fontSize: 10,
                 fontWeight: FontWeight.bold,

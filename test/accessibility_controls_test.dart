@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'test_utils.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/presets/dungeon_generator.dart';
 import 'package:juice_roll/ui/dialogs/dungeon_dialog.dart';
@@ -12,7 +13,7 @@ void main() {
     final semantics = tester.ensureSemantics();
 
     await tester.pumpWidget(
-      MaterialApp(
+      withTranslations(MaterialApp(
         theme: JuiceTheme.themeData,
         home: Scaffold(
           body: DiceRollDialog(
@@ -20,7 +21,7 @@ void main() {
             onRoll: (_) {},
           ),
         ),
-      ),
+      )),
     );
 
     expect(find.bySemanticsLabel('Standard dice mode'), findsOneWidget);
@@ -43,7 +44,7 @@ void main() {
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     await tester.pumpWidget(
-      MaterialApp(
+      withTranslations(MaterialApp(
         theme: JuiceTheme.themeData,
         home: Scaffold(
           body: DungeonDialog(
@@ -57,7 +58,7 @@ void main() {
             onTwoPassFirstDoublesChange: (_) {},
           ),
         ),
-      ),
+      )),
     );
 
     final reset = find.byTooltip('Reset dungeon map');

@@ -1,36 +1,11 @@
 /// Static table data for Challenge generator.
 /// Extracted from challenge.dart to separate data from logic.
-/// 
+///
+/// Skill names live in lib/i18n/<locale>/challenge.i18n.json.
+/// This file keeps only the numbers that drive the rolls.
+///
 /// Reference: random-event-challenge.md tables
 library;
-
-/// Physical challenges - d10
-const List<String> physicalChallenges = [
-  'Medicine',        // 1
-  'Survival',        // 2
-  'Animal Handling', // 3
-  'Performance',     // 4
-  'Intimidation',    // 5
-  'Perception',      // 6
-  'Sleight of Hand', // 7
-  'Stealth',         // 8
-  'Acrobatics',      // 9
-  'Athletics',       // 0/10
-];
-
-/// Mental challenges - d10
-const List<String> mentalChallenges = [
-  'Tool',        // 1
-  'Nature',      // 2
-  'Investigate', // 3
-  'Persuasion',  // 4
-  'Deception',   // 5
-  'Language',    // 6
-  'Religion',    // 7
-  'Arcana',      // 8
-  'History',     // 9
-  'Insight',     // 0/10
-];
 
 /// DC values (corresponds to d10 roll) - from the table
 /// Row 1 = DC 17, Row 0/10 = DC 8

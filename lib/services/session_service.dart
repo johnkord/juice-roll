@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../i18n/strings.g.dart';
 import '../models/session.dart';
 import '../models/roll_result.dart';
 
@@ -133,8 +134,9 @@ class SessionService {
     }
   }
 
-  /// Load the active session (or create default if none exists)
-  Future<Session> loadActiveSession() async {
+  /// Load the active session (or create default if none exists).
+  /// [defaultName] names that default session; English when not given.
+  Future<Session> loadActiveSession({String? defaultName}) async {
     await init();
 
     final activeId = await getActiveSessionId();
@@ -157,7 +159,8 @@ class SessionService {
     }
 
     // Create default session
-    final defaultSession = Session.create('Default Session');
+    final defaultSession = Session.create(
+        defaultName ?? AppLocale.en.translations.sessions.defaultName);
     await saveSession(defaultSession);
     await setActiveSessionId(defaultSession.id);
     return defaultSession;

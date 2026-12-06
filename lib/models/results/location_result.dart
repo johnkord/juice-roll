@@ -1,13 +1,27 @@
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 
 /// Distance from center (rings of the bullseye)
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
 enum LocationDistance {
   center, // Ring 0: Center cell only (row 3, col 3)
   close, // Ring 1: Adjacent to center (rows 2-4, cols 2-4, excluding center)
-  far, // Ring 2: Outer ring (edge cells)
+  far; // Ring 2: Outer ring (edge cells)
+
+  String label(Translations t) {
+    final d = t.location.distances;
+    return switch (this) {
+      center => d.center,
+      close => d.close,
+      far => d.far,
+    };
+  }
 }
 
 /// Compass direction for location
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
 enum CompassDirection {
   north,
   northEast,
@@ -17,7 +31,22 @@ enum CompassDirection {
   southWest,
   west,
   northWest,
-  center,
+  center;
+
+  String label(Translations t) {
+    final d = t.location.directions;
+    return switch (this) {
+      north => d.north,
+      northEast => d.northEast,
+      east => d.east,
+      southEast => d.southEast,
+      south => d.south,
+      southWest => d.southWest,
+      west => d.west,
+      northWest => d.northWest,
+      center => d.center,
+    };
+  }
 }
 
 /// Result of a location grid roll
@@ -38,10 +67,10 @@ class LocationResult extends RollResult {
         distance = getDistance(row, column),
         super(
           type: RollType.location,
-          description: 'Location Grid',
+          description: AppLocale.en.translations.location.results.title,
           diceResults: diceResults,
           total: roll,
-          interpretation: _buildInterpretation(row, column),
+          interpretation: _compass(AppLocale.en.translations, row, column),
           timestamp: timestamp,
           metadata: {
             'roll': roll,
@@ -49,13 +78,20 @@ class LocationResult extends RollResult {
             'column': column,
             'direction': getDirection(row, column).name,
             'distance': getDistance(row, column).name,
-            'compassMethod': _buildCompassDescription(row, column),
-            'zoomMethod': 'Grid position [$row,$column]',
+            // English text is kept for older app versions reading this data.
+            'compassMethod': _compass(AppLocale.en.translations, row, column),
+            'zoomMethod': AppLocale.en.translations.location.zoom(row: row, column: column),
           },
         );
 
   @override
   String get className => 'LocationResult';
+
+  @override
+  String title(Translations t) => t.location.results.title;
+
+  @override
+  String summary(Translations t) => compassDescription(t);
 
   factory LocationResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
@@ -115,55 +151,13 @@ class LocationResult extends RollResult {
     return LocationDistance.far;
   }
 
-  /// Build compass method description
-  static String _buildCompassDescription(int row, int column) {
+  static String _compass(Translations t, int row, int column) {
     final dir = getDirection(row, column);
-    final dist = getDistance(row, column);
-
-    if (dir == CompassDirection.center) {
-      return 'Here (Center)';
-    }
-
-    // Format direction nicely
-    String dirStr;
-    switch (dir) {
-      case CompassDirection.north:
-        dirStr = 'North';
-        break;
-      case CompassDirection.northEast:
-        dirStr = 'North-East';
-        break;
-      case CompassDirection.east:
-        dirStr = 'East';
-        break;
-      case CompassDirection.southEast:
-        dirStr = 'South-East';
-        break;
-      case CompassDirection.south:
-        dirStr = 'South';
-        break;
-      case CompassDirection.southWest:
-        dirStr = 'South-West';
-        break;
-      case CompassDirection.west:
-        dirStr = 'West';
-        break;
-      case CompassDirection.northWest:
-        dirStr = 'North-West';
-        break;
-      case CompassDirection.center:
-        dirStr = 'Center';
-        break;
-    }
-
-    // Distance description
-    final distStr = dist == LocationDistance.close ? 'Close' : 'Far';
-
-    return '$dirStr, $distStr';
-  }
-
-  static String _buildInterpretation(int row, int column) {
-    return _buildCompassDescription(row, column);
+    if (dir == CompassDirection.center) return t.location.here;
+    return t.location.compass(
+      direction: dir.label(t),
+      distance: getDistance(row, column).label(t),
+    );
   }
 
   /// Get the grid cell range string (e.g., "48-51")
@@ -174,12 +168,13 @@ class LocationResult extends RollResult {
   }
 
   /// Get compass method description (direction + distance)
-  String get compassDescription => _buildCompassDescription(row, column);
+  String compassDescription(Translations t) => _compass(t, row, column);
 
   /// Get zoom method description (grid position)
-  String get zoomDescription => 'Grid position [$row,$column]';
+  String zoomDescription(Translations t) =>
+      t.location.zoom(row: row, column: column);
 
   @override
   String toString() =>
-      'Location: $compassDescription (Roll: $roll, Grid [$row,$column])';
+      'Location: $interpretation (Roll: $roll, Grid [$row,$column])';
 }

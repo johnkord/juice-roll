@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/wilderness.dart';
 import '../theme/juice_theme.dart';
@@ -136,7 +137,7 @@ class _RollHistoryState extends State<RollHistory> {
       itemBuilder: (context, index) {
         // Show loading indicator at the bottom
         if (index >= displayCount) {
-          return _buildLoadingIndicator();
+          return _buildLoadingIndicator(context);
         }
 
         final result = widget.history[index];
@@ -155,7 +156,7 @@ class _RollHistoryState extends State<RollHistory> {
     );
   }
 
-  Widget _buildLoadingIndicator() {
+  Widget _buildLoadingIndicator(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 16),
       alignment: Alignment.center,
@@ -172,7 +173,8 @@ class _RollHistoryState extends State<RollHistory> {
           ),
           const SizedBox(width: 12),
           Text(
-            'Loading more... (${widget.history.length - _loadedCount} remaining)',
+            context.t.home.history
+                .loadingMore(n: widget.history.length - _loadedCount),
             style: TextStyle(
               fontSize: 12,
               color: JuiceTheme.parchmentDark60,
@@ -266,6 +268,7 @@ class _RollHistoryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final categoryColor = _getCategoryColor();
+    final t = context.t;
 
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 4),
@@ -293,18 +296,18 @@ class _RollHistoryCard extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        result.description,
+                        result.title(context.t),
                         style: _getTitleStyle(theme),
                       ),
                     ),
                     Text(
-                      _formatTime(result.timestamp),
+                      _formatTime(result.timestamp, t),
                       style: _getTimestampStyle(theme),
                     ),
                   ],
                 ),
                 const SizedBox(height: 8),
-                _buildResultDisplay(theme),
+                _buildResultDisplay(theme, t),
               ],
             ),
           ),
@@ -403,81 +406,86 @@ class _RollHistoryCard extends StatelessWidget {
   }
 
   /// Builds the result display using the centralized ResultDisplayBuilder.
-  Widget _buildResultDisplay(ThemeData theme) {
-    return ResultDisplayBuilder(theme).buildDisplay(result);
+  Widget _buildResultDisplay(ThemeData theme, Translations t) {
+    return ResultDisplayBuilder(theme, t).buildDisplay(result);
   }
 
   /// Formats timestamp relative to [now] (passed from parent to avoid DateTime.now() per card)
-  String _formatTime(DateTime time) {
+  String _formatTime(DateTime time, Translations t) {
     final diff = now.difference(time);
+    final strings = t.common.relativeTime;
 
     if (diff.inSeconds < 60) {
-      return 'Just now';
+      return strings.justNow;
     } else if (diff.inMinutes < 60) {
-      return '${diff.inMinutes}m ago';
+      return strings.minutesAgo(n: diff.inMinutes);
     } else if (diff.inHours < 24) {
-      return '${diff.inHours}h ago';
+      return strings.hoursAgo(n: diff.inHours);
     } else {
-      return '${diff.inDays}d ago';
+      return strings.daysAgo(n: diff.inDays);
     }
   }
 
   void _showDetails(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      builder: (context) => Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              result.description,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 16),
-            Text('Dice: ${result.diceResults.join(', ')}'),
-            Text('Total: ${result.total}'),
-            if (result.interpretation != null)
-              Text('Result: ${result.interpretation}'),
-            const SizedBox(height: 16),
-            Text(
-              'Rolled at ${_formatFullTime(result.timestamp)}',
-              style: const TextStyle(color: Colors.grey),
-            ),
-            // Show "Set as Current Position" for wilderness results
-            if (result is WildernessAreaResult &&
-                onSetWildernessPosition != null) ...[
+      builder: (context) {
+        final strings = context.t.home.history.details;
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                result.title(context.t),
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
               const SizedBox(height: 16),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton.icon(
-                  onPressed: () {
-                    final wilderness = result as WildernessAreaResult;
-                    onSetWildernessPosition!(
-                        wilderness.envRoll, wilderness.typeRoll);
-                    Navigator.pop(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(
-                            '📍 Set position: ${wilderness.interpretation}'),
-                        duration: const Duration(seconds: 2),
-                      ),
-                    );
-                  },
-                  icon: const Icon(Icons.location_on),
-                  label: const Text('Set as Current Position'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
-                    foregroundColor: Colors.white,
+              Text(strings.dice(dice: result.diceResults.join(', '))),
+              Text(strings.total(total: result.total)),
+              if (result.summary(context.t) case final summary?)
+                Text(strings.result(result: summary)),
+              const SizedBox(height: 16),
+              Text(
+                strings.rolledAt(time: _formatFullTime(result.timestamp)),
+                style: const TextStyle(color: Colors.grey),
+              ),
+              // Show "Set as Current Position" for wilderness results
+              if (result is WildernessAreaResult &&
+                  onSetWildernessPosition != null) ...[
+                const SizedBox(height: 16),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: () {
+                      final wilderness = result as WildernessAreaResult;
+                      final message = strings.positionSet(
+                          position: wilderness.summary(context.t));
+                      onSetWildernessPosition!(
+                          wilderness.envRoll, wilderness.typeRoll);
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(message),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    },
+                    icon: const Icon(Icons.location_on),
+                    label: Text(strings.setPosition),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.green,
+                      foregroundColor: Colors.white,
+                    ),
                   ),
                 ),
-              ),
+              ],
+              const SizedBox(height: 16),
             ],
-            const SizedBox(height: 16),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 

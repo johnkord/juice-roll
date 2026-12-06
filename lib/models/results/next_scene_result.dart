@@ -1,104 +1,13 @@
 import '../../core/fate_dice_formatter.dart';
+import '../../data/next_scene_data.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
+import '../roll_result_factory.dart';
 import 'interrupt_plot_point_result.dart';
+import 'json_utils.dart';
 import 'random_event_result.dart';
 
-/// Types of scene transitions from the Juice Oracle.
-enum SceneType {
-  normal,
-  alterAdd,
-  alterRemove,
-  interruptFavorable,
-  interruptUnfavorable,
-}
-
-/// Extension to provide display text and descriptions for scene types.
-extension SceneTypeDisplay on SceneType {
-  String get displayText {
-    switch (this) {
-      case SceneType.normal:
-        return 'Normal';
-      case SceneType.alterAdd:
-        return 'Alter (Add Focus)';
-      case SceneType.alterRemove:
-        return 'Alter (Remove Focus)';
-      case SceneType.interruptFavorable:
-        return 'Interrupt (Favorable)';
-      case SceneType.interruptUnfavorable:
-        return 'Interrupt (Unfavorable)';
-    }
-  }
-
-  String get description {
-    switch (this) {
-      case SceneType.normal:
-        return 'The scene proceeds as expected.';
-      case SceneType.alterAdd:
-        return 'The scene is modified - add an element. Roll on the Focus table.';
-      case SceneType.alterRemove:
-        return 'The scene is modified - remove an element. Roll on the Focus table.';
-      case SceneType.interruptFavorable:
-        return 'The expected scene is interrupted by something favorable. Roll on the Plot Point table.';
-      case SceneType.interruptUnfavorable:
-        return 'The expected scene is interrupted by something unfavorable. Roll on the Plot Point table.';
-    }
-  }
-
-  /// Whether this result requires a follow-up roll.
-  bool get requiresFollowUp {
-    return this != SceneType.normal;
-  }
-
-  /// What type of follow-up roll is needed.
-  String? get followUpRoll {
-    switch (this) {
-      case SceneType.normal:
-        return null;
-      case SceneType.alterAdd:
-      case SceneType.alterRemove:
-        return 'Focus';
-      case SceneType.interruptFavorable:
-      case SceneType.interruptUnfavorable:
-        return 'Plot Point';
-    }
-  }
-
-  /// Whether this is an Alter scene type that needs interpretation guidance.
-  bool get isAlter => this == SceneType.alterAdd || this == SceneType.alterRemove;
-
-  /// Contextual guidance for Alter scene types.
-  String? get alterGuidance {
-    switch (this) {
-      case SceneType.alterAdd:
-        return 'Introduce or emphasize this element in the scene.';
-      case SceneType.alterRemove:
-        return 'Diminish or remove this element\'s influence from the scene.';
-      default:
-        return null;
-    }
-  }
-
-  /// Example interpretations for Alter scene types.
-  /// Returns a list of (focus, interpretation) pairs.
-  List<(String, String)>? get alterExamples {
-    switch (this) {
-      case SceneType.alterAdd:
-        return [
-          ('Ally', 'A friend unexpectedly shows up'),
-          ('Enemy', 'A rival appears in the scene'),
-          ('Environment', 'Weather or terrain becomes a factor'),
-        ];
-      case SceneType.alterRemove:
-        return [
-          ('Environment → Arctic', 'An extremely hot morning; clear skies instead of snow'),
-          ('Enemy', 'Your foe is absent or distracted'),
-          ('Community', 'The usual crowds are gone'),
-        ];
-      default:
-        return null;
-    }
-  }
-}
+export '../../data/next_scene_data.dart' show SceneType, SceneFocus;
 
 /// Result of a Next Scene roll.
 class NextSceneResult extends RollResult {
@@ -113,26 +22,33 @@ class NextSceneResult extends RollResult {
     DateTime? timestamp,
   }) : super(
           type: RollType.nextScene,
-          description: 'Next Scene',
+          description: AppLocale.en.translations.nextScene.results.title,
           diceResults: fateDice,
           total: fateSum,
-          interpretation: sceneType.displayText,
+          interpretation: sceneType.label(AppLocale.en.translations),
           timestamp: timestamp,
           metadata: {
             'fateDice': fateDice,
             'fateSum': fateSum,
             'sceneType': sceneType.name,
             'requiresFollowUp': sceneType.requiresFollowUp,
-            'followUpRoll': sceneType.followUpRoll,
+            // English text is kept for older app versions reading this data.
+            'followUpRoll': sceneType.followUpRoll(AppLocale.en.translations),
           },
         );
 
   @override
   String get className => 'NextSceneResult';
 
+  @override
+  String title(Translations t) => t.nextScene.results.title;
+
+  @override
+  String summary(Translations t) => sceneType.label(t);
+
   factory NextSceneResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
-    final fateDice = (meta['fateDice'] as List?)?.cast<int>() ?? 
+    final fateDice = (meta['fateDice'] as List?)?.cast<int>() ??
                      (json['diceResults'] as List).cast<int>();
     return NextSceneResult(
       fateDice: fateDice,
@@ -152,10 +68,7 @@ class NextSceneResult extends RollResult {
   String toString() {
     final buffer = StringBuffer();
     buffer.writeln('Next Scene: [$fateSymbols]');
-    buffer.writeln('  Result: ${sceneType.displayText}');
-    if (sceneType.requiresFollowUp) {
-      buffer.write('  Follow-up: ${sceneType.followUpRoll}');
-    }
+    buffer.write('  Result: ${sceneType.name}');
     return buffer.toString();
   }
 }
@@ -163,39 +76,61 @@ class NextSceneResult extends RollResult {
 /// Result of a Focus table roll (1d10).
 class FocusResult extends RollResult {
   final int roll;
-  final String focus;
+  final TableWord focusWord;
 
   FocusResult({
     required this.roll,
-    required this.focus,
+    required this.focusWord,
     DateTime? timestamp,
   }) : super(
           type: RollType.nextScene,
-          description: 'Focus',
+          description: AppLocale.en.translations.nextScene.results.focusTitle,
           diceResults: [roll],
           total: roll,
-          interpretation: focus,
+          interpretation:
+              focusWord.text(AppLocale.en.translations.nextScene.focuses),
           timestamp: timestamp,
           metadata: {
-            'focus': focus,
+            if (focusWord.row != null) 'focusRow': focusWord.row,
             'roll': roll,
+            // English text is kept for older app versions reading this data.
+            'focus': focusWord.text(AppLocale.en.translations.nextScene.focuses),
           },
         );
 
   @override
   String get className => 'FocusResult';
 
+  @override
+  String title(Translations t) => t.nextScene.results.focusTitle;
+
+  @override
+  String summary(Translations t) => focusText(t);
+
+  String focusText(Translations t) => focusWord.text(t.nextScene.focuses);
+
+  /// The rolled focus, or null for an old session whose text matched no row.
+  SceneFocus? get sceneFocus {
+    final row = focusWord.row;
+    return row == null ? null : SceneFocus.fromRoll(row);
+  }
+
   factory FocusResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final roll = meta['roll'] as int? ?? (json['diceResults'] as List).first as int;
     return FocusResult(
-      roll: meta['roll'] as int? ?? (json['diceResults'] as List).first as int,
-      focus: meta['focus'] as String,
+      roll: roll,
+      focusWord: TableWord.read(meta,
+          rowKey: 'focusRow',
+          textKey: 'focus',
+          english: AppLocale.en.translations.nextScene.focuses,
+          roll: roll),
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
   @override
-  String toString() => 'Focus: $focus';
+  String toString() => 'Focus: row ${focusWord.row}';
 }
 
 /// Result of a Next Scene roll with automatic follow-up.
@@ -205,41 +140,96 @@ class NextSceneWithFollowUpResult extends RollResult {
   final IdeaResult? ideaResult;
   final InterruptPlotPointResult? plotPointResult;
 
+  /// Follow-up text from sessions saved before follow-ups were stored as
+  /// results. Shown as-is.
+  final String? legacyFollowUpText;
+
   NextSceneWithFollowUpResult({
     required this.sceneResult,
     this.focusResult,
     this.ideaResult,
     this.plotPointResult,
+    this.legacyFollowUpText,
+    List<int> legacyFollowUpDice = const [],
     DateTime? timestamp,
   }) : super(
           type: RollType.nextScene,
-          description: 'Next Scene',
+          description: AppLocale.en.translations.nextScene.results.title,
           diceResults: [
             ...sceneResult.fateDice,
             if (focusResult != null) focusResult.roll,
             if (ideaResult != null) ...[ideaResult.modifierRoll, ideaResult.ideaRoll],
             if (plotPointResult != null) ...[plotPointResult.categoryRoll, plotPointResult.eventRoll],
+            ...legacyFollowUpDice,
           ],
           total: sceneResult.fateSum,
-          interpretation: _buildInterpretation(sceneResult, focusResult, ideaResult, plotPointResult),
+          interpretation: _buildInterpretation(AppLocale.en.translations,
+              sceneResult, focusResult, ideaResult, plotPointResult,
+              legacyFollowUpText),
           timestamp: timestamp,
           metadata: {
             'sceneType': sceneResult.sceneType.name,
             'fateDice': sceneResult.fateDice,
             'fateSum': sceneResult.fateSum,
-            if (focusResult != null) 'focus': focusResult.focus,
-            if (ideaResult != null) 'idea': '${ideaResult.modifier} ${ideaResult.idea}',
-            if (plotPointResult != null) 'plotPoint': '${plotPointResult.category}: ${plotPointResult.event}',
+            if (focusResult != null) 'focusResult': focusResult.toJson(),
+            if (ideaResult != null) 'ideaResult': ideaResult.toJson(),
+            if (plotPointResult != null)
+              'plotPointResult': plotPointResult.toJson(),
+            if (legacyFollowUpText != null)
+              'legacyFollowUp': legacyFollowUpText,
+            // English text is kept for older app versions reading this data.
+            if (focusResult != null)
+              'focus': focusResult.focusText(AppLocale.en.translations),
+            if (ideaResult != null)
+              'idea': ideaResult.phrase(AppLocale.en.translations),
+            if (plotPointResult != null)
+              'plotPoint': plotPointResult.summary(AppLocale.en.translations),
           },
         );
 
   @override
   String get className => 'NextSceneWithFollowUpResult';
 
+  @override
+  String title(Translations t) => t.nextScene.results.title;
+
+  @override
+  String summary(Translations t) => _buildInterpretation(t, sceneResult,
+      focusResult, ideaResult, plotPointResult, legacyFollowUpText);
+
   factory NextSceneWithFollowUpResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
-    final fateDice = (meta['fateDice'] as List?)?.cast<int>() ?? 
-                     (json['diceResults'] as List).take(2).cast<int>().toList();
+    final diceResults = (json['diceResults'] as List).cast<int>();
+    final fateDice = (meta['fateDice'] as List?)?.cast<int>() ??
+                     diceResults.take(2).toList();
+    final timestamp = DateTime.parse(json['timestamp'] as String);
+
+    RollResult? child(String key) {
+      final childJson = safeMap(meta[key]);
+      return childJson == null ? null : RollResultFactory.fromJson(childJson);
+    }
+
+    var focus = child('focusResult');
+    final idea = child('ideaResult');
+    final plotPoint = child('plotPointResult');
+    String? legacyText;
+    var legacyDice = const <int>[];
+    if (focus == null && idea == null && plotPoint == null) {
+      // Saved before follow-ups were stored as results: only text is left.
+      final focusRow =
+          legacyRow(AppLocale.en.translations.nextScene.focuses, meta['focus']);
+      if (focusRow != null) {
+        focus = FocusResult(
+            roll: focusRow, focusWord: TableWord(focusRow), timestamp: timestamp);
+      } else {
+        legacyText = (meta['legacyFollowUp'] ??
+            meta['focus'] ??
+            meta['idea'] ??
+            meta['plotPoint']) as String?;
+        legacyDice = diceResults.skip(fateDice.length).toList();
+      }
+    }
+
     return NextSceneWithFollowUpResult(
       sceneResult: NextSceneResult(
         fateDice: fateDice,
@@ -248,58 +238,66 @@ class NextSceneWithFollowUpResult extends RollResult {
           (e) => e.name == (meta['sceneType'] as String),
           orElse: () => SceneType.normal,
         ),
+        timestamp: timestamp,
       ),
-      // Note: sub-results cannot be fully reconstructed without full data
-      timestamp: DateTime.parse(json['timestamp'] as String),
+      focusResult: focus is FocusResult ? focus : null,
+      ideaResult: idea is IdeaResult ? idea : null,
+      plotPointResult: plotPoint is InterruptPlotPointResult ? plotPoint : null,
+      legacyFollowUpText: legacyText,
+      legacyFollowUpDice: legacyDice,
+      timestamp: timestamp,
     );
   }
 
   static String _buildInterpretation(
+    Translations t,
     NextSceneResult scene,
     FocusResult? focus,
     IdeaResult? idea,
     InterruptPlotPointResult? plotPoint,
+    String? legacyFollowUpText,
   ) {
-    final buffer = StringBuffer(scene.sceneType.displayText);
-    if (focus != null) {
-      buffer.write(' → ${focus.focus}');
+    var text = scene.sceneType.label(t);
+    for (final followUp in [
+      focus?.focusText(t),
+      idea?.phrase(t),
+      plotPoint?.summary(t),
+      legacyFollowUpText,
+    ]) {
+      if (followUp != null) {
+        text = t.nextScene.results.withFollowUp(scene: text, followUp: followUp);
+      }
     }
-    if (idea != null) {
-      buffer.write(' → ${idea.modifier} ${idea.idea}');
-    }
-    if (plotPoint != null) {
-      buffer.write(' → ${plotPoint.category}: ${plotPoint.event}');
-    }
-    return buffer.toString();
+    return text;
   }
 
   /// Get the follow-up text for display.
-  String? get followUpText {
+  String? followUpText(Translations t) {
     if (focusResult != null) {
-      return focusResult!.focus;
+      return focusResult!.focusText(t);
     }
     if (ideaResult != null) {
-      return '${ideaResult!.modifier} ${ideaResult!.idea}';
+      return ideaResult!.phrase(t);
     }
     if (plotPointResult != null) {
-      return '${plotPointResult!.category}: ${plotPointResult!.event}';
+      return plotPointResult!.summary(t);
     }
-    return null;
+    return legacyFollowUpText;
   }
 
   @override
   String toString() {
     final buffer = StringBuffer();
     buffer.writeln('Next Scene: [${sceneResult.fateSymbols}]');
-    buffer.writeln('  Result: ${sceneResult.sceneType.displayText}');
+    buffer.writeln('  Result: ${sceneResult.sceneType.name}');
     if (focusResult != null) {
-      buffer.writeln('  Focus: ${focusResult!.focus}');
+      buffer.writeln('  Focus: row ${focusResult!.focusWord.row}');
     }
     if (ideaResult != null) {
-      buffer.writeln('  Idea: ${ideaResult!.modifier} ${ideaResult!.idea}');
+      buffer.writeln('  Idea: $ideaResult');
     }
     if (plotPointResult != null) {
-      buffer.write('  Plot Point: ${plotPointResult!.category} - ${plotPointResult!.event}');
+      buffer.write('  Plot Point: ${plotPointResult!.summary(AppLocale.en.translations)}');
     }
     return buffer.toString();
   }

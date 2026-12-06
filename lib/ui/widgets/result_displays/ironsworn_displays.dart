@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../models/results/ironsworn_result.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
+import 'base_display_helpers.dart';
 
 /// Ironsworn/Starforged result display builders.
 ///
@@ -27,17 +29,17 @@ const _ironswornColor = Color(0xFF8595d8);
 /// }
 /// ```
 void registerIronswornDisplays() {
-  ResultDisplayRegistry.register<IronswornActionResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornActionResult>(
       buildIronswornActionDisplay);
-  ResultDisplayRegistry.register<IronswornProgressResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornProgressResult>(
       buildIronswornProgressDisplay);
-  ResultDisplayRegistry.register<IronswornOracleResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornOracleResult>(
       buildIronswornOracleDisplay);
-  ResultDisplayRegistry.register<IronswornYesNoResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornYesNoResult>(
       buildIronswornYesNoDisplay);
-  ResultDisplayRegistry.register<IronswornCursedOracleResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornCursedOracleResult>(
       buildIronswornCursedOracleDisplay);
-  ResultDisplayRegistry.register<IronswornMomentumBurnResult>(
+  ResultDisplayRegistry.registerLocalized<IronswornMomentumBurnResult>(
       buildIronswornMomentumBurnDisplay);
 }
 
@@ -46,12 +48,8 @@ void registerIronswornDisplays() {
 // =============================================================================
 
 Widget buildIronswornActionDisplay(
-    IronswornActionResult result, ThemeData theme) {
-  final outcomeColor = result.outcome == IronswornOutcome.strongHit
-      ? JuiceTheme.success
-      : result.outcome == IronswornOutcome.weakHit
-          ? JuiceTheme.gold
-          : JuiceTheme.danger;
+    IronswornActionResult result, ThemeData theme, Translations t) {
+  final outcomeColor = getChallengeColor(result.outcome);
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +98,7 @@ Widget buildIronswornActionDisplay(
           const SizedBox(width: 10),
           // "vs" divider
           Text(
-            'vs',
+            t.ironsworn.display.versus,
             style: TextStyle(
               fontSize: 12,
               fontStyle: FontStyle.italic,
@@ -130,10 +128,10 @@ Widget buildIronswornActionDisplay(
       // Outcome row
       Row(
         children: [
-          _buildOutcomeChip(result.outcome, outcomeColor),
+          _buildOutcomeChip(result.outcome, outcomeColor, t),
           if (result.isMatch) ...[
             const SizedBox(width: 10),
-            _buildMatchIndicator(result.outcome.isSuccess),
+            _buildMatchIndicator(result.outcome.isSuccess, t),
           ],
         ],
       ),
@@ -146,12 +144,8 @@ Widget buildIronswornActionDisplay(
 // =============================================================================
 
 Widget buildIronswornProgressDisplay(
-    IronswornProgressResult result, ThemeData theme) {
-  final outcomeColor = result.outcome == IronswornOutcome.strongHit
-      ? JuiceTheme.success
-      : result.outcome == IronswornOutcome.weakHit
-          ? JuiceTheme.gold
-          : JuiceTheme.danger;
+    IronswornProgressResult result, ThemeData theme, Translations t) {
+  final outcomeColor = getChallengeColor(result.outcome);
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,7 +164,7 @@ Widget buildIronswornProgressDisplay(
             child: Column(
               children: [
                 Text(
-                  'Progress',
+                  t.ironsworn.display.progress,
                   style: TextStyle(
                     fontSize: 10,
                     color: _ironswornColor.withValues(alpha: 0.9),
@@ -190,7 +184,7 @@ Widget buildIronswornProgressDisplay(
           ),
           const SizedBox(width: 12),
           Text(
-            'vs',
+            t.ironsworn.display.versus,
             style: TextStyle(
               fontSize: 12,
               fontStyle: FontStyle.italic,
@@ -220,10 +214,10 @@ Widget buildIronswornProgressDisplay(
       // Outcome row
       Row(
         children: [
-          _buildOutcomeChip(result.outcome, outcomeColor),
+          _buildOutcomeChip(result.outcome, outcomeColor, t),
           if (result.isMatch) ...[
             const SizedBox(width: 10),
-            _buildMatchIndicator(result.outcome.isSuccess),
+            _buildMatchIndicator(result.outcome.isSuccess, t),
           ],
         ],
       ),
@@ -236,7 +230,7 @@ Widget buildIronswornProgressDisplay(
 // =============================================================================
 
 Widget buildIronswornOracleDisplay(
-    IronswornOracleResult result, ThemeData theme) {
+    IronswornOracleResult result, ThemeData theme, Translations t) {
   return Row(
     children: [
       Container(
@@ -297,9 +291,12 @@ Widget buildIronswornOracleDisplay(
 // =============================================================================
 
 Widget buildIronswornYesNoDisplay(
-    IronswornYesNoResult result, ThemeData theme) {
-  final isYes = result.isYes;
-  final answerColor = isYes ? JuiceTheme.success : JuiceTheme.danger;
+    IronswornYesNoResult result, ThemeData theme, Translations t) {
+  final display = t.ironsworn.display;
+  final (answerColor, answerIcon, answerLabel) = switch (result.answer) {
+    IronswornAnswer.yes => (JuiceTheme.success, Icons.check_circle, display.yes),
+    IronswornAnswer.no => (JuiceTheme.danger, Icons.cancel, display.no),
+  };
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -346,7 +343,7 @@ Widget buildIronswornYesNoDisplay(
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(
-              result.odds.displayText,
+              result.odds.label(t),
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -384,13 +381,13 @@ Widget buildIronswornYesNoDisplay(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              isYes ? Icons.check_circle : Icons.cancel,
+              answerIcon,
               size: 22,
               color: answerColor,
             ),
             const SizedBox(width: 8),
             Text(
-              isYes ? 'YES' : 'NO',
+              answerLabel,
               style: TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.bold,
@@ -421,7 +418,7 @@ Widget buildIronswornYesNoDisplay(
               ),
               const SizedBox(width: 4),
               Text(
-                'Extreme Result!',
+                display.extremeResult,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -441,7 +438,7 @@ Widget buildIronswornYesNoDisplay(
 // =============================================================================
 
 Widget buildIronswornCursedOracleDisplay(
-    IronswornCursedOracleResult result, ThemeData theme) {
+    IronswornCursedOracleResult result, ThemeData theme, Translations t) {
   const cursedColor = Color(0xFF9C27B0); // Purple for cursed
 
   return Column(
@@ -506,7 +503,7 @@ Widget buildIronswornCursedOracleDisplay(
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Cursed d10:',
+                  t.ironsworn.display.cursedDie,
                   style: TextStyle(
                     fontSize: 11,
                     color: (result.isCursed
@@ -560,7 +557,7 @@ Widget buildIronswornCursedOracleDisplay(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'CURSE TRIGGERED!',
+                    t.ironsworn.display.curseTriggered,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
@@ -569,7 +566,7 @@ Widget buildIronswornCursedOracleDisplay(
                     ),
                   ),
                   Text(
-                    'Draw from curse deck or consult curse table',
+                    t.ironsworn.display.curseHint,
                     style: TextStyle(
                       fontSize: 11,
                       color: JuiceTheme.parchmentDark,
@@ -590,19 +587,9 @@ Widget buildIronswornCursedOracleDisplay(
 // =============================================================================
 
 Widget buildIronswornMomentumBurnDisplay(
-    IronswornMomentumBurnResult result, ThemeData theme) {
-  final outcomeColor = result.burnedOutcome == IronswornOutcome.strongHit
-      ? JuiceTheme.success
-      : result.burnedOutcome == IronswornOutcome.weakHit
-          ? JuiceTheme.gold
-          : JuiceTheme.danger;
-
-  final originalOutcome = result.originalOutcome;
-  final originalColor = originalOutcome == IronswornOutcome.strongHit
-      ? JuiceTheme.success
-      : originalOutcome == IronswornOutcome.weakHit
-          ? JuiceTheme.gold
-          : JuiceTheme.danger;
+    IronswornMomentumBurnResult result, ThemeData theme, Translations t) {
+  final outcomeColor = getChallengeColor(result.burnedOutcome);
+  final originalColor = getChallengeColor(result.originalOutcome);
 
   final improved = result.wasUpgraded;
 
@@ -686,7 +673,7 @@ Widget buildIronswornMomentumBurnDisplay(
           ),
           const SizedBox(width: 10),
           Text(
-            'vs',
+            t.ironsworn.display.versus,
             style: TextStyle(
               fontSize: 12,
               fontStyle: FontStyle.italic,
@@ -716,7 +703,7 @@ Widget buildIronswornMomentumBurnDisplay(
       // Outcome row with improvement indicator
       Row(
         children: [
-          _buildOutcomeChip(result.burnedOutcome, outcomeColor),
+          _buildOutcomeChip(result.burnedOutcome, outcomeColor, t),
           if (improved) ...[
             const SizedBox(width: 8),
             Container(
@@ -737,7 +724,7 @@ Widget buildIronswornMomentumBurnDisplay(
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    'Burned!',
+                    t.ironsworn.display.burned,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -750,7 +737,7 @@ Widget buildIronswornMomentumBurnDisplay(
           ],
           if (result.isMatch) ...[
             const SizedBox(width: 8),
-            _buildMatchIndicator(result.burnedOutcome.isSuccess),
+            _buildMatchIndicator(result.burnedOutcome.isSuccess, t),
           ],
         ],
       ),
@@ -801,7 +788,8 @@ Widget _buildIronswornDieBox({
   );
 }
 
-Widget _buildOutcomeChip(IronswornOutcome outcome, Color color) {
+Widget _buildOutcomeChip(
+    IronswornOutcome outcome, Color color, Translations t) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
     decoration: BoxDecoration(
@@ -818,17 +806,17 @@ Widget _buildOutcomeChip(IronswornOutcome outcome, Color color) {
       mainAxisSize: MainAxisSize.min,
       children: [
         Icon(
-          outcome == IronswornOutcome.strongHit
-              ? Icons.check_circle
-              : outcome == IronswornOutcome.weakHit
-                  ? Icons.remove_circle
-                  : Icons.cancel,
+          switch (outcome) {
+            IronswornOutcome.strongHit => Icons.check_circle,
+            IronswornOutcome.weakHit => Icons.remove_circle,
+            IronswornOutcome.miss => Icons.cancel,
+          },
           size: 18,
           color: color,
         ),
         const SizedBox(width: 6),
         Text(
-          outcome.displayText,
+          outcome.label(t),
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.bold,
@@ -840,7 +828,7 @@ Widget _buildOutcomeChip(IronswornOutcome outcome, Color color) {
   );
 }
 
-Widget _buildMatchIndicator(bool isSuccess) {
+Widget _buildMatchIndicator(bool isSuccess, Translations t) {
   final color = isSuccess ? JuiceTheme.success : JuiceTheme.danger;
 
   return Container(
@@ -860,7 +848,7 @@ Widget _buildMatchIndicator(bool isSuccess) {
         ),
         const SizedBox(width: 4),
         Text(
-          'Match!',
+          t.ironsworn.display.match,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,

@@ -1,4 +1,5 @@
 import '../core/roll_engine.dart';
+import '../data/detail_guidance_data.dart';
 import '../data/details_data.dart' as data;
 
 // Re-export result classes for backward compatibility
@@ -11,22 +12,10 @@ import '../models/results/details_result.dart';
 class Details {
   final RollEngine _rollEngine;
 
-  // ========== Static Accessors (delegate to data file) ==========
-
-  /// Colors - d10
-  static List<String> get colors => data.colors;
+  // Table text lives in `Translations.details`.
 
   /// Color emoji (for display)
   static List<String> get colorEmoji => data.colorEmoji;
-
-  /// Properties - d10
-  static List<String> get properties => data.properties;
-
-  /// Detail modifiers - d10
-  static List<String> get detailModifiers => data.detailModifiers;
-
-  /// History context - d10
-  static List<String> get histories => data.histories;
 
   Details([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -35,14 +24,12 @@ class Details {
   DetailResult rollColor() {
     final roll = _rollEngine.rollDie(10);
     final index = roll == 10 ? 9 : roll - 1;
-    final color = colors[index];
-    final emoji = colorEmoji[index];
 
     return DetailResult(
       detailType: DetailType.color,
       roll: roll,
-      result: color,
-      emoji: emoji,
+      row: index + 1,
+      emoji: colorEmoji[index],
     );
   }
 
@@ -51,11 +38,10 @@ class Details {
     final propRoll = _rollEngine.rollDie(10);
     final intensityRoll = _rollEngine.rollDie(6);
     final index = propRoll == 10 ? 9 : propRoll - 1;
-    final property = properties[index];
 
     return PropertyResult(
       propertyRoll: propRoll,
-      property: property,
+      row: index + 1,
       intensityRoll: intensityRoll,
     );
   }
@@ -91,15 +77,15 @@ class Details {
     }
     
     final index = roll == 10 ? 9 : roll - 1;
-    final detail = detailModifiers[index];
+    final modifier = DetailModifier.fromRow(index + 1);
 
     return DetailResult(
       detailType: DetailType.detail,
       roll: roll,
       secondRoll: secondRoll,
-      result: detail,
+      row: index + 1,
       skew: skew,
-      requiresFollowUp: detail == 'History' || detail == 'Property',
+      requiresFollowUp: modifier.requiresFollowUp,
     );
   }
 
@@ -113,10 +99,13 @@ class Details {
     DetailResult? historyResult;
     PropertyResult? propertyResult;
     
-    if (detailResult.result == 'History') {
-      historyResult = rollHistory();
-    } else if (detailResult.result == 'Property') {
-      propertyResult = rollProperty();
+    switch (detailResult.modifier) {
+      case DetailModifier.history:
+        historyResult = rollHistory();
+      case DetailModifier.property:
+        propertyResult = rollProperty();
+      default:
+        break;
     }
     
     return DetailWithFollowUpResult(
@@ -146,13 +135,12 @@ class Details {
     }
     
     final index = roll == 10 ? 9 : roll - 1;
-    final history = histories[index];
 
     return DetailResult(
       detailType: DetailType.history,
       roll: roll,
       secondRoll: secondRoll,
-      result: history,
+      row: index + 1,
       skew: skew,
     );
   }

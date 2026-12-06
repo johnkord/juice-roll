@@ -1,0 +1,10 @@
+{
+  "@@locale": "ru",
+  "dice": {
+    "advantage": "ПРЕИМ.",
+    "disadvantage": "ПОМЕХА",
+    "skew": "СМЕЩ. {skew}",
+    "discarded": "Отброшено: "
+  },
+  "rollTag": "{label}: {roll}"
+}

@@ -277,6 +277,12 @@ class JuiceTheme {
   /// Extended local fallback for symbols not present in Noto Sans Symbols
   static const String fontFamilySymbolsExtended = 'JuiceSymbolsExtended';
 
+  static const _fontFallbacks = [
+    fontFamilySans,
+    fontFamilySymbols,
+    fontFamilySymbolsExtended,
+  ];
+
   static TextTheme get textTheme => TextTheme(
         // Display styles - large headers
         displayLarge: TextStyle(
@@ -472,10 +478,7 @@ class JuiceTheme {
   static ThemeData get themeData => ThemeData(
         useMaterial3: true,
         brightness: Brightness.dark,
-        fontFamilyFallback: const [
-          fontFamilySymbols,
-          fontFamilySymbolsExtended,
-        ],
+        fontFamilyFallback: _fontFallbacks,
 
         // Color scheme
         colorScheme: ColorScheme.dark(
@@ -501,6 +504,7 @@ class JuiceTheme {
           centerTitle: true,
           titleTextStyle: TextStyle(
             fontFamily: fontFamilySerif,
+            fontFamilyFallback: _fontFallbacks,
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: parchment,
@@ -529,6 +533,7 @@ class JuiceTheme {
           ),
           titleTextStyle: TextStyle(
             fontFamily: fontFamilySerif,
+            fontFamilyFallback: _fontFallbacks,
             fontSize: 20,
             fontWeight: FontWeight.bold,
             color: parchment,

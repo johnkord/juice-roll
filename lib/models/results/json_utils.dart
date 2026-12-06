@@ -90,3 +90,13 @@ Map<String, dynamic> requireMeta(Map<String, dynamic> json) {
   if (metadata is Map) return Map<String, dynamic>.from(metadata);
   throw FormatException('Field "metadata" is not a Map');
 }
+
+/// 1-based row of [text] in an English table, or null.
+///
+/// Sessions saved before results stored table rows only have the English
+/// text. Matching it against the English table recovers the row.
+int? legacyRow(List<String> englishTable, Object? text) {
+  if (text is! String) return null;
+  final index = englishTable.indexOf(text);
+  return index < 0 ? null : index + 1;
+}

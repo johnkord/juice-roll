@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/expectation_check.dart';
 import '../shared/oracle_dialog.dart';
@@ -18,8 +19,9 @@ class ExpectationCheckDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.expectationCheck.dialog;
     return SimpleOracleDialog(
-      title: 'Expectation Check',
+      title: l.title,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -29,9 +31,7 @@ class ExpectationCheckDialog extends StatelessWidget {
             icon: Icons.help_outline,
             iconColor: JuiceTheme.info,
             backgroundColor: JuiceTheme.info10,
-            text:
-                'Instead of asking "Is X true?", you assume X is true and test '
-                'whether your expectation holds.',
+            text: l.intro,
           ),
           const SizedBox(height: 10),
 
@@ -41,8 +41,8 @@ class ExpectationCheckDialog extends StatelessWidget {
               Expanded(
                 child: _ExpectUseCaseBox(
                   icon: Icons.psychology,
-                  title: 'Story Events',
-                  example: '"The tavern is busy..."',
+                  title: l.storyEvents,
+                  example: l.storyEventsExample,
                   color: JuiceTheme.mystic,
                 ),
               ),
@@ -50,8 +50,8 @@ class ExpectationCheckDialog extends StatelessWidget {
               Expanded(
                 child: _ExpectUseCaseBox(
                   icon: Icons.person,
-                  title: 'NPC Behavior',
-                  example: '"Guard will let me pass..."',
+                  title: l.npcBehavior,
+                  example: l.npcBehaviorExample,
                   color: JuiceTheme.categoryCharacter,
                 ),
               ),
@@ -60,14 +60,14 @@ class ExpectationCheckDialog extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Outcome reference grid
-          _buildOutcomeGrid(),
+          _buildOutcomeGrid(context.t),
 
           const SizedBox(height: 12),
 
           // Roll button
           _ExpectDialogOption(
-            title: 'Roll 2dF',
-            subtitle: 'Test your expectation',
+            title: l.roll,
+            subtitle: l.rollHint,
             icon: Icons.casino,
             iconColor: JuiceTheme.gold,
             highlighted: true,
@@ -94,7 +94,7 @@ class ExpectationCheckDialog extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!',
+                    l.tip,
                     style: TextStyle(
                       fontSize: 9,
                       fontStyle: FontStyle.italic,
@@ -110,7 +110,8 @@ class ExpectationCheckDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildOutcomeGrid() {
+  Widget _buildOutcomeGrid(Translations t) {
+    final l = t.expectationCheck.dialog;
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
@@ -126,7 +127,7 @@ class ExpectationCheckDialog extends StatelessWidget {
               Icon(Icons.casino, size: 12, color: JuiceTheme.gold),
               const SizedBox(width: 4),
               Text(
-                '2dF Outcomes',
+                l.outcomes,
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
@@ -137,27 +138,27 @@ class ExpectationCheckDialog extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           // Expected outcomes (positive zone)
-          const Row(
+          Row(
             children: [
               _ExpectOutcomeChip(
                   dice: '++',
-                  label: 'Expected!',
+                  label: l.chips.expectedIntensified,
                   color: JuiceTheme.success,
                   isIntense: true),
-              SizedBox(width: 4),
+              const SizedBox(width: 4),
               _ExpectOutcomeChip(
-                  dice: '+○', label: 'Expected', color: JuiceTheme.success),
+                  dice: '+○', label: l.chips.expected, color: JuiceTheme.success),
             ],
           ),
           const SizedBox(height: 4),
           // Middle outcomes
-          const Row(
+          Row(
             children: [
               _ExpectOutcomeChip(
-                  dice: '+−', label: 'Next Most', color: JuiceTheme.gold),
-              SizedBox(width: 4),
+                  dice: '+−', label: l.chips.nextMost, color: JuiceTheme.gold),
+              const SizedBox(width: 4),
               _ExpectOutcomeChip(
-                  dice: '−+', label: 'Next Most', color: JuiceTheme.gold),
+                  dice: '−+', label: l.chips.nextMost, color: JuiceTheme.gold),
             ],
           ),
           const SizedBox(height: 4),
@@ -166,18 +167,16 @@ class ExpectationCheckDialog extends StatelessWidget {
             children: [
               _ExpectOutcomeChip(
                 dice: '○+',
-                label: 'Favorable*',
+                label: l.chips.favorable,
                 color: JuiceTheme.gold,
-                tooltip:
-                    'HELPS your character\'s situation.\nAsk: What modification benefits them?',
+                tooltip: l.tooltips.favorable,
               ),
               const SizedBox(width: 4),
               _ExpectOutcomeChip(
                 dice: '○−',
-                label: 'Unfavorable*',
+                label: l.chips.unfavorable,
                 color: JuiceTheme.gold,
-                tooltip:
-                    'HURTS your character\'s situation.\nAsk: What modification works against them?',
+                tooltip: l.tooltips.unfavorable,
               ),
             ],
           ),
@@ -187,26 +186,25 @@ class ExpectationCheckDialog extends StatelessWidget {
             children: [
               _ExpectOutcomeChip(
                 dice: '○○',
-                label: 'Mod+Idea*',
+                label: l.chips.modifiedIdea,
                 color: JuiceTheme.juiceOrange,
                 isSpecial: true,
-                tooltip:
-                    'Twist your expectation using the\nauto-rolled Modifier + Idea pair.',
+                tooltip: l.tooltips.modifiedIdea,
               ),
               const SizedBox(width: 4),
-              const _ExpectOutcomeChip(
-                  dice: '−○', label: 'Opposite', color: JuiceTheme.danger),
+              _ExpectOutcomeChip(
+                  dice: '−○', label: l.chips.opposite, color: JuiceTheme.danger),
             ],
           ),
           const SizedBox(height: 4),
-          const Row(
+          Row(
             children: [
               _ExpectOutcomeChip(
                   dice: '−−',
-                  label: 'Opposite!',
+                  label: l.chips.oppositeIntensified,
                   color: JuiceTheme.danger,
                   isIntense: true),
-              Spacer(),
+              const Spacer(),
             ],
           ),
         ],

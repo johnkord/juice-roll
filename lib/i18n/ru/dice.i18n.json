@@ -1,0 +1,57 @@
+{
+  "@@locale": "ru",
+  "results": {
+    "advantage": "{dice} (преимущество)",
+    "disadvantage": "{dice} (помеха)",
+    "skewed": "{dice} (смещение {skew})",
+    "chose": "Выбрано {chosen} вместо {discarded}"
+  },
+  "display": {},
+  "dialog": {
+    "title": "Бросок кубиков",
+    "subtitle": {
+      "standard": "Обычные многогранные кубики",
+      "fate": "Кубики Fate для проверок оракула",
+      "ironsworn": "Кубики Ironsworn/Starforged"
+    },
+    "modes": {
+      "standard": "Обычные",
+      "fate": "Fate",
+      "ironsworn": "Ironsworn"
+    },
+    "modeSemantics": "Режим кубиков: {mode}",
+    "quickRoll": "Быстрый бросок",
+    "customConfiguration": "Свой набор",
+    "standardPresets": {
+      "d6": "Оракул, простые проверки",
+      "twoD6": "PbtA, броски реакции",
+      "d10": "Полутаблицы, ряд иконок",
+      "d100": "Поиск по таблицам",
+      "d20": "Проверки D&D 5e",
+      "threeD6": "Генерация характеристик"
+    },
+    "fatePresets": {
+      "twoDF": "Проверка судьбы (Juice)",
+      "fourDF": "Fate Core/Accelerated",
+      "oneDF": "Один кубик Fate"
+    },
+    "count": "Количество",
+    "dieType": "Тип кубика",
+    "fateDice": "Кубики Fate",
+    "fateInfo": "У кубика Fate три грани: [+] плюс, [ ] пусто, [−] минус. Juice бросает 2dF для проверки судьбы.",
+    "decrease": "Уменьшить: {label}",
+    "increase": "Увеличить: {label}",
+    "decreaseModifier": "Уменьшить модификатор",
+    "increaseModifier": "Увеличить модификатор",
+    "skew": "Смещение",
+    "noSkew": "Без смещения",
+    "highSkew": "Вверх ({skew})",
+    "lowSkew": "Вниз ({skew})",
+    "skewHint": "Смещение сдвигает результат d6 к меньшим или большим значениям",
+    "advantage": "Преимущество",
+    "disadvantage": "Помеха",
+    "modifier": "Модификатор",
+    "rollPreview": "Предпросмотр броска",
+    "roll": "Бросить!"
+  }
+}

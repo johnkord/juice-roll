@@ -1,9 +1,15 @@
+import '../../data/wilderness_data.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
+import '../roll_result_factory.dart';
+import 'challenge_result.dart';
 import 'json_utils.dart';
+import 'monster_encounter_result.dart';
 
-// Forward reference for WildernessState - it depends on Wilderness static accessors
-// Import the preset to access static data
-import '../../presets/wilderness.dart' show Wilderness;
+String _environment(Translations t, int row) => t.wilderness.environments[row - 1];
+String _type(Translations t, int row) => t.wilderness.types[row - 1];
+String _area(Translations t, int environmentRow, int typeRow) =>
+    t.wilderness.area(type: _type(t, typeRow), environment: _environment(t, environmentRow));
 
 /// Persistent state for wilderness exploration.
 /// This is an immutable value object.
@@ -31,31 +37,34 @@ class WildernessState {
     );
   }
 
-  String get environment => Wilderness.environments[environmentRow - 1];
-  String get typeName => Wilderness.types[typeRow - 1]['name'] as String;
-  int get typeModifier => Wilderness.types[typeRow - 1]['modifier'] as int;
-  String get environmentSkew => Wilderness.types[environmentRow - 1]['skew'] as String;
-  
-  String get fullDescription => '$typeName $environment';
+  String environmentName(Translations t) => _environment(t, environmentRow);
+  String typeName(Translations t) => _type(t, typeRow);
+  int get typeModifier => wildernessTypes[typeRow - 1].modifier;
+  String get environmentSkew => wildernessTypes[environmentRow - 1].skew;
+
+  String fullDescription(Translations t) => _area(t, environmentRow, typeRow);
 
   @override
-  String toString() => 'WildernessState($fullDescription, lost: $isLost)';
+  String toString() =>
+      'WildernessState(env: $environmentRow, type: $typeRow, lost: $isLost)';
 }
 
 /// Result of generating a wilderness area.
 /// Now includes the new state that should be stored.
 class WildernessAreaResult extends RollResult {
   final List<int> envFateDice;
+
+  /// Environment row (1-10) of the new area.
   final int envRoll;
-  final String environment;
   final int typeFateDie;
+
+  /// Type row (1-10) of the new area.
   final int typeRoll;
-  final String typeName;
   final int typeModifier;
   final bool isTransition;
-  final String? previousEnvironment;
+  final int? previousEnvironmentRow;
   final bool isManualSet;
-  
+
   /// The new wilderness state after this roll.
   /// Caller should update their state storage with this.
   final WildernessState? newState;
@@ -63,34 +72,37 @@ class WildernessAreaResult extends RollResult {
   WildernessAreaResult({
     required this.envFateDice,
     required this.envRoll,
-    required this.environment,
     required this.typeFateDie,
     required this.typeRoll,
-    required this.typeName,
     required this.typeModifier,
     this.isTransition = false,
-    this.previousEnvironment,
+    this.previousEnvironmentRow,
     this.isManualSet = false,
     this.newState,
     DateTime? timestamp,
   }) : super(
           type: RollType.weather, // Using weather as closest match
-          description: isManualSet ? 'Set Wilderness Position' : (isTransition ? 'Wilderness Transition' : 'Wilderness Area'),
+          description: _titleFor(AppLocale.en.translations, isManualSet, isTransition),
           diceResults: isManualSet ? [envRoll, typeRoll] : [...envFateDice, envRoll, typeFateDie, typeRoll],
           total: envRoll + typeRoll,
-          interpretation: '$typeName $environment',
+          interpretation: _area(AppLocale.en.translations, envRoll, typeRoll),
           timestamp: timestamp,
           metadata: {
-            'environment': environment,
+            // English names are kept for older app versions reading this data.
+            'environment': _environment(AppLocale.en.translations, envRoll),
             'envRoll': envRoll,
             'envFateDice': envFateDice,
-            'typeName': typeName,
+            'typeName': _type(AppLocale.en.translations, typeRoll),
             'typeRoll': typeRoll,
             'typeFateDie': typeFateDie,
             'typeModifier': typeModifier,
             'isTransition': isTransition,
             'isManualSet': isManualSet,
-            if (previousEnvironment != null) 'previousEnvironment': previousEnvironment,
+            if (previousEnvironmentRow != null) ...{
+              'previousEnvironmentRow': previousEnvironmentRow,
+              'previousEnvironment':
+                  _environment(AppLocale.en.translations, previousEnvironmentRow),
+            },
             if (newState != null) 'newState': {
               'environmentRow': newState.environmentRow,
               'typeRow': newState.typeRow,
@@ -99,11 +111,32 @@ class WildernessAreaResult extends RollResult {
           },
         );
 
+  static String _titleFor(Translations t, bool isManualSet, bool isTransition) {
+    final r = t.wilderness.results;
+    if (isManualSet) return r.positionSetTitle;
+    return isTransition ? r.transitionTitle : r.areaTitle;
+  }
+
   @override
   String get className => 'WildernessAreaResult';
 
+  @override
+  String title(Translations t) => _titleFor(t, isManualSet, isTransition);
+
+  @override
+  String summary(Translations t) => _area(t, envRoll, typeRoll);
+
+  String environmentName(Translations t) => _environment(t, envRoll);
+  String typeName(Translations t) => _type(t, typeRoll);
+
+  String? previousEnvironmentName(Translations t) {
+    final row = previousEnvironmentRow;
+    return row == null ? null : _environment(t, row);
+  }
+
   factory WildernessAreaResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final en = AppLocale.en.translations.wilderness;
     WildernessState? state;
     if (meta['newState'] != null) {
       final stateJson = requireMap(meta['newState'], 'newState');
@@ -115,28 +148,30 @@ class WildernessAreaResult extends RollResult {
     }
     return WildernessAreaResult(
       envFateDice: (meta['envFateDice'] as List<dynamic>?)?.cast<int>() ?? [],
-      envRoll: meta['envRoll'] as int? ?? 1,
-      environment: meta['environment'] as String,
+      envRoll: meta['envRoll'] as int? ??
+          legacyRow(en.environments, meta['environment']) ??
+          1,
       typeFateDie: meta['typeFateDie'] as int? ?? 0,
-      typeRoll: meta['typeRoll'] as int? ?? 1,
-      typeName: meta['typeName'] as String,
+      typeRoll: meta['typeRoll'] as int? ?? legacyRow(en.types, meta['typeName']) ?? 1,
       typeModifier: meta['typeModifier'] as int,
       isTransition: meta['isTransition'] as bool? ?? false,
-      previousEnvironment: meta['previousEnvironment'] as String?,
+      previousEnvironmentRow: meta['previousEnvironmentRow'] as int? ??
+          legacyRow(en.environments, meta['previousEnvironment']),
       isManualSet: meta['isManualSet'] as bool? ?? false,
       newState: state,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
-  String get fullDescription => '$typeName $environment (+$typeModifier)';
+  String fullDescription(Translations t) =>
+      t.wilderness.results.areaWithModifier(area: summary(t), modifier: typeModifier);
 
   @override
   String toString() {
-    if (isTransition && previousEnvironment != null) {
-      return 'Transition: $previousEnvironment → $fullDescription';
+    if (isTransition && previousEnvironmentRow != null) {
+      return 'Transition: env $previousEnvironmentRow → env $envRoll, type $typeRoll';
     }
-    return 'Wilderness: $fullDescription';
+    return 'Wilderness: env $envRoll, type $typeRoll';
   }
 }
 
@@ -145,21 +180,31 @@ class WildernessAreaResult extends RollResult {
 class WildernessEncounterResult extends RollResult {
   final int roll;
   final int? secondRoll;
-  final String encounter;
-  final bool requiresFollowUp;
+  final WildernessEncounter encounter;
   final int dieSize;
   final String skewUsed;
   final bool wasLost;
   final bool becameLost;
   final bool becameFound;
-  final bool isItalic;
-  final String? partialItalic;
-  
-  // Embedded follow-up result data (populated when auto-rolling)
+
+  /// Die value of the embedded follow-up roll.
   final int? followUpRoll;
-  final String? followUpResult;
-  final Map<String, dynamic>? followUpData;
-  
+
+  /// The follow-up roll for encounters that need one (hazard, monster,
+  /// weather, challenge, dungeon, feature).
+  ///
+  /// Stored as a result rather than text, so it renders in the current
+  /// language.
+  final RollResult? followUp;
+
+  /// Follow-up text from sessions saved before follow-ups were stored as
+  /// results. Shown as-is.
+  final String? legacyFollowUpText;
+
+  /// Follow-up details from sessions saved before follow-ups were stored as
+  /// results.
+  final Map<String, dynamic>? legacyFollowUpData;
+
   /// The new wilderness state after this roll.
   /// Caller should update their state storage with this.
   final WildernessState? newState;
@@ -168,41 +213,46 @@ class WildernessEncounterResult extends RollResult {
     required this.roll,
     this.secondRoll,
     required this.encounter,
-    required this.requiresFollowUp,
     this.dieSize = 10,
     this.skewUsed = 'straight',
     this.wasLost = false,
     this.becameLost = false,
     this.becameFound = false,
-    this.isItalic = false,
-    this.partialItalic,
     this.followUpRoll,
-    this.followUpResult,
-    this.followUpData,
+    this.followUp,
+    this.legacyFollowUpText,
+    this.legacyFollowUpData,
     this.newState,
     DateTime? timestamp,
   }) : super(
           type: RollType.encounter,
-          description: 'Wilderness Encounter',
+          description: AppLocale.en.translations.wilderness.results.encounterTitle,
           diceResults: secondRoll != null ? [roll, secondRoll] : [roll],
           total: roll,
-          interpretation: encounter,
+          interpretation: encounter.label(AppLocale.en.translations),
           timestamp: timestamp,
           metadata: {
             'roll': roll,
             'secondRoll': secondRoll,
-            'encounter': encounter,
-            'requiresFollowUp': requiresFollowUp,
+            'encounterId': encounter.name,
+            'requiresFollowUp': encounter.requiresFollowUp,
             'dieSize': dieSize,
             'skewUsed': skewUsed,
             'wasLost': wasLost,
             'becameLost': becameLost,
             'becameFound': becameFound,
-            'isItalic': isItalic,
-            if (partialItalic != null) 'partialItalic': partialItalic,
+            // English text and italics are kept for older app versions.
+            'encounter': encounter.label(AppLocale.en.translations),
+            'isItalic': encounter.isItalic,
+            if (encounter == WildernessEncounter.settlementCamp)
+              'partialItalic': 'Settlement',
             if (followUpRoll != null) 'followUpRoll': followUpRoll,
-            if (followUpResult != null) 'followUpResult': followUpResult,
-            if (followUpData != null) 'followUpData': followUpData,
+            if (followUp != null) 'followUp': followUp.toJson(),
+            if (_followUpText(AppLocale.en.translations, followUp, legacyFollowUpText)
+                case final text?)
+              'followUpResult': text,
+            if (_followUpData(followUp, legacyFollowUpData) case final data?)
+              'followUpData': data,
             if (newState != null) 'newState': {
               'environmentRow': newState.environmentRow,
               'typeRow': newState.typeRow,
@@ -211,27 +261,24 @@ class WildernessEncounterResult extends RollResult {
           },
         );
 
+  bool get requiresFollowUp => encounter.requiresFollowUp;
+
   /// Create a copy with follow-up data added
   WildernessEncounterResult withFollowUp({
     required int followUpRoll,
-    required String followUpResult,
-    Map<String, dynamic>? followUpData,
+    required RollResult followUp,
   }) {
     return WildernessEncounterResult(
       roll: roll,
       secondRoll: secondRoll,
       encounter: encounter,
-      requiresFollowUp: requiresFollowUp,
       dieSize: dieSize,
       skewUsed: skewUsed,
       wasLost: wasLost,
       becameLost: becameLost,
       becameFound: becameFound,
-      isItalic: isItalic,
-      partialItalic: partialItalic,
       followUpRoll: followUpRoll,
-      followUpResult: followUpResult,
-      followUpData: followUpData,
+      followUp: followUp,
       newState: newState,
       timestamp: timestamp,
     );
@@ -239,6 +286,62 @@ class WildernessEncounterResult extends RollResult {
 
   @override
   String get className => 'WildernessEncounterResult';
+
+  @override
+  String title(Translations t) => t.wilderness.results.encounterTitle;
+
+  @override
+  String summary(Translations t) => encounter.label(t);
+
+  /// Text of the follow-up roll, or null when there is none.
+  String? followUpText(Translations t) =>
+      _followUpText(t, followUp, legacyFollowUpText);
+
+  /// Boss monster of a monster follow-up, or null.
+  String? bossName(Translations t) {
+    final child = followUp;
+    if (child is FullMonsterEncounterResult) {
+      return child.bossName(t);
+    }
+    final legacy = legacyFollowUpData;
+    if (legacy != null && legacy['hasBoss'] == true) {
+      return legacy['bossMonster'] as String?;
+    }
+    return null;
+  }
+
+  static String? _followUpText(
+    Translations t,
+    RollResult? followUp,
+    String? legacyText,
+  ) {
+    return switch (followUp) {
+      null => legacyText,
+      WildernessDetailResult() => followUp.resultName(t),
+      WildernessWeatherResult() => followUp.weatherName(t),
+      FullMonsterEncounterResult() => followUp.summaryText(t),
+      FullChallengeResult() => t.wilderness.followUp.challenge(
+          physical: followUp.physicalSkillName(t),
+          physicalDc: followUp.physicalDc,
+          mental: followUp.mentalSkillName(t),
+          mentalDc: followUp.mentalDc,
+        ),
+      _ => followUp.summary(t),
+    };
+  }
+
+  static Map<String, dynamic>? _followUpData(
+    RollResult? followUp,
+    Map<String, dynamic>? legacyData,
+  ) {
+    if (followUp is FullMonsterEncounterResult) {
+      return {
+        'hasBoss': followUp.hasBoss,
+        'bossMonster': followUp.bossName(AppLocale.en.translations),
+      };
+    }
+    return legacyData;
+  }
 
   factory WildernessEncounterResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
@@ -251,21 +354,29 @@ class WildernessEncounterResult extends RollResult {
         isLost: stateJson['isLost'] as bool? ?? false,
       );
     }
+    final roll = meta['roll'] as int? ?? (json['diceResults'] as List).first as int;
+    final followUpJson = safeMap(meta['followUp']);
+    final followUp =
+        followUpJson == null ? null : RollResultFactory.fromJson(followUpJson);
     return WildernessEncounterResult(
-      roll: meta['roll'] as int? ?? (json['diceResults'] as List).first as int,
+      roll: roll,
       secondRoll: meta['secondRoll'] as int?,
-      encounter: meta['encounter'] as String,
-      requiresFollowUp: meta['requiresFollowUp'] as bool? ?? false,
+      encounter: WildernessEncounter.parse(
+            name: meta['encounterId'] as String?,
+            legacyLabel: meta['encounter'] as String?,
+          ) ??
+          WildernessEncounter.fromRoll(roll.clamp(1, 10)),
       dieSize: meta['dieSize'] as int? ?? 10,
       skewUsed: meta['skewUsed'] as String? ?? 'straight',
       wasLost: meta['wasLost'] as bool? ?? false,
       becameLost: meta['becameLost'] as bool? ?? false,
       becameFound: meta['becameFound'] as bool? ?? false,
-      isItalic: meta['isItalic'] as bool? ?? false,
-      partialItalic: meta['partialItalic'] as String?,
       followUpRoll: meta['followUpRoll'] as int?,
-      followUpResult: meta['followUpResult'] as String?,
-      followUpData: safeMap(meta['followUpData']),
+      followUp: followUp,
+      legacyFollowUpText:
+          followUp == null ? meta['followUpResult'] as String? : null,
+      legacyFollowUpData:
+          followUp == null ? safeMap(meta['followUpData']) : null,
       newState: state,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
@@ -275,7 +386,7 @@ class WildernessEncounterResult extends RollResult {
   String toString() {
     var result = 'Encounter (d$dieSize';
     if (skewUsed != 'straight') result += '@$skewUsed';
-    result += '): $encounter';
+    result += '): ${encounter.name}';
     if (becameLost) result += ' [LOST]';
     if (becameFound) result += ' [FOUND]';
     if (requiresFollowUp) result += ' (roll details)';
@@ -290,9 +401,11 @@ class WildernessWeatherResult extends RollResult {
   final String environmentSkew;
   final int typeModifier;
   final int weatherRow;
-  final String weather;
-  final String environment;
-  final String typeName;
+
+  /// Rows of the area the weather was rolled for. Null for sessions saved
+  /// before rows were stored, when the saved names didn't match the table.
+  final int? environmentRow;
+  final int? typeRow;
 
   WildernessWeatherResult({
     required this.baseRoll,
@@ -300,16 +413,15 @@ class WildernessWeatherResult extends RollResult {
     required this.environmentSkew,
     required this.typeModifier,
     required this.weatherRow,
-    required this.weather,
-    required this.environment,
-    required this.typeName,
+    required this.environmentRow,
+    required this.typeRow,
     DateTime? timestamp,
   }) : super(
           type: RollType.weather,
-          description: 'Weather',
+          description: AppLocale.en.translations.wilderness.results.weatherTitle,
           diceResults: secondRoll != null ? [baseRoll, secondRoll] : [baseRoll],
           total: weatherRow,
-          interpretation: weather,
+          interpretation: AppLocale.en.translations.wilderness.weather[weatherRow - 1],
           timestamp: timestamp,
           metadata: {
             'baseRoll': baseRoll,
@@ -317,26 +429,41 @@ class WildernessWeatherResult extends RollResult {
             'environmentSkew': environmentSkew,
             'typeModifier': typeModifier,
             'weatherRow': weatherRow,
-            'weather': weather,
-            'environment': environment,
-            'typeName': typeName,
+            'environmentRow': environmentRow,
+            'typeRow': typeRow,
+            // English names are kept for older app versions reading this data.
+            'weather': AppLocale.en.translations.wilderness.weather[weatherRow - 1],
+            if (environmentRow != null)
+              'environment': _environment(AppLocale.en.translations, environmentRow),
+            if (typeRow != null) 'typeName': _type(AppLocale.en.translations, typeRow),
           },
         );
 
   @override
   String get className => 'WildernessWeatherResult';
 
+  @override
+  String title(Translations t) => t.wilderness.results.weatherTitle;
+
+  @override
+  String summary(Translations t) => weatherName(t);
+
+  String weatherName(Translations t) => t.wilderness.weather[weatherRow - 1];
+
   factory WildernessWeatherResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final en = AppLocale.en.translations.wilderness;
     return WildernessWeatherResult(
       baseRoll: meta['baseRoll'] as int? ?? (json['diceResults'] as List).first as int,
       secondRoll: meta['secondRoll'] as int?,
       environmentSkew: meta['environmentSkew'] as String? ?? '@',
       typeModifier: meta['typeModifier'] as int? ?? 0,
-      weatherRow: meta['weatherRow'] as int? ?? json['total'] as int,
-      weather: meta['weather'] as String,
-      environment: meta['environment'] as String,
-      typeName: meta['typeName'] as String,
+      weatherRow: meta['weatherRow'] as int? ??
+          legacyRow(en.weather, meta['weather']) ??
+          json['total'] as int,
+      environmentRow: meta['environmentRow'] as int? ??
+          legacyRow(en.environments, meta['environment']),
+      typeRow: meta['typeRow'] as int? ?? legacyRow(en.types, meta['typeName']),
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
@@ -344,49 +471,65 @@ class WildernessWeatherResult extends RollResult {
   String get formula => '1d6@$environmentSkew + $typeModifier';
 
   @override
-  String toString() => 'Weather ($typeName $environment): $weather ($formula → $weatherRow)';
+  String toString() =>
+      'Weather (env $environmentRow, type $typeRow): row $weatherRow ($formula)';
 }
 
 /// Result of a wilderness detail roll.
 class WildernessDetailResult extends RollResult {
-  final String detailType;
+  final WildernessDetailKind kind;
   final int roll;
-  final String result;
 
   WildernessDetailResult({
-    required this.detailType,
+    required this.kind,
     required this.roll,
-    required this.result,
     DateTime? timestamp,
   }) : super(
           type: RollType.weather,
-          description: detailType,
+          description: kind.label(AppLocale.en.translations),
           diceResults: [roll],
           total: roll,
-          interpretation: result,
+          interpretation: kind.table(AppLocale.en.translations)[roll - 1],
           timestamp: timestamp,
           metadata: {
-            'detailType': detailType,
+            'kind': kind.name,
             'roll': roll,
-            'result': result,
+            // English text is kept for older app versions reading this data.
+            'detailType': kind.label(AppLocale.en.translations),
+            'result': kind.table(AppLocale.en.translations)[roll - 1],
           },
         );
 
   @override
   String get className => 'WildernessDetailResult';
 
+  @override
+  String title(Translations t) => kind.label(t);
+
+  @override
+  String summary(Translations t) => resultName(t);
+
+  String resultName(Translations t) => kind.table(t)[roll - 1];
+
   factory WildernessDetailResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final kind = WildernessDetailKind.parse(
+          name: meta['kind'] as String?,
+          legacyLabel: meta['detailType'] as String?,
+        ) ??
+        WildernessDetailKind.feature;
+    final roll = meta['roll'] as int? ??
+        legacyRow(kind.table(AppLocale.en.translations), meta['result']) ??
+        (json['diceResults'] as List).first as int;
     return WildernessDetailResult(
-      detailType: meta['detailType'] as String,
-      roll: meta['roll'] as int? ?? (json['diceResults'] as List).first as int,
-      result: meta['result'] as String,
+      kind: kind,
+      roll: roll,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
   @override
-  String toString() => '$detailType: $result';
+  String toString() => '${kind.name}: row $roll';
 }
 
 /// Result of monster level calculation.
@@ -406,11 +549,15 @@ class MonsterLevelResult extends RollResult {
     DateTime? timestamp,
   }) : super(
           type: RollType.encounter,
-          description: 'Monster Level',
+          description: AppLocale.en.translations.wilderness.results.monsterLevelTitle,
           diceResults: secondRoll != null ? [baseRoll, secondRoll] : [baseRoll],
           total: monsterLevel,
           timestamp: timestamp,
-          interpretation: 'Level $monsterLevel (+$modifier@$advantageType)',
+          interpretation: AppLocale.en.translations.wilderness.results.monsterLevel(
+            level: monsterLevel,
+            modifier: modifier,
+            advantage: advantageType,
+          ),
           metadata: {
             'baseRoll': baseRoll,
             'secondRoll': secondRoll,
@@ -422,6 +569,16 @@ class MonsterLevelResult extends RollResult {
 
   @override
   String get className => 'MonsterLevelResult';
+
+  @override
+  String title(Translations t) => t.wilderness.results.monsterLevelTitle;
+
+  @override
+  String summary(Translations t) => t.wilderness.results.monsterLevel(
+        level: monsterLevel,
+        modifier: modifier,
+        advantage: advantageType,
+      );
 
   factory MonsterLevelResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;

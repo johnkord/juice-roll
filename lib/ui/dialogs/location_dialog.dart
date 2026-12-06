@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/location.dart';
 import '../shared/oracle_dialog.dart';
@@ -102,7 +103,9 @@ class LocationDialog extends StatelessWidget {
   }
 
   // Build the visual grid representation
-  Widget _buildGridVisual() {
+  Widget _buildGridVisual(Translations t) {
+    final letters = t.location.compassLetters;
+    final distances = t.location.distances;
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -114,7 +117,7 @@ class LocationDialog extends StatelessWidget {
         children: [
           // North label
           Text(
-            'N',
+            letters.north,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
@@ -131,7 +134,7 @@ class LocationDialog extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(right: 4),
                 child: Text(
-                  'W',
+                  letters.west,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -197,7 +200,7 @@ class LocationDialog extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: 4),
                 child: Text(
-                  'E',
+                  letters.east,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.bold,
@@ -211,7 +214,7 @@ class LocationDialog extends StatelessWidget {
           const SizedBox(height: 4),
           // South label
           Text(
-            'S',
+            letters.south,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.bold,
@@ -224,11 +227,11 @@ class LocationDialog extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _buildLegendItem('◉', 'Center', JuiceTheme.gold),
+              _buildLegendItem('◉', distances.center, JuiceTheme.gold),
               const SizedBox(width: 16),
-              _buildLegendItem('○', 'Close', _locationColor),
+              _buildLegendItem('○', distances.close, _locationColor),
               const SizedBox(width: 16),
-              _buildLegendItem('·', 'Far', JuiceTheme.parchmentDark),
+              _buildLegendItem('·', distances.far, JuiceTheme.parchmentDark),
             ],
           ),
         ],
@@ -259,11 +262,13 @@ class LocationDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.location.dialog;
     return OracleDialog(
       icon: Icons.grid_on,
       accentColor: _locationColor,
-      title: 'Location Grid',
-      closeButtonText: 'Close',
+      title: l.title,
+      closeButtonText: t.common.close,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -274,33 +279,26 @@ class LocationDialog extends StatelessWidget {
             iconColor: _locationColor,
             backgroundColor: _locationColor.withOpacity(0.08),
             borderColor: _locationColor.withOpacity(0.2),
-            text:
-                'A 5×5 bullseye grid. Roll 1d100 to get both a direction and a distance.',
+            text: l.intro,
           ),
           const SizedBox(height: 12),
 
           // Compass Method
           _buildMethodCard(
-            title: 'Compass Method',
+            title: l.compassTitle,
             icon: Icons.explore,
             color: _compassColor,
-            description: 'Imagine your PC at the center. Roll to get:\n'
-                '• Direction (N, S, E, W, NE, NW, SE, SW)\n'
-                '• Distance (Close or Far based on ring)',
-            useFor: 'Next town, hex population, travel days, roads',
+            description: l.compassDescription,
+            useFor: l.compassUseFor,
           ),
 
           // Zoom Method
           _buildMethodCard(
-            title: 'Zoom Method',
+            title: l.zoomTitle,
             icon: Icons.zoom_in,
             color: _zoomColor,
-            description: 'Use iterative zooming:\n'
-                '1. Grid overlays world map → roll to zoom in\n'
-                '2. Grid overlays region → roll again\n'
-                '3. Grid overlays settlement → roll for building\n'
-                '4. Keep zooming until you have your answer',
-            useFor: 'Remote Events, hidden treasure locations',
+            description: l.zoomDescription,
+            useFor: l.zoomUseFor,
           ),
 
           const SizedBox(height: 16),
@@ -340,7 +338,7 @@ class LocationDialog extends StatelessWidget {
                       Icon(Icons.casino, color: Colors.black, size: 20),
                       const SizedBox(width: 10),
                       Text(
-                        'Roll 1d100',
+                        l.roll,
                         style: TextStyle(
                           color: Colors.black,
                           fontSize: 15,
@@ -358,7 +356,7 @@ class LocationDialog extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Visual Grid
-          _buildGridVisual(),
+          _buildGridVisual(t),
         ],
       ),
     );

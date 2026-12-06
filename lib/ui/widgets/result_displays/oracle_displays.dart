@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/fate_dice_formatter.dart';
-import '../../../data/fate_check_intensity_examples.dart';
-import '../../../data/random_event_data.dart' as random_event_data;
+import '../../../i18n/strings.g.dart';
 import '../../../presets/discover_meaning.dart';
 import '../../../presets/expectation_check.dart';
 import '../../../presets/fate_check.dart';
@@ -28,19 +27,23 @@ import '../result_display_registry.dart';
 
 /// Registers all Oracle display builders with the registry.
 void registerOracleDisplays() {
-  ResultDisplayRegistry.register<FateCheckResult>(buildFateCheckDisplay);
-  ResultDisplayRegistry.register<ExpectationCheckResult>(
+  ResultDisplayRegistry.registerLocalized<FateCheckResult>(
+      buildFateCheckDisplay);
+  ResultDisplayRegistry.registerLocalized<ExpectationCheckResult>(
       buildExpectationCheckDisplay);
-  ResultDisplayRegistry.register<ScaleResult>(buildScaleDisplay);
-  ResultDisplayRegistry.register<NextSceneResult>(buildNextSceneDisplay);
-  ResultDisplayRegistry.register<NextSceneWithFollowUpResult>(
+  ResultDisplayRegistry.registerLocalized<ScaleResult>(buildScaleDisplay);
+  ResultDisplayRegistry.registerLocalized<NextSceneResult>(
+      buildNextSceneDisplay);
+  ResultDisplayRegistry.registerLocalized<NextSceneWithFollowUpResult>(
       buildNextSceneWithFollowUpDisplay);
-  ResultDisplayRegistry.register<RandomEventResult>(buildRandomEventDisplay);
-  ResultDisplayRegistry.register<RandomEventFocusResult>(
+  ResultDisplayRegistry.registerLocalized<RandomEventResult>(
+      buildRandomEventDisplay);
+  ResultDisplayRegistry.registerLocalized<RandomEventFocusResult>(
       buildRandomEventFocusDisplay);
-  ResultDisplayRegistry.register<IdeaResult>(buildIdeaDisplay);
-  ResultDisplayRegistry.register<SingleTableResult>(buildSingleTableDisplay);
-  ResultDisplayRegistry.register<DiscoverMeaningResult>(
+  ResultDisplayRegistry.registerLocalized<IdeaResult>(buildIdeaDisplay);
+  ResultDisplayRegistry.registerLocalized<SingleTableResult>(
+      buildSingleTableDisplay);
+  ResultDisplayRegistry.registerLocalized<DiscoverMeaningResult>(
       buildDiscoverMeaningDisplay);
 }
 
@@ -48,7 +51,9 @@ void registerOracleDisplays() {
 // FATE CHECK DISPLAY
 // =============================================================================
 
-Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
+Widget buildFateCheckDisplay(
+    FateCheckResult result, ThemeData theme, Translations t) {
+  final l = t.fateCheck.display;
   final isPositive = result.outcome.isYes;
   final isContextual = result.outcome.isContextual;
 
@@ -110,7 +115,7 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
                 border: Border.all(color: outcomeColor),
               ),
               child: Text(
-                result.outcome.displayText,
+                result.outcome.label(t),
                 style: TextStyle(
                   color: outcomeColor,
                   fontWeight: FontWeight.bold,
@@ -122,13 +127,12 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
       // Contextual guidance for Favorable/Unfavorable results
       if (isContextual) ...[
         const SizedBox(height: 8),
-        _buildContextualGuidanceWidget(result.outcome, theme),
+        _buildContextualGuidanceWidget(result.outcome, theme, t),
       ],
       // Guidance for "Because" results - use Intensity to craft reason
       if (result.outcome.isBecause) ...[
         const SizedBox(height: 8),
-        _buildBecauseGuidanceWidget(result.outcome, result.intensity,
-            result.intensityDescription, theme),
+        _buildBecauseGuidanceWidget(result, theme, t),
       ],
       // Special trigger (Random Event / Invalid Assumption)
       if (result.hasSpecialTrigger) ...[
@@ -160,7 +164,7 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
               ),
               const SizedBox(width: 4),
               Text(
-                result.specialTrigger!.displayText,
+                result.specialTrigger!.label(t),
                 style: TextStyle(
                   color: result.specialTrigger == SpecialTrigger.randomEvent
                       ? JuiceTheme.gold
@@ -176,7 +180,8 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
       // Invalid Assumption guidance
       if (result.specialTrigger == SpecialTrigger.invalidAssumption) ...[
         const SizedBox(height: 8),
-        _buildInvalidAssumptionGuidanceWidget(result.specialTrigger!, theme),
+        _buildInvalidAssumptionGuidanceWidget(
+            result.specialTrigger!, theme, t),
       ],
       // Auto-rolled Random Event details
       if (result.hasRandomEvent) ...[
@@ -192,7 +197,7 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Focus: ${result.randomEventResult!.focus}',
+                l.focus(focus: result.randomEventResult!.eventFocus.label(t)),
                 style: TextStyle(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -201,7 +206,10 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
               ),
               const SizedBox(height: 2),
               Text(
-                '${result.randomEventResult!.modifier} ${result.randomEventResult!.idea}',
+                l.event(
+                  modifier: result.randomEventResult!.modifierText(t),
+                  idea: result.randomEventResult!.ideaText(t),
+                ),
                 style: TextStyle(
                   color: JuiceTheme.parchment,
                   fontSize: 13,
@@ -215,7 +223,7 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
       // Intensity description
       const SizedBox(height: 4),
       Text(
-        'Intensity: ${result.intensityDescription}',
+        l.intensity(intensity: result.intensityDescription(t)),
         style: theme.textTheme.bodySmall?.copyWith(
           color: JuiceTheme.parchmentDark,
           fontStyle: FontStyle.italic,
@@ -231,10 +239,11 @@ Widget buildFateCheckDisplay(FateCheckResult result, ThemeData theme) {
 /// answer. Instead, the player must determine what answer would most help or hurt
 /// their character in the current situation.
 Widget _buildContextualGuidanceWidget(
-    FateCheckOutcome outcome, ThemeData theme) {
+    FateCheckOutcome outcome, ThemeData theme, Translations t) {
+  final l = t.fateCheck.display;
   final isFavorable = outcome == FateCheckOutcome.favorable;
-  final guidance = outcome.contextualGuidance;
-  final examples = outcome.exampleInterpretations;
+  final guidance = outcome.guidance(t);
+  final examples = outcome.examples(t);
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -257,9 +266,7 @@ Widget _buildContextualGuidanceWidget(
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                isFavorable
-                    ? 'What helps your character?'
-                    : 'What hurts your character?',
+                isFavorable ? l.helpsCharacter : l.hurtsCharacter,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -292,7 +299,7 @@ Widget _buildContextualGuidanceWidget(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples:',
+                  l.examples,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -323,9 +330,10 @@ Widget _buildContextualGuidanceWidget(
 /// Invalid Assumption is unique because it means the question itself was based
 /// on a false premise. The player must re-examine what they thought was true.
 Widget _buildInvalidAssumptionGuidanceWidget(
-    SpecialTrigger trigger, ThemeData theme) {
-  final guidance = trigger.contextualGuidance;
-  final examples = trigger.exampleInterpretations;
+    SpecialTrigger trigger, ThemeData theme, Translations t) {
+  final l = t.fateCheck.display;
+  final guidance = trigger.guidance(t);
+  final examples = trigger.examples(t);
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -348,7 +356,7 @@ Widget _buildInvalidAssumptionGuidanceWidget(
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'What assumption was wrong?',
+                l.wrongAssumption,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.mystic,
                   fontWeight: FontWeight.bold,
@@ -381,7 +389,7 @@ Widget _buildInvalidAssumptionGuidanceWidget(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples:',
+                  l.examples,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -411,16 +419,17 @@ Widget _buildInvalidAssumptionGuidanceWidget(
 ///
 /// These outcomes require the player to use the Intensity roll to craft a reason
 /// WHY the answer is Yes or No. Higher intensity = more significant reason.
-Widget _buildBecauseGuidanceWidget(FateCheckOutcome outcome, int intensity,
-    String intensityDescription, ThemeData theme) {
-  final isYes = outcome == FateCheckOutcome.yesBecause;
+Widget _buildBecauseGuidanceWidget(
+    FateCheckResult result, ThemeData theme, Translations t) {
+  final intensity = result.intensity;
+  final isYes = result.outcome == FateCheckOutcome.yesBecause;
 
   // Color based on Yes/No
   final color = isYes ? JuiceTheme.success : JuiceTheme.danger;
 
   // Get compact example for this intensity
-  final example = fateCheckIntensityExamples[intensity] ?? '';
-  final prompt = fateCheckIntensityPrompts[intensity] ?? '';
+  final example = result.becauseExample(t) ?? '';
+  final prompt = result.becausePrompt(t) ?? '';
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -443,7 +452,10 @@ Widget _buildBecauseGuidanceWidget(FateCheckOutcome outcome, int intensity,
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'Why? Intensity: $intensityDescription ($intensity)',
+                t.fateCheck.display.why(
+                  intensity: result.intensityDescription(t),
+                  value: intensity,
+                ),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: color,
                   fontWeight: FontWeight.bold,
@@ -478,18 +490,19 @@ Widget _buildBecauseGuidanceWidget(FateCheckOutcome outcome, int intensity,
         ],
         // Intensity scale visualization
         const SizedBox(height: 6),
-        _buildIntensityScale(intensity, color, theme),
+        _buildIntensityScale(intensity, color, theme, t),
       ],
     ),
   );
 }
 
 /// Builds a visual intensity scale showing where the rolled value falls.
-Widget _buildIntensityScale(int intensity, Color activeColor, ThemeData theme) {
+Widget _buildIntensityScale(
+    int intensity, Color activeColor, ThemeData theme, Translations t) {
   return Row(
     children: [
       Text(
-        'Minor',
+        t.fateCheck.display.scaleMin,
         style: theme.textTheme.labelSmall?.copyWith(
           color: JuiceTheme.parchmentDark,
           fontSize: 10,
@@ -538,7 +551,7 @@ Widget _buildIntensityScale(int intensity, Color activeColor, ThemeData theme) {
       ),
       const SizedBox(width: 6),
       Text(
-        'Major',
+        t.fateCheck.display.scaleMax,
         style: theme.textTheme.labelSmall?.copyWith(
           color: JuiceTheme.parchmentDark,
           fontSize: 10,
@@ -553,7 +566,7 @@ Widget _buildIntensityScale(int intensity, Color activeColor, ThemeData theme) {
 // =============================================================================
 
 Widget buildExpectationCheckDisplay(
-    ExpectationCheckResult result, ThemeData theme) {
+    ExpectationCheckResult result, ThemeData theme, Translations t) {
   // Determine if outcome is positive based on outcome type
   final isPositive = result.outcome == ExpectationOutcome.expected ||
       result.outcome == ExpectationOutcome.expectedIntensified;
@@ -595,7 +608,7 @@ Widget buildExpectationCheckDisplay(
               border: Border.all(color: outcomeColor),
             ),
             child: Text(
-              result.outcome.displayText,
+              result.outcome.label(t),
               style: TextStyle(
                 color: outcomeColor,
                 fontWeight: FontWeight.bold,
@@ -607,15 +620,17 @@ Widget buildExpectationCheckDisplay(
       // Contextual guidance for Favorable/Unfavorable
       if (isContextual) ...[
         const SizedBox(height: 8),
-        _buildExpectationContextualGuidance(result.outcome, theme),
+        _buildExpectationContextualGuidance(result.outcome, theme, t),
       ],
       // Show guidance and auto-rolled meaning for Modified Idea outcome
-      if (result.outcome.isModifiedIdea &&
-          result.hasMeaning &&
-          result.meaningResult != null) ...[
-        const SizedBox(height: 8),
-        _buildModifiedIdeaGuidanceWidget(
-            result.outcome, result.meaningResult!, theme),
+      if (result.outcome.isModifiedIdea) ...[
+        if (result.meaningResult case final meaning?) ...[
+          const SizedBox(height: 8),
+          _buildModifiedIdeaGuidanceWidget(result.outcome, meaning, theme, t),
+        ] else if (result.legacyMeaning case final text?) ...[
+          const SizedBox(height: 8),
+          Text(text),
+        ],
       ],
     ],
   );
@@ -627,9 +642,10 @@ Widget buildExpectationCheckDisplay(
 /// a yes/no question. The player still needs to determine how their
 /// expectation is twisted to help or hurt them.
 Widget _buildExpectationContextualGuidance(
-    ExpectationOutcome outcome, ThemeData theme) {
+    ExpectationOutcome outcome, ThemeData theme, Translations t) {
+  final l = t.expectationCheck.display;
   final isFavorable = outcome == ExpectationOutcome.favorable;
-  final guidance = outcome.contextualGuidance;
+  final guidance = outcome.guidance(t);
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -651,9 +667,7 @@ Widget _buildExpectationContextualGuidance(
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                isFavorable
-                    ? 'Expectation twisted in your favor'
-                    : 'Expectation twisted against you',
+                isFavorable ? l.twistedForYou : l.twistedAgainstYou,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -682,9 +696,10 @@ Widget _buildExpectationContextualGuidance(
 /// This is triggered by double blanks (00) and provides a Modifier + Idea pair
 /// that the player uses to creatively alter their expectation in an unexpected way.
 Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
-    DiscoverMeaningResult meaningResult, ThemeData theme) {
-  final guidance = outcome.contextualGuidance;
-  final prompts = outcome.modifiedIdeaPrompts;
+    DiscoverMeaningResult meaningResult, ThemeData theme, Translations t) {
+  final l = t.expectationCheck.display;
+  final guidance = outcome.guidance(t);
+  final prompts = outcome.modifiedIdeaPrompts(t);
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -707,7 +722,7 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'Use this to twist your expectation:',
+                l.twistHeader,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.juiceOrange,
                   fontWeight: FontWeight.bold,
@@ -733,14 +748,14 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
               Column(
                 children: [
                   Text(
-                    'Modifier',
+                    l.modifier,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: JuiceTheme.parchmentDark,
                       fontSize: 9,
                     ),
                   ),
                   Text(
-                    meaningResult.adjective,
+                    meaningResult.adjectiveText(t),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       fontStyle: FontStyle.italic,
@@ -754,14 +769,14 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
               Column(
                 children: [
                   Text(
-                    'Idea',
+                    l.idea,
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: JuiceTheme.parchmentDark,
                       fontSize: 9,
                     ),
                   ),
                   Text(
-                    meaningResult.noun,
+                    meaningResult.nounText(t),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: JuiceTheme.gold,
@@ -796,7 +811,7 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Ask yourself:',
+                  l.askYourself,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -829,10 +844,11 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
 /// Builds a guidance widget for Alter (Add/Remove Focus) scene results.
 /// Explains how to interpret "Add" vs "Remove" with examples.
 Widget _buildAlterSceneGuidanceWidget(
-    SceneType sceneType, String focus, ThemeData theme) {
-  final guidance = sceneType.alterGuidance;
-  final examples = sceneType.alterExamples;
+    SceneType sceneType, String focus, ThemeData theme, Translations t) {
+  final guidance = sceneType.alterGuidance(t);
+  final examples = sceneType.alterExamples(t);
   final isAdd = sceneType == SceneType.alterAdd;
+  final display = t.nextScene.display;
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -856,8 +872,8 @@ Widget _buildAlterSceneGuidanceWidget(
             Expanded(
               child: Text(
                 isAdd
-                    ? 'Add "$focus" to the scene'
-                    : 'Remove "$focus" from the scene',
+                    ? display.addFocus(focus: focus)
+                    : display.removeFocus(focus: focus),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -890,7 +906,7 @@ Widget _buildAlterSceneGuidanceWidget(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples:',
+                  display.examples,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -907,7 +923,7 @@ Widget _buildAlterSceneGuidanceWidget(
                           ),
                           children: [
                             TextSpan(
-                              text: '${example.$1}: ',
+                              text: display.exampleFocus(focus: example.$1),
                               style:
                                   const TextStyle(fontWeight: FontWeight.bold),
                             ),
@@ -929,7 +945,7 @@ Widget _buildAlterSceneGuidanceWidget(
 // SCALE DISPLAY
 // =============================================================================
 
-Widget buildScaleDisplay(ScaleResult result, ThemeData theme) {
+Widget buildScaleDisplay(ScaleResult result, ThemeData theme, Translations t) {
   // Determine color based on direction
   final color = result.isIncrease
       ? JuiceTheme.success
@@ -989,7 +1005,7 @@ Widget buildScaleDisplay(ScaleResult result, ThemeData theme) {
       _buildScaleMathBreakdown(result, color, theme),
       // Guidance with examples
       const SizedBox(height: 8),
-      _buildScaleGuidanceWidget(result, color, theme),
+      _buildScaleGuidanceWidget(result, color, theme, t),
     ],
   );
 }
@@ -1044,8 +1060,8 @@ Widget _buildScaleMathBreakdown(
 
 /// Builds guidance widget for Scale results with examples.
 Widget _buildScaleGuidanceWidget(
-    ScaleResult result, Color color, ThemeData theme) {
-  final examples = result.exampleUseCases;
+    ScaleResult result, Color color, ThemeData theme, Translations t) {
+  final examples = result.examples(t);
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -1072,7 +1088,7 @@ Widget _buildScaleGuidanceWidget(
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                result.contextualGuidance,
+                result.guidance(t),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: color,
                   fontWeight: FontWeight.w500,
@@ -1094,7 +1110,7 @@ Widget _buildScaleGuidanceWidget(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples:',
+                  t.scale.display.examples,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -1124,7 +1140,8 @@ Widget _buildScaleGuidanceWidget(
 // NEXT SCENE DISPLAY
 // =============================================================================
 
-Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
+Widget buildNextSceneDisplay(
+    NextSceneResult result, ThemeData theme, Translations t) {
   Color chipColor;
   switch (result.sceneType) {
     case SceneType.normal:
@@ -1155,7 +1172,7 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
           const SizedBox(width: 12),
           Chip(
             label: Text(
-              result.sceneType.displayText,
+              result.sceneType.label(t),
               style: TextStyle(color: chipColor, fontWeight: FontWeight.w600),
             ),
             backgroundColor: chipColor.withValues(alpha: 0.2),
@@ -1168,7 +1185,8 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
       if (result.sceneType.requiresFollowUp) ...[
         const SizedBox(height: 4),
         Text(
-          '→ Roll ${result.sceneType.followUpRoll}',
+          t.nextScene.display
+              .rollFollowUp(table: result.sceneType.followUpRoll(t) ?? ''),
           style: theme.textTheme.bodySmall?.copyWith(
             color: JuiceTheme.parchmentDark,
             fontStyle: FontStyle.italic,
@@ -1184,7 +1202,7 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
 // =============================================================================
 
 Widget buildNextSceneWithFollowUpDisplay(
-    NextSceneWithFollowUpResult result, ThemeData theme) {
+    NextSceneWithFollowUpResult result, ThemeData theme, Translations t) {
   final sceneResult = result.sceneResult;
   Color chipColor;
   switch (sceneResult.sceneType) {
@@ -1216,7 +1234,7 @@ Widget buildNextSceneWithFollowUpDisplay(
           const SizedBox(width: 12),
           Chip(
             label: Text(
-              sceneResult.sceneType.displayText,
+              sceneResult.sceneType.label(t),
               style: TextStyle(color: chipColor, fontWeight: FontWeight.w600),
             ),
             backgroundColor: chipColor.withValues(alpha: 0.2),
@@ -1249,12 +1267,12 @@ Widget buildNextSceneWithFollowUpDisplay(
             ),
             const SizedBox(width: 4),
             Text(
-              'Focus: ',
+              t.nextScene.display.focusLabel,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: JuiceTheme.parchmentDark),
             ),
             Chip(
-              label: Text(result.focusResult!.focus),
+              label: Text(result.focusResult!.focusText(t)),
               backgroundColor:
                   JuiceTheme.categoryExplore.withValues(alpha: 0.2),
               side: BorderSide(color: JuiceTheme.categoryExplore),
@@ -1266,8 +1284,8 @@ Widget buildNextSceneWithFollowUpDisplay(
         // Add guidance for Alter scene types
         if (sceneResult.sceneType.isAlter) ...[
           const SizedBox(height: 8),
-          _buildAlterSceneGuidanceWidget(
-              sceneResult.sceneType, result.focusResult!.focus, theme),
+          _buildAlterSceneGuidanceWidget(sceneResult.sceneType,
+              result.focusResult!.focusText(t), theme, t),
         ],
       ],
       if (result.ideaResult != null) ...[
@@ -1294,7 +1312,7 @@ Widget buildNextSceneWithFollowUpDisplay(
             const SizedBox(width: 4),
             Flexible(
               child: Text(
-                '${result.ideaResult!.modifier} ${result.ideaResult!.idea}',
+                result.ideaResult!.phrase(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontStyle: FontStyle.italic,
@@ -1327,7 +1345,7 @@ Widget buildNextSceneWithFollowUpDisplay(
             ),
             const SizedBox(width: 4),
             Chip(
-              label: Text(result.plotPointResult!.category),
+              label: Text(result.plotPointResult!.categoryLabel(t)),
               backgroundColor: JuiceTheme.mystic.withValues(alpha: 0.2),
               side: BorderSide(color: JuiceTheme.mystic),
               padding: EdgeInsets.zero,
@@ -1336,7 +1354,25 @@ Widget buildNextSceneWithFollowUpDisplay(
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                result.plotPointResult!.event,
+                result.plotPointResult!.eventLabel(t),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
+      if (result.legacyFollowUpText case final legacyText?) ...[
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Icon(Icons.arrow_forward,
+                size: 16, color: JuiceTheme.parchmentDark),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                legacyText,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
@@ -1353,9 +1389,11 @@ Widget buildNextSceneWithFollowUpDisplay(
 // RANDOM EVENT DISPLAY
 // =============================================================================
 
-Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
+Widget buildRandomEventDisplay(
+    RandomEventResult result, ThemeData theme, Translations t) {
+  final focus = result.eventFocus;
   // Special styling for Plot Armor - it's a gift!
-  final isPlotArmor = result.focus == 'Plot Armor';
+  final isPlotArmor = focus == EventFocus.plotArmor;
   final focusColor = isPlotArmor ? JuiceTheme.success : Colors.amber;
 
   return Column(
@@ -1392,13 +1430,13 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              _getEventFocusIcon(result.focus),
+              _getEventFocusIcon(focus),
               size: 14,
               color: focusColor,
             ),
             const SizedBox(width: 6),
             Text(
-              result.focus,
+              focus.label(t),
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: isPlotArmor ? JuiceTheme.success : Colors.amber.shade800,
@@ -1412,13 +1450,12 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
         ),
       ),
       // One-line focus description (muted, italic)
-      if (random_event_data.eventFocusDescriptions[result.focus]?.isNotEmpty ??
-          false) ...[
+      if (focus.description(t).isNotEmpty) ...[
         const SizedBox(height: 2),
         Padding(
           padding: const EdgeInsets.only(left: 2, right: 2, bottom: 2),
           child: Text(
-            random_event_data.eventFocusDescriptions[result.focus]!,
+            focus.description(t),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -1446,7 +1483,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
             Icon(Icons.auto_awesome, size: 12, color: JuiceTheme.juiceOrange),
             const SizedBox(width: 6),
             Text(
-              '${result.modifier} ${result.idea}',
+              result.phrase(t),
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.italic,
@@ -1459,7 +1496,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
       ),
 
       // Compact prompt question
-      if (random_event_data.eventFocusPrompts.containsKey(result.focus)) ...[
+      if (focus.prompt(t).isNotEmpty) ...[
         const SizedBox(height: 6),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1468,7 +1505,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
             const SizedBox(width: 4),
             Expanded(
               child: Text(
-                random_event_data.eventFocusPrompts[result.focus]!,
+                focus.prompt(t),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: focusColor,
                   fontWeight: FontWeight.w500,
@@ -1490,8 +1527,9 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
 /// Compact display for Random Event Focus (focus-only roll).
 /// Shows: dice roll, focus chip with icon, prompt question.
 Widget buildRandomEventFocusDisplay(
-    RandomEventFocusResult result, ThemeData theme) {
-  final isPlotArmor = result.focus == 'Plot Armor';
+    RandomEventFocusResult result, ThemeData theme, Translations t) {
+  final focus = result.eventFocus;
+  final isPlotArmor = focus == EventFocus.plotArmor;
   final focusColor = isPlotArmor ? JuiceTheme.success : Colors.amber;
 
   return Column(
@@ -1528,14 +1566,14 @@ Widget buildRandomEventFocusDisplay(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  _getEventFocusIcon(result.focus),
+                  _getEventFocusIcon(focus),
                   size: 12,
                   color:
                       isPlotArmor ? JuiceTheme.success : Colors.amber.shade700,
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  result.focus,
+                  focus.label(t),
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: isPlotArmor
@@ -1549,13 +1587,12 @@ Widget buildRandomEventFocusDisplay(
         ],
       ),
       // One-line focus description (muted, italic)
-      if (random_event_data.eventFocusDescriptions[result.focus]?.isNotEmpty ??
-          false) ...[
+      if (focus.description(t).isNotEmpty) ...[
         const SizedBox(height: 2),
         Padding(
           padding: const EdgeInsets.only(left: 2, right: 2, bottom: 2),
           child: Text(
-            random_event_data.eventFocusDescriptions[result.focus]!,
+            focus.description(t),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -1568,10 +1605,10 @@ Widget buildRandomEventFocusDisplay(
         ),
       ],
       // Prompt question
-      if (random_event_data.eventFocusPrompts.containsKey(result.focus)) ...[
+      if (focus.prompt(t).isNotEmpty) ...[
         const SizedBox(height: 6),
         Text(
-          random_event_data.eventFocusPrompts[result.focus]!,
+          focus.prompt(t),
           style: theme.textTheme.bodySmall?.copyWith(
             color: isPlotArmor ? JuiceTheme.success : Colors.amber.shade700,
             fontWeight: FontWeight.w500,
@@ -1584,32 +1621,18 @@ Widget buildRandomEventFocusDisplay(
 }
 
 /// Get appropriate icon for each event focus type.
-IconData _getEventFocusIcon(String focus) {
-  switch (focus) {
-    case 'Advance Time':
-      return Icons.schedule;
-    case 'Close Thread':
-      return Icons.cancel_outlined;
-    case 'Converge Thread':
-      return Icons.merge;
-    case 'Diverge Thread':
-      return Icons.call_split;
-    case 'Immersion':
-      return Icons.self_improvement;
-    case 'Keyed Event':
-      return Icons.vpn_key;
-    case 'New Character':
-      return Icons.person_add;
-    case 'NPC Action':
-      return Icons.directions_run;
-    case 'Plot Armor':
-      return Icons.shield;
-    case 'Remote Event':
-      return Icons.public;
-    default:
-      return Icons.flash_on;
-  }
-}
+IconData _getEventFocusIcon(EventFocus focus) => switch (focus) {
+      EventFocus.advanceTime => Icons.schedule,
+      EventFocus.closeThread => Icons.cancel_outlined,
+      EventFocus.convergeThread => Icons.merge,
+      EventFocus.divergeThread => Icons.call_split,
+      EventFocus.immersion => Icons.self_improvement,
+      EventFocus.keyedEvent => Icons.vpn_key,
+      EventFocus.newCharacter => Icons.person_add,
+      EventFocus.npcAction => Icons.directions_run,
+      EventFocus.plotArmor => Icons.shield,
+      EventFocus.remoteEvent => Icons.public,
+    };
 
 // =============================================================================
 // IDEA DISPLAY
@@ -1618,32 +1641,17 @@ IconData _getEventFocusIcon(String focus) {
 /// Display for Modifier + Idea results.
 /// In "Simple Mode", this replaces the Random Event Focus table.
 /// Reference: Juice instructions - Pro Tip about Simple Mode.
-Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
-  final categoryDescription =
-      random_event_data.ideaCategoryDescriptions[result.ideaCategory] ?? '';
-  final categoryRange =
-      random_event_data.ideaCategoryRanges[result.ideaCategory] ?? '';
+Widget buildIdeaDisplay(IdeaResult result, ThemeData theme, Translations t) {
+  final categoryDescription = result.category.description(t);
+  final categoryRange = result.category.range;
 
   // Color coding by category
-  Color categoryColor;
-  IconData categoryIcon;
-  switch (result.ideaCategory) {
-    case 'Idea':
-      categoryColor = JuiceTheme.mystic;
-      categoryIcon = Icons.lightbulb_outline;
-    case 'Event':
-      categoryColor = JuiceTheme.danger;
-      categoryIcon = Icons.flash_on;
-    case 'Person':
-      categoryColor = JuiceTheme.info;
-      categoryIcon = Icons.person;
-    case 'Object':
-      categoryColor = JuiceTheme.success;
-      categoryIcon = Icons.category;
-    default:
-      categoryColor = JuiceTheme.gold;
-      categoryIcon = Icons.auto_awesome;
-  }
+  final (Color categoryColor, IconData categoryIcon) = switch (result.category) {
+    IdeaCategory.idea => (JuiceTheme.mystic, Icons.lightbulb_outline),
+    IdeaCategory.event => (JuiceTheme.danger, Icons.flash_on),
+    IdeaCategory.person => (JuiceTheme.info, Icons.person),
+    IdeaCategory.object => (JuiceTheme.success, Icons.category),
+  };
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1681,7 +1689,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
                 Icon(categoryIcon, size: 12, color: categoryColor),
                 const SizedBox(width: 4),
                 Text(
-                  result.ideaCategory,
+                  result.category.label(t),
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: categoryColor,
                     fontWeight: FontWeight.bold,
@@ -1716,7 +1724,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
             Icon(Icons.auto_awesome, size: 16, color: JuiceTheme.juiceOrange),
             const SizedBox(width: 8),
             Text(
-              '${result.modifier} ${result.idea}',
+              result.phrase(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.italic,
@@ -1769,7 +1777,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'Simple Mode: Use this in place of the Random Event Focus table.',
+                t.randomEvent.display.simpleModeTip,
                 style: TextStyle(
                   fontSize: 10,
                   fontStyle: FontStyle.italic,
@@ -1790,9 +1798,9 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
 
 /// Display for individual table rolls (Modifier, Idea, Event, Person, Object).
 /// These are the building blocks of Random Events and Meaning tables.
-Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
-  // Get appropriate icon and color based on table name
-  final (IconData icon, Color color) = _getTableStyle(result.tableName);
+Widget buildSingleTableDisplay(
+    SingleTableResult result, ThemeData theme, Translations t) {
+  final (IconData icon, Color color) = _getTableStyle(result.table);
 
   return Row(
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -1832,7 +1840,7 @@ Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
       // Result word - prominent display
       Expanded(
         child: Text(
-          result.result,
+          result.resultText(t),
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
             fontStyle: FontStyle.italic,
@@ -1846,29 +1854,21 @@ Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
 }
 
 /// Get icon and color for each table type.
-(IconData, Color) _getTableStyle(String tableName) {
-  switch (tableName.toLowerCase()) {
-    case 'modifier':
-      return (Icons.change_circle_outlined, JuiceTheme.juiceOrange);
-    case 'idea':
-      return (Icons.lightbulb_outline, JuiceTheme.gold);
-    case 'event':
-      return (Icons.flash_on, JuiceTheme.rust);
-    case 'person':
-      return (Icons.person_outline, JuiceTheme.mystic);
-    case 'object':
-      return (Icons.category_outlined, JuiceTheme.success);
-    default:
-      return (Icons.casino, JuiceTheme.parchmentDark);
-  }
-}
+(IconData, Color) _getTableStyle(RandomTable table) => switch (table) {
+      RandomTable.modifier =>
+        (Icons.change_circle_outlined, JuiceTheme.juiceOrange),
+      RandomTable.idea => (Icons.lightbulb_outline, JuiceTheme.gold),
+      RandomTable.event => (Icons.flash_on, JuiceTheme.rust),
+      RandomTable.person => (Icons.person_outline, JuiceTheme.mystic),
+      RandomTable.object => (Icons.category_outlined, JuiceTheme.success),
+    };
 
 // =============================================================================
 // DISCOVER MEANING DISPLAY
 // =============================================================================
 
 Widget buildDiscoverMeaningDisplay(
-    DiscoverMeaningResult result, ThemeData theme) {
+    DiscoverMeaningResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -1904,7 +1904,7 @@ Widget buildDiscoverMeaningDisplay(
                   Border.all(color: JuiceTheme.mystic.withValues(alpha: 0.4)),
             ),
             child: Text(
-              result.adjective,
+              result.adjectiveText(t),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
@@ -1930,7 +1930,7 @@ Widget buildDiscoverMeaningDisplay(
               ),
             ),
             child: Text(
-              result.noun,
+              result.nounText(t),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
