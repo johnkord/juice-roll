@@ -189,6 +189,10 @@ lib/
     └── shared/                    # Shared UI components
 ```
 
+## Languages
+
+The app ships in English and Russian and follows the device language; change it in About → Language. To add a language, see [CONTRIBUTING.md](CONTRIBUTING.md#add-a-language).
+
 ## Running Tests
 
 ```bash
