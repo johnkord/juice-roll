@@ -717,23 +717,23 @@ void main() {
       final settlement = Settlement(RollEngine(SeededRandom(42)));
       final result = settlement.generateName();
 
-      expect(result.name.isNotEmpty, isTrue);
+      expect(result.settlementName(t).isNotEmpty, isTrue);
     });
 
     test('generateFull returns complete settlement', () {
       final settlement = Settlement(RollEngine(SeededRandom(42)));
       final result = settlement.generateFull();
 
-      expect(result.name.name.isNotEmpty, isTrue);
-      expect(result.establishment.result.isNotEmpty, isTrue);
-      expect(result.news.result.isNotEmpty, isTrue);
+      expect(result.name.settlementName(t).isNotEmpty, isTrue);
+      expect(result.establishment.resultText(t).isNotEmpty, isTrue);
+      expect(result.news.resultText(t).isNotEmpty, isTrue);
     });
 
     test('generateEstablishmentName returns Color + Object name', () {
       final settlement = Settlement(RollEngine(SeededRandom(42)));
       final result = settlement.generateEstablishmentName();
 
-      expect(result.name.startsWith('The '), isTrue);
+      expect(result.establishmentName(t).startsWith('The '), isTrue);
       expect(result.color.isNotEmpty, isTrue);
       expect(result.object.isNotEmpty, isTrue);
       expect(result.shortColor.isNotEmpty, isTrue);
@@ -765,9 +765,9 @@ void main() {
       final result = settlement.generateVillage();
 
       expect(result.settlementType, equals(SettlementType.village));
-      expect(result.name.name.isNotEmpty, isTrue);
+      expect(result.name.settlementName(t).isNotEmpty, isTrue);
       expect(result.establishments.countResult.count, inInclusiveRange(1, 6));
-      expect(result.news.result.isNotEmpty, isTrue);
+      expect(result.news.resultText(t).isNotEmpty, isTrue);
     });
 
     test('generateCity returns settlement with advantage count', () {
@@ -775,9 +775,9 @@ void main() {
       final result = settlement.generateCity();
 
       expect(result.settlementType, equals(SettlementType.city));
-      expect(result.name.name.isNotEmpty, isTrue);
+      expect(result.name.settlementName(t).isNotEmpty, isTrue);
       expect(result.establishments.countResult.count, inInclusiveRange(1, 6));
-      expect(result.news.result.isNotEmpty, isTrue);
+      expect(result.news.resultText(t).isNotEmpty, isTrue);
     });
   });
 

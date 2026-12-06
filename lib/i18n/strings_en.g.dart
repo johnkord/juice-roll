@@ -57,6 +57,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$scale$en scale = Translations$scale$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
+	late final Translations$settlement$en settlement = Translations$settlement$en.internal(_root);
 	late final Translations$treasure$en treasure = Translations$treasure$en.internal(_root);
 	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
 }
@@ -777,6 +778,89 @@ class Translations$sessions$en {
 	late final Translations$sessions$details$en details = Translations$sessions$details$en.internal(_root);
 	late final Translations$sessions$settings$en settings = Translations$sessions$settings$en.internal(_root);
 	late final Translations$sessions$persistenceError$en persistenceError = Translations$sessions$persistenceError$en.internal(_root);
+}
+
+// Path: settlement
+class Translations$settlement$en {
+	Translations$settlement$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Settlement name table, prefix column, d10 (0 = row 10). Joined with a suffix through "name", e.g. "Raven" + "Haven" = "RavenHaven". Also used for NPC last names.
+	List<String> get namePrefixes => [
+		'Frost',
+		'High',
+		'Long',
+		'Lost',
+		'Raven',
+		'Shield',
+		'Storm',
+		'Sword',
+		'Thorn',
+		'Wolf',
+	];
+
+	/// Settlement name table, suffix column, d10 (0 = row 10). Comes after a prefix, see namePrefixes.
+	List<String> get nameSuffixes => [
+		'Barrow',
+		'Brook',
+		'Fall',
+		'Haven',
+		'Ridge',
+		'River',
+		'Rock',
+		'Stead',
+		'Stone',
+		'Wood',
+	];
+
+	/// A settlement name glued from a prefix and a suffix with no space, e.g. "RavenHaven".
+	///
+	/// en: '{prefix}{suffix}'
+	String name({required Object prefix, required Object suffix}) => '${prefix}${suffix}';
+
+	/// Settlement establishment table in roll order. Villages roll d6 (first six), cities roll d10.
+	late final Translations$settlement$establishments$en establishments = Translations$settlement$establishments$en.internal(_root);
+
+	/// One-line explanation of each establishment, shown under a rolled establishment.
+	late final Translations$settlement$establishmentDescriptions$en establishmentDescriptions = Translations$settlement$establishmentDescriptions$en.internal(_root);
+
+	/// Settlement artisan table, d10 in roll order. Rolled when the establishment is an Artisan.
+	late final Translations$settlement$artisans$en artisans = Translations$settlement$artisans$en.internal(_root);
+
+	/// One-line explanation of each artisan, shown under a rolled artisan.
+	late final Translations$settlement$artisanDescriptions$en artisanDescriptions = Translations$settlement$artisanDescriptions$en.internal(_root);
+
+	/// Settlement news table, d10 in roll order.
+	late final Translations$settlement$news$en news = Translations$settlement$news$en.internal(_root);
+
+	/// One-line explanation of each news item, shown under rolled news.
+	late final Translations$settlement$newsDescriptions$en newsDescriptions = Translations$settlement$newsDescriptions$en.internal(_root);
+
+	/// An Artisan establishment with its rolled artisan, e.g. "Baker (Artisan)". {establishment} is establishments.artisan.
+	///
+	/// en: '{artisan} ({establishment})'
+	String artisanEstablishment({required Object artisan, required Object establishment}) => '${artisan} (${establishment})';
+
+	/// Establishment name from a color and an object, e.g. "The Crimson Hourglass". {color} is the first word of a Details color, {object} is a Random Event object word.
+	///
+	/// en: 'The {color} {object}'
+	String establishmentName({required Object color, required Object object}) => 'The ${color} ${object}';
+
+	/// Settlement size. Shown as a badge and in the result title.
+	late final Translations$settlement$settlementTypes$en settlementTypes = Translations$settlement$settlementTypes$en.internal(_root);
+
+	/// Which settlement table a single roll came from.
+	late final Translations$settlement$detailKinds$en detailKinds = Translations$settlement$detailKinds$en.internal(_root);
+
+	/// How the establishment count was rolled. Keep the @- / @+ dice notation.
+	late final Translations$settlement$countSkews$en countSkews = Translations$settlement$countSkews$en.internal(_root);
+
+	late final Translations$settlement$results$en results = Translations$settlement$results$en.internal(_root);
+	late final Translations$settlement$display$en display = Translations$settlement$display$en.internal(_root);
+	late final Translations$settlement$dialog$en dialog = Translations$settlement$dialog$en.internal(_root);
 }
 
 // Path: treasure
@@ -3262,11 +3346,6 @@ class Translations$npcAction$display$en {
 	///
 	/// en: '{first}, {second}'
 	String propertyList({required Object first, required Object second}) => '${first}, ${second}';
-
-	/// Dice used for a settlement NPC. {nameDice} and {profileDice} are dice notation like 3d10.
-	///
-	/// en: 'Name: {nameDice}, Profile: {profileDice}'
-	String simpleNpcDice({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}';
 }
 
 // Path: npcAction.dialog
@@ -4115,6 +4194,488 @@ class Translations$sessions$persistenceError$en {
 
 	/// en: 'Session changes could not be saved. Retry before closing the app.'
 	String get saveFailed => 'Session changes could not be saved. Retry before closing the app.';
+}
+
+// Path: settlement.establishments
+class Translations$settlement$establishments$en {
+	Translations$settlement$establishments$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Stable'
+	String get stable => 'Stable';
+
+	/// en: 'Tavern'
+	String get tavern => 'Tavern';
+
+	/// en: 'Inn'
+	String get inn => 'Inn';
+
+	/// en: 'Entertainment'
+	String get entertainment => 'Entertainment';
+
+	/// en: 'General Store'
+	String get generalStore => 'General Store';
+
+	/// en: 'Artisan'
+	String get artisan => 'Artisan';
+
+	/// en: 'Courier'
+	String get courier => 'Courier';
+
+	/// en: 'Temple'
+	String get temple => 'Temple';
+
+	/// en: 'Guild Hall'
+	String get guildHall => 'Guild Hall';
+
+	/// en: 'Magic Shop'
+	String get magicShop => 'Magic Shop';
+}
+
+// Path: settlement.establishmentDescriptions
+class Translations$settlement$establishmentDescriptions$en {
+	Translations$settlement$establishmentDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Rent/buy horses, pay for transportation to another area.'
+	String get stable => 'Rent/buy horses, pay for transportation to another area.';
+
+	/// en: 'Food, drink, stories, rumors. Great for NPC info and side quests.'
+	String get tavern => 'Food, drink, stories, rumors. Great for NPC info and side quests.';
+
+	/// en: 'Spend the night and rest safely. Sometimes combined with Tavern.'
+	String get inn => 'Spend the night and rest safely. Sometimes combined with Tavern.';
+
+	/// en: 'Market, bath house, casino, brothel, etc.'
+	String get entertainment => 'Market, bath house, casino, brothel, etc.';
+
+	/// en: 'Basics and common items. Stock up on rations and torches.'
+	String get generalStore => 'Basics and common items. Stock up on rations and torches.';
+
+	/// en: 'Specialist craftsperson. Better quality, repairs, custom orders.'
+	String get artisan => 'Specialist craftsperson. Better quality, repairs, custom orders.';
+
+	/// en: 'Send messages, money, packages. Receive news from other settlements.'
+	String get courier => 'Send messages, money, packages. Receive news from other settlements.';
+
+	/// en: 'Pray, receive blessings, remove curses. Library access for history.'
+	String get temple => 'Pray, receive blessings, remove curses. Library access for history.';
+
+	/// en: 'Quest distribution, guild services. May offer food and lodging.'
+	String get guildHall => 'Quest distribution, guild services. May offer food and lodging.';
+
+	/// en: 'Potions, arcane books, dark secrets, trinkets, artificers.'
+	String get magicShop => 'Potions, arcane books, dark secrets, trinkets, artificers.';
+}
+
+// Path: settlement.artisans
+class Translations$settlement$artisans$en {
+	Translations$settlement$artisans$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Artist'
+	String get artist => 'Artist';
+
+	/// en: 'Baker'
+	String get baker => 'Baker';
+
+	/// en: 'Tailor'
+	String get tailor => 'Tailor';
+
+	/// en: 'Tanner'
+	String get tanner => 'Tanner';
+
+	/// en: 'Archer'
+	String get archer => 'Archer';
+
+	/// en: 'Blacksmith'
+	String get blacksmith => 'Blacksmith';
+
+	/// en: 'Carpenter'
+	String get carpenter => 'Carpenter';
+
+	/// en: 'Apothecary'
+	String get apothecary => 'Apothecary';
+
+	/// en: 'Jeweler'
+	String get jeweler => 'Jeweler';
+
+	/// en: 'Scribe'
+	String get scribe => 'Scribe';
+}
+
+// Path: settlement.artisanDescriptions
+class Translations$settlement$artisanDescriptions$en {
+	Translations$settlement$artisanDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Painter, calligrapher, cartologist (maps), glassblower.'
+	String get artist => 'Painter, calligrapher, cartologist (maps), glassblower.';
+
+	/// en: 'Delicious meals, breads, rations.'
+	String get baker => 'Delicious meals, breads, rations.';
+
+	/// en: 'Clothing, costumes, light armor.'
+	String get tailor => 'Clothing, costumes, light armor.';
+
+	/// en: 'Leather armor (medium), accessories, saddles.'
+	String get tanner => 'Leather armor (medium), accessories, saddles.';
+
+	/// en: 'Bows, bowstrings, arrows, quivers.'
+	String get archer => 'Bows, bowstrings, arrows, quivers.';
+
+	/// en: 'Weapons, heavy armor, metal accessories.'
+	String get blacksmith => 'Weapons, heavy armor, metal accessories.';
+
+	/// en: 'Wagons, structures, furniture, wood items.'
+	String get carpenter => 'Wagons, structures, furniture, wood items.';
+
+	/// en: 'Medicine, herbs, pharmacy. Knowledge of flora.'
+	String get apothecary => 'Medicine, herbs, pharmacy. Knowledge of flora.';
+
+	/// en: 'Gems, appraisal, cutting, magic infusion, engravings.'
+	String get jeweler => 'Gems, appraisal, cutting, magic infusion, engravings.';
+
+	/// en: 'Formal letters, magical scrolls, legal documents, forgery.'
+	String get scribe => 'Formal letters, magical scrolls, legal documents, forgery.';
+}
+
+// Path: settlement.news
+class Translations$settlement$news$en {
+	Translations$settlement$news$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'War'
+	String get war => 'War';
+
+	/// en: 'Sickness'
+	String get sickness => 'Sickness';
+
+	/// en: 'Natural Disaster'
+	String get naturalDisaster => 'Natural Disaster';
+
+	/// en: 'Crime'
+	String get crime => 'Crime';
+
+	/// en: 'Succession'
+	String get succession => 'Succession';
+
+	/// en: 'Remote Event'
+	String get remoteEvent => 'Remote Event';
+
+	/// en: 'Arrival'
+	String get arrival => 'Arrival';
+
+	/// en: 'Mail'
+	String get mail => 'Mail';
+
+	/// en: 'Sale'
+	String get sale => 'Sale';
+
+	/// en: 'Celebration'
+	String get celebration => 'Celebration';
+}
+
+// Path: settlement.newsDescriptions
+class Translations$settlement$newsDescriptions$en {
+	Translations$settlement$newsDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Battle, civil war, trade war, gang rivalry, shop competition, debate.'
+	String get war => 'Battle, civil war, trade war, gang rivalry, shop competition, debate.';
+
+	/// en: 'Plague, celebrity illness, crop fungus, dying trees.'
+	String get sickness => 'Plague, celebrity illness, crop fungus, dying trees.';
+
+	/// en: 'Fire, earthquake, flood, tornado.'
+	String get naturalDisaster => 'Fire, earthquake, flood, tornado.';
+
+	/// en: 'Assassination, theft, racketeering, smuggling.'
+	String get crime => 'Assassination, theft, racketeering, smuggling.';
+
+	/// en: 'Death, term ended, coming of age, election, retirement.'
+	String get succession => 'Death, term ended, coming of age, election, retirement.';
+
+	/// en: 'News from far away. Update on a previous Remote Event.'
+	String get remoteEvent => 'News from far away. Update on a previous Remote Event.';
+
+	/// en: 'Someone/something is coming. King? Army? Music group? Adventurers?'
+	String get arrival => 'Someone/something is coming. King? Army? Music group? Adventurers?';
+
+	/// en: 'You've got mail! Letter or package. Good or bad news?'
+	String get mail => 'You\'ve got mail! Letter or package. Good or bad news?';
+
+	/// en: 'Shop or market sale today. Act quick for discount!'
+	String get sale => 'Shop or market sale today. Act quick for discount!';
+
+	/// en: 'Festival or event. Holiday? Birthday? Anniversary?'
+	String get celebration => 'Festival or event. Holiday? Birthday? Anniversary?';
+}
+
+// Path: settlement.settlementTypes
+class Translations$settlement$settlementTypes$en {
+	Translations$settlement$settlementTypes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Village'
+	String get village => 'Village';
+
+	/// en: 'City'
+	String get city => 'City';
+}
+
+// Path: settlement.detailKinds
+class Translations$settlement$detailKinds$en {
+	Translations$settlement$detailKinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Establishment'
+	String get establishment => 'Establishment';
+
+	/// en: 'Artisan'
+	String get artisan => 'Artisan';
+
+	/// en: 'News'
+	String get news => 'News';
+}
+
+// Path: settlement.countSkews
+class Translations$settlement$countSkews$en {
+	Translations$settlement$countSkews$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '@- (disadvantage)'
+	String get village => '@- (disadvantage)';
+
+	/// en: '@+ (advantage)'
+	String get city => '@+ (advantage)';
+}
+
+// Path: settlement.results
+class Translations$settlement$results$en {
+	Translations$settlement$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Settlement Name'
+	String get nameTitle => 'Settlement Name';
+
+	late final Translations$settlement$results$detailTitles$en detailTitles = Translations$settlement$results$detailTitles$en.internal(_root);
+
+	/// en: 'Establishment Count'
+	String get countTitle => 'Establishment Count';
+
+	/// en: '(one) {{n} establishment} (other) {{n} establishments}'
+	String count({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
+		one: '${n} establishment',
+		other: '${n} establishments',
+	);
+
+	/// en: 'Settlement Establishments'
+	String get establishmentsTitle => 'Settlement Establishments';
+
+	/// Joins establishments in a one-line list.
+	///
+	/// en: ', '
+	String get listSeparator => ', ';
+
+	/// en: 'Settlement'
+	String get fullTitle => 'Settlement';
+
+	/// One-line settlement: name, one establishment and one news item.
+	///
+	/// en: '{name} - {establishment} - {news}'
+	String fullSummary({required Object name, required Object establishment, required Object news}) => '${name} - ${establishment} - ${news}';
+
+	/// {type} is settlementTypes.village or .city, {establishments} is a list joined with listSeparator.
+	///
+	/// en: '{type} of {name} Establishments: {establishments} News: {news}'
+	String completeSummary({required Object type, required Object name, required Object establishments, required Object news}) => '${type} of ${name}\nEstablishments: ${establishments}\nNews: ${news}';
+
+	/// en: 'Establishment Name'
+	String get establishmentNameTitle => 'Establishment Name';
+
+	/// en: 'Settlement Properties'
+	String get propertiesTitle => 'Settlement Properties';
+
+	/// Two rolled properties with their intensity, e.g. "Style (Major) + Weight (Minimal)".
+	///
+	/// en: '{first} + {second}'
+	String propertiesSummary({required Object first, required Object second}) => '${first} + ${second}';
+
+	/// en: 'Simple NPC'
+	String get simpleNpcTitle => 'Simple NPC';
+
+	/// A generated name and three NPC Action table words.
+	///
+	/// en: '{name}: {personality}, {need}, {motive}'
+	String simpleNpcSummary({required Object name, required Object personality, required Object need, required Object motive}) => '${name}: ${personality}, ${need}, ${motive}';
+}
+
+// Path: settlement.display
+class Translations$settlement$display$en {
+	Translations$settlement$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Shown under a settlement name: the two table rows it was built from.
+	///
+	/// en: '{prefix} + {suffix}'
+	String nameParts({required Object prefix, required Object suffix}) => '${prefix} + ${suffix}';
+
+	/// A property chip, e.g. "Major Style". {intensity} comes from the Details intensity table.
+	///
+	/// en: '{intensity} {property}'
+	String property({required Object intensity, required Object property}) => '${intensity} ${property}';
+
+	/// en: 'Establishments ({count}):'
+	String establishmentsHeader({required Object count}) => 'Establishments (${count}):';
+
+	/// en: 'News: {news}'
+	String news({required Object news}) => 'News: ${news}';
+
+	/// en: 'Has: {establishment}'
+	String has({required Object establishment}) => 'Has: ${establishment}';
+
+	/// Dice used for a simple NPC. {nameDice} and {profileDice} are dice notation like 3d10.
+	///
+	/// en: 'Name: {nameDice}, Profile: {profileDice}'
+	String simpleNpcDice({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}';
+}
+
+// Path: settlement.dialog
+class Translations$settlement$dialog$en {
+	Translations$settlement$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Settlement'
+	String get title => 'Settlement';
+
+	/// en: 'Settlements are places to rest, stock up on supplies, collect quests, or chat with NPCs.'
+	String get intro => 'Settlements are places to rest, stock up on supplies, collect quests, or chat with NPCs.';
+
+	/// en: 'Generate Settlement'
+	String get generateSection => 'Generate Settlement';
+
+	/// en: 'Village'
+	String get village => 'Village';
+
+	/// en: 'Smaller, rural'
+	String get villageSubtitle => 'Smaller, rural';
+
+	/// Two short lines. Keep the dice notation.
+	///
+	/// en: '1d6@- count d6 establishments'
+	String get villageMechanics => '1d6@- count\nd6 establishments';
+
+	/// en: 'City'
+	String get city => 'City';
+
+	/// en: 'Larger, urban'
+	String get citySubtitle => 'Larger, urban';
+
+	/// en: '1d6@+ count d10 establishments'
+	String get cityMechanics => '1d6@+ count\nd10 establishments';
+
+	/// en: 'Roll'
+	String get roll => 'Roll';
+
+	/// en: 'Individual Rolls'
+	String get individualSection => 'Individual Rolls';
+
+	/// en: 'Name (2d10)'
+	String get name => 'Name (2d10)';
+
+	/// en: 'Also usable for NPC last names'
+	String get nameHint => 'Also usable for NPC last names';
+
+	/// en: 'Establishment (d6)'
+	String get villageEstablishment => 'Establishment (d6)';
+
+	/// en: 'Village: Stable, Tavern, Inn, Entertainment, General Store, Artisan'
+	String get villageEstablishmentHint => 'Village: Stable, Tavern, Inn, Entertainment, General Store, Artisan';
+
+	/// en: 'Establishment (d10)'
+	String get cityEstablishment => 'Establishment (d10)';
+
+	/// en: 'City: +Courier, Temple, Guild Hall, Magic Shop'
+	String get cityEstablishmentHint => 'City: +Courier, Temple, Guild Hall, Magic Shop';
+
+	/// en: 'Artisan (d10)'
+	String get artisan => 'Artisan (d10)';
+
+	/// en: 'Artist, Baker, Tailor, Tanner, Archer, Blacksmith, Carpenter, Apothecary, Jeweler, Scribe'
+	String get artisanHint => 'Artist, Baker, Tailor, Tanner, Archer, Blacksmith, Carpenter, Apothecary, Jeweler, Scribe';
+
+	/// en: 'Naming & Description'
+	String get namingSection => 'Naming & Description';
+
+	/// en: 'Use Color + Object for establishment names (e.g., "The Crimson Hourglass"). The color helps mark on maps, the object is their emblem.'
+	String get namingTip => 'Use Color + Object for establishment names (e.g., "The Crimson Hourglass"). The color helps mark on maps, the object is their emblem.';
+
+	/// en: 'Establishment Name'
+	String get establishmentName => 'Establishment Name';
+
+	/// en: 'Color + Object → "The [Color] [Object]"'
+	String get establishmentNameHint => 'Color + Object → "The [Color] [Object]"';
+
+	/// en: 'Settlement Properties'
+	String get properties => 'Settlement Properties';
+
+	/// en: 'Two properties with intensity (e.g., "Major Style" + "Minimal Weight")'
+	String get propertiesHint => 'Two properties with intensity (e.g., "Major Style" + "Minimal Weight")';
+
+	/// en: 'Simple NPC'
+	String get simpleNpc => 'Simple NPC';
+
+	/// en: 'Name + Personality + Need + Motive (for establishment owners)'
+	String get simpleNpcHint => 'Name + Personality + Need + Motive (for establishment owners)';
+
+	/// en: 'News'
+	String get newsSection => 'News';
+
+	/// en: 'Roll when entering a settlement or on "Advance Time" random event. With a Courier, ask for news from other settlements.'
+	String get newsTip => 'Roll when entering a settlement or on "Advance Time" random event. With a Courier, ask for news from other settlements.';
+
+	/// en: 'News (d10)'
+	String get news => 'News (d10)';
+
+	/// en: 'War, Sickness, Disaster, Crime, Succession, Remote Event, Arrival, Mail, Sale, Celebration'
+	String get newsHint => 'War, Sickness, Disaster, Crime, Succession, Remote Event, Arrival, Mail, Sale, Celebration';
 }
 
 // Path: treasure.categories
@@ -5168,6 +5729,24 @@ class Translations$npcAction$dialog$modes$en {
 
 	/// en: 'offensive'
 	String get offensive => 'offensive';
+}
+
+// Path: settlement.results.detailTitles
+class Translations$settlement$results$detailTitles$en {
+	Translations$settlement$results$detailTitles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Settlement Establishment'
+	String get establishment => 'Settlement Establishment';
+
+	/// en: 'Settlement Artisan'
+	String get artisan => 'Settlement Artisan';
+
+	/// en: 'Settlement News'
+	String get news => 'Settlement News';
 }
 
 // Path: treasure.tables.trinket
@@ -6536,7 +7115,6 @@ extension on Translations {
 			'npcAction.display.properties' => 'Properties',
 			'npcAction.display.rowLabel' => ({required Object label}) => '${label}:',
 			'npcAction.display.propertyList' => ({required Object first, required Object second}) => '${first}, ${second}',
-			'npcAction.display.simpleNpcDice' => ({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}',
 			'npcAction.dialog.title' => 'NPC',
 			'npcAction.dialog.headerFormula' => 'Disp: d10A/6P; Ctx: @+A/-P',
 			'npcAction.dialog.headerHits' => 'WH: Ctx change; SH: Ctx change & +/-1',
@@ -6642,9 +7220,9 @@ extension on Translations {
 			'plotPoint.categories.personal' => 'Personal',
 			'plotPoint.events.action.0' => 'Abduction',
 			'plotPoint.events.action.1' => 'Barrier',
+			'plotPoint.events.action.2' => 'Battle',
 			_ => null,
 		} ?? switch (path) {
-			'plotPoint.events.action.2' => 'Battle',
 			'plotPoint.events.action.3' => 'Chase',
 			'plotPoint.events.action.4' => 'Collateral',
 			'plotPoint.events.action.5' => 'Crash',
@@ -6850,6 +7428,149 @@ extension on Translations {
 			'sessions.persistenceError.backupImportFailed' => 'The session backup could not be imported.',
 			'sessions.persistenceError.detailsLoadFailed' => 'The session could not be loaded.',
 			'sessions.persistenceError.saveFailed' => 'Session changes could not be saved. Retry before closing the app.',
+			'settlement.namePrefixes.0' => 'Frost',
+			'settlement.namePrefixes.1' => 'High',
+			'settlement.namePrefixes.2' => 'Long',
+			'settlement.namePrefixes.3' => 'Lost',
+			'settlement.namePrefixes.4' => 'Raven',
+			'settlement.namePrefixes.5' => 'Shield',
+			'settlement.namePrefixes.6' => 'Storm',
+			'settlement.namePrefixes.7' => 'Sword',
+			'settlement.namePrefixes.8' => 'Thorn',
+			'settlement.namePrefixes.9' => 'Wolf',
+			'settlement.nameSuffixes.0' => 'Barrow',
+			'settlement.nameSuffixes.1' => 'Brook',
+			'settlement.nameSuffixes.2' => 'Fall',
+			'settlement.nameSuffixes.3' => 'Haven',
+			'settlement.nameSuffixes.4' => 'Ridge',
+			'settlement.nameSuffixes.5' => 'River',
+			'settlement.nameSuffixes.6' => 'Rock',
+			'settlement.nameSuffixes.7' => 'Stead',
+			'settlement.nameSuffixes.8' => 'Stone',
+			'settlement.nameSuffixes.9' => 'Wood',
+			'settlement.name' => ({required Object prefix, required Object suffix}) => '${prefix}${suffix}',
+			'settlement.establishments.stable' => 'Stable',
+			'settlement.establishments.tavern' => 'Tavern',
+			'settlement.establishments.inn' => 'Inn',
+			'settlement.establishments.entertainment' => 'Entertainment',
+			'settlement.establishments.generalStore' => 'General Store',
+			'settlement.establishments.artisan' => 'Artisan',
+			'settlement.establishments.courier' => 'Courier',
+			'settlement.establishments.temple' => 'Temple',
+			'settlement.establishments.guildHall' => 'Guild Hall',
+			'settlement.establishments.magicShop' => 'Magic Shop',
+			'settlement.establishmentDescriptions.stable' => 'Rent/buy horses, pay for transportation to another area.',
+			'settlement.establishmentDescriptions.tavern' => 'Food, drink, stories, rumors. Great for NPC info and side quests.',
+			'settlement.establishmentDescriptions.inn' => 'Spend the night and rest safely. Sometimes combined with Tavern.',
+			'settlement.establishmentDescriptions.entertainment' => 'Market, bath house, casino, brothel, etc.',
+			'settlement.establishmentDescriptions.generalStore' => 'Basics and common items. Stock up on rations and torches.',
+			'settlement.establishmentDescriptions.artisan' => 'Specialist craftsperson. Better quality, repairs, custom orders.',
+			'settlement.establishmentDescriptions.courier' => 'Send messages, money, packages. Receive news from other settlements.',
+			'settlement.establishmentDescriptions.temple' => 'Pray, receive blessings, remove curses. Library access for history.',
+			'settlement.establishmentDescriptions.guildHall' => 'Quest distribution, guild services. May offer food and lodging.',
+			'settlement.establishmentDescriptions.magicShop' => 'Potions, arcane books, dark secrets, trinkets, artificers.',
+			'settlement.artisans.artist' => 'Artist',
+			'settlement.artisans.baker' => 'Baker',
+			'settlement.artisans.tailor' => 'Tailor',
+			'settlement.artisans.tanner' => 'Tanner',
+			'settlement.artisans.archer' => 'Archer',
+			'settlement.artisans.blacksmith' => 'Blacksmith',
+			'settlement.artisans.carpenter' => 'Carpenter',
+			'settlement.artisans.apothecary' => 'Apothecary',
+			'settlement.artisans.jeweler' => 'Jeweler',
+			'settlement.artisans.scribe' => 'Scribe',
+			'settlement.artisanDescriptions.artist' => 'Painter, calligrapher, cartologist (maps), glassblower.',
+			'settlement.artisanDescriptions.baker' => 'Delicious meals, breads, rations.',
+			'settlement.artisanDescriptions.tailor' => 'Clothing, costumes, light armor.',
+			'settlement.artisanDescriptions.tanner' => 'Leather armor (medium), accessories, saddles.',
+			'settlement.artisanDescriptions.archer' => 'Bows, bowstrings, arrows, quivers.',
+			'settlement.artisanDescriptions.blacksmith' => 'Weapons, heavy armor, metal accessories.',
+			'settlement.artisanDescriptions.carpenter' => 'Wagons, structures, furniture, wood items.',
+			'settlement.artisanDescriptions.apothecary' => 'Medicine, herbs, pharmacy. Knowledge of flora.',
+			'settlement.artisanDescriptions.jeweler' => 'Gems, appraisal, cutting, magic infusion, engravings.',
+			'settlement.artisanDescriptions.scribe' => 'Formal letters, magical scrolls, legal documents, forgery.',
+			'settlement.news.war' => 'War',
+			'settlement.news.sickness' => 'Sickness',
+			'settlement.news.naturalDisaster' => 'Natural Disaster',
+			'settlement.news.crime' => 'Crime',
+			'settlement.news.succession' => 'Succession',
+			'settlement.news.remoteEvent' => 'Remote Event',
+			'settlement.news.arrival' => 'Arrival',
+			'settlement.news.mail' => 'Mail',
+			'settlement.news.sale' => 'Sale',
+			'settlement.news.celebration' => 'Celebration',
+			'settlement.newsDescriptions.war' => 'Battle, civil war, trade war, gang rivalry, shop competition, debate.',
+			'settlement.newsDescriptions.sickness' => 'Plague, celebrity illness, crop fungus, dying trees.',
+			'settlement.newsDescriptions.naturalDisaster' => 'Fire, earthquake, flood, tornado.',
+			'settlement.newsDescriptions.crime' => 'Assassination, theft, racketeering, smuggling.',
+			'settlement.newsDescriptions.succession' => 'Death, term ended, coming of age, election, retirement.',
+			'settlement.newsDescriptions.remoteEvent' => 'News from far away. Update on a previous Remote Event.',
+			'settlement.newsDescriptions.arrival' => 'Someone/something is coming. King? Army? Music group? Adventurers?',
+			'settlement.newsDescriptions.mail' => 'You\'ve got mail! Letter or package. Good or bad news?',
+			'settlement.newsDescriptions.sale' => 'Shop or market sale today. Act quick for discount!',
+			'settlement.newsDescriptions.celebration' => 'Festival or event. Holiday? Birthday? Anniversary?',
+			'settlement.artisanEstablishment' => ({required Object artisan, required Object establishment}) => '${artisan} (${establishment})',
+			'settlement.establishmentName' => ({required Object color, required Object object}) => 'The ${color} ${object}',
+			'settlement.settlementTypes.village' => 'Village',
+			'settlement.settlementTypes.city' => 'City',
+			'settlement.detailKinds.establishment' => 'Establishment',
+			'settlement.detailKinds.artisan' => 'Artisan',
+			'settlement.detailKinds.news' => 'News',
+			'settlement.countSkews.village' => '@- (disadvantage)',
+			'settlement.countSkews.city' => '@+ (advantage)',
+			'settlement.results.nameTitle' => 'Settlement Name',
+			'settlement.results.detailTitles.establishment' => 'Settlement Establishment',
+			'settlement.results.detailTitles.artisan' => 'Settlement Artisan',
+			'settlement.results.detailTitles.news' => 'Settlement News',
+			'settlement.results.countTitle' => 'Establishment Count',
+			'settlement.results.count' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n} establishment', other: '${n} establishments', ), 
+			'settlement.results.establishmentsTitle' => 'Settlement Establishments',
+			'settlement.results.listSeparator' => ', ',
+			'settlement.results.fullTitle' => 'Settlement',
+			'settlement.results.fullSummary' => ({required Object name, required Object establishment, required Object news}) => '${name} - ${establishment} - ${news}',
+			'settlement.results.completeSummary' => ({required Object type, required Object name, required Object establishments, required Object news}) => '${type} of ${name}\nEstablishments: ${establishments}\nNews: ${news}',
+			'settlement.results.establishmentNameTitle' => 'Establishment Name',
+			'settlement.results.propertiesTitle' => 'Settlement Properties',
+			'settlement.results.propertiesSummary' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'settlement.results.simpleNpcTitle' => 'Simple NPC',
+			'settlement.results.simpleNpcSummary' => ({required Object name, required Object personality, required Object need, required Object motive}) => '${name}: ${personality}, ${need}, ${motive}',
+			'settlement.display.nameParts' => ({required Object prefix, required Object suffix}) => '${prefix} + ${suffix}',
+			'settlement.display.property' => ({required Object intensity, required Object property}) => '${intensity} ${property}',
+			'settlement.display.establishmentsHeader' => ({required Object count}) => 'Establishments (${count}):',
+			'settlement.display.news' => ({required Object news}) => 'News: ${news}',
+			'settlement.display.has' => ({required Object establishment}) => 'Has: ${establishment}',
+			'settlement.display.simpleNpcDice' => ({required Object nameDice, required Object profileDice}) => 'Name: ${nameDice}, Profile: ${profileDice}',
+			'settlement.dialog.title' => 'Settlement',
+			'settlement.dialog.intro' => 'Settlements are places to rest, stock up on supplies, collect quests, or chat with NPCs.',
+			'settlement.dialog.generateSection' => 'Generate Settlement',
+			'settlement.dialog.village' => 'Village',
+			'settlement.dialog.villageSubtitle' => 'Smaller, rural',
+			'settlement.dialog.villageMechanics' => '1d6@- count\nd6 establishments',
+			'settlement.dialog.city' => 'City',
+			'settlement.dialog.citySubtitle' => 'Larger, urban',
+			'settlement.dialog.cityMechanics' => '1d6@+ count\nd10 establishments',
+			'settlement.dialog.roll' => 'Roll',
+			'settlement.dialog.individualSection' => 'Individual Rolls',
+			'settlement.dialog.name' => 'Name (2d10)',
+			'settlement.dialog.nameHint' => 'Also usable for NPC last names',
+			'settlement.dialog.villageEstablishment' => 'Establishment (d6)',
+			'settlement.dialog.villageEstablishmentHint' => 'Village: Stable, Tavern, Inn, Entertainment, General Store, Artisan',
+			'settlement.dialog.cityEstablishment' => 'Establishment (d10)',
+			'settlement.dialog.cityEstablishmentHint' => 'City: +Courier, Temple, Guild Hall, Magic Shop',
+			'settlement.dialog.artisan' => 'Artisan (d10)',
+			'settlement.dialog.artisanHint' => 'Artist, Baker, Tailor, Tanner, Archer, Blacksmith, Carpenter, Apothecary, Jeweler, Scribe',
+			'settlement.dialog.namingSection' => 'Naming & Description',
+			'settlement.dialog.namingTip' => 'Use Color + Object for establishment names (e.g., "The Crimson Hourglass"). The color helps mark on maps, the object is their emblem.',
+			'settlement.dialog.establishmentName' => 'Establishment Name',
+			'settlement.dialog.establishmentNameHint' => 'Color + Object → "The [Color] [Object]"',
+			'settlement.dialog.properties' => 'Settlement Properties',
+			'settlement.dialog.propertiesHint' => 'Two properties with intensity (e.g., "Major Style" + "Minimal Weight")',
+			'settlement.dialog.simpleNpc' => 'Simple NPC',
+			'settlement.dialog.simpleNpcHint' => 'Name + Personality + Need + Motive (for establishment owners)',
+			'settlement.dialog.newsSection' => 'News',
+			'settlement.dialog.newsTip' => 'Roll when entering a settlement or on "Advance Time" random event. With a Courier, ask for news from other settlements.',
+			'settlement.dialog.news' => 'News (d10)',
+			'settlement.dialog.newsHint' => 'War, Sickness, Disaster, Crime, Succession, Remote Event, Arrival, Mail, Sale, Celebration',
 			'treasure.categories.trinket' => 'Trinket',
 			'treasure.categories.treasure' => 'Treasure',
 			'treasure.categories.document' => 'Document',
@@ -7014,6 +7735,8 @@ extension on Translations {
 			'wilderness.environments.5' => 'Forest',
 			'wilderness.environments.6' => 'Swamp',
 			'wilderness.environments.7' => 'Water',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.environments.8' => 'Coast',
 			'wilderness.environments.9' => 'Desert',
 			'wilderness.types.0' => 'Snowy',

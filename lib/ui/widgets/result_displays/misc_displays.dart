@@ -395,8 +395,9 @@ Widget buildSimpleNpcDisplay(
             color: JuiceTheme.categoryCharacter10,
             borderRadius: BorderRadius.circular(8)),
         child: Text(
-            t.npcAction.display.simpleNpcDice(
-                nameDice: '${result.name.rolls.length}d10', profileDice: '3d10'),
+            t.settlement.display.simpleNpcDice(
+                nameDice: '${result.name.rolls.length}d10',
+                profileDice: '3d10'),
             style: theme.textTheme.bodySmall?.copyWith(
                 fontFamily: JuiceTheme.fontFamilyMono,
                 color: JuiceTheme.categoryCharacter)),
