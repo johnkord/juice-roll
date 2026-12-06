@@ -1,0 +1,89 @@
+{
+  "@@locale": "en",
+  "outcomes": {
+    "labels": {
+      "expectedIntensified": "Expected (Intensified)",
+      "expected": "Expected",
+      "nextMostExpected": "Next Most Expected",
+      "favorable": "Favorable",
+      "modifiedIdea": "Modified Idea",
+      "unfavorable": "Unfavorable",
+      "opposite": "Opposite",
+      "oppositeIntensified": "Opposite (Intensified)"
+    },
+    "@labels": "Expectation Check results (2dF), shown as the main result chip.",
+    "descriptions": {
+      "expectedIntensified": "Your expectation is completely correct, with emphasis!",
+      "expected": "Your expectation is correct.",
+      "nextMostExpected": "Not your first expectation, but your second choice occurs.",
+      "favorable": "Your expectation is modified in a way that HELPS your character.",
+      "modifiedIdea": "Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.",
+      "unfavorable": "Your expectation is modified in a way that HURTS your character.",
+      "opposite": "The opposite of your expectation occurs.",
+      "oppositeIntensified": "The opposite of your expectation occurs, with emphasis!"
+    },
+    "npcBehavior": {
+      "expectedIntensified": "NPC does exactly what you expected, emphatically!",
+      "expected": "NPC does what you expected.",
+      "nextMostExpected": "NPC does your second-most-likely expectation.",
+      "favorable": "NPC behavior benefits you more than expected.",
+      "modifiedIdea": "The NPC's action is inspired by the Modifier + Idea. How does it twist their behavior?",
+      "unfavorable": "NPC behavior is less helpful than expected.",
+      "opposite": "NPC does the opposite of what you expected.",
+      "oppositeIntensified": "NPC does the opposite of what you expected, emphatically!"
+    },
+    "@npcBehavior": "Same results read as NPC behavior.",
+    "guidance": {
+      "favorable": "Your expectation is mostly correct, but with a twist that benefits you.",
+      "unfavorable": "Your expectation is mostly correct, but with a twist that creates difficulty.",
+      "modifiedIdea": "Something unexpected. Let these words inspire how your expectation twists."
+    },
+    "modifiedIdeaPrompts": [
+      "What new element does this add to the situation?",
+      "How does this change what you expected to happen?"
+    ],
+    "@modifiedIdeaPrompts": "Questions shown under a Modified Idea result as a bulleted list."
+  },
+  "results": {
+    "title": "Expectation Check",
+    "withMeaning": "{outcome}: {meaning}",
+    "@withMeaning": "Summary of a Modified Idea result. {meaning} is the auto-rolled Modifier + Idea pair, e.g. \"Ancient Weapon\"."
+  },
+  "display": {
+    "twistedForYou": "Expectation twisted in your favor",
+    "twistedAgainstYou": "Expectation twisted against you",
+    "twistHeader": "Use this to twist your expectation:",
+    "modifier": "Modifier",
+    "idea": "Idea",
+    "askYourself": "Ask yourself:"
+  },
+  "dialog": {
+    "title": "Expectation Check",
+    "intro": "Instead of asking \"Is X true?\", you assume X is true and test whether your expectation holds.",
+    "storyEvents": "Story Events",
+    "storyEventsExample": "\"The tavern is busy...\"",
+    "npcBehavior": "NPC Behavior",
+    "npcBehaviorExample": "\"Guard will let me pass...\"",
+    "outcomes": "2dF Outcomes",
+    "@outcomes": "Keep the dice notation 2dF.",
+    "chips": {
+      "expectedIntensified": "Expected!",
+      "expected": "Expected",
+      "nextMost": "Next Most",
+      "favorable": "Favorable*",
+      "unfavorable": "Unfavorable*",
+      "modifiedIdea": "Mod+Idea*",
+      "opposite": "Opposite",
+      "oppositeIntensified": "Opposite!"
+    },
+    "@chips": "Short result names in a tight two-column grid. An asterisk marks chips with a help tooltip, an exclamation mark an intensified result.",
+    "tooltips": {
+      "favorable": "HELPS your character's situation.\nAsk: What modification benefits them?",
+      "unfavorable": "HURTS your character's situation.\nAsk: What modification works against them?",
+      "modifiedIdea": "Twist your expectation using the\nauto-rolled Modifier + Idea pair."
+    },
+    "roll": "Roll 2dF",
+    "rollHint": "Test your expectation",
+    "tip": "Tip: Think of your most-likely AND next-most-likely outcomes before rolling!"
+  }
+}

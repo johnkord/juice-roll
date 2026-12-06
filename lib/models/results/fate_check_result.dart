@@ -1,15 +1,51 @@
 import '../../core/fate_dice_formatter.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 import 'json_utils.dart';
 import 'random_event_result.dart';
 
+/// Fate Check columns: how likely the player thinks a Yes is.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum Likelihood {
+  unlikely,
+  evenOdds,
+  likely;
+
+  String label(Translations t) {
+    final l = t.fateCheck.likelihoods;
+    return switch (this) {
+      unlikely => l.unlikely,
+      evenOdds => l.evenOdds,
+      likely => l.likely,
+    };
+  }
+
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before likelihoods were stored by name.
+  static Likelihood? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}
+
 /// Special triggers from double blanks on Fate dice.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
 enum SpecialTrigger {
   /// Something unexpected happens - roll on Random Event tables.
   /// Triggered when primary die is on the LEFT.
   /// Answer is "Yes But".
   randomEvent,
-  
+
   /// Your assumption about the situation was wrong.
   /// Triggered when primary die is on the RIGHT.
   /// Re-examine what you thought was true.
@@ -17,57 +53,49 @@ enum SpecialTrigger {
 }
 
 extension SpecialTriggerDisplay on SpecialTrigger {
-  String get displayText {
-    switch (this) {
-      case SpecialTrigger.randomEvent:
-        return 'Random Event!';
-      case SpecialTrigger.invalidAssumption:
-        return 'Invalid Assumption!';
-    }
+  String label(Translations t) {
+    final l = t.fateCheck.triggers.labels;
+    return switch (this) {
+      SpecialTrigger.randomEvent => l.randomEvent,
+      SpecialTrigger.invalidAssumption => l.invalidAssumption,
+    };
   }
 
-  String get description {
-    switch (this) {
-      case SpecialTrigger.randomEvent:
-        return 'Something unexpected happens. See the auto-rolled Random Event below.';
-      case SpecialTrigger.invalidAssumption:
-        return 'Something about your question was built on a false assumption. Re-examine what you thought was true.';
-    }
+  String description(Translations t) {
+    final d = t.fateCheck.triggers.descriptions;
+    return switch (this) {
+      SpecialTrigger.randomEvent => d.randomEvent,
+      SpecialTrigger.invalidAssumption => d.invalidAssumption,
+    };
   }
 
   /// Get contextual guidance for special triggers.
-  String? get contextualGuidance {
-    switch (this) {
-      case SpecialTrigger.invalidAssumption:
-        return 'What did you assume to be true in your question? That assumption is wrong - discover why.';
-      case SpecialTrigger.randomEvent:
-        return null; // Random Event has its own display with rolled results
-    }
-  }
+  String? guidance(Translations t) => switch (this) {
+        SpecialTrigger.invalidAssumption =>
+          t.fateCheck.triggers.invalidAssumptionGuidance,
+        // Random Event has its own display with rolled results
+        SpecialTrigger.randomEvent => null,
+      };
 
   /// Get example interpretations for Invalid Assumption.
   /// Based on examples from Juice instructions.
-  List<String>? get exampleInterpretations {
-    switch (this) {
-      case SpecialTrigger.invalidAssumption:
-        return [
-          '"Is the tavern busy?" → The tavern is closed',
-          '"Is the mushroom poisonous?" → It\'s not a mushroom at all',
-        ];
-      case SpecialTrigger.randomEvent:
-        return null;
-    }
-  }
+  List<String>? examples(Translations t) => switch (this) {
+        SpecialTrigger.invalidAssumption =>
+          t.fateCheck.triggers.invalidAssumptionExamples,
+        SpecialTrigger.randomEvent => null,
+      };
 }
 
 /// Possible outcomes from a Fate Check.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
 enum FateCheckOutcome {
   noAnd,
   noBecause,    // -0 result - "No" with a reason to discover
   no,           // Plain "No" (used in Likely/Unlikely columns)
   noBut,
   unfavorable,  // 0- result
-  favorable,    // 0+ result  
+  favorable,    // 0+ result
   yesBut,
   yes,          // Plain "Yes" (used in Likely/Unlikely columns)
   yesBecause,   // +0 result - "Yes" with a reason to discover
@@ -76,100 +104,62 @@ enum FateCheckOutcome {
 
 /// Extension to provide display text for outcomes.
 extension FateCheckOutcomeDisplay on FateCheckOutcome {
-  String get displayText {
-    switch (this) {
-      case FateCheckOutcome.noAnd:
-        return 'No, and...';
-      case FateCheckOutcome.noBecause:
-        return 'No, because...';
-      case FateCheckOutcome.no:
-        return 'No';
-      case FateCheckOutcome.noBut:
-        return 'No, but...';
-      case FateCheckOutcome.unfavorable:
-        return 'Unfavorable';
-      case FateCheckOutcome.favorable:
-        return 'Favorable';
-      case FateCheckOutcome.yesBut:
-        return 'Yes, but...';
-      case FateCheckOutcome.yes:
-        return 'Yes';
-      case FateCheckOutcome.yesBecause:
-        return 'Yes, because...';
-      case FateCheckOutcome.yesAnd:
-        return 'Yes, and...';
-    }
+  String label(Translations t) {
+    final l = t.fateCheck.outcomes.labels;
+    return switch (this) {
+      FateCheckOutcome.noAnd => l.noAnd,
+      FateCheckOutcome.noBecause => l.noBecause,
+      FateCheckOutcome.no => l.no,
+      FateCheckOutcome.noBut => l.noBut,
+      FateCheckOutcome.unfavorable => l.unfavorable,
+      FateCheckOutcome.favorable => l.favorable,
+      FateCheckOutcome.yesBut => l.yesBut,
+      FateCheckOutcome.yes => l.yes,
+      FateCheckOutcome.yesBecause => l.yesBecause,
+      FateCheckOutcome.yesAnd => l.yesAnd,
+    };
   }
-  
-  String get description {
-    switch (this) {
-      case FateCheckOutcome.noAnd:
-        return 'Strong No - with additional negative consequence';
-      case FateCheckOutcome.noBecause:
-        return 'No - discover WHY using the Intensity to scale the reason';
-      case FateCheckOutcome.no:
-        return 'Plain No answer (Likely/Unlikely mode)';
-      case FateCheckOutcome.noBut:
-        return 'No - but with a silver lining';
-      case FateCheckOutcome.unfavorable:
-        return 'The answer is whatever outcome would HURT your character most in this situation';
-      case FateCheckOutcome.favorable:
-        return 'The answer is whatever outcome would HELP your character most in this situation';
-      case FateCheckOutcome.yesBut:
-        return 'Yes - but with a complication';
-      case FateCheckOutcome.yes:
-        return 'Plain Yes answer (Likely/Unlikely mode)';
-      case FateCheckOutcome.yesBecause:
-        return 'Yes - discover WHY using the Intensity to scale the reason';
-      case FateCheckOutcome.yesAnd:
-        return 'Strong Yes - with additional benefit';
-    }
+
+  String description(Translations t) {
+    final d = t.fateCheck.outcomes.descriptions;
+    return switch (this) {
+      FateCheckOutcome.noAnd => d.noAnd,
+      FateCheckOutcome.noBecause => d.noBecause,
+      FateCheckOutcome.no => d.no,
+      FateCheckOutcome.noBut => d.noBut,
+      FateCheckOutcome.unfavorable => d.unfavorable,
+      FateCheckOutcome.favorable => d.favorable,
+      FateCheckOutcome.yesBut => d.yesBut,
+      FateCheckOutcome.yes => d.yes,
+      FateCheckOutcome.yesBecause => d.yesBecause,
+      FateCheckOutcome.yesAnd => d.yesAnd,
+    };
   }
 
   /// Get contextual guidance for outcomes that need player interpretation.
   /// Returns null for straightforward outcomes.
-  String? get contextualGuidance {
-    switch (this) {
-      case FateCheckOutcome.favorable:
-        return 'Consider your character\'s current goal. What answer would help them succeed?';
-      case FateCheckOutcome.unfavorable:
-        return 'Consider your character\'s current goal. What answer would create the most difficulty?';
-      case FateCheckOutcome.yesBecause:
-        return 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
-      case FateCheckOutcome.noBecause:
-        return 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
-      default:
-        return null;
-    }
+  String? guidance(Translations t) {
+    final g = t.fateCheck.outcomes.guidance;
+    return switch (this) {
+      FateCheckOutcome.favorable => g.favorable,
+      FateCheckOutcome.unfavorable => g.unfavorable,
+      FateCheckOutcome.yesBecause => g.yesBecause,
+      FateCheckOutcome.noBecause => g.noBecause,
+      _ => null,
+    };
   }
 
   /// Get example interpretations for outcomes that need interpretation.
   /// Based on examples from Juice instructions.
-  List<String>? get exampleInterpretations {
-    switch (this) {
-      case FateCheckOutcome.favorable:
-        return [
-          'Looking for someone? → "No, not busy" (easy to spot them)',
-          'Trying to hide? → "Yes, busy" (easier to blend in)',
-        ];
-      case FateCheckOutcome.unfavorable:
-        return [
-          'Looking for someone? → "Yes, busy" (hard to find them)',
-          'Trying to hide? → "No, not busy" (you stand out)',
-        ];
-      case FateCheckOutcome.yesBecause:
-        return [
-          'Minor (1-2): "Yes, busier than usual - birthday party"',
-          'Major (5-6): "Yes, packed tight - popular band playing!"',
-        ];
-      case FateCheckOutcome.noBecause:
-        return [
-          'Minor (1-2): "No, quieter than normal - slow afternoon"',
-          'Major (5-6): "No, completely empty - everyone fled town"',
-        ];
-      default:
-        return null;
-    }
+  List<String>? examples(Translations t) {
+    final e = t.fateCheck.outcomes.examples;
+    return switch (this) {
+      FateCheckOutcome.favorable => e.favorable,
+      FateCheckOutcome.unfavorable => e.unfavorable,
+      FateCheckOutcome.yesBecause => e.yesBecause,
+      FateCheckOutcome.noBecause => e.noBecause,
+      _ => null,
+    };
   }
 
   /// Whether this is fundamentally a "yes" answer.
@@ -187,19 +177,19 @@ extension FateCheckOutcomeDisplay on FateCheckOutcome {
            this == FateCheckOutcome.noBecause ||
            this == FateCheckOutcome.noAnd;
   }
-  
+
   /// Whether this is context-dependent (favorable/unfavorable).
   bool get isContextual {
     return this == FateCheckOutcome.favorable ||
            this == FateCheckOutcome.unfavorable;
   }
-  
+
   /// Whether this is a "because" result requiring Intensity interpretation.
   bool get isBecause {
     return this == FateCheckOutcome.yesBecause ||
            this == FateCheckOutcome.noBecause;
   }
-  
+
   /// Whether this outcome needs additional guidance (contextual or because).
   bool get needsGuidance {
     return isContextual || isBecause;
@@ -208,7 +198,7 @@ extension FateCheckOutcomeDisplay on FateCheckOutcome {
 
 /// Result of a Fate Check.
 class FateCheckResult extends RollResult {
-  final String likelihood;
+  final Likelihood likelihood;
   final List<int> fateDice;
   final int fateSum;
   final int intensity;
@@ -230,9 +220,9 @@ class FateCheckResult extends RollResult {
     DateTime? timestamp,
   }) : super(
           type: RollType.fateCheck,
-          description: 'Fate Check ($likelihood)',
+          description: _title(AppLocale.en.translations, likelihood),
           diceResults: [
-            ...fateDice, 
+            ...fateDice,
             intensity,
             if (randomEventResult != null) ...[
               randomEventResult.focusRoll,
@@ -241,23 +231,29 @@ class FateCheckResult extends RollResult {
             ],
           ],
           total: fateSum,
-          interpretation: _buildInterpretation(outcome, intensity, specialTrigger, randomEventResult),
+          interpretation: _summary(AppLocale.en.translations, outcome,
+              specialTrigger, randomEventResult),
           timestamp: timestamp,
           metadata: {
-            'likelihood': likelihood,
+            'likelihoodId': likelihood.name,
+            // English text is kept for older app versions reading this data.
+            'likelihood': likelihood.label(AppLocale.en.translations),
             'fateDice': fateDice,
             'fateSum': fateSum,
             'intensity': intensity,
             'outcome': outcome.name,
             'specialTrigger': specialTrigger?.name,
             'primaryOnLeft': primaryOnLeft,
-            if (randomEventResult != null) 'randomEvent': {
-              'focus': randomEventResult.focus,
-              'focusRoll': randomEventResult.focusRoll,
-              'modifier': randomEventResult.modifier,
-              'modifierRoll': randomEventResult.modifierRoll,
-              'idea': randomEventResult.idea,
-              'ideaRoll': randomEventResult.ideaRoll,
+            if (randomEventResult != null) ...{
+              'randomEventResult': randomEventResult.toJson(),
+              'randomEvent': {
+                'focus': randomEventResult.focus,
+                'focusRoll': randomEventResult.focusRoll,
+                'modifier': randomEventResult.modifier,
+                'modifierRoll': randomEventResult.modifierRoll,
+                'idea': randomEventResult.idea,
+                'ideaRoll': randomEventResult.ideaRoll,
+              },
             },
           },
         );
@@ -265,10 +261,20 @@ class FateCheckResult extends RollResult {
   @override
   String get className => 'FateCheckResult';
 
+  @override
+  String title(Translations t) => _title(t, likelihood);
+
+  @override
+  String summary(Translations t) =>
+      _summary(t, outcome, specialTrigger, randomEventResult);
+
   factory FateCheckResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     RandomEventResult? randomEvent;
-    if (meta['randomEvent'] != null) {
+    final eventJson = safeMap(meta['randomEventResult']);
+    if (eventJson != null) {
+      randomEvent = RandomEventResult.fromJson(eventJson);
+    } else if (meta['randomEvent'] != null) {
       final re = requireMap(meta['randomEvent'], 'randomEvent');
       randomEvent = RandomEventResult(
         focus: re['focus'] as String,
@@ -279,15 +285,19 @@ class FateCheckResult extends RollResult {
         ideaRoll: re['ideaRoll'] as int? ?? 0,
       );
     }
-    
+
     return FateCheckResult(
-      likelihood: meta['likelihood'] as String,
+      likelihood: Likelihood.parse(
+            name: meta['likelihoodId'] as String?,
+            legacyLabel: meta['likelihood'] as String?,
+          ) ??
+          Likelihood.evenOdds,
       fateDice: (meta['fateDice'] as List<dynamic>).cast<int>(),
       fateSum: meta['fateSum'] as int,
       intensity: meta['intensity'] as int,
       outcome: FateCheckOutcome.values.byName(meta['outcome'] as String),
-      specialTrigger: meta['specialTrigger'] != null 
-          ? SpecialTrigger.values.byName(meta['specialTrigger'] as String) 
+      specialTrigger: meta['specialTrigger'] != null
+          ? SpecialTrigger.values.byName(meta['specialTrigger'] as String)
           : null,
       primaryOnLeft: meta['primaryOnLeft'] as bool? ?? true,
       randomEventResult: randomEvent,
@@ -295,23 +305,22 @@ class FateCheckResult extends RollResult {
     );
   }
 
-  static String _buildInterpretation(
+  static String _title(Translations t, Likelihood likelihood) =>
+      t.fateCheck.results.title(likelihood: likelihood.label(t));
+
+  static String _summary(
+    Translations t,
     FateCheckOutcome outcome,
-    int intensity,
     SpecialTrigger? trigger,
     RandomEventResult? randomEvent,
   ) {
-    final parts = <String>[outcome.displayText];
-    
-    if (trigger != null) {
-      parts.add(trigger.displayText);
-    }
-    
-    if (randomEvent != null) {
-      parts.add('${randomEvent.focus}: ${randomEvent.modifier} ${randomEvent.idea}');
-    }
-    
-    return parts.join(' + ');
+    final parts = <String>[
+      outcome.label(t),
+      if (trigger != null) trigger.label(t),
+      if (randomEvent?.summary(t) case final event?) event,
+    ];
+    return parts.reduce(
+        (first, second) => t.fateCheck.results.join(first: first, second: second));
   }
 
   /// Get symbolic representation of the Fate dice.
@@ -319,40 +328,39 @@ class FateCheckResult extends RollResult {
 
   /// Whether this result triggered a special event.
   bool get hasSpecialTrigger => specialTrigger != null;
-  
+
   /// Whether this result has an auto-rolled random event.
   bool get hasRandomEvent => randomEventResult != null;
 
   /// Intensity description based on the d6 value.
   /// Uses the "six M's" from design doc: Minimal, Minor, Mundane, Moderate, Major, Maximum
-  String get intensityDescription {
-    switch (intensity) {
-      case 1:
-        return 'Minimal';
-      case 2:
-        return 'Minor';
-      case 3:
-        return 'Mundane';
-      case 4:
-        return 'Moderate';
-      case 5:
-        return 'Major';
-      case 6:
-        return 'Maximum';
-      default:
-        return 'Unknown';
+  String intensityDescription(Translations t) {
+    final intensities = t.fateCheck.intensities;
+    if (intensity < 1 || intensity > intensities.length) {
+      return t.fateCheck.intensityUnknown;
     }
+    return intensities[intensity - 1];
   }
+
+  /// Example reason for a "because" answer at this intensity, or null.
+  String? becauseExample(Translations t) => _intensityRow(t.fateCheck.becauseExamples);
+
+  /// Narrative prompt for a "because" answer at this intensity, or null.
+  String? becausePrompt(Translations t) => _intensityRow(t.fateCheck.becausePrompts);
+
+  String? _intensityRow(List<String> table) =>
+      intensity >= 1 && intensity <= table.length ? table[intensity - 1] : null;
 
   @override
   String toString() {
+    final en = AppLocale.en.translations;
     final buffer = StringBuffer();
-    buffer.writeln('Fate Check ($likelihood):');
+    buffer.writeln('Fate Check (${likelihood.label(en)}):');
     buffer.writeln('  Fate: [$fateSymbols] = $fateSum');
-    buffer.writeln('  Intensity: $intensity ($intensityDescription)');
-    buffer.write('  Result: ${outcome.displayText}');
+    buffer.writeln('  Intensity: $intensity (${intensityDescription(en)})');
+    buffer.write('  Result: ${outcome.label(en)}');
     if (specialTrigger != null) {
-      buffer.write(' + ${specialTrigger!.displayText}');
+      buffer.write(' + ${specialTrigger!.label(en)}');
     }
     if (randomEventResult != null) {
       buffer.write('\n  Random Event: ${randomEventResult!.focus}: ${randomEventResult!.modifier} ${randomEventResult!.idea}');

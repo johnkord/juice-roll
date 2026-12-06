@@ -507,7 +507,6 @@ void main() {
       // Classes with known serialization issues that exist pre-refactor
       // These are bugs in the original fromJson implementations, not refactor issues
       const classesWithKnownSerializationIssues = {
-        'ExpectationCheckResult',  // diceResults not fully preserved (meaning rolls embedded differently)
         'NpcProfileResult',         // diceResults recomputed on restore  
         'SimpleNpcResult',          // diceResults recomputed on restore
         'DungeonDetailResult',      // description reconstructed differently

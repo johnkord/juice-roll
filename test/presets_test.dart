@@ -27,9 +27,10 @@ final t = AppLocale.en.translations;
 void main() {
   group('FateCheck', () {
     test('likelihoods contains expected values', () {
-      expect(FateCheck.likelihoods, contains('Even Odds'));
-      expect(FateCheck.likelihoods, contains('Likely'));
-      expect(FateCheck.likelihoods, contains('Unlikely'));
+      final likelihoods = Likelihood.values.map((l) => l.label(t));
+      expect(likelihoods, contains('Even Odds'));
+      expect(likelihoods, contains('Likely'));
+      expect(likelihoods, contains('Unlikely'));
     });
 
     test('check returns valid outcome with fate dice and intensity', () {
@@ -64,7 +65,7 @@ void main() {
       final fateCheck = FateCheck(RollEngine(SeededRandom(42)));
       final result = fateCheck.check();
 
-      expect(result.intensityDescription.isNotEmpty, isTrue);
+      expect(result.intensityDescription(t).isNotEmpty, isTrue);
     });
 
     test('fateSymbols returns readable representation', () {
@@ -123,14 +124,14 @@ void main() {
 
     test('all outcomes have display text', () {
       for (final outcome in FateCheckOutcome.values) {
-        expect(outcome.displayText.isNotEmpty, isTrue);
+        expect(outcome.label(t).isNotEmpty, isTrue);
       }
     });
 
     test('all special triggers have display text and description', () {
       for (final trigger in SpecialTrigger.values) {
-        expect(trigger.displayText.isNotEmpty, isTrue);
-        expect(trigger.description.isNotEmpty, isTrue);
+        expect(trigger.label(t).isNotEmpty, isTrue);
+        expect(trigger.description(t).isNotEmpty, isTrue);
       }
     });
 
@@ -193,8 +194,8 @@ void main() {
 
     test('all outcomes have display text and description', () {
       for (final outcome in ExpectationOutcome.values) {
-        expect(outcome.displayText.isNotEmpty, isTrue);
-        expect(outcome.description.isNotEmpty, isTrue);
+        expect(outcome.label(t).isNotEmpty, isTrue);
+        expect(outcome.description(t).isNotEmpty, isTrue);
       }
     });
   });

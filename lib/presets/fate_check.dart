@@ -31,20 +31,13 @@ class FateCheck {
   final RollEngine _rollEngine;
   final RandomEvent _randomEvent;
 
-  /// Likelihood modes for the Fate Check.
-  /// Likely: If either die is +, result is Yes-like
-  /// Unlikely: If either die is -, result is No-like
-  static const List<String> likelihoods = [
-    'Unlikely',
-    'Even Odds',
-    'Likely',
-  ];
-
   FateCheck([RollEngine? rollEngine]) 
       : _rollEngine = rollEngine ?? RollEngine(),
         _randomEvent = RandomEvent(rollEngine);
 
   /// Perform a Fate Check with the given likelihood.
+  /// Likely: if either die is +, result is Yes-like.
+  /// Unlikely: if either die is -, result is No-like.
   /// 
   /// Rolls 2dF (ordered) + 1d6 Intensity, then interprets the result.
   /// [primaryOnLeft] simulates which die is "primary" for double-blank handling.
@@ -52,7 +45,7 @@ class FateCheck {
   /// If a Random Event is triggered (O O with primary on left), automatically
   /// rolls on the Random Event tables and includes the result.
   FateCheckResult check({
-    String likelihood = 'Even Odds',
+    Likelihood likelihood = Likelihood.evenOdds,
     bool? primaryOnLeft,
   }) {
     // Roll 2 Fate dice (ordered)
@@ -131,12 +124,12 @@ class FateCheck {
   FateCheckOutcome _interpretDice(
     int primary, 
     int secondary, 
-    String likelihood,
+    Likelihood likelihood,
     bool isDoubleBlanks,
   ) {
     // Handle Likely mode
     // Rule: If either die is +, result is Yes-like
-    if (likelihood == 'Likely') {
+    if (likelihood == Likelihood.likely) {
       // ++ → Yes And
       if (primary == 1 && secondary == 1) return FateCheckOutcome.yesAnd;
       // -- → No And
@@ -161,7 +154,7 @@ class FateCheck {
     
     // Handle Unlikely mode
     // Rule: If either die is -, result is No-like
-    if (likelihood == 'Unlikely') {
+    if (likelihood == Likelihood.unlikely) {
       // ++ → Yes And (no - present)
       if (primary == 1 && secondary == 1) return FateCheckOutcome.yesAnd;
       // -- → No And

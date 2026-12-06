@@ -1,0 +1,168 @@
+{
+  "@@locale": "en",
+  "likelihoods": {
+    "unlikely": "Unlikely",
+    "evenOdds": "Even Odds",
+    "likely": "Likely"
+  },
+  "@likelihoods": "Fate Check columns: how likely the player thinks the answer is Yes. Shown on dialog buttons and in the result title.",
+  "outcomes": {
+    "labels": {
+      "noAnd": "No, and...",
+      "noBecause": "No, because...",
+      "no": "No",
+      "noBut": "No, but...",
+      "unfavorable": "Unfavorable",
+      "favorable": "Favorable",
+      "yesBut": "Yes, but...",
+      "yes": "Yes",
+      "yesBecause": "Yes, because...",
+      "yesAnd": "Yes, and..."
+    },
+    "@labels": "Fate Check answers, shown as the main result chip. The trailing dots invite the player to finish the sentence.",
+    "descriptions": {
+      "noAnd": "Strong No - with additional negative consequence",
+      "noBecause": "No - discover WHY using the Intensity to scale the reason",
+      "no": "Plain No answer (Likely/Unlikely mode)",
+      "noBut": "No - but with a silver lining",
+      "unfavorable": "The answer is whatever outcome would HURT your character most in this situation",
+      "favorable": "The answer is whatever outcome would HELP your character most in this situation",
+      "yesBut": "Yes - but with a complication",
+      "yes": "Plain Yes answer (Likely/Unlikely mode)",
+      "yesBecause": "Yes - discover WHY using the Intensity to scale the reason",
+      "yesAnd": "Strong Yes - with additional benefit"
+    },
+    "@descriptions": "One-line explanation of each answer. Capitalized words are emphasis.",
+    "guidance": {
+      "favorable": "Consider your character's current goal. What answer would help them succeed?",
+      "unfavorable": "Consider your character's current goal. What answer would create the most difficulty?",
+      "yesBecause": "Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.",
+      "noBecause": "No. Now use the Intensity to craft a reason WHY. Higher = more significant reason."
+    },
+    "@guidance": "Shown under answers the player has to interpret.",
+    "examples": {
+      "favorable": [
+        "Looking for someone? → \"No, not busy\" (easy to spot them)",
+        "Trying to hide? → \"Yes, busy\" (easier to blend in)"
+      ],
+      "unfavorable": [
+        "Looking for someone? → \"Yes, busy\" (hard to find them)",
+        "Trying to hide? → \"No, not busy\" (you stand out)"
+      ],
+      "yesBecause": [
+        "Minor (1-2): \"Yes, busier than usual - birthday party\"",
+        "Major (5-6): \"Yes, packed tight - popular band playing!\""
+      ],
+      "noBecause": [
+        "Minor (1-2): \"No, quieter than normal - slow afternoon\"",
+        "Major (5-6): \"No, completely empty - everyone fled town\""
+      ]
+    },
+    "@examples": "Example interpretations, all for the question \"Is the tavern busy?\". Shown as a bulleted list."
+  },
+  "triggers": {
+    "labels": {
+      "randomEvent": "Random Event!",
+      "invalidAssumption": "Invalid Assumption!"
+    },
+    "@labels": "Special results of double blanks on the Fate dice. Shown as a badge.",
+    "descriptions": {
+      "randomEvent": "Something unexpected happens. See the auto-rolled Random Event below.",
+      "invalidAssumption": "Something about your question was built on a false assumption. Re-examine what you thought was true."
+    },
+    "invalidAssumptionGuidance": "What did you assume to be true in your question? That assumption is wrong - discover why.",
+    "invalidAssumptionExamples": [
+      "\"Is the tavern busy?\" → The tavern is closed",
+      "\"Is the mushroom poisonous?\" → It's not a mushroom at all"
+    ],
+    "@invalidAssumptionExamples": "Question → what turned out to be true. Shown as a bulleted list."
+  },
+  "intensities": [
+    "Minimal",
+    "Minor",
+    "Mundane",
+    "Moderate",
+    "Major",
+    "Maximum"
+  ],
+  "@intensities": "Intensity die (d6), rows 1-6 from weakest to strongest. In English all six start with M.",
+  "intensityUnknown": "Unknown",
+  "becauseExamples": [
+    "Minimal: The reason is barely relevant, a trivial detail or weak justification.",
+    "Minor: The reason is small, a slight influence or minor factor.",
+    "Mundane: The reason is ordinary, a typical or expected cause.",
+    "Moderate: The reason is significant, a clear and meaningful cause.",
+    "Major: The reason is dramatic, a strong and impactful justification.",
+    "Maximum: The reason is overwhelming, a total or game-changing cause."
+  ],
+  "@becauseExamples": "Intensity d6, rows 1-6. Shown under \"Yes, because...\" and \"No, because...\" answers. Starts with the matching intensities row.",
+  "becausePrompts": [
+    "Because... it barely matters. (e.g. a passing comment, a weak wind, a minor distraction)",
+    "Because... something small tipped the scales. (e.g. a subtle clue, a minor obstacle)",
+    "Because... it was the expected outcome. (e.g. routine, average, what you thought would happen)",
+    "Because... a clear reason stands out. (e.g. a strong clue, a direct cause, a meaningful event)",
+    "Because... something dramatic happened. (e.g. a major twist, a powerful force, a big reveal)",
+    "Because... the reason is overwhelming. (e.g. fate intervenes, a total reversal, a game-changer)"
+  ],
+  "@becausePrompts": "Intensity d6, rows 1-6. Narrative prompt shown under becauseExamples.",
+  "results": {
+    "title": "Fate Check ({likelihood})",
+    "@title": "Result title. {likelihood} is one of likelihoods.",
+    "join": "{first} + {second}",
+    "@join": "Joins parts of a result summary: answer, special trigger, random event. E.g. \"Yes, but... + Random Event! + Advance Time: Ancient Weapon\"."
+  },
+  "display": {
+    "helpsCharacter": "What helps your character?",
+    "hurtsCharacter": "What hurts your character?",
+    "examples": "Examples:",
+    "wrongAssumption": "What assumption was wrong?",
+    "why": "Why? Intensity: {intensity} ({value})",
+    "@why": "{intensity} is one of intensities, {value} is the d6 roll.",
+    "scaleMin": "Minor",
+    "scaleMax": "Major",
+    "@scaleMin": "Labels at both ends of the 1-6 intensity bar.",
+    "intensity": "Intensity: {intensity}",
+    "@intensity": "{intensity} is one of intensities.",
+    "focus": "Focus: {focus}",
+    "@focus": "{focus} is the Random Event focus, e.g. \"Advance Time\".",
+    "event": "{modifier} {idea}",
+    "@event": "Random Event modifier and idea words, e.g. \"Ancient Weapon\"."
+  },
+  "fateRoll": {
+    "positive": "Positive (+{total})",
+    "negative": "Negative ({total})",
+    "@negative": "{total} already carries its minus sign.",
+    "neutral": "Neutral (0)"
+  },
+  "@fateRoll": "Plain Fate dice roll (dice roller, not Fate Check): direction of the total.",
+  "dialog": {
+    "title": "Fate Check",
+    "intro": "Ask a Yes/No question about the world. The dice will answer with intensity and nuance.",
+    "howLikely": "How likely is it?",
+    "unlikelyHint": "If either die is −, result is No-like",
+    "evenOddsHint": "Standard 50/50 interpretation",
+    "likelyHint": "If either die is +, result is Yes-like",
+    "quickReference": "Quick Reference",
+    "reference": {
+      "yesAnd": "Yes And",
+      "yesBecause": "Yes Because*",
+      "yesBut": "Yes But",
+      "favorable": "Favorable*",
+      "randomEvent": "Random Event",
+      "invalid": "Invalid*",
+      "unfavorable": "Unfavorable*",
+      "noBut": "No But",
+      "noBecause": "No Because*",
+      "noAnd": "No And"
+    },
+    "@reference": "Short answer names in the dice reference table. An asterisk marks rows with a help tooltip.",
+    "tooltips": {
+      "because": "Use Intensity to scale the reason WHY",
+      "favorable": "Answer = what HELPS your character",
+      "invalid": "Your question has a false assumption",
+      "unfavorable": "Answer = what HURTS your character"
+    },
+    "diceInfo": "2dF (Primary + Secondary) + 1d6 Intensity",
+    "@diceInfo": "Keep the dice notation 2dF and 1d6."
+  }
+}

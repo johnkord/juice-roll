@@ -1,5 +1,6 @@
 import '../roll_result.dart';
 import '../../core/fate_dice_formatter.dart';
+import '../../i18n/strings.g.dart';
 import 'json_utils.dart';
 
 /// Result of a Scale roll.
@@ -24,7 +25,7 @@ class ScaleResult extends RollResult {
     DateTime? timestamp,
   }) : super(
           type: RollType.scale,
-          description: 'Scale',
+          description: AppLocale.en.translations.scale.results.title,
           diceResults: [...fateDice, intensity],
           total: total,
           interpretation: modifier,
@@ -40,6 +41,13 @@ class ScaleResult extends RollResult {
 
   @override
   String get className => 'ScaleResult';
+
+  @override
+  String title(Translations t) => t.scale.results.title;
+
+  // The modifier is a percentage like "+10%", the same in every language.
+  @override
+  String summary(Translations t) => modifier;
 
   factory ScaleResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
@@ -80,83 +88,28 @@ class ScaleResult extends RollResult {
   }
 
   /// Get contextual guidance for what the result means.
-  String get contextualGuidance {
-    if (isNoChange) {
-      return 'The value stays as expected. No adjustment needed.';
-    } else if (isIncrease) {
-      return 'The value is higher than expected. Consider why it might be more.';
-    } else {
-      return 'The value is lower than expected. Consider why it might be less.';
-    }
+  String guidance(Translations t) {
+    final g = t.scale.guidance;
+    if (isNoChange) return g.noChange;
+    return isIncrease ? g.increase : g.decrease;
   }
 
   /// Get example use cases for the Scale result.
-  List<String> get exampleUseCases {
-    if (isNoChange) {
-      return [
-        'Shop price: Fair market value',
-        'Monster HP: Standard for this type',
-        'Travel time: Normal conditions',
-      ];
-    } else if (isIncrease) {
-      switch (modifier) {
-        case '+10%':
-          return [
-            'Shop price: Slightly marked up, popular item',
-            'Monster HP: Well-fed, healthy specimen',
-            'Travel time: Minor detour or delay',
-          ];
-        case '+25%':
-          return [
-            'Shop price: Premium quality or limited stock',
-            'Monster HP: Stronger than usual, battle-scarred',
-            'Travel time: Bad weather slowing progress',
-          ];
-        case '+50%':
-          return [
-            'Shop price: Rare item, high demand',
-            'Monster HP: Alpha of the pack, veteran',
-            'Travel time: Significant obstacles',
-          ];
-        case '+100%':
-          return [
-            'Shop price: Extreme scarcity or luxury goods',
-            'Monster HP: Legendary specimen, ancient',
-            'Travel time: Major complications, double the journey',
-          ];
-        default:
-          return [];
-      }
-    } else {
-      switch (modifier) {
-        case '-10%':
-          return [
-            'Shop price: Small discount, friendly merchant',
-            'Monster HP: Slightly weakened',
-            'Travel time: Good weather, clear roads',
-          ];
-        case '-25%':
-          return [
-            'Shop price: Sale or bulk discount',
-            'Monster HP: Wounded, not at full strength',
-            'Travel time: Favorable conditions, shortcuts',
-          ];
-        case '-50%':
-          return [
-            'Shop price: Desperate seller, damaged goods',
-            'Monster HP: Badly injured, half dead',
-            'Travel time: Excellent conditions, fast travel',
-          ];
-        case '-100%':
-          return [
-            'Shop price: Free! Gift or stolen goods',
-            'Monster HP: Already dying, no fight left',
-            'Travel time: Instantaneous, teleportation?',
-          ];
-        default:
-          return [];
-      }
-    }
+  List<String> examples(Translations t) {
+    final e = t.scale.examples;
+    if (isNoChange) return e.noChange;
+    // Modifiers are fixed notation from Scale.scaleModifiers, never translated.
+    return switch (modifier) {
+      '+10%' => e.plus10,
+      '+25%' => e.plus25,
+      '+50%' => e.plus50,
+      '+100%' => e.plus100,
+      '-10%' => e.minus10,
+      '-25%' => e.minus25,
+      '-50%' => e.minus50,
+      '-100%' => e.minus100,
+      _ => const [],
+    };
   }
 
   @override
@@ -175,11 +128,11 @@ class ScaledValueResult extends RollResult {
     required this.scaledValue,
   }) : super(
           type: RollType.scale,
-          description: 'Scaled Value',
+          description: AppLocale.en.translations.scale.results.scaledValueTitle,
           diceResults: scaleResult.diceResults,
           total: scaleResult.total,
-          interpretation:
-              '$baseValue → $scaledValue (${scaleResult.modifier})',
+          interpretation: _summary(
+              AppLocale.en.translations, scaleResult, baseValue, scaledValue),
           metadata: {
             'baseValue': baseValue,
             'scaledValue': scaledValue,
@@ -191,6 +144,25 @@ class ScaledValueResult extends RollResult {
 
   @override
   String get className => 'ScaledValueResult';
+
+  @override
+  String title(Translations t) => t.scale.results.scaledValueTitle;
+
+  @override
+  String summary(Translations t) =>
+      _summary(t, scaleResult, baseValue, scaledValue);
+
+  static String _summary(
+    Translations t,
+    ScaleResult scaleResult,
+    num baseValue,
+    num scaledValue,
+  ) =>
+      t.scale.results.scaledValue(
+        base: baseValue,
+        scaled: scaledValue,
+        modifier: scaleResult.modifier,
+      );
 
   /// Serialization - keep in sync with fromJson below.
   @override
