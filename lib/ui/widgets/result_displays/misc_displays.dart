@@ -44,7 +44,7 @@ void registerMiscDisplays() {
   ResultDisplayRegistry.register<ItemCreationResult>(buildItemCreationDisplay);
   ResultDisplayRegistry.register<ObjectTreasureResult>(
       buildObjectTreasureDisplay);
-  ResultDisplayRegistry.register<FateRollResult>(buildFateRollDisplay);
+  ResultDisplayRegistry.registerLocalized<FateRollResult>(buildFateRollDisplay);
   ResultDisplayRegistry.register<DialogResult>(buildDialogDisplay);
   ResultDisplayRegistry.register<AbstractIconResult>(buildAbstractIconDisplay);
   ResultDisplayRegistry.register<InformationResult>(buildInformationDisplay);
@@ -718,21 +718,22 @@ Widget _buildTreasurePropertyChip(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for FateRollResult - shows fate dice with symbols.
-Widget buildFateRollDisplay(RollResult r, ThemeData theme) {
-  final result = r as FateRollResult;
+Widget buildFateRollDisplay(
+    FateRollResult result, ThemeData theme, Translations t) {
+  final l = t.fateCheck.fateRoll;
   final total = result.total;
   Color resultColor;
   String resultLabel;
 
   if (total > 0) {
     resultColor = JuiceTheme.success;
-    resultLabel = 'Positive (+$total)';
+    resultLabel = l.positive(total: total);
   } else if (total < 0) {
     resultColor = JuiceTheme.danger;
-    resultLabel = 'Negative ($total)';
+    resultLabel = l.negative(total: total);
   } else {
     resultColor = JuiceTheme.gold;
-    resultLabel = 'Neutral (0)';
+    resultLabel = l.neutral;
   }
 
   return Column(

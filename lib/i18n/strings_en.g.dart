@@ -44,11 +44,14 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
+	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
+	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
 	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
+	late final Translations$scale$en scale = Translations$scale$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
 	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
 }
@@ -198,6 +201,75 @@ class Translations$dungeon$en {
 	late final Translations$dungeon$results$en results = Translations$dungeon$results$en.internal(_root);
 	late final Translations$dungeon$display$en display = Translations$dungeon$display$en.internal(_root);
 	late final Translations$dungeon$dialog$en dialog = Translations$dungeon$dialog$en.internal(_root);
+}
+
+// Path: expectationCheck
+class Translations$expectationCheck$en {
+	Translations$expectationCheck$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$expectationCheck$outcomes$en outcomes = Translations$expectationCheck$outcomes$en.internal(_root);
+	late final Translations$expectationCheck$results$en results = Translations$expectationCheck$results$en.internal(_root);
+	late final Translations$expectationCheck$display$en display = Translations$expectationCheck$display$en.internal(_root);
+	late final Translations$expectationCheck$dialog$en dialog = Translations$expectationCheck$dialog$en.internal(_root);
+}
+
+// Path: fateCheck
+class Translations$fateCheck$en {
+	Translations$fateCheck$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Fate Check columns: how likely the player thinks the answer is Yes. Shown on dialog buttons and in the result title.
+	late final Translations$fateCheck$likelihoods$en likelihoods = Translations$fateCheck$likelihoods$en.internal(_root);
+
+	late final Translations$fateCheck$outcomes$en outcomes = Translations$fateCheck$outcomes$en.internal(_root);
+	late final Translations$fateCheck$triggers$en triggers = Translations$fateCheck$triggers$en.internal(_root);
+
+	/// Intensity die (d6), rows 1-6 from weakest to strongest. In English all six start with M.
+	List<String> get intensities => [
+		'Minimal',
+		'Minor',
+		'Mundane',
+		'Moderate',
+		'Major',
+		'Maximum',
+	];
+
+	/// en: 'Unknown'
+	String get intensityUnknown => 'Unknown';
+
+	/// Intensity d6, rows 1-6. Shown under "Yes, because..." and "No, because..." answers. Starts with the matching intensities row.
+	List<String> get becauseExamples => [
+		'Minimal: The reason is barely relevant, a trivial detail or weak justification.',
+		'Minor: The reason is small, a slight influence or minor factor.',
+		'Mundane: The reason is ordinary, a typical or expected cause.',
+		'Moderate: The reason is significant, a clear and meaningful cause.',
+		'Major: The reason is dramatic, a strong and impactful justification.',
+		'Maximum: The reason is overwhelming, a total or game-changing cause.',
+	];
+
+	/// Intensity d6, rows 1-6. Narrative prompt shown under becauseExamples.
+	List<String> get becausePrompts => [
+		'Because... it barely matters. (e.g. a passing comment, a weak wind, a minor distraction)',
+		'Because... something small tipped the scales. (e.g. a subtle clue, a minor obstacle)',
+		'Because... it was the expected outcome. (e.g. routine, average, what you thought would happen)',
+		'Because... a clear reason stands out. (e.g. a strong clue, a direct cause, a meaningful event)',
+		'Because... something dramatic happened. (e.g. a major twist, a powerful force, a big reveal)',
+		'Because... the reason is overwhelming. (e.g. fate intervenes, a total reversal, a game-changer)',
+	];
+
+	late final Translations$fateCheck$results$en results = Translations$fateCheck$results$en.internal(_root);
+	late final Translations$fateCheck$display$en display = Translations$fateCheck$display$en.internal(_root);
+
+	/// Plain Fate dice roll (dice roller, not Fate Check): direction of the total.
+	late final Translations$fateCheck$fateRoll$en fateRoll = Translations$fateCheck$fateRoll$en.internal(_root);
+
+	late final Translations$fateCheck$dialog$en dialog = Translations$fateCheck$dialog$en.internal(_root);
 }
 
 // Path: home
@@ -389,6 +461,24 @@ class Translations$results$en {
 	///
 	/// en: '{label}: {roll}'
 	String rollTag({required Object label, required Object roll}) => '${label}: ${roll}';
+}
+
+// Path: scale
+class Translations$scale$en {
+	Translations$scale$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$scale$results$en results = Translations$scale$results$en.internal(_root);
+
+	/// Shown next to the Scale result.
+	late final Translations$scale$guidance$en guidance = Translations$scale$guidance$en.internal(_root);
+
+	/// Example uses of each Scale result (plus10 = +10%, minus50 = -50%, ...). Three rows each: shop price, monster HP, travel time. Shown as a bulleted list.
+	late final Translations$scale$examples$en examples = Translations$scale$examples$en.internal(_root);
+
+	late final Translations$scale$display$en display = Translations$scale$display$en.internal(_root);
 }
 
 // Path: sessions
@@ -1203,6 +1293,311 @@ class Translations$dungeon$dialog$en {
 	String get encounterReferenceTable => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure';
 }
 
+// Path: expectationCheck.outcomes
+class Translations$expectationCheck$outcomes$en {
+	Translations$expectationCheck$outcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Expectation Check results (2dF), shown as the main result chip.
+	late final Translations$expectationCheck$outcomes$labels$en labels = Translations$expectationCheck$outcomes$labels$en.internal(_root);
+
+	late final Translations$expectationCheck$outcomes$descriptions$en descriptions = Translations$expectationCheck$outcomes$descriptions$en.internal(_root);
+
+	/// Same results read as NPC behavior.
+	late final Translations$expectationCheck$outcomes$npcBehavior$en npcBehavior = Translations$expectationCheck$outcomes$npcBehavior$en.internal(_root);
+
+	late final Translations$expectationCheck$outcomes$guidance$en guidance = Translations$expectationCheck$outcomes$guidance$en.internal(_root);
+
+	/// Questions shown under a Modified Idea result as a bulleted list.
+	List<String> get modifiedIdeaPrompts => [
+		'What new element does this add to the situation?',
+		'How does this change what you expected to happen?',
+	];
+}
+
+// Path: expectationCheck.results
+class Translations$expectationCheck$results$en {
+	Translations$expectationCheck$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation Check'
+	String get title => 'Expectation Check';
+
+	/// Summary of a Modified Idea result. {meaning} is the auto-rolled Modifier + Idea pair, e.g. "Ancient Weapon".
+	///
+	/// en: '{outcome}: {meaning}'
+	String withMeaning({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}';
+}
+
+// Path: expectationCheck.display
+class Translations$expectationCheck$display$en {
+	Translations$expectationCheck$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation twisted in your favor'
+	String get twistedForYou => 'Expectation twisted in your favor';
+
+	/// en: 'Expectation twisted against you'
+	String get twistedAgainstYou => 'Expectation twisted against you';
+
+	/// en: 'Use this to twist your expectation:'
+	String get twistHeader => 'Use this to twist your expectation:';
+
+	/// en: 'Modifier'
+	String get modifier => 'Modifier';
+
+	/// en: 'Idea'
+	String get idea => 'Idea';
+
+	/// en: 'Ask yourself:'
+	String get askYourself => 'Ask yourself:';
+}
+
+// Path: expectationCheck.dialog
+class Translations$expectationCheck$dialog$en {
+	Translations$expectationCheck$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation Check'
+	String get title => 'Expectation Check';
+
+	/// en: 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.'
+	String get intro => 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.';
+
+	/// en: 'Story Events'
+	String get storyEvents => 'Story Events';
+
+	/// en: '"The tavern is busy..."'
+	String get storyEventsExample => '"The tavern is busy..."';
+
+	/// en: 'NPC Behavior'
+	String get npcBehavior => 'NPC Behavior';
+
+	/// en: '"Guard will let me pass..."'
+	String get npcBehaviorExample => '"Guard will let me pass..."';
+
+	/// Keep the dice notation 2dF.
+	///
+	/// en: '2dF Outcomes'
+	String get outcomes => '2dF Outcomes';
+
+	/// Short result names in a tight two-column grid. An asterisk marks chips with a help tooltip, an exclamation mark an intensified result.
+	late final Translations$expectationCheck$dialog$chips$en chips = Translations$expectationCheck$dialog$chips$en.internal(_root);
+
+	late final Translations$expectationCheck$dialog$tooltips$en tooltips = Translations$expectationCheck$dialog$tooltips$en.internal(_root);
+
+	/// en: 'Roll 2dF'
+	String get roll => 'Roll 2dF';
+
+	/// en: 'Test your expectation'
+	String get rollHint => 'Test your expectation';
+
+	/// en: 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!'
+	String get tip => 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!';
+}
+
+// Path: fateCheck.likelihoods
+class Translations$fateCheck$likelihoods$en {
+	Translations$fateCheck$likelihoods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Unlikely'
+	String get unlikely => 'Unlikely';
+
+	/// en: 'Even Odds'
+	String get evenOdds => 'Even Odds';
+
+	/// en: 'Likely'
+	String get likely => 'Likely';
+}
+
+// Path: fateCheck.outcomes
+class Translations$fateCheck$outcomes$en {
+	Translations$fateCheck$outcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Fate Check answers, shown as the main result chip. The trailing dots invite the player to finish the sentence.
+	late final Translations$fateCheck$outcomes$labels$en labels = Translations$fateCheck$outcomes$labels$en.internal(_root);
+
+	/// One-line explanation of each answer. Capitalized words are emphasis.
+	late final Translations$fateCheck$outcomes$descriptions$en descriptions = Translations$fateCheck$outcomes$descriptions$en.internal(_root);
+
+	/// Shown under answers the player has to interpret.
+	late final Translations$fateCheck$outcomes$guidance$en guidance = Translations$fateCheck$outcomes$guidance$en.internal(_root);
+
+	/// Example interpretations, all for the question "Is the tavern busy?". Shown as a bulleted list.
+	late final Translations$fateCheck$outcomes$examples$en examples = Translations$fateCheck$outcomes$examples$en.internal(_root);
+}
+
+// Path: fateCheck.triggers
+class Translations$fateCheck$triggers$en {
+	Translations$fateCheck$triggers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Special results of double blanks on the Fate dice. Shown as a badge.
+	late final Translations$fateCheck$triggers$labels$en labels = Translations$fateCheck$triggers$labels$en.internal(_root);
+
+	late final Translations$fateCheck$triggers$descriptions$en descriptions = Translations$fateCheck$triggers$descriptions$en.internal(_root);
+
+	/// en: 'What did you assume to be true in your question? That assumption is wrong - discover why.'
+	String get invalidAssumptionGuidance => 'What did you assume to be true in your question? That assumption is wrong - discover why.';
+
+	/// Question → what turned out to be true. Shown as a bulleted list.
+	List<String> get invalidAssumptionExamples => [
+		'"Is the tavern busy?" → The tavern is closed',
+		'"Is the mushroom poisonous?" → It\'s not a mushroom at all',
+	];
+}
+
+// Path: fateCheck.results
+class Translations$fateCheck$results$en {
+	Translations$fateCheck$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Result title. {likelihood} is one of likelihoods.
+	///
+	/// en: 'Fate Check ({likelihood})'
+	String title({required Object likelihood}) => 'Fate Check (${likelihood})';
+
+	/// Joins parts of a result summary: answer, special trigger, random event. E.g. "Yes, but... + Random Event! + Advance Time: Ancient Weapon".
+	///
+	/// en: '{first} + {second}'
+	String join({required Object first, required Object second}) => '${first} + ${second}';
+}
+
+// Path: fateCheck.display
+class Translations$fateCheck$display$en {
+	Translations$fateCheck$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What helps your character?'
+	String get helpsCharacter => 'What helps your character?';
+
+	/// en: 'What hurts your character?'
+	String get hurtsCharacter => 'What hurts your character?';
+
+	/// en: 'Examples:'
+	String get examples => 'Examples:';
+
+	/// en: 'What assumption was wrong?'
+	String get wrongAssumption => 'What assumption was wrong?';
+
+	/// {intensity} is one of intensities, {value} is the d6 roll.
+	///
+	/// en: 'Why? Intensity: {intensity} ({value})'
+	String why({required Object intensity, required Object value}) => 'Why? Intensity: ${intensity} (${value})';
+
+	/// Labels at both ends of the 1-6 intensity bar.
+	///
+	/// en: 'Minor'
+	String get scaleMin => 'Minor';
+
+	/// en: 'Major'
+	String get scaleMax => 'Major';
+
+	/// {intensity} is one of intensities.
+	///
+	/// en: 'Intensity: {intensity}'
+	String intensity({required Object intensity}) => 'Intensity: ${intensity}';
+
+	/// {focus} is the Random Event focus, e.g. "Advance Time".
+	///
+	/// en: 'Focus: {focus}'
+	String focus({required Object focus}) => 'Focus: ${focus}';
+
+	/// Random Event modifier and idea words, e.g. "Ancient Weapon".
+	///
+	/// en: '{modifier} {idea}'
+	String event({required Object modifier, required Object idea}) => '${modifier} ${idea}';
+}
+
+// Path: fateCheck.fateRoll
+class Translations$fateCheck$fateRoll$en {
+	Translations$fateCheck$fateRoll$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Positive (+{total})'
+	String positive({required Object total}) => 'Positive (+${total})';
+
+	/// {total} already carries its minus sign.
+	///
+	/// en: 'Negative ({total})'
+	String negative({required Object total}) => 'Negative (${total})';
+
+	/// en: 'Neutral (0)'
+	String get neutral => 'Neutral (0)';
+}
+
+// Path: fateCheck.dialog
+class Translations$fateCheck$dialog$en {
+	Translations$fateCheck$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Fate Check'
+	String get title => 'Fate Check';
+
+	/// en: 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.'
+	String get intro => 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.';
+
+	/// en: 'How likely is it?'
+	String get howLikely => 'How likely is it?';
+
+	/// en: 'If either die is −, result is No-like'
+	String get unlikelyHint => 'If either die is −, result is No-like';
+
+	/// en: 'Standard 50/50 interpretation'
+	String get evenOddsHint => 'Standard 50/50 interpretation';
+
+	/// en: 'If either die is +, result is Yes-like'
+	String get likelyHint => 'If either die is +, result is Yes-like';
+
+	/// en: 'Quick Reference'
+	String get quickReference => 'Quick Reference';
+
+	/// Short answer names in the dice reference table. An asterisk marks rows with a help tooltip.
+	late final Translations$fateCheck$dialog$reference$en reference = Translations$fateCheck$dialog$reference$en.internal(_root);
+
+	late final Translations$fateCheck$dialog$tooltips$en tooltips = Translations$fateCheck$dialog$tooltips$en.internal(_root);
+
+	/// Keep the dice notation 2dF and 1d6.
+	///
+	/// en: '2dF (Primary + Secondary) + 1d6 Intensity'
+	String get diceInfo => '2dF (Primary + Secondary) + 1d6 Intensity';
+}
+
 // Path: home.clearHistory
 class Translations$home$clearHistory$en {
 	Translations$home$clearHistory$en.internal(this._root);
@@ -1776,6 +2171,110 @@ class Translations$results$dice$en {
 	String get discarded => 'Discarded: ';
 }
 
+// Path: scale.results
+class Translations$scale$results$en {
+	Translations$scale$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Scale'
+	String get title => 'Scale';
+
+	/// en: 'Scaled Value'
+	String get scaledValueTitle => 'Scaled Value';
+
+	/// A value adjusted by a Scale roll, e.g. "100 → 110.0 (+10%)". {modifier} is a percentage.
+	///
+	/// en: '{base} → {scaled} ({modifier})'
+	String scaledValue({required Object base, required Object scaled, required Object modifier}) => '${base} → ${scaled} (${modifier})';
+}
+
+// Path: scale.guidance
+class Translations$scale$guidance$en {
+	Translations$scale$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The value stays as expected. No adjustment needed.'
+	String get noChange => 'The value stays as expected. No adjustment needed.';
+
+	/// en: 'The value is higher than expected. Consider why it might be more.'
+	String get increase => 'The value is higher than expected. Consider why it might be more.';
+
+	/// en: 'The value is lower than expected. Consider why it might be less.'
+	String get decrease => 'The value is lower than expected. Consider why it might be less.';
+}
+
+// Path: scale.examples
+class Translations$scale$examples$en {
+	Translations$scale$examples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get noChange => [
+		'Shop price: Fair market value',
+		'Monster HP: Standard for this type',
+		'Travel time: Normal conditions',
+	];
+	List<String> get plus10 => [
+		'Shop price: Slightly marked up, popular item',
+		'Monster HP: Well-fed, healthy specimen',
+		'Travel time: Minor detour or delay',
+	];
+	List<String> get plus25 => [
+		'Shop price: Premium quality or limited stock',
+		'Monster HP: Stronger than usual, battle-scarred',
+		'Travel time: Bad weather slowing progress',
+	];
+	List<String> get plus50 => [
+		'Shop price: Rare item, high demand',
+		'Monster HP: Alpha of the pack, veteran',
+		'Travel time: Significant obstacles',
+	];
+	List<String> get plus100 => [
+		'Shop price: Extreme scarcity or luxury goods',
+		'Monster HP: Legendary specimen, ancient',
+		'Travel time: Major complications, double the journey',
+	];
+	List<String> get minus10 => [
+		'Shop price: Small discount, friendly merchant',
+		'Monster HP: Slightly weakened',
+		'Travel time: Good weather, clear roads',
+	];
+	List<String> get minus25 => [
+		'Shop price: Sale or bulk discount',
+		'Monster HP: Wounded, not at full strength',
+		'Travel time: Favorable conditions, shortcuts',
+	];
+	List<String> get minus50 => [
+		'Shop price: Desperate seller, damaged goods',
+		'Monster HP: Badly injured, half dead',
+		'Travel time: Excellent conditions, fast travel',
+	];
+	List<String> get minus100 => [
+		'Shop price: Free! Gift or stolen goods',
+		'Monster HP: Already dying, no fight left',
+		'Travel time: Instantaneous, teleportation?',
+	];
+}
+
+// Path: scale.display
+class Translations$scale$display$en {
+	Translations$scale$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Examples:'
+	String get examples => 'Examples:';
+}
+
 // Path: sessions.selector
 class Translations$sessions$selector$en {
 	Translations$sessions$selector$en.internal(this._root);
@@ -2305,6 +2804,388 @@ class Translations$dungeon$dialog$status$en {
 	String get exploring => '1d10@+ Exploring (after doubles)';
 }
 
+// Path: expectationCheck.outcomes.labels
+class Translations$expectationCheck$outcomes$labels$en {
+	Translations$expectationCheck$outcomes$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expected (Intensified)'
+	String get expectedIntensified => 'Expected (Intensified)';
+
+	/// en: 'Expected'
+	String get expected => 'Expected';
+
+	/// en: 'Next Most Expected'
+	String get nextMostExpected => 'Next Most Expected';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Modified Idea'
+	String get modifiedIdea => 'Modified Idea';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'Opposite'
+	String get opposite => 'Opposite';
+
+	/// en: 'Opposite (Intensified)'
+	String get oppositeIntensified => 'Opposite (Intensified)';
+}
+
+// Path: expectationCheck.outcomes.descriptions
+class Translations$expectationCheck$outcomes$descriptions$en {
+	Translations$expectationCheck$outcomes$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your expectation is completely correct, with emphasis!'
+	String get expectedIntensified => 'Your expectation is completely correct, with emphasis!';
+
+	/// en: 'Your expectation is correct.'
+	String get expected => 'Your expectation is correct.';
+
+	/// en: 'Not your first expectation, but your second choice occurs.'
+	String get nextMostExpected => 'Not your first expectation, but your second choice occurs.';
+
+	/// en: 'Your expectation is modified in a way that HELPS your character.'
+	String get favorable => 'Your expectation is modified in a way that HELPS your character.';
+
+	/// en: 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.'
+	String get modifiedIdea => 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.';
+
+	/// en: 'Your expectation is modified in a way that HURTS your character.'
+	String get unfavorable => 'Your expectation is modified in a way that HURTS your character.';
+
+	/// en: 'The opposite of your expectation occurs.'
+	String get opposite => 'The opposite of your expectation occurs.';
+
+	/// en: 'The opposite of your expectation occurs, with emphasis!'
+	String get oppositeIntensified => 'The opposite of your expectation occurs, with emphasis!';
+}
+
+// Path: expectationCheck.outcomes.npcBehavior
+class Translations$expectationCheck$outcomes$npcBehavior$en {
+	Translations$expectationCheck$outcomes$npcBehavior$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC does exactly what you expected, emphatically!'
+	String get expectedIntensified => 'NPC does exactly what you expected, emphatically!';
+
+	/// en: 'NPC does what you expected.'
+	String get expected => 'NPC does what you expected.';
+
+	/// en: 'NPC does your second-most-likely expectation.'
+	String get nextMostExpected => 'NPC does your second-most-likely expectation.';
+
+	/// en: 'NPC behavior benefits you more than expected.'
+	String get favorable => 'NPC behavior benefits you more than expected.';
+
+	/// en: 'The NPC's action is inspired by the Modifier + Idea. How does it twist their behavior?'
+	String get modifiedIdea => 'The NPC\'s action is inspired by the Modifier + Idea. How does it twist their behavior?';
+
+	/// en: 'NPC behavior is less helpful than expected.'
+	String get unfavorable => 'NPC behavior is less helpful than expected.';
+
+	/// en: 'NPC does the opposite of what you expected.'
+	String get opposite => 'NPC does the opposite of what you expected.';
+
+	/// en: 'NPC does the opposite of what you expected, emphatically!'
+	String get oppositeIntensified => 'NPC does the opposite of what you expected, emphatically!';
+}
+
+// Path: expectationCheck.outcomes.guidance
+class Translations$expectationCheck$outcomes$guidance$en {
+	Translations$expectationCheck$outcomes$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your expectation is mostly correct, but with a twist that benefits you.'
+	String get favorable => 'Your expectation is mostly correct, but with a twist that benefits you.';
+
+	/// en: 'Your expectation is mostly correct, but with a twist that creates difficulty.'
+	String get unfavorable => 'Your expectation is mostly correct, but with a twist that creates difficulty.';
+
+	/// en: 'Something unexpected. Let these words inspire how your expectation twists.'
+	String get modifiedIdea => 'Something unexpected. Let these words inspire how your expectation twists.';
+}
+
+// Path: expectationCheck.dialog.chips
+class Translations$expectationCheck$dialog$chips$en {
+	Translations$expectationCheck$dialog$chips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expected!'
+	String get expectedIntensified => 'Expected!';
+
+	/// en: 'Expected'
+	String get expected => 'Expected';
+
+	/// en: 'Next Most'
+	String get nextMost => 'Next Most';
+
+	/// en: 'Favorable*'
+	String get favorable => 'Favorable*';
+
+	/// en: 'Unfavorable*'
+	String get unfavorable => 'Unfavorable*';
+
+	/// en: 'Mod+Idea*'
+	String get modifiedIdea => 'Mod+Idea*';
+
+	/// en: 'Opposite'
+	String get opposite => 'Opposite';
+
+	/// en: 'Opposite!'
+	String get oppositeIntensified => 'Opposite!';
+}
+
+// Path: expectationCheck.dialog.tooltips
+class Translations$expectationCheck$dialog$tooltips$en {
+	Translations$expectationCheck$dialog$tooltips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'HELPS your character's situation. Ask: What modification benefits them?'
+	String get favorable => 'HELPS your character\'s situation.\nAsk: What modification benefits them?';
+
+	/// en: 'HURTS your character's situation. Ask: What modification works against them?'
+	String get unfavorable => 'HURTS your character\'s situation.\nAsk: What modification works against them?';
+
+	/// en: 'Twist your expectation using the auto-rolled Modifier + Idea pair.'
+	String get modifiedIdea => 'Twist your expectation using the\nauto-rolled Modifier + Idea pair.';
+}
+
+// Path: fateCheck.outcomes.labels
+class Translations$fateCheck$outcomes$labels$en {
+	Translations$fateCheck$outcomes$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No, and...'
+	String get noAnd => 'No, and...';
+
+	/// en: 'No, because...'
+	String get noBecause => 'No, because...';
+
+	/// en: 'No'
+	String get no => 'No';
+
+	/// en: 'No, but...'
+	String get noBut => 'No, but...';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Yes, but...'
+	String get yesBut => 'Yes, but...';
+
+	/// en: 'Yes'
+	String get yes => 'Yes';
+
+	/// en: 'Yes, because...'
+	String get yesBecause => 'Yes, because...';
+
+	/// en: 'Yes, and...'
+	String get yesAnd => 'Yes, and...';
+}
+
+// Path: fateCheck.outcomes.descriptions
+class Translations$fateCheck$outcomes$descriptions$en {
+	Translations$fateCheck$outcomes$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Strong No - with additional negative consequence'
+	String get noAnd => 'Strong No - with additional negative consequence';
+
+	/// en: 'No - discover WHY using the Intensity to scale the reason'
+	String get noBecause => 'No - discover WHY using the Intensity to scale the reason';
+
+	/// en: 'Plain No answer (Likely/Unlikely mode)'
+	String get no => 'Plain No answer (Likely/Unlikely mode)';
+
+	/// en: 'No - but with a silver lining'
+	String get noBut => 'No - but with a silver lining';
+
+	/// en: 'The answer is whatever outcome would HURT your character most in this situation'
+	String get unfavorable => 'The answer is whatever outcome would HURT your character most in this situation';
+
+	/// en: 'The answer is whatever outcome would HELP your character most in this situation'
+	String get favorable => 'The answer is whatever outcome would HELP your character most in this situation';
+
+	/// en: 'Yes - but with a complication'
+	String get yesBut => 'Yes - but with a complication';
+
+	/// en: 'Plain Yes answer (Likely/Unlikely mode)'
+	String get yes => 'Plain Yes answer (Likely/Unlikely mode)';
+
+	/// en: 'Yes - discover WHY using the Intensity to scale the reason'
+	String get yesBecause => 'Yes - discover WHY using the Intensity to scale the reason';
+
+	/// en: 'Strong Yes - with additional benefit'
+	String get yesAnd => 'Strong Yes - with additional benefit';
+}
+
+// Path: fateCheck.outcomes.guidance
+class Translations$fateCheck$outcomes$guidance$en {
+	Translations$fateCheck$outcomes$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Consider your character's current goal. What answer would help them succeed?'
+	String get favorable => 'Consider your character\'s current goal. What answer would help them succeed?';
+
+	/// en: 'Consider your character's current goal. What answer would create the most difficulty?'
+	String get unfavorable => 'Consider your character\'s current goal. What answer would create the most difficulty?';
+
+	/// en: 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.'
+	String get yesBecause => 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
+
+	/// en: 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.'
+	String get noBecause => 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
+}
+
+// Path: fateCheck.outcomes.examples
+class Translations$fateCheck$outcomes$examples$en {
+	Translations$fateCheck$outcomes$examples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get favorable => [
+		'Looking for someone? → "No, not busy" (easy to spot them)',
+		'Trying to hide? → "Yes, busy" (easier to blend in)',
+	];
+	List<String> get unfavorable => [
+		'Looking for someone? → "Yes, busy" (hard to find them)',
+		'Trying to hide? → "No, not busy" (you stand out)',
+	];
+	List<String> get yesBecause => [
+		'Minor (1-2): "Yes, busier than usual - birthday party"',
+		'Major (5-6): "Yes, packed tight - popular band playing!"',
+	];
+	List<String> get noBecause => [
+		'Minor (1-2): "No, quieter than normal - slow afternoon"',
+		'Major (5-6): "No, completely empty - everyone fled town"',
+	];
+}
+
+// Path: fateCheck.triggers.labels
+class Translations$fateCheck$triggers$labels$en {
+	Translations$fateCheck$triggers$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random Event!'
+	String get randomEvent => 'Random Event!';
+
+	/// en: 'Invalid Assumption!'
+	String get invalidAssumption => 'Invalid Assumption!';
+}
+
+// Path: fateCheck.triggers.descriptions
+class Translations$fateCheck$triggers$descriptions$en {
+	Translations$fateCheck$triggers$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Something unexpected happens. See the auto-rolled Random Event below.'
+	String get randomEvent => 'Something unexpected happens. See the auto-rolled Random Event below.';
+
+	/// en: 'Something about your question was built on a false assumption. Re-examine what you thought was true.'
+	String get invalidAssumption => 'Something about your question was built on a false assumption. Re-examine what you thought was true.';
+}
+
+// Path: fateCheck.dialog.reference
+class Translations$fateCheck$dialog$reference$en {
+	Translations$fateCheck$dialog$reference$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Yes And'
+	String get yesAnd => 'Yes And';
+
+	/// en: 'Yes Because*'
+	String get yesBecause => 'Yes Because*';
+
+	/// en: 'Yes But'
+	String get yesBut => 'Yes But';
+
+	/// en: 'Favorable*'
+	String get favorable => 'Favorable*';
+
+	/// en: 'Random Event'
+	String get randomEvent => 'Random Event';
+
+	/// en: 'Invalid*'
+	String get invalid => 'Invalid*';
+
+	/// en: 'Unfavorable*'
+	String get unfavorable => 'Unfavorable*';
+
+	/// en: 'No But'
+	String get noBut => 'No But';
+
+	/// en: 'No Because*'
+	String get noBecause => 'No Because*';
+
+	/// en: 'No And'
+	String get noAnd => 'No And';
+}
+
+// Path: fateCheck.dialog.tooltips
+class Translations$fateCheck$dialog$tooltips$en {
+	Translations$fateCheck$dialog$tooltips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use Intensity to scale the reason WHY'
+	String get because => 'Use Intensity to scale the reason WHY';
+
+	/// en: 'Answer = what HELPS your character'
+	String get favorable => 'Answer = what HELPS your character';
+
+	/// en: 'Your question has a false assumption'
+	String get invalid => 'Your question has a false assumption';
+
+	/// en: 'Answer = what HURTS your character'
+	String get unfavorable => 'Answer = what HURTS your character';
+}
+
 // Path: home.history.details
 class Translations$home$history$details$en {
 	Translations$home$history$details$en.internal(this._root);
@@ -2629,6 +3510,162 @@ extension on Translations {
 			'dungeon.dialog.trapProcedureSteps' => '1. BEFORE encounter: decide to search (10 min) or not\n2. If searching: Active Perception @+ vs DC\n   • Pass = AVOID (completely bypass)\n   • Fail = LOCATE (must disarm/bypass)\n3. If NOT searching: Passive Perception vs DC\n   • Pass = LOCATE (must disarm/bypass)\n   • Fail = TRIGGER (suffer consequences)\n\nNote: Lingering >10 min in non-Safety room = roll\nanother encounter (d6). Only 1 action per room is "free".',
 			'dungeon.dialog.encounterReference' => 'Encounter Reference',
 			'dungeon.dialog.encounterReferenceTable' => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure',
+			'expectationCheck.outcomes.labels.expectedIntensified' => 'Expected (Intensified)',
+			'expectationCheck.outcomes.labels.expected' => 'Expected',
+			'expectationCheck.outcomes.labels.nextMostExpected' => 'Next Most Expected',
+			'expectationCheck.outcomes.labels.favorable' => 'Favorable',
+			'expectationCheck.outcomes.labels.modifiedIdea' => 'Modified Idea',
+			'expectationCheck.outcomes.labels.unfavorable' => 'Unfavorable',
+			'expectationCheck.outcomes.labels.opposite' => 'Opposite',
+			'expectationCheck.outcomes.labels.oppositeIntensified' => 'Opposite (Intensified)',
+			'expectationCheck.outcomes.descriptions.expectedIntensified' => 'Your expectation is completely correct, with emphasis!',
+			'expectationCheck.outcomes.descriptions.expected' => 'Your expectation is correct.',
+			'expectationCheck.outcomes.descriptions.nextMostExpected' => 'Not your first expectation, but your second choice occurs.',
+			'expectationCheck.outcomes.descriptions.favorable' => 'Your expectation is modified in a way that HELPS your character.',
+			'expectationCheck.outcomes.descriptions.modifiedIdea' => 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.',
+			'expectationCheck.outcomes.descriptions.unfavorable' => 'Your expectation is modified in a way that HURTS your character.',
+			'expectationCheck.outcomes.descriptions.opposite' => 'The opposite of your expectation occurs.',
+			'expectationCheck.outcomes.descriptions.oppositeIntensified' => 'The opposite of your expectation occurs, with emphasis!',
+			'expectationCheck.outcomes.npcBehavior.expectedIntensified' => 'NPC does exactly what you expected, emphatically!',
+			'expectationCheck.outcomes.npcBehavior.expected' => 'NPC does what you expected.',
+			'expectationCheck.outcomes.npcBehavior.nextMostExpected' => 'NPC does your second-most-likely expectation.',
+			'expectationCheck.outcomes.npcBehavior.favorable' => 'NPC behavior benefits you more than expected.',
+			'expectationCheck.outcomes.npcBehavior.modifiedIdea' => 'The NPC\'s action is inspired by the Modifier + Idea. How does it twist their behavior?',
+			'expectationCheck.outcomes.npcBehavior.unfavorable' => 'NPC behavior is less helpful than expected.',
+			'expectationCheck.outcomes.npcBehavior.opposite' => 'NPC does the opposite of what you expected.',
+			'expectationCheck.outcomes.npcBehavior.oppositeIntensified' => 'NPC does the opposite of what you expected, emphatically!',
+			'expectationCheck.outcomes.guidance.favorable' => 'Your expectation is mostly correct, but with a twist that benefits you.',
+			'expectationCheck.outcomes.guidance.unfavorable' => 'Your expectation is mostly correct, but with a twist that creates difficulty.',
+			'expectationCheck.outcomes.guidance.modifiedIdea' => 'Something unexpected. Let these words inspire how your expectation twists.',
+			'expectationCheck.outcomes.modifiedIdeaPrompts.0' => 'What new element does this add to the situation?',
+			'expectationCheck.outcomes.modifiedIdeaPrompts.1' => 'How does this change what you expected to happen?',
+			'expectationCheck.results.title' => 'Expectation Check',
+			'expectationCheck.results.withMeaning' => ({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}',
+			'expectationCheck.display.twistedForYou' => 'Expectation twisted in your favor',
+			'expectationCheck.display.twistedAgainstYou' => 'Expectation twisted against you',
+			'expectationCheck.display.twistHeader' => 'Use this to twist your expectation:',
+			'expectationCheck.display.modifier' => 'Modifier',
+			'expectationCheck.display.idea' => 'Idea',
+			'expectationCheck.display.askYourself' => 'Ask yourself:',
+			'expectationCheck.dialog.title' => 'Expectation Check',
+			'expectationCheck.dialog.intro' => 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.',
+			'expectationCheck.dialog.storyEvents' => 'Story Events',
+			'expectationCheck.dialog.storyEventsExample' => '"The tavern is busy..."',
+			'expectationCheck.dialog.npcBehavior' => 'NPC Behavior',
+			'expectationCheck.dialog.npcBehaviorExample' => '"Guard will let me pass..."',
+			'expectationCheck.dialog.outcomes' => '2dF Outcomes',
+			'expectationCheck.dialog.chips.expectedIntensified' => 'Expected!',
+			'expectationCheck.dialog.chips.expected' => 'Expected',
+			'expectationCheck.dialog.chips.nextMost' => 'Next Most',
+			'expectationCheck.dialog.chips.favorable' => 'Favorable*',
+			'expectationCheck.dialog.chips.unfavorable' => 'Unfavorable*',
+			'expectationCheck.dialog.chips.modifiedIdea' => 'Mod+Idea*',
+			'expectationCheck.dialog.chips.opposite' => 'Opposite',
+			'expectationCheck.dialog.chips.oppositeIntensified' => 'Opposite!',
+			'expectationCheck.dialog.tooltips.favorable' => 'HELPS your character\'s situation.\nAsk: What modification benefits them?',
+			'expectationCheck.dialog.tooltips.unfavorable' => 'HURTS your character\'s situation.\nAsk: What modification works against them?',
+			'expectationCheck.dialog.tooltips.modifiedIdea' => 'Twist your expectation using the\nauto-rolled Modifier + Idea pair.',
+			'expectationCheck.dialog.roll' => 'Roll 2dF',
+			'expectationCheck.dialog.rollHint' => 'Test your expectation',
+			'expectationCheck.dialog.tip' => 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!',
+			'fateCheck.likelihoods.unlikely' => 'Unlikely',
+			'fateCheck.likelihoods.evenOdds' => 'Even Odds',
+			'fateCheck.likelihoods.likely' => 'Likely',
+			'fateCheck.outcomes.labels.noAnd' => 'No, and...',
+			'fateCheck.outcomes.labels.noBecause' => 'No, because...',
+			'fateCheck.outcomes.labels.no' => 'No',
+			'fateCheck.outcomes.labels.noBut' => 'No, but...',
+			'fateCheck.outcomes.labels.unfavorable' => 'Unfavorable',
+			'fateCheck.outcomes.labels.favorable' => 'Favorable',
+			'fateCheck.outcomes.labels.yesBut' => 'Yes, but...',
+			'fateCheck.outcomes.labels.yes' => 'Yes',
+			'fateCheck.outcomes.labels.yesBecause' => 'Yes, because...',
+			'fateCheck.outcomes.labels.yesAnd' => 'Yes, and...',
+			'fateCheck.outcomes.descriptions.noAnd' => 'Strong No - with additional negative consequence',
+			'fateCheck.outcomes.descriptions.noBecause' => 'No - discover WHY using the Intensity to scale the reason',
+			'fateCheck.outcomes.descriptions.no' => 'Plain No answer (Likely/Unlikely mode)',
+			'fateCheck.outcomes.descriptions.noBut' => 'No - but with a silver lining',
+			'fateCheck.outcomes.descriptions.unfavorable' => 'The answer is whatever outcome would HURT your character most in this situation',
+			'fateCheck.outcomes.descriptions.favorable' => 'The answer is whatever outcome would HELP your character most in this situation',
+			'fateCheck.outcomes.descriptions.yesBut' => 'Yes - but with a complication',
+			'fateCheck.outcomes.descriptions.yes' => 'Plain Yes answer (Likely/Unlikely mode)',
+			'fateCheck.outcomes.descriptions.yesBecause' => 'Yes - discover WHY using the Intensity to scale the reason',
+			'fateCheck.outcomes.descriptions.yesAnd' => 'Strong Yes - with additional benefit',
+			'fateCheck.outcomes.guidance.favorable' => 'Consider your character\'s current goal. What answer would help them succeed?',
+			'fateCheck.outcomes.guidance.unfavorable' => 'Consider your character\'s current goal. What answer would create the most difficulty?',
+			'fateCheck.outcomes.guidance.yesBecause' => 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.',
+			'fateCheck.outcomes.guidance.noBecause' => 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.',
+			'fateCheck.outcomes.examples.favorable.0' => 'Looking for someone? → "No, not busy" (easy to spot them)',
+			'fateCheck.outcomes.examples.favorable.1' => 'Trying to hide? → "Yes, busy" (easier to blend in)',
+			'fateCheck.outcomes.examples.unfavorable.0' => 'Looking for someone? → "Yes, busy" (hard to find them)',
+			'fateCheck.outcomes.examples.unfavorable.1' => 'Trying to hide? → "No, not busy" (you stand out)',
+			'fateCheck.outcomes.examples.yesBecause.0' => 'Minor (1-2): "Yes, busier than usual - birthday party"',
+			'fateCheck.outcomes.examples.yesBecause.1' => 'Major (5-6): "Yes, packed tight - popular band playing!"',
+			'fateCheck.outcomes.examples.noBecause.0' => 'Minor (1-2): "No, quieter than normal - slow afternoon"',
+			'fateCheck.outcomes.examples.noBecause.1' => 'Major (5-6): "No, completely empty - everyone fled town"',
+			'fateCheck.triggers.labels.randomEvent' => 'Random Event!',
+			'fateCheck.triggers.labels.invalidAssumption' => 'Invalid Assumption!',
+			'fateCheck.triggers.descriptions.randomEvent' => 'Something unexpected happens. See the auto-rolled Random Event below.',
+			'fateCheck.triggers.descriptions.invalidAssumption' => 'Something about your question was built on a false assumption. Re-examine what you thought was true.',
+			'fateCheck.triggers.invalidAssumptionGuidance' => 'What did you assume to be true in your question? That assumption is wrong - discover why.',
+			'fateCheck.triggers.invalidAssumptionExamples.0' => '"Is the tavern busy?" → The tavern is closed',
+			'fateCheck.triggers.invalidAssumptionExamples.1' => '"Is the mushroom poisonous?" → It\'s not a mushroom at all',
+			'fateCheck.intensities.0' => 'Minimal',
+			'fateCheck.intensities.1' => 'Minor',
+			'fateCheck.intensities.2' => 'Mundane',
+			'fateCheck.intensities.3' => 'Moderate',
+			'fateCheck.intensities.4' => 'Major',
+			'fateCheck.intensities.5' => 'Maximum',
+			'fateCheck.intensityUnknown' => 'Unknown',
+			'fateCheck.becauseExamples.0' => 'Minimal: The reason is barely relevant, a trivial detail or weak justification.',
+			'fateCheck.becauseExamples.1' => 'Minor: The reason is small, a slight influence or minor factor.',
+			'fateCheck.becauseExamples.2' => 'Mundane: The reason is ordinary, a typical or expected cause.',
+			'fateCheck.becauseExamples.3' => 'Moderate: The reason is significant, a clear and meaningful cause.',
+			'fateCheck.becauseExamples.4' => 'Major: The reason is dramatic, a strong and impactful justification.',
+			'fateCheck.becauseExamples.5' => 'Maximum: The reason is overwhelming, a total or game-changing cause.',
+			'fateCheck.becausePrompts.0' => 'Because... it barely matters. (e.g. a passing comment, a weak wind, a minor distraction)',
+			'fateCheck.becausePrompts.1' => 'Because... something small tipped the scales. (e.g. a subtle clue, a minor obstacle)',
+			'fateCheck.becausePrompts.2' => 'Because... it was the expected outcome. (e.g. routine, average, what you thought would happen)',
+			'fateCheck.becausePrompts.3' => 'Because... a clear reason stands out. (e.g. a strong clue, a direct cause, a meaningful event)',
+			'fateCheck.becausePrompts.4' => 'Because... something dramatic happened. (e.g. a major twist, a powerful force, a big reveal)',
+			'fateCheck.becausePrompts.5' => 'Because... the reason is overwhelming. (e.g. fate intervenes, a total reversal, a game-changer)',
+			'fateCheck.results.title' => ({required Object likelihood}) => 'Fate Check (${likelihood})',
+			'fateCheck.results.join' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'fateCheck.display.helpsCharacter' => 'What helps your character?',
+			'fateCheck.display.hurtsCharacter' => 'What hurts your character?',
+			'fateCheck.display.examples' => 'Examples:',
+			'fateCheck.display.wrongAssumption' => 'What assumption was wrong?',
+			'fateCheck.display.why' => ({required Object intensity, required Object value}) => 'Why? Intensity: ${intensity} (${value})',
+			'fateCheck.display.scaleMin' => 'Minor',
+			'fateCheck.display.scaleMax' => 'Major',
+			'fateCheck.display.intensity' => ({required Object intensity}) => 'Intensity: ${intensity}',
+			'fateCheck.display.focus' => ({required Object focus}) => 'Focus: ${focus}',
+			'fateCheck.display.event' => ({required Object modifier, required Object idea}) => '${modifier} ${idea}',
+			'fateCheck.fateRoll.positive' => ({required Object total}) => 'Positive (+${total})',
+			'fateCheck.fateRoll.negative' => ({required Object total}) => 'Negative (${total})',
+			'fateCheck.fateRoll.neutral' => 'Neutral (0)',
+			'fateCheck.dialog.title' => 'Fate Check',
+			'fateCheck.dialog.intro' => 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.',
+			'fateCheck.dialog.howLikely' => 'How likely is it?',
+			'fateCheck.dialog.unlikelyHint' => 'If either die is −, result is No-like',
+			'fateCheck.dialog.evenOddsHint' => 'Standard 50/50 interpretation',
+			'fateCheck.dialog.likelyHint' => 'If either die is +, result is Yes-like',
+			'fateCheck.dialog.quickReference' => 'Quick Reference',
+			'fateCheck.dialog.reference.yesAnd' => 'Yes And',
+			'fateCheck.dialog.reference.yesBecause' => 'Yes Because*',
+			'fateCheck.dialog.reference.yesBut' => 'Yes But',
+			'fateCheck.dialog.reference.favorable' => 'Favorable*',
+			'fateCheck.dialog.reference.randomEvent' => 'Random Event',
+			'fateCheck.dialog.reference.invalid' => 'Invalid*',
+			'fateCheck.dialog.reference.unfavorable' => 'Unfavorable*',
+			'fateCheck.dialog.reference.noBut' => 'No But',
+			'fateCheck.dialog.reference.noBecause' => 'No Because*',
+			'fateCheck.dialog.reference.noAnd' => 'No And',
+			'fateCheck.dialog.tooltips.because' => 'Use Intensity to scale the reason WHY',
+			'fateCheck.dialog.tooltips.favorable' => 'Answer = what HELPS your character',
+			'fateCheck.dialog.tooltips.invalid' => 'Your question has a false assumption',
+			'fateCheck.dialog.tooltips.unfavorable' => 'Answer = what HURTS your character',
+			'fateCheck.dialog.diceInfo' => '2dF (Primary + Secondary) + 1d6 Intensity',
 			'home.appTitle' => 'JuiceRoll',
 			'home.brandShort' => 'Juice',
 			'home.aboutButton' => 'About Juice Roll',
@@ -2736,6 +3773,8 @@ extension on Translations {
 			'payThePrice.dialog.twistChips.0' => 'Benefits Enemy',
 			'payThePrice.dialog.twistChips.1' => 'Assumption False',
 			'payThePrice.dialog.twistChips.2' => 'Dark Secret',
+			_ => null,
+		} ?? switch (path) {
 			'payThePrice.dialog.twistChips.3' => 'Enemy Allies',
 			'payThePrice.dialog.twistChips.4' => 'Common Goal',
 			'payThePrice.dialog.twistChips.5' => 'Diversion',
@@ -2861,6 +3900,40 @@ extension on Translations {
 			'results.dice.skew' => ({required Object skew}) => 'SKEW ${skew}',
 			'results.dice.discarded' => 'Discarded: ',
 			'results.rollTag' => ({required Object label, required Object roll}) => '${label}: ${roll}',
+			'scale.results.title' => 'Scale',
+			'scale.results.scaledValueTitle' => 'Scaled Value',
+			'scale.results.scaledValue' => ({required Object base, required Object scaled, required Object modifier}) => '${base} → ${scaled} (${modifier})',
+			'scale.guidance.noChange' => 'The value stays as expected. No adjustment needed.',
+			'scale.guidance.increase' => 'The value is higher than expected. Consider why it might be more.',
+			'scale.guidance.decrease' => 'The value is lower than expected. Consider why it might be less.',
+			'scale.examples.noChange.0' => 'Shop price: Fair market value',
+			'scale.examples.noChange.1' => 'Monster HP: Standard for this type',
+			'scale.examples.noChange.2' => 'Travel time: Normal conditions',
+			'scale.examples.plus10.0' => 'Shop price: Slightly marked up, popular item',
+			'scale.examples.plus10.1' => 'Monster HP: Well-fed, healthy specimen',
+			'scale.examples.plus10.2' => 'Travel time: Minor detour or delay',
+			'scale.examples.plus25.0' => 'Shop price: Premium quality or limited stock',
+			'scale.examples.plus25.1' => 'Monster HP: Stronger than usual, battle-scarred',
+			'scale.examples.plus25.2' => 'Travel time: Bad weather slowing progress',
+			'scale.examples.plus50.0' => 'Shop price: Rare item, high demand',
+			'scale.examples.plus50.1' => 'Monster HP: Alpha of the pack, veteran',
+			'scale.examples.plus50.2' => 'Travel time: Significant obstacles',
+			'scale.examples.plus100.0' => 'Shop price: Extreme scarcity or luxury goods',
+			'scale.examples.plus100.1' => 'Monster HP: Legendary specimen, ancient',
+			'scale.examples.plus100.2' => 'Travel time: Major complications, double the journey',
+			'scale.examples.minus10.0' => 'Shop price: Small discount, friendly merchant',
+			'scale.examples.minus10.1' => 'Monster HP: Slightly weakened',
+			'scale.examples.minus10.2' => 'Travel time: Good weather, clear roads',
+			'scale.examples.minus25.0' => 'Shop price: Sale or bulk discount',
+			'scale.examples.minus25.1' => 'Monster HP: Wounded, not at full strength',
+			'scale.examples.minus25.2' => 'Travel time: Favorable conditions, shortcuts',
+			'scale.examples.minus50.0' => 'Shop price: Desperate seller, damaged goods',
+			'scale.examples.minus50.1' => 'Monster HP: Badly injured, half dead',
+			'scale.examples.minus50.2' => 'Travel time: Excellent conditions, fast travel',
+			'scale.examples.minus100.0' => 'Shop price: Free! Gift or stolen goods',
+			'scale.examples.minus100.1' => 'Monster HP: Already dying, no fight left',
+			'scale.examples.minus100.2' => 'Travel time: Instantaneous, teleportation?',
+			'scale.display.examples' => 'Examples:',
 			'sessions.selector.title' => 'Sessions',
 			'sessions.selector.importButton' => 'Import',
 			'sessions.selector.backupOptions' => 'Session backup options',
@@ -2892,8 +3965,6 @@ extension on Translations {
 			'sessions.details.save' => 'Save',
 			'sessions.details.updated' => 'Session updated',
 			'sessions.details.notUpdated' => 'Session was not updated',
-			_ => null,
-		} ?? switch (path) {
 			'sessions.settings.title' => 'Session Settings',
 			'sessions.settings.historyTitle' => 'History Settings',
 			'sessions.settings.maxRollsTitle' => 'Max Rolls in History',

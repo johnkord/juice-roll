@@ -1,9 +1,13 @@
 import '../roll_result.dart';
 import '../../core/fate_dice_formatter.dart';
+import '../../i18n/strings.g.dart';
 import 'discover_meaning_result.dart';
+import 'json_utils.dart';
 
 /// Possible outcomes from an Expectation Check.
 /// Based on the Expectation table from Juice instructions (page 55).
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
 enum ExpectationOutcome {
   expectedIntensified, // ++
   expected, // +0
@@ -16,68 +20,47 @@ enum ExpectationOutcome {
 }
 
 extension ExpectationOutcomeDisplay on ExpectationOutcome {
-  String get displayText {
-    switch (this) {
-      case ExpectationOutcome.expectedIntensified:
-        return 'Expected (Intensified)';
-      case ExpectationOutcome.expected:
-        return 'Expected';
-      case ExpectationOutcome.nextMostExpected:
-        return 'Next Most Expected';
-      case ExpectationOutcome.favorable:
-        return 'Favorable';
-      case ExpectationOutcome.modifiedIdea:
-        return 'Modified Idea';
-      case ExpectationOutcome.unfavorable:
-        return 'Unfavorable';
-      case ExpectationOutcome.opposite:
-        return 'Opposite';
-      case ExpectationOutcome.oppositeIntensified:
-        return 'Opposite (Intensified)';
-    }
+  String label(Translations t) {
+    final l = t.expectationCheck.outcomes.labels;
+    return switch (this) {
+      ExpectationOutcome.expectedIntensified => l.expectedIntensified,
+      ExpectationOutcome.expected => l.expected,
+      ExpectationOutcome.nextMostExpected => l.nextMostExpected,
+      ExpectationOutcome.favorable => l.favorable,
+      ExpectationOutcome.modifiedIdea => l.modifiedIdea,
+      ExpectationOutcome.unfavorable => l.unfavorable,
+      ExpectationOutcome.opposite => l.opposite,
+      ExpectationOutcome.oppositeIntensified => l.oppositeIntensified,
+    };
   }
 
-  String get description {
-    switch (this) {
-      case ExpectationOutcome.expectedIntensified:
-        return 'Your expectation is completely correct, with emphasis!';
-      case ExpectationOutcome.expected:
-        return 'Your expectation is correct.';
-      case ExpectationOutcome.nextMostExpected:
-        return 'Not your first expectation, but your second choice occurs.';
-      case ExpectationOutcome.favorable:
-        return 'Your expectation is modified in a way that HELPS your character.';
-      case ExpectationOutcome.modifiedIdea:
-        return 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.';
-      case ExpectationOutcome.unfavorable:
-        return 'Your expectation is modified in a way that HURTS your character.';
-      case ExpectationOutcome.opposite:
-        return 'The opposite of your expectation occurs.';
-      case ExpectationOutcome.oppositeIntensified:
-        return 'The opposite of your expectation occurs, with emphasis!';
-    }
+  String description(Translations t) {
+    final d = t.expectationCheck.outcomes.descriptions;
+    return switch (this) {
+      ExpectationOutcome.expectedIntensified => d.expectedIntensified,
+      ExpectationOutcome.expected => d.expected,
+      ExpectationOutcome.nextMostExpected => d.nextMostExpected,
+      ExpectationOutcome.favorable => d.favorable,
+      ExpectationOutcome.modifiedIdea => d.modifiedIdea,
+      ExpectationOutcome.unfavorable => d.unfavorable,
+      ExpectationOutcome.opposite => d.opposite,
+      ExpectationOutcome.oppositeIntensified => d.oppositeIntensified,
+    };
   }
 
   /// For NPC behavior interpretation
-  String get npcBehavior {
-    switch (this) {
-      case ExpectationOutcome.expectedIntensified:
-        return 'NPC does exactly what you expected, emphatically!';
-      case ExpectationOutcome.expected:
-        return 'NPC does what you expected.';
-      case ExpectationOutcome.nextMostExpected:
-        return 'NPC does your second-most-likely expectation.';
-      case ExpectationOutcome.favorable:
-        return 'NPC behavior benefits you more than expected.';
-      case ExpectationOutcome.modifiedIdea:
-        return 'The NPC\'s action is inspired by the Modifier + Idea. How does it twist their behavior?';
-      case ExpectationOutcome.unfavorable:
-        return 'NPC behavior is less helpful than expected.';
-      case ExpectationOutcome.opposite:
-        return 'NPC does the opposite of what you expected.';
-      case ExpectationOutcome.oppositeIntensified:
-        return 'NPC does the opposite of what you expected, emphatically!';
-    }
+  String npcBehavior(Translations t) {
+    final n = t.expectationCheck.outcomes.npcBehavior;
+    return switch (this) {
+      ExpectationOutcome.expectedIntensified => n.expectedIntensified,
+      ExpectationOutcome.expected => n.expected,
+      ExpectationOutcome.nextMostExpected => n.nextMostExpected,
+      ExpectationOutcome.favorable => n.favorable,
+      ExpectationOutcome.modifiedIdea => n.modifiedIdea,
+      ExpectationOutcome.unfavorable => n.unfavorable,
+      ExpectationOutcome.opposite => n.opposite,
+      ExpectationOutcome.oppositeIntensified => n.oppositeIntensified,
+    };
   }
 
   /// Whether this is context-dependent (favorable/unfavorable).
@@ -92,27 +75,19 @@ extension ExpectationOutcomeDisplay on ExpectationOutcome {
   }
 
   /// Get contextual guidance for outcomes that need player interpretation.
-  String? get contextualGuidance {
-    switch (this) {
-      case ExpectationOutcome.favorable:
-        return 'Your expectation is mostly correct, but with a twist that benefits you.';
-      case ExpectationOutcome.unfavorable:
-        return 'Your expectation is mostly correct, but with a twist that creates difficulty.';
-      case ExpectationOutcome.modifiedIdea:
-        return 'Something unexpected. Let these words inspire how your expectation twists.';
-      default:
-        return null;
-    }
+  String? guidance(Translations t) {
+    final g = t.expectationCheck.outcomes.guidance;
+    return switch (this) {
+      ExpectationOutcome.favorable => g.favorable,
+      ExpectationOutcome.unfavorable => g.unfavorable,
+      ExpectationOutcome.modifiedIdea => g.modifiedIdea,
+      _ => null,
+    };
   }
 
   /// Get interpretation prompts for Modified Idea.
-  List<String>? get modifiedIdeaPrompts {
-    if (this != ExpectationOutcome.modifiedIdea) return null;
-    return [
-      'What new element does this add to the situation?',
-      'How does this change what you expected to happen?',
-    ];
-  }
+  List<String>? modifiedIdeaPrompts(Translations t) =>
+      isModifiedIdea ? t.expectationCheck.outcomes.modifiedIdeaPrompts : null;
 }
 
 /// Result of an Expectation Check.
@@ -124,15 +99,20 @@ class ExpectationCheckResult extends RollResult {
   /// Auto-rolled Modifier + Idea result when outcome is Modified Idea (O O)
   final DiscoverMeaningResult? meaningResult;
 
+  /// Modifier + Idea text from sessions saved before the meaning roll was
+  /// stored as a result. Shown as-is.
+  final String? legacyMeaning;
+
   ExpectationCheckResult({
     required this.fateDice,
     required this.fateSum,
     required this.outcome,
     this.meaningResult,
+    this.legacyMeaning,
     DateTime? timestamp,
   }) : super(
           type: RollType.expectationCheck,
-          description: 'Expectation Check',
+          description: AppLocale.en.translations.expectationCheck.results.title,
           diceResults: [
             ...fateDice,
             if (meaningResult != null) ...[
@@ -141,25 +121,56 @@ class ExpectationCheckResult extends RollResult {
             ],
           ],
           total: fateSum,
-          interpretation: meaningResult != null
-              ? '${outcome.displayText}: ${meaningResult.meaning}'
-              : outcome.displayText,
+          interpretation: _summary(
+              AppLocale.en.translations, outcome, meaningResult, legacyMeaning),
           timestamp: timestamp,
           metadata: {
             'fateDice': fateDice,
             'fateSum': fateSum,
             'outcome': outcome.name,
-            if (meaningResult != null) 'meaning': meaningResult.meaning,
+            if (meaningResult != null) 'meaningResult': meaningResult.toJson(),
+            // English text is kept for older app versions reading this data.
+            if (_meaningText(AppLocale.en.translations, meaningResult, legacyMeaning)
+                case final meaning?)
+              'meaning': meaning,
           },
         );
 
   @override
   String get className => 'ExpectationCheckResult';
 
+  @override
+  String title(Translations t) => t.expectationCheck.results.title;
+
+  @override
+  String summary(Translations t) =>
+      _summary(t, outcome, meaningResult, legacyMeaning);
+
+  static String? _meaningText(
+    Translations t,
+    DiscoverMeaningResult? meaningResult,
+    String? legacyMeaning,
+  ) =>
+      meaningResult != null ? meaningResult.summary(t) : legacyMeaning;
+
+  static String _summary(
+    Translations t,
+    ExpectationOutcome outcome,
+    DiscoverMeaningResult? meaningResult,
+    String? legacyMeaning,
+  ) {
+    final meaning = _meaningText(t, meaningResult, legacyMeaning);
+    return meaning != null
+        ? t.expectationCheck.results
+            .withMeaning(outcome: outcome.label(t), meaning: meaning)
+        : outcome.label(t);
+  }
+
   factory ExpectationCheckResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final fateDice = (meta['fateDice'] as List?)?.cast<int>() ??
         (json['diceResults'] as List).take(2).cast<int>().toList();
+    final meaningJson = safeMap(meta['meaningResult']);
     return ExpectationCheckResult(
       fateDice: fateDice,
       fateSum: meta['fateSum'] as int? ?? json['total'] as int,
@@ -167,9 +178,10 @@ class ExpectationCheckResult extends RollResult {
         (e) => e.name == (meta['outcome'] as String),
         orElse: () => ExpectationOutcome.expected,
       ),
-      meaningResult: meta['meaning'] != null
-          ? null // Cannot fully reconstruct meaningResult without full data
-          : null,
+      meaningResult: meaningJson == null
+          ? null
+          : DiscoverMeaningResult.fromJson(meaningJson),
+      legacyMeaning: meaningJson == null ? meta['meaning'] as String? : null,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
@@ -185,7 +197,7 @@ class ExpectationCheckResult extends RollResult {
     final buffer = StringBuffer();
     buffer.writeln('Expectation Check:');
     buffer.writeln('  Dice: [$fateSymbols]');
-    buffer.write('  Result: ${outcome.displayText}');
+    buffer.write('  Result: ${outcome.label(AppLocale.en.translations)}');
     if (meaningResult != null) {
       buffer.write('\n  Modifier + Idea: ${meaningResult!.meaning}');
     }

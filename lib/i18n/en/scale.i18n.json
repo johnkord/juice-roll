@@ -1,0 +1,66 @@
+{
+  "@@locale": "en",
+  "results": {
+    "title": "Scale",
+    "scaledValueTitle": "Scaled Value",
+    "scaledValue": "{base} → {scaled} ({modifier})",
+    "@scaledValue": "A value adjusted by a Scale roll, e.g. \"100 → 110.0 (+10%)\". {modifier} is a percentage."
+  },
+  "guidance": {
+    "noChange": "The value stays as expected. No adjustment needed.",
+    "increase": "The value is higher than expected. Consider why it might be more.",
+    "decrease": "The value is lower than expected. Consider why it might be less."
+  },
+  "@guidance": "Shown next to the Scale result.",
+  "examples": {
+    "noChange": [
+      "Shop price: Fair market value",
+      "Monster HP: Standard for this type",
+      "Travel time: Normal conditions"
+    ],
+    "plus10": [
+      "Shop price: Slightly marked up, popular item",
+      "Monster HP: Well-fed, healthy specimen",
+      "Travel time: Minor detour or delay"
+    ],
+    "plus25": [
+      "Shop price: Premium quality or limited stock",
+      "Monster HP: Stronger than usual, battle-scarred",
+      "Travel time: Bad weather slowing progress"
+    ],
+    "plus50": [
+      "Shop price: Rare item, high demand",
+      "Monster HP: Alpha of the pack, veteran",
+      "Travel time: Significant obstacles"
+    ],
+    "plus100": [
+      "Shop price: Extreme scarcity or luxury goods",
+      "Monster HP: Legendary specimen, ancient",
+      "Travel time: Major complications, double the journey"
+    ],
+    "minus10": [
+      "Shop price: Small discount, friendly merchant",
+      "Monster HP: Slightly weakened",
+      "Travel time: Good weather, clear roads"
+    ],
+    "minus25": [
+      "Shop price: Sale or bulk discount",
+      "Monster HP: Wounded, not at full strength",
+      "Travel time: Favorable conditions, shortcuts"
+    ],
+    "minus50": [
+      "Shop price: Desperate seller, damaged goods",
+      "Monster HP: Badly injured, half dead",
+      "Travel time: Excellent conditions, fast travel"
+    ],
+    "minus100": [
+      "Shop price: Free! Gift or stolen goods",
+      "Monster HP: Already dying, no fight left",
+      "Travel time: Instantaneous, teleportation?"
+    ]
+  },
+  "@examples": "Example uses of each Scale result (plus10 = +10%, minus50 = -50%, ...). Three rows each: shop price, monster HP, travel time. Shown as a bulleted list.",
+  "display": {
+    "examples": "Examples:"
+  }
+}
