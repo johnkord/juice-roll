@@ -1,263 +1,288 @@
 /// Static table data for Random Event generator.
 /// Extracted from random_event.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/randomEvent.i18n.json.
+/// This file keeps the table structure: which rolls pick which table.
+///
 /// Reference: random-event-challenge.md and random-tables.md
 library;
 
-/// Event focus types - d10 (from random-event-challenge.md)
-const List<String> eventFocusTypes = [
-  'Advance Time',    // 1
-  'Close Thread',    // 2
-  'Converge Thread', // 3
-  'Diverge Thread',  // 4
-  'Immersion',       // 5
-  'Keyed Event',     // 6
-  'New Character',   // 7
-  'NPC Action',      // 8
-  'Plot Armor',      // 9
-  'Remote Event',    // 0/10
-];
+import '../i18n/strings.g.dart';
 
-/// Descriptions for each event focus type.
-/// These provide guidance on how to interpret and use each result.
-/// Reference: Juice Oracle instructions - Random Event section.
-const Map<String, String> eventFocusDescriptions = {
-  'Advance Time': 
-    'Time in-game has advanced. Day turns to night, seasons change, '
-    'guards change patrol, rituals complete. Do bookkeeping: roll weather, '
-    'check torches, eat rations. If in a settlement, roll News.',
-  'Close Thread': 
-    'Roll on your thread list. That thread has ended without your intervention. '
-    'Determine WHY it ended and what it means for the story, then remove it.',
-  'Converge Thread': 
-    'Roll on your thread list. Something moves you closer to that thread, '
-    'intertwining with your current storyline. What connection was just revealed?',
-  'Diverge Thread': 
-    'Roll on your thread list. Something moves you away from that thread. '
-    'If current thread: perhaps it splits into two. What obstacle or distraction appeared?',
-  'Immersion': 
-    'Roll on the Immersion table and incorporate the sensory details '
-    'into what is currently happening. What do you see, hear, smell, or feel?',
-  'Keyed Event': 
-    'Something you WANT to happen, happens! Check your Keyed Event list. '
-    'No keyed events prepared? Roll a Plot Point instead.',
-  'New Character': 
-    'A new NPC is present in the scene. Roll on NPC and Name tables, '
-    'add to your character list. Could be person, creature, or important item.',
-  'NPC Action': 
-    'Roll on your Character list. That NPC performs an action. '
-    'If not present: flashback, scene change, or default to your companion.',
-  'Plot Armor': 
-    '✨ Whatever issue you are dealing with is SOLVED. ✨ This is your lifeline '
-    'in an unforgiving world. No follow-up needed—accept this gift!',
-  'Remote Event': 
-    'Something happens in a far away place that you don\'t yet know about. '
-    'Roll Locations list or Location Grid. Add to News for next Settlement visit.',
-};
+/// Rows in every Random Event table (d10, 0 is row 10).
+const int randomEventRowCount = 10;
 
-/// Suggested follow-up actions for each event focus type.
-/// Maps focus name to a list of suggested actions with their labels.
-const Map<String, List<EventFocusAction>> eventFocusActions = {
-  'Advance Time': [
-    EventFocusAction('weather', 'Roll Weather', 'Update conditions'),
-    EventFocusAction('news', 'Roll News', 'If in settlement'),
-  ],
-  'Close Thread': [
-    EventFocusAction('threadList', 'Roll on Thread List', 'Which thread ends'),
-    EventFocusAction('discoverMeaning', 'Discover Meaning', 'Why did it end?'),
-  ],
-  'Converge Thread': [
-    EventFocusAction('threadList', 'Roll on Thread List', 'Which thread converges'),
-    EventFocusAction('discoverMeaning', 'Discover Meaning', 'How are they connected?'),
-  ],
-  'Diverge Thread': [
-    EventFocusAction('threadList', 'Roll on Thread List', 'Which thread diverges'),
-    EventFocusAction('discoverMeaning', 'Discover Meaning', 'What causes the split?'),
-  ],
-  'Immersion': [
-    EventFocusAction('immersion', 'Roll Immersion', 'Sensory detail'),
-  ],
-  'Keyed Event': [
-    EventFocusAction('keyedEventList', 'Check Keyed Events', 'Your prepared events'),
-    EventFocusAction('plotPoint', 'Roll Plot Point', 'Fallback if no keyed events'),
-  ],
-  'New Character': [
-    EventFocusAction('npc', 'Generate NPC', 'Roll on NPC tables'),
-    EventFocusAction('name', 'Generate Name', 'Roll 3d20'),
-  ],
-  'NPC Action': [
-    EventFocusAction('characterList', 'Roll on Character List', 'Which NPC acts'),
-    EventFocusAction('npcAction', 'NPC Action', 'What they do'),
-    EventFocusAction('companion', 'Use Companion', 'If NPC not present'),
-  ],
-  'Plot Armor': [], // No follow-up needed - the problem is solved!
-  'Remote Event': [
-    EventFocusAction('locationList', 'Roll on Location List', 'Where it happens'),
-    EventFocusAction('locationGrid', 'Location Grid', 'Alternative if no list'),
-    EventFocusAction('discoverMeaning', 'Discover Meaning', 'What happened there?'),
-  ],
-};
+/// Random Event focus table (d10), in roll order.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum EventFocus {
+  advanceTime,
+  closeThread,
+  convergeThread,
+  divergeThread,
+  immersion,
+  keyedEvent,
+  newCharacter,
+  npcAction,
+  plotArmor,
+  remoteEvent;
+
+  /// Focus for a d10 roll (1-10).
+  static EventFocus fromRoll(int roll) => values[roll - 1];
+
+  String label(Translations t) {
+    final f = t.randomEvent.focuses;
+    return switch (this) {
+      advanceTime => f.advanceTime,
+      closeThread => f.closeThread,
+      convergeThread => f.convergeThread,
+      divergeThread => f.divergeThread,
+      immersion => f.immersion,
+      keyedEvent => f.keyedEvent,
+      newCharacter => f.newCharacter,
+      npcAction => f.npcAction,
+      plotArmor => f.plotArmor,
+      remoteEvent => f.remoteEvent,
+    };
+  }
+
+  /// How to interpret and use this focus.
+  /// Reference: Juice Oracle instructions - Random Event section.
+  String description(Translations t) {
+    final d = t.randomEvent.focusDescriptions;
+    return switch (this) {
+      advanceTime => d.advanceTime,
+      closeThread => d.closeThread,
+      convergeThread => d.convergeThread,
+      divergeThread => d.divergeThread,
+      immersion => d.immersion,
+      keyedEvent => d.keyedEvent,
+      newCharacter => d.newCharacter,
+      npcAction => d.npcAction,
+      plotArmor => d.plotArmor,
+      remoteEvent => d.remoteEvent,
+    };
+  }
+
+  /// A question that guides interpretation.
+  String prompt(Translations t) {
+    final p = t.randomEvent.focusPrompts;
+    return switch (this) {
+      advanceTime => p.advanceTime,
+      closeThread => p.closeThread,
+      convergeThread => p.convergeThread,
+      divergeThread => p.divergeThread,
+      immersion => p.immersion,
+      keyedEvent => p.keyedEvent,
+      newCharacter => p.newCharacter,
+      npcAction => p.npcAction,
+      plotArmor => p.plotArmor,
+      remoteEvent => p.remoteEvent,
+    };
+  }
+
+  /// Deeper context beyond [description].
+  String extendedGuidance(Translations t) {
+    final g = t.randomEvent.focusGuidance;
+    return switch (this) {
+      advanceTime => g.advanceTime,
+      closeThread => g.closeThread,
+      convergeThread => g.convergeThread,
+      divergeThread => g.divergeThread,
+      immersion => g.immersion,
+      keyedEvent => g.keyedEvent,
+      newCharacter => g.newCharacter,
+      npcAction => g.npcAction,
+      plotArmor => g.plotArmor,
+      remoteEvent => g.remoteEvent,
+    };
+  }
+
+  /// Suggested follow-up actions. Plot Armor needs none: the problem is solved.
+  List<EventFocusAction> actions(Translations t) {
+    final a = t.randomEvent.actions;
+    final h = t.randomEvent.actionHints;
+    return switch (this) {
+      advanceTime => [
+          EventFocusAction('weather', a.weather, h.advanceTime.weather),
+          EventFocusAction('news', a.news, h.advanceTime.news),
+        ],
+      closeThread => [
+          EventFocusAction('threadList', a.threadList, h.closeThread.threadList),
+          EventFocusAction('discoverMeaning', a.discoverMeaning,
+              h.closeThread.discoverMeaning),
+        ],
+      convergeThread => [
+          EventFocusAction(
+              'threadList', a.threadList, h.convergeThread.threadList),
+          EventFocusAction('discoverMeaning', a.discoverMeaning,
+              h.convergeThread.discoverMeaning),
+        ],
+      divergeThread => [
+          EventFocusAction(
+              'threadList', a.threadList, h.divergeThread.threadList),
+          EventFocusAction('discoverMeaning', a.discoverMeaning,
+              h.divergeThread.discoverMeaning),
+        ],
+      immersion => [
+          EventFocusAction('immersion', a.immersion, h.immersion.immersion),
+        ],
+      keyedEvent => [
+          EventFocusAction(
+              'keyedEventList', a.keyedEventList, h.keyedEvent.keyedEventList),
+          EventFocusAction('plotPoint', a.plotPoint, h.keyedEvent.plotPoint),
+        ],
+      newCharacter => [
+          EventFocusAction('npc', a.npc, h.newCharacter.npc),
+          EventFocusAction('name', a.name, h.newCharacter.name),
+        ],
+      npcAction => [
+          EventFocusAction(
+              'characterList', a.characterList, h.npcAction.characterList),
+          EventFocusAction('npcAction', a.npcAction, h.npcAction.npcAction),
+          EventFocusAction('companion', a.companion, h.npcAction.companion),
+        ],
+      plotArmor => const [],
+      remoteEvent => [
+          EventFocusAction(
+              'locationList', a.locationList, h.remoteEvent.locationList),
+          EventFocusAction(
+              'locationGrid', a.locationGrid, h.remoteEvent.locationGrid),
+          EventFocusAction('discoverMeaning', a.discoverMeaning,
+              h.remoteEvent.discoverMeaning),
+        ],
+    };
+  }
+
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before focuses were stored by name.
+  static EventFocus? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}
 
 /// Represents a suggested follow-up action for an event focus.
 class EventFocusAction {
   final String id;
   final String label;
   final String hint;
-  
+
   const EventFocusAction(this.id, this.label, this.hint);
 }
 
-/// Guidance for interpreting Modifier + Idea results.
-/// This is used in "Simple Mode" as an alternative to the Random Event Focus table.
-/// Reference: Juice instructions - "Pro Tip: When you roll a Random Event in this mode, 
-/// use the 'Modifier + Idea' tables to see what happens."
-const String modifierIdeaGuidance = 
-  'Use this result to alter the current scene or determine what happens next. '
-  'Interpret the pairing creatively based on your current context.';
+/// Random Event word tables (d10 each).
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum RandomTable {
+  modifier,
+  idea,
+  event,
+  person,
+  object;
 
-/// Category descriptions for Idea results.
-/// These help users understand what each category represents.
-const Map<String, String> ideaCategoryDescriptions = {
-  'Idea': 'Abstract concepts—things to think about, motivations, or intangible elements.',
-  'Event': 'Something that happens—plot triggers, occurrences, or changes in the story.',
-  'Person': 'An NPC archetype—consider rolling on the NPC tables for more detail.',
-  'Object': 'A symbolic item—could be literal or represent something thematically.',
-};
+  String label(Translations t) {
+    final l = t.randomEvent.tables;
+    return switch (this) {
+      modifier => l.modifier,
+      idea => l.idea,
+      event => l.event,
+      person => l.person,
+      object => l.object,
+    };
+  }
 
-/// Category probabilities for reference (d10 ranges).
-const Map<String, String> ideaCategoryRanges = {
-  'Idea': '1-3 (30%)',
-  'Event': '4-6 (30%)',
-  'Person': '7-8 (20%)',
-  'Object': '9-0 (20%)',
-};
+  List<String> words(Translations t) {
+    final r = t.randomEvent;
+    return switch (this) {
+      modifier => r.modifiers,
+      idea => r.ideas,
+      event => r.events,
+      person => r.people,
+      object => r.objects,
+    };
+  }
 
-/// Example keyed events from the Juice instructions.
-/// Used as inspiration when the user hasn't prepared any.
-const List<String> keyedEventExamples = [
-  'Random Zombie Attack',
-  'The BBEG appears',
-  'Earthquake!',
-  'The Ritual is Complete',
-];
+  static RandomTable? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}
 
-/// Extended guidance for specific event focuses.
-/// These provide deeper context beyond the basic description.
-const Map<String, String> eventFocusExtendedGuidance = {
-  'Advance Time':
-    'This is a bookkeeping prompt—don\'t just skip it! Time passing affects the world: '
-    'weather changes, NPCs complete tasks, villains progress their plans.',
-  'Close Thread':
-    'New threads will naturally form through play. It\'s only natural for threads '
-    'to end without your intervention as time passes. This keeps your list manageable.',
-  'Converge Thread':
-    'Sometimes, seemingly unrelated storylines become more connected than you first thought. '
-    'When this is revealed, it can produce an exciting and complex plot.',
-  'Diverge Thread':
-    'Bad things happen. Sometimes your character gets distracted, outside forces intervene, '
-    'or you come to a fork in the road. If current thread: maybe it splits into two threads.',
-  'Immersion':
-    'Roll for a sense (See, Hear, Smell, Feel), a location (behind, in front, etc.), '
-    'and optionally "what it causes" from the Emotion table. '
-    'The darker emotions often present more interesting situations to overcome.',
-  'Keyed Event':
-    'Think of it like a timer—things you want to happen eventually. '
-    'Examples: "Random Zombie Attack", "The BBEG appears", "Earthquake!"',
-  'New Character':
-    'Characters don\'t need to be people—could be a sentient sword, a dragon, '
-    'or an extremely important plot-based item. NPCs make the world come alive!',
-  'NPC Action':
-    'The NPC should act on their own—they aren\'t sitting around idle. '
-    'Consider their personality, needs, and motives from the NPC tables.',
-  'Plot Armor':
-    'This is rare—accept the gift! The oracle leans towards challenges and setbacks. '
-    'Plot Armor is your lifeline. No need to explain it—just take the win.',
-  'Remote Event':
-    'The rest of the world is still progressing forward. This event may become '
-    'known or relevant later—track it for future News rolls.',
-};
+/// Category of the second word in a Modifier + Idea pair.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum IdeaCategory {
+  idea, // 1-3 on d10
+  event, // 4-6 on d10
+  person, // 7-8 on d10
+  object; // 9-0 on d10
 
-/// Prompt questions for each event focus.
-/// These help guide interpretation by asking the right question.
-const Map<String, String> eventFocusPrompts = {
-  'Advance Time': 'What has changed while time passed?',
-  'Close Thread': 'Why did this thread end? What does it mean for the story?',
-  'Converge Thread': 'What connection between these threads was just revealed?',
-  'Diverge Thread': 'What obstacle or distraction pulls you away?',
-  'Immersion': 'What sensory detail draws your attention right now?',
-  'Keyed Event': 'Which prepared event happens now?',
-  'New Character': 'Who or what appears in the scene?',
-  'NPC Action': 'What does this character do? Why now?',
-  'Plot Armor': 'How is your current problem suddenly solved?',
-  'Remote Event': 'What happens far away that you don\'t yet know about?',
-};
+  /// Category for a d10 roll.
+  static IdeaCategory fromRoll(int roll) {
+    if (roll <= 3) return idea;
+    if (roll <= 6) return event;
+    if (roll <= 8) return person;
+    return object;
+  }
 
-/// Modifier words - d10 (from random-tables.md)
-const List<String> modifierWords = [
-  'Change',     // 1
-  'Continue',   // 2
-  'Decrease',   // 3
-  'Extra',      // 4
-  'Increase',   // 5
-  'Mundane',    // 6
-  'Mysterious', // 7
-  'Start',      // 8
-  'Stop',       // 9
-  'Strange',    // 0/10
-];
+  /// The table the word is rolled on.
+  RandomTable get table => switch (this) {
+        idea => RandomTable.idea,
+        event => RandomTable.event,
+        person => RandomTable.person,
+        object => RandomTable.object,
+      };
 
-/// Idea words (1-3) - d10
-const List<String> ideaWords = [
-  'Attention',     // 1
-  'Communication', // 2
-  'Danger',        // 3
-  'Element',       // 4
-  'Food',          // 5
-  'Home',          // 6
-  'Resource',      // 7
-  'Rumor',         // 8
-  'Secret',        // 9
-  'Vow',           // 0/10
-];
+  String label(Translations t) => table.label(t);
 
-/// Event words (4-6) - d10
-const List<String> eventWords = [
-  'Ambush',    // 1
-  'Anomaly',   // 2
-  'Blessing',  // 3
-  'Caravan',   // 4
-  'Curse',     // 5
-  'Discovery', // 6
-  'Escape',    // 7
-  'Journey',   // 8
-  'Prophecy',  // 9
-  'Ritual',    // 0/10
-];
+  List<String> words(Translations t) => table.words(t);
 
-/// Person words (7-8) - d10
-const List<String> personWords = [
-  'Criminal',    // 1
-  'Entertainer', // 2
-  'Expert',      // 3
-  'Mage',        // 4
-  'Mercenary',   // 5
-  'Noble',       // 6
-  'Priest',      // 7
-  'Ranger',      // 8
-  'Soldier',     // 9
-  'Transporter', // 0/10
-];
+  /// What this category represents.
+  String description(Translations t) {
+    final d = t.randomEvent.categoryDescriptions;
+    return switch (this) {
+      idea => d.idea,
+      event => d.event,
+      person => d.person,
+      object => d.object,
+    };
+  }
 
-/// Object words (9-0) - d10
-const List<String> objectWords = [
-  'Arrow',     // 1
-  'Candle',    // 2
-  'Cauldron',  // 3
-  'Chain',     // 4
-  'Claw',      // 5
-  'Hook',      // 6
-  'Hourglass', // 7
-  'Quill',     // 8
-  'Rose',      // 9
-  'Skull',     // 0/10
-];
+  /// d10 range and probability.
+  String get range => switch (this) {
+        idea => '1-3 (30%)',
+        event => '4-6 (30%)',
+        person => '7-8 (20%)',
+        object => '9-0 (20%)',
+      };
+
+  static IdeaCategory? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}

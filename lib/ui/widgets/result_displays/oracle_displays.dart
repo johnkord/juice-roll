@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/fate_dice_formatter.dart';
-import '../../../data/random_event_data.dart' as random_event_data;
 import '../../../i18n/strings.g.dart';
 import '../../../presets/discover_meaning.dart';
 import '../../../presets/expectation_check.dart';
@@ -33,15 +32,18 @@ void registerOracleDisplays() {
   ResultDisplayRegistry.registerLocalized<ExpectationCheckResult>(
       buildExpectationCheckDisplay);
   ResultDisplayRegistry.registerLocalized<ScaleResult>(buildScaleDisplay);
-  ResultDisplayRegistry.register<NextSceneResult>(buildNextSceneDisplay);
-  ResultDisplayRegistry.register<NextSceneWithFollowUpResult>(
+  ResultDisplayRegistry.registerLocalized<NextSceneResult>(
+      buildNextSceneDisplay);
+  ResultDisplayRegistry.registerLocalized<NextSceneWithFollowUpResult>(
       buildNextSceneWithFollowUpDisplay);
-  ResultDisplayRegistry.register<RandomEventResult>(buildRandomEventDisplay);
-  ResultDisplayRegistry.register<RandomEventFocusResult>(
+  ResultDisplayRegistry.registerLocalized<RandomEventResult>(
+      buildRandomEventDisplay);
+  ResultDisplayRegistry.registerLocalized<RandomEventFocusResult>(
       buildRandomEventFocusDisplay);
-  ResultDisplayRegistry.register<IdeaResult>(buildIdeaDisplay);
-  ResultDisplayRegistry.register<SingleTableResult>(buildSingleTableDisplay);
-  ResultDisplayRegistry.register<DiscoverMeaningResult>(
+  ResultDisplayRegistry.registerLocalized<IdeaResult>(buildIdeaDisplay);
+  ResultDisplayRegistry.registerLocalized<SingleTableResult>(
+      buildSingleTableDisplay);
+  ResultDisplayRegistry.registerLocalized<DiscoverMeaningResult>(
       buildDiscoverMeaningDisplay);
 }
 
@@ -840,10 +842,11 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
 /// Builds a guidance widget for Alter (Add/Remove Focus) scene results.
 /// Explains how to interpret "Add" vs "Remove" with examples.
 Widget _buildAlterSceneGuidanceWidget(
-    SceneType sceneType, String focus, ThemeData theme) {
-  final guidance = sceneType.alterGuidance;
-  final examples = sceneType.alterExamples;
+    SceneType sceneType, String focus, ThemeData theme, Translations t) {
+  final guidance = sceneType.alterGuidance(t);
+  final examples = sceneType.alterExamples(t);
   final isAdd = sceneType == SceneType.alterAdd;
+  final display = t.nextScene.display;
 
   return Container(
     padding: const EdgeInsets.all(10),
@@ -867,8 +870,8 @@ Widget _buildAlterSceneGuidanceWidget(
             Expanded(
               child: Text(
                 isAdd
-                    ? 'Add "$focus" to the scene'
-                    : 'Remove "$focus" from the scene',
+                    ? display.addFocus(focus: focus)
+                    : display.removeFocus(focus: focus),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -901,7 +904,7 @@ Widget _buildAlterSceneGuidanceWidget(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Examples:',
+                  display.examples,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: JuiceTheme.parchmentDark,
                     fontWeight: FontWeight.bold,
@@ -918,7 +921,7 @@ Widget _buildAlterSceneGuidanceWidget(
                           ),
                           children: [
                             TextSpan(
-                              text: '${example.$1}: ',
+                              text: display.exampleFocus(focus: example.$1),
                               style:
                                   const TextStyle(fontWeight: FontWeight.bold),
                             ),
@@ -1135,7 +1138,8 @@ Widget _buildScaleGuidanceWidget(
 // NEXT SCENE DISPLAY
 // =============================================================================
 
-Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
+Widget buildNextSceneDisplay(
+    NextSceneResult result, ThemeData theme, Translations t) {
   Color chipColor;
   switch (result.sceneType) {
     case SceneType.normal:
@@ -1166,7 +1170,7 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
           const SizedBox(width: 12),
           Chip(
             label: Text(
-              result.sceneType.displayText,
+              result.sceneType.label(t),
               style: TextStyle(color: chipColor, fontWeight: FontWeight.w600),
             ),
             backgroundColor: chipColor.withValues(alpha: 0.2),
@@ -1179,7 +1183,8 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
       if (result.sceneType.requiresFollowUp) ...[
         const SizedBox(height: 4),
         Text(
-          '→ Roll ${result.sceneType.followUpRoll}',
+          t.nextScene.display
+              .rollFollowUp(table: result.sceneType.followUpRoll(t) ?? ''),
           style: theme.textTheme.bodySmall?.copyWith(
             color: JuiceTheme.parchmentDark,
             fontStyle: FontStyle.italic,
@@ -1195,7 +1200,7 @@ Widget buildNextSceneDisplay(NextSceneResult result, ThemeData theme) {
 // =============================================================================
 
 Widget buildNextSceneWithFollowUpDisplay(
-    NextSceneWithFollowUpResult result, ThemeData theme) {
+    NextSceneWithFollowUpResult result, ThemeData theme, Translations t) {
   final sceneResult = result.sceneResult;
   Color chipColor;
   switch (sceneResult.sceneType) {
@@ -1227,7 +1232,7 @@ Widget buildNextSceneWithFollowUpDisplay(
           const SizedBox(width: 12),
           Chip(
             label: Text(
-              sceneResult.sceneType.displayText,
+              sceneResult.sceneType.label(t),
               style: TextStyle(color: chipColor, fontWeight: FontWeight.w600),
             ),
             backgroundColor: chipColor.withValues(alpha: 0.2),
@@ -1260,12 +1265,12 @@ Widget buildNextSceneWithFollowUpDisplay(
             ),
             const SizedBox(width: 4),
             Text(
-              'Focus: ',
+              t.nextScene.display.focusLabel,
               style: theme.textTheme.bodyMedium
                   ?.copyWith(color: JuiceTheme.parchmentDark),
             ),
             Chip(
-              label: Text(result.focusResult!.focus),
+              label: Text(result.focusResult!.focusText(t)),
               backgroundColor:
                   JuiceTheme.categoryExplore.withValues(alpha: 0.2),
               side: BorderSide(color: JuiceTheme.categoryExplore),
@@ -1277,8 +1282,8 @@ Widget buildNextSceneWithFollowUpDisplay(
         // Add guidance for Alter scene types
         if (sceneResult.sceneType.isAlter) ...[
           const SizedBox(height: 8),
-          _buildAlterSceneGuidanceWidget(
-              sceneResult.sceneType, result.focusResult!.focus, theme),
+          _buildAlterSceneGuidanceWidget(sceneResult.sceneType,
+              result.focusResult!.focusText(t), theme, t),
         ],
       ],
       if (result.ideaResult != null) ...[
@@ -1305,7 +1310,7 @@ Widget buildNextSceneWithFollowUpDisplay(
             const SizedBox(width: 4),
             Flexible(
               child: Text(
-                '${result.ideaResult!.modifier} ${result.ideaResult!.idea}',
+                result.ideaResult!.phrase(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontStyle: FontStyle.italic,
@@ -1356,6 +1361,24 @@ Widget buildNextSceneWithFollowUpDisplay(
           ],
         ),
       ],
+      if (result.legacyFollowUpText case final legacyText?) ...[
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Icon(Icons.arrow_forward,
+                size: 16, color: JuiceTheme.parchmentDark),
+            const SizedBox(width: 4),
+            Flexible(
+              child: Text(
+                legacyText,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     ],
   );
 }
@@ -1364,9 +1387,11 @@ Widget buildNextSceneWithFollowUpDisplay(
 // RANDOM EVENT DISPLAY
 // =============================================================================
 
-Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
+Widget buildRandomEventDisplay(
+    RandomEventResult result, ThemeData theme, Translations t) {
+  final focus = result.eventFocus;
   // Special styling for Plot Armor - it's a gift!
-  final isPlotArmor = result.focus == 'Plot Armor';
+  final isPlotArmor = focus == EventFocus.plotArmor;
   final focusColor = isPlotArmor ? JuiceTheme.success : Colors.amber;
 
   return Column(
@@ -1403,13 +1428,13 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              _getEventFocusIcon(result.focus),
+              _getEventFocusIcon(focus),
               size: 14,
               color: focusColor,
             ),
             const SizedBox(width: 6),
             Text(
-              result.focus,
+              focus.label(t),
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: isPlotArmor ? JuiceTheme.success : Colors.amber.shade800,
@@ -1423,13 +1448,12 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
         ),
       ),
       // One-line focus description (muted, italic)
-      if (random_event_data.eventFocusDescriptions[result.focus]?.isNotEmpty ??
-          false) ...[
+      if (focus.description(t).isNotEmpty) ...[
         const SizedBox(height: 2),
         Padding(
           padding: const EdgeInsets.only(left: 2, right: 2, bottom: 2),
           child: Text(
-            random_event_data.eventFocusDescriptions[result.focus]!,
+            focus.description(t),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -1457,7 +1481,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
             Icon(Icons.auto_awesome, size: 12, color: JuiceTheme.juiceOrange),
             const SizedBox(width: 6),
             Text(
-              '${result.modifier} ${result.idea}',
+              result.phrase(t),
               style: theme.textTheme.bodyMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.italic,
@@ -1470,7 +1494,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
       ),
 
       // Compact prompt question
-      if (random_event_data.eventFocusPrompts.containsKey(result.focus)) ...[
+      if (focus.prompt(t).isNotEmpty) ...[
         const SizedBox(height: 6),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1479,7 +1503,7 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
             const SizedBox(width: 4),
             Expanded(
               child: Text(
-                random_event_data.eventFocusPrompts[result.focus]!,
+                focus.prompt(t),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: focusColor,
                   fontWeight: FontWeight.w500,
@@ -1501,8 +1525,9 @@ Widget buildRandomEventDisplay(RandomEventResult result, ThemeData theme) {
 /// Compact display for Random Event Focus (focus-only roll).
 /// Shows: dice roll, focus chip with icon, prompt question.
 Widget buildRandomEventFocusDisplay(
-    RandomEventFocusResult result, ThemeData theme) {
-  final isPlotArmor = result.focus == 'Plot Armor';
+    RandomEventFocusResult result, ThemeData theme, Translations t) {
+  final focus = result.eventFocus;
+  final isPlotArmor = focus == EventFocus.plotArmor;
   final focusColor = isPlotArmor ? JuiceTheme.success : Colors.amber;
 
   return Column(
@@ -1539,14 +1564,14 @@ Widget buildRandomEventFocusDisplay(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Icon(
-                  _getEventFocusIcon(result.focus),
+                  _getEventFocusIcon(focus),
                   size: 12,
                   color:
                       isPlotArmor ? JuiceTheme.success : Colors.amber.shade700,
                 ),
                 const SizedBox(width: 4),
                 Text(
-                  result.focus,
+                  focus.label(t),
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: isPlotArmor
@@ -1560,13 +1585,12 @@ Widget buildRandomEventFocusDisplay(
         ],
       ),
       // One-line focus description (muted, italic)
-      if (random_event_data.eventFocusDescriptions[result.focus]?.isNotEmpty ??
-          false) ...[
+      if (focus.description(t).isNotEmpty) ...[
         const SizedBox(height: 2),
         Padding(
           padding: const EdgeInsets.only(left: 2, right: 2, bottom: 2),
           child: Text(
-            random_event_data.eventFocusDescriptions[result.focus]!,
+            focus.description(t),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
@@ -1579,10 +1603,10 @@ Widget buildRandomEventFocusDisplay(
         ),
       ],
       // Prompt question
-      if (random_event_data.eventFocusPrompts.containsKey(result.focus)) ...[
+      if (focus.prompt(t).isNotEmpty) ...[
         const SizedBox(height: 6),
         Text(
-          random_event_data.eventFocusPrompts[result.focus]!,
+          focus.prompt(t),
           style: theme.textTheme.bodySmall?.copyWith(
             color: isPlotArmor ? JuiceTheme.success : Colors.amber.shade700,
             fontWeight: FontWeight.w500,
@@ -1595,32 +1619,18 @@ Widget buildRandomEventFocusDisplay(
 }
 
 /// Get appropriate icon for each event focus type.
-IconData _getEventFocusIcon(String focus) {
-  switch (focus) {
-    case 'Advance Time':
-      return Icons.schedule;
-    case 'Close Thread':
-      return Icons.cancel_outlined;
-    case 'Converge Thread':
-      return Icons.merge;
-    case 'Diverge Thread':
-      return Icons.call_split;
-    case 'Immersion':
-      return Icons.self_improvement;
-    case 'Keyed Event':
-      return Icons.vpn_key;
-    case 'New Character':
-      return Icons.person_add;
-    case 'NPC Action':
-      return Icons.directions_run;
-    case 'Plot Armor':
-      return Icons.shield;
-    case 'Remote Event':
-      return Icons.public;
-    default:
-      return Icons.flash_on;
-  }
-}
+IconData _getEventFocusIcon(EventFocus focus) => switch (focus) {
+      EventFocus.advanceTime => Icons.schedule,
+      EventFocus.closeThread => Icons.cancel_outlined,
+      EventFocus.convergeThread => Icons.merge,
+      EventFocus.divergeThread => Icons.call_split,
+      EventFocus.immersion => Icons.self_improvement,
+      EventFocus.keyedEvent => Icons.vpn_key,
+      EventFocus.newCharacter => Icons.person_add,
+      EventFocus.npcAction => Icons.directions_run,
+      EventFocus.plotArmor => Icons.shield,
+      EventFocus.remoteEvent => Icons.public,
+    };
 
 // =============================================================================
 // IDEA DISPLAY
@@ -1629,32 +1639,17 @@ IconData _getEventFocusIcon(String focus) {
 /// Display for Modifier + Idea results.
 /// In "Simple Mode", this replaces the Random Event Focus table.
 /// Reference: Juice instructions - Pro Tip about Simple Mode.
-Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
-  final categoryDescription =
-      random_event_data.ideaCategoryDescriptions[result.ideaCategory] ?? '';
-  final categoryRange =
-      random_event_data.ideaCategoryRanges[result.ideaCategory] ?? '';
+Widget buildIdeaDisplay(IdeaResult result, ThemeData theme, Translations t) {
+  final categoryDescription = result.category.description(t);
+  final categoryRange = result.category.range;
 
   // Color coding by category
-  Color categoryColor;
-  IconData categoryIcon;
-  switch (result.ideaCategory) {
-    case 'Idea':
-      categoryColor = JuiceTheme.mystic;
-      categoryIcon = Icons.lightbulb_outline;
-    case 'Event':
-      categoryColor = JuiceTheme.danger;
-      categoryIcon = Icons.flash_on;
-    case 'Person':
-      categoryColor = JuiceTheme.info;
-      categoryIcon = Icons.person;
-    case 'Object':
-      categoryColor = JuiceTheme.success;
-      categoryIcon = Icons.category;
-    default:
-      categoryColor = JuiceTheme.gold;
-      categoryIcon = Icons.auto_awesome;
-  }
+  final (Color categoryColor, IconData categoryIcon) = switch (result.category) {
+    IdeaCategory.idea => (JuiceTheme.mystic, Icons.lightbulb_outline),
+    IdeaCategory.event => (JuiceTheme.danger, Icons.flash_on),
+    IdeaCategory.person => (JuiceTheme.info, Icons.person),
+    IdeaCategory.object => (JuiceTheme.success, Icons.category),
+  };
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -1692,7 +1687,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
                 Icon(categoryIcon, size: 12, color: categoryColor),
                 const SizedBox(width: 4),
                 Text(
-                  result.ideaCategory,
+                  result.category.label(t),
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: categoryColor,
                     fontWeight: FontWeight.bold,
@@ -1727,7 +1722,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
             Icon(Icons.auto_awesome, size: 16, color: JuiceTheme.juiceOrange),
             const SizedBox(width: 8),
             Text(
-              '${result.modifier} ${result.idea}',
+              result.phrase(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontStyle: FontStyle.italic,
@@ -1780,7 +1775,7 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                'Simple Mode: Use this in place of the Random Event Focus table.',
+                t.randomEvent.display.simpleModeTip,
                 style: TextStyle(
                   fontSize: 10,
                   fontStyle: FontStyle.italic,
@@ -1801,9 +1796,9 @@ Widget buildIdeaDisplay(IdeaResult result, ThemeData theme) {
 
 /// Display for individual table rolls (Modifier, Idea, Event, Person, Object).
 /// These are the building blocks of Random Events and Meaning tables.
-Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
-  // Get appropriate icon and color based on table name
-  final (IconData icon, Color color) = _getTableStyle(result.tableName);
+Widget buildSingleTableDisplay(
+    SingleTableResult result, ThemeData theme, Translations t) {
+  final (IconData icon, Color color) = _getTableStyle(result.table);
 
   return Row(
     crossAxisAlignment: CrossAxisAlignment.center,
@@ -1843,7 +1838,7 @@ Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
       // Result word - prominent display
       Expanded(
         child: Text(
-          result.result,
+          result.resultText(t),
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
             fontStyle: FontStyle.italic,
@@ -1857,29 +1852,21 @@ Widget buildSingleTableDisplay(SingleTableResult result, ThemeData theme) {
 }
 
 /// Get icon and color for each table type.
-(IconData, Color) _getTableStyle(String tableName) {
-  switch (tableName.toLowerCase()) {
-    case 'modifier':
-      return (Icons.change_circle_outlined, JuiceTheme.juiceOrange);
-    case 'idea':
-      return (Icons.lightbulb_outline, JuiceTheme.gold);
-    case 'event':
-      return (Icons.flash_on, JuiceTheme.rust);
-    case 'person':
-      return (Icons.person_outline, JuiceTheme.mystic);
-    case 'object':
-      return (Icons.category_outlined, JuiceTheme.success);
-    default:
-      return (Icons.casino, JuiceTheme.parchmentDark);
-  }
-}
+(IconData, Color) _getTableStyle(RandomTable table) => switch (table) {
+      RandomTable.modifier =>
+        (Icons.change_circle_outlined, JuiceTheme.juiceOrange),
+      RandomTable.idea => (Icons.lightbulb_outline, JuiceTheme.gold),
+      RandomTable.event => (Icons.flash_on, JuiceTheme.rust),
+      RandomTable.person => (Icons.person_outline, JuiceTheme.mystic),
+      RandomTable.object => (Icons.category_outlined, JuiceTheme.success),
+    };
 
 // =============================================================================
 // DISCOVER MEANING DISPLAY
 // =============================================================================
 
 Widget buildDiscoverMeaningDisplay(
-    DiscoverMeaningResult result, ThemeData theme) {
+    DiscoverMeaningResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -1915,7 +1902,7 @@ Widget buildDiscoverMeaningDisplay(
                   Border.all(color: JuiceTheme.mystic.withValues(alpha: 0.4)),
             ),
             child: Text(
-              result.adjective,
+              result.adjectiveText(t),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,
@@ -1941,7 +1928,7 @@ Widget buildDiscoverMeaningDisplay(
               ),
             ),
             child: Text(
-              result.noun,
+              result.nounText(t),
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 15,

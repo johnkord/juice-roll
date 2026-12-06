@@ -56,12 +56,15 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
 	late final Translations$ironsworn$en ironsworn = Translations$ironsworn$en.internal(_root);
 	late final Translations$location$en location = Translations$location$en.internal(_root);
+	late final Translations$meaning$en meaning = Translations$meaning$en.internal(_root);
 	late final Translations$monster$en monster = Translations$monster$en.internal(_root);
 	late final Translations$names$en names = Translations$names$en.internal(_root);
+	late final Translations$nextScene$en nextScene = Translations$nextScene$en.internal(_root);
 	late final Translations$npcAction$en npcAction = Translations$npcAction$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
 	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
+	late final Translations$randomEvent$en randomEvent = Translations$randomEvent$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$scale$en scale = Translations$scale$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
@@ -857,6 +860,70 @@ class Translations$location$en {
 	late final Translations$location$dialog$en dialog = Translations$location$dialog$en.internal(_root);
 }
 
+// Path: meaning
+class Translations$meaning$en {
+	Translations$meaning$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Discover Meaning, column 1, d20, rows 1-20. Single words used as prompts; some are verbs. Shown before a noun: "{adjective} {noun}". Pick forms that read well alone.
+	List<String> get adjectives => [
+		'Ancient',
+		'Betray',
+		'Conceal',
+		'Dangerous',
+		'Helpful',
+		'Loud',
+		'Powerful',
+		'Reveal',
+		'Transform',
+		'Unexpected',
+		'Artificial',
+		'Burning',
+		'Communicate',
+		'Deceive',
+		'Dirty',
+		'Disagreeable',
+		'Oppose',
+		'Peaceful',
+		'Reassuring',
+		'Specialized',
+	];
+
+	/// Discover Meaning, column 2, d20, rows 1-20. Single words used as prompts; some are verbs. Shown after an adjective: "{adjective} {noun}".
+	List<String> get nouns => [
+		'Burden',
+		'Complexity',
+		'Conflict',
+		'Control',
+		'Direction',
+		'Happiness',
+		'Memory',
+		'Move',
+		'Shadow',
+		'Trust',
+		'Assist',
+		'Break',
+		'Command',
+		'Delay',
+		'Duration',
+		'Failure',
+		'Fight',
+		'Leave',
+		'Sacrifice',
+		'Threshold',
+	];
+
+	/// A Discover Meaning pair, e.g. "Ancient Shadow". Words are paired at random and may not agree grammatically.
+	///
+	/// en: '{adjective} {noun}'
+	String phrase({required Object adjective, required Object noun}) => '${adjective} ${noun}';
+
+	late final Translations$meaning$results$en results = Translations$meaning$results$en.internal(_root);
+}
+
 // Path: monster
 class Translations$monster$en {
 	Translations$monster$en.internal(this._root);
@@ -990,6 +1057,46 @@ class Translations$names$en {
 	late final Translations$names$results$en results = Translations$names$results$en.internal(_root);
 	late final Translations$names$display$en display = Translations$names$display$en.internal(_root);
 	late final Translations$names$dialog$en dialog = Translations$names$dialog$en.internal(_root);
+}
+
+// Path: nextScene
+class Translations$nextScene$en {
+	Translations$nextScene$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Next Scene outcomes from 2 Fate dice. Shown on a chip in the result card.
+	late final Translations$nextScene$sceneTypes$en sceneTypes = Translations$nextScene$sceneTypes$en.internal(_root);
+
+	late final Translations$nextScene$sceneDescriptions$en sceneDescriptions = Translations$nextScene$sceneDescriptions$en.internal(_root);
+
+	/// Table to roll after an Alter (Focus) or Interrupt (Plot Point) scene.
+	late final Translations$nextScene$followUps$en followUps = Translations$nextScene$followUps$en.internal(_root);
+
+	/// Focus table, d10, rows 1-10 (0 is row 10). The element a scene adds or removes, e.g. Add "Ally" to the scene.
+	List<String> get focuses => [
+		'Enemy',
+		'Monster',
+		'Event',
+		'Environment',
+		'Community',
+		'Person',
+		'Information',
+		'Location',
+		'Object',
+		'Ally',
+	];
+
+	late final Translations$nextScene$alterGuidance$en alterGuidance = Translations$nextScene$alterGuidance$en.internal(_root);
+
+	/// Example readings of an Alter scene. focus is shown in bold before the text: "Ally: A friend unexpectedly shows up". Use the same words as the focuses table.
+	late final Translations$nextScene$alterExamples$en alterExamples = Translations$nextScene$alterExamples$en.internal(_root);
+
+	late final Translations$nextScene$results$en results = Translations$nextScene$results$en.internal(_root);
+	late final Translations$nextScene$display$en display = Translations$nextScene$display$en.internal(_root);
+	late final Translations$nextScene$dialog$en dialog = Translations$nextScene$dialog$en.internal(_root);
 }
 
 // Path: npcAction
@@ -1196,6 +1303,131 @@ class Translations$quest$en {
 
 	late final Translations$quest$results$en results = Translations$quest$results$en.internal(_root);
 	late final Translations$quest$display$en display = Translations$quest$display$en.internal(_root);
+}
+
+// Path: randomEvent
+class Translations$randomEvent$en {
+	Translations$randomEvent$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Random Event focus table, d10. Shown on a chip and before the event phrase: "{focus}: {phrase}".
+	late final Translations$randomEvent$focuses$en focuses = Translations$randomEvent$focuses$en.internal(_root);
+
+	/// How to use each Random Event focus. Shown under the focus chip (two lines at most) and in the dialog reference.
+	late final Translations$randomEvent$focusDescriptions$en focusDescriptions = Translations$randomEvent$focusDescriptions$en.internal(_root);
+
+	/// A question that helps interpret each focus. Shown at the bottom of the result card.
+	late final Translations$randomEvent$focusPrompts$en focusPrompts = Translations$randomEvent$focusPrompts$en.internal(_root);
+
+	/// Longer guidance for each focus, beyond the short description.
+	late final Translations$randomEvent$focusGuidance$en focusGuidance = Translations$randomEvent$focusGuidance$en.internal(_root);
+
+	/// Suggested follow-up actions after a Random Event focus.
+	late final Translations$randomEvent$actions$en actions = Translations$randomEvent$actions$en.internal(_root);
+
+	/// Short hint under each suggested action, grouped by focus. Plot Armor has no follow-up.
+	late final Translations$randomEvent$actionHints$en actionHints = Translations$randomEvent$actionHints$en.internal(_root);
+
+	/// Example keyed events from the Juice instructions, used as inspiration.
+	List<String> get keyedEventExamples => [
+		'Random Zombie Attack',
+		'The BBEG appears',
+		'Earthquake!',
+		'The Ritual is Complete',
+	];
+
+	/// How to read a Modifier + Idea pair in Simple Mode.
+	///
+	/// en: 'Use this result to alter the current scene or determine what happens next. Interpret the pairing creatively based on your current context.'
+	String get modifierIdeaGuidance => 'Use this result to alter the current scene or determine what happens next. Interpret the pairing creatively based on your current context.';
+
+	/// Names of the Random Event word tables. Also the Idea categories: a Modifier + Idea pair draws its second word from Idea, Event, Person or Object.
+	late final Translations$randomEvent$tables$en tables = Translations$randomEvent$tables$en.internal(_root);
+
+	/// Modifier table, d10, rows 1-10 (0 is row 10). Shown before an idea word: "{modifier} {idea}", e.g. "Strange Resource".
+	List<String> get modifiers => [
+		'Change',
+		'Continue',
+		'Decrease',
+		'Extra',
+		'Increase',
+		'Mundane',
+		'Mysterious',
+		'Start',
+		'Stop',
+		'Strange',
+	];
+
+	/// Idea table, d10. Abstract concepts. Shown after a modifier: "{modifier} {idea}".
+	List<String> get ideas => [
+		'Attention',
+		'Communication',
+		'Danger',
+		'Element',
+		'Food',
+		'Home',
+		'Resource',
+		'Rumor',
+		'Secret',
+		'Vow',
+	];
+
+	/// Event table, d10. Things that happen. Shown after a modifier like ideas. Quest and NPC Action also roll on it.
+	List<String> get events => [
+		'Ambush',
+		'Anomaly',
+		'Blessing',
+		'Caravan',
+		'Curse',
+		'Discovery',
+		'Escape',
+		'Journey',
+		'Prophecy',
+		'Ritual',
+	];
+
+	/// Person table, d10. NPC archetypes. Shown after a modifier like ideas. Quest and NPC Action also roll on it.
+	List<String> get people => [
+		'Criminal',
+		'Entertainer',
+		'Expert',
+		'Mage',
+		'Mercenary',
+		'Noble',
+		'Priest',
+		'Ranger',
+		'Soldier',
+		'Transporter',
+	];
+
+	/// Object table, d10. Symbolic items. Shown after a modifier like ideas. Settlement uses it in establishment names ("The Crimson Candle"); Quest and NPC Action also roll on it.
+	List<String> get objects => [
+		'Arrow',
+		'Candle',
+		'Cauldron',
+		'Chain',
+		'Claw',
+		'Hook',
+		'Hourglass',
+		'Quill',
+		'Rose',
+		'Skull',
+	];
+
+	/// What each Idea category means. Shown under a Modifier + Idea result.
+	late final Translations$randomEvent$categoryDescriptions$en categoryDescriptions = Translations$randomEvent$categoryDescriptions$en.internal(_root);
+
+	/// A Modifier + Idea pair, e.g. "Strange Resource". Words come from different tables at random and may not agree grammatically.
+	///
+	/// en: '{modifier} {idea}'
+	String phrase({required Object modifier, required Object idea}) => '${modifier} ${idea}';
+
+	late final Translations$randomEvent$results$en results = Translations$randomEvent$results$en.internal(_root);
+	late final Translations$randomEvent$display$en display = Translations$randomEvent$display$en.internal(_root);
+	late final Translations$randomEvent$dialog$en dialog = Translations$randomEvent$dialog$en.internal(_root);
 }
 
 // Path: results
@@ -4602,6 +4834,18 @@ class Translations$location$dialog$en {
 	String get roll => 'Roll 1d100';
 }
 
+// Path: meaning.results
+class Translations$meaning$results$en {
+	Translations$meaning$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Discover Meaning'
+	String get title => 'Discover Meaning';
+}
+
 // Path: monster.difficulties
 class Translations$monster$difficulties$en {
 	Translations$monster$difficulties$en.internal(this._root);
@@ -5067,6 +5311,235 @@ class Translations$names$dialog$en {
 	///
 	/// en: '• Simple: Tolimaea, Mayosid, Nenetar • Masculine: Osuma, Likel, Risan • Feminine: Nedeli, Eyosi, Kisora'
 	String get examplesText => '• Simple: Tolimaea, Mayosid, Nenetar\n• Masculine: Osuma, Likel, Risan\n• Feminine: Nedeli, Eyosi, Kisora';
+}
+
+// Path: nextScene.sceneTypes
+class Translations$nextScene$sceneTypes$en {
+	Translations$nextScene$sceneTypes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Normal'
+	String get normal => 'Normal';
+
+	/// en: 'Alter (Add Focus)'
+	String get alterAdd => 'Alter (Add Focus)';
+
+	/// en: 'Alter (Remove Focus)'
+	String get alterRemove => 'Alter (Remove Focus)';
+
+	/// en: 'Interrupt (Favorable)'
+	String get interruptFavorable => 'Interrupt (Favorable)';
+
+	/// en: 'Interrupt (Unfavorable)'
+	String get interruptUnfavorable => 'Interrupt (Unfavorable)';
+}
+
+// Path: nextScene.sceneDescriptions
+class Translations$nextScene$sceneDescriptions$en {
+	Translations$nextScene$sceneDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The scene proceeds as expected.'
+	String get normal => 'The scene proceeds as expected.';
+
+	/// en: 'The scene is modified - add an element. Roll on the Focus table.'
+	String get alterAdd => 'The scene is modified - add an element. Roll on the Focus table.';
+
+	/// en: 'The scene is modified - remove an element. Roll on the Focus table.'
+	String get alterRemove => 'The scene is modified - remove an element. Roll on the Focus table.';
+
+	/// en: 'The expected scene is interrupted by something favorable. Roll on the Plot Point table.'
+	String get interruptFavorable => 'The expected scene is interrupted by something favorable. Roll on the Plot Point table.';
+
+	/// en: 'The expected scene is interrupted by something unfavorable. Roll on the Plot Point table.'
+	String get interruptUnfavorable => 'The expected scene is interrupted by something unfavorable. Roll on the Plot Point table.';
+}
+
+// Path: nextScene.followUps
+class Translations$nextScene$followUps$en {
+	Translations$nextScene$followUps$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Focus'
+	String get focus => 'Focus';
+
+	/// en: 'Plot Point'
+	String get plotPoint => 'Plot Point';
+}
+
+// Path: nextScene.alterGuidance
+class Translations$nextScene$alterGuidance$en {
+	Translations$nextScene$alterGuidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Introduce or emphasize this element in the scene.'
+	String get alterAdd => 'Introduce or emphasize this element in the scene.';
+
+	/// en: 'Diminish or remove this element's influence from the scene.'
+	String get alterRemove => 'Diminish or remove this element\'s influence from the scene.';
+}
+
+// Path: nextScene.alterExamples
+class Translations$nextScene$alterExamples$en {
+	Translations$nextScene$alterExamples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$nextScene$alterExamples$alterAdd$en alterAdd = Translations$nextScene$alterExamples$alterAdd$en.internal(_root);
+	late final Translations$nextScene$alterExamples$alterRemove$en alterRemove = Translations$nextScene$alterExamples$alterRemove$en.internal(_root);
+}
+
+// Path: nextScene.results
+class Translations$nextScene$results$en {
+	Translations$nextScene$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Next Scene'
+	String get title => 'Next Scene';
+
+	/// en: 'Focus'
+	String get focusTitle => 'Focus';
+
+	/// A scene type with the result of its follow-up roll, e.g. "Alter (Add Focus) → Ally".
+	///
+	/// en: '{scene} → {followUp}'
+	String withFollowUp({required Object scene, required Object followUp}) => '${scene} → ${followUp}';
+}
+
+// Path: nextScene.display
+class Translations$nextScene$display$en {
+	Translations$nextScene$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Reminder under a scene type. table is "Focus" or "Plot Point".
+	///
+	/// en: '→ Roll {table}'
+	String rollFollowUp({required Object table}) => '→ Roll ${table}';
+
+	/// Label before the rolled focus chip. Keep the trailing space.
+	///
+	/// en: 'Focus: '
+	String get focusLabel => 'Focus: ';
+
+	/// en: 'Add "{focus}" to the scene'
+	String addFocus({required Object focus}) => 'Add "${focus}" to the scene';
+
+	/// en: 'Remove "{focus}" from the scene'
+	String removeFocus({required Object focus}) => 'Remove "${focus}" from the scene';
+
+	/// en: 'Examples:'
+	String get examples => 'Examples:';
+
+	/// Bold label before an example reading. Keep the trailing space.
+	///
+	/// en: '{focus}: '
+	String exampleFocus({required Object focus}) => '${focus}: ';
+}
+
+// Path: nextScene.dialog
+class Translations$nextScene$dialog$en {
+	Translations$nextScene$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Next Scene'
+	String get title => 'Next Scene';
+
+	/// en: 'Challenge your expected next scene. Roll 2dF to see if the scene proceeds normally, is altered, or is interrupted.'
+	String get intro => 'Challenge your expected next scene. Roll 2dF to see if the scene proceeds normally, is altered, or is interrupted.';
+
+	/// en: 'Roll Scene Transition'
+	String get rollTransition => 'Roll Scene Transition';
+
+	/// en: 'Quick Roll (2dF)'
+	String get quickRoll => 'Quick Roll (2dF)';
+
+	/// en: 'Scene type only, roll follow-up manually'
+	String get quickRollHint => 'Scene type only, roll follow-up manually';
+
+	/// en: 'Full Roll (Auto)'
+	String get fullRoll => 'Full Roll (Auto)';
+
+	/// en: 'Auto-rolls Focus (Alter) or Plot Point (Interrupt)'
+	String get fullRollHint => 'Auto-rolls Focus (Alter) or Plot Point (Interrupt)';
+
+	/// en: 'Auto-rolls Modifier+Idea (Alter) or Plot Point (Interrupt)'
+	String get fullRollSimpleHint => 'Auto-rolls Modifier+Idea (Alter) or Plot Point (Interrupt)';
+
+	/// en: 'Follow-up Tables'
+	String get followUpTables => 'Follow-up Tables';
+
+	/// en: 'Focus'
+	String get focus => 'Focus';
+
+	/// Short button label for Modifier + Idea.
+	///
+	/// en: 'Mod + Idea'
+	String get modPlusIdea => 'Mod + Idea';
+
+	/// en: '2dF Scene Transitions'
+	String get transitions => '2dF Scene Transitions';
+
+	/// Short outcome labels in the dice reference. Keep them short.
+	///
+	/// en: 'Alter (Add)'
+	String get alterAdd => 'Alter (Add)';
+
+	/// en: 'Roll Focus: Introduce or emphasize this element in the scene'
+	String get alterAddHint => 'Roll Focus: Introduce or emphasize this element in the scene';
+
+	/// en: 'Alter (Remove)'
+	String get alterRemove => 'Alter (Remove)';
+
+	/// en: 'Roll Focus: Diminish or remove this element's influence from the scene'
+	String get alterRemoveHint => 'Roll Focus: Diminish or remove this element\'s influence from the scene';
+
+	/// en: 'Interrupt (+)'
+	String get interruptFavorable => 'Interrupt (+)';
+
+	/// en: 'Interrupt (−)'
+	String get interruptUnfavorable => 'Interrupt (−)';
+
+	/// Any blank Fate die. ○ is the blank die symbol; keep it.
+	///
+	/// en: 'Any ○'
+	String get anyBlank => 'Any ○';
+
+	/// en: '= Normal (proceeds as expected)'
+	String get normalOutcome => '= Normal (proceeds as expected)';
+
+	/// en: 'Simple Mode: Use Modifier + Idea instead of Focus for Alter'
+	String get simpleMode => 'Simple Mode: Use Modifier + Idea instead of Focus for Alter';
+
+	/// en: 'Example: PC rents a room, expects to wake in morning'
+	String get exampleTitle => 'Example: PC rents a room, expects to wake in morning';
+
+	/// Very short scene type names in a 40px column.
+	late final Translations$nextScene$dialog$exampleTypes$en exampleTypes = Translations$nextScene$dialog$exampleTypes$en.internal(_root);
+
+	/// How the example scene changes. The quoted word is the rolled focus or plot point.
+	late final Translations$nextScene$dialog$exampleResults$en exampleResults = Translations$nextScene$dialog$exampleResults$en.internal(_root);
 }
 
 // Path: npcAction.motives
@@ -5762,6 +6235,398 @@ class Translations$quest$display$en {
 	///
 	/// en: '({caption})'
 	String chipCaption({required Object caption}) => '(${caption})';
+}
+
+// Path: randomEvent.focuses
+class Translations$randomEvent$focuses$en {
+	Translations$randomEvent$focuses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Advance Time'
+	String get advanceTime => 'Advance Time';
+
+	/// en: 'Close Thread'
+	String get closeThread => 'Close Thread';
+
+	/// en: 'Converge Thread'
+	String get convergeThread => 'Converge Thread';
+
+	/// en: 'Diverge Thread'
+	String get divergeThread => 'Diverge Thread';
+
+	/// en: 'Immersion'
+	String get immersion => 'Immersion';
+
+	/// en: 'Keyed Event'
+	String get keyedEvent => 'Keyed Event';
+
+	/// en: 'New Character'
+	String get newCharacter => 'New Character';
+
+	/// en: 'NPC Action'
+	String get npcAction => 'NPC Action';
+
+	/// en: 'Plot Armor'
+	String get plotArmor => 'Plot Armor';
+
+	/// en: 'Remote Event'
+	String get remoteEvent => 'Remote Event';
+}
+
+// Path: randomEvent.focusDescriptions
+class Translations$randomEvent$focusDescriptions$en {
+	Translations$randomEvent$focusDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Time in-game has advanced. Day turns to night, seasons change, guards change patrol, rituals complete. Do bookkeeping: roll weather, check torches, eat rations. If in a settlement, roll News.'
+	String get advanceTime => 'Time in-game has advanced. Day turns to night, seasons change, guards change patrol, rituals complete. Do bookkeeping: roll weather, check torches, eat rations. If in a settlement, roll News.';
+
+	/// en: 'Roll on your thread list. That thread has ended without your intervention. Determine WHY it ended and what it means for the story, then remove it.'
+	String get closeThread => 'Roll on your thread list. That thread has ended without your intervention. Determine WHY it ended and what it means for the story, then remove it.';
+
+	/// en: 'Roll on your thread list. Something moves you closer to that thread, intertwining with your current storyline. What connection was just revealed?'
+	String get convergeThread => 'Roll on your thread list. Something moves you closer to that thread, intertwining with your current storyline. What connection was just revealed?';
+
+	/// en: 'Roll on your thread list. Something moves you away from that thread. If current thread: perhaps it splits into two. What obstacle or distraction appeared?'
+	String get divergeThread => 'Roll on your thread list. Something moves you away from that thread. If current thread: perhaps it splits into two. What obstacle or distraction appeared?';
+
+	/// en: 'Roll on the Immersion table and incorporate the sensory details into what is currently happening. What do you see, hear, smell, or feel?'
+	String get immersion => 'Roll on the Immersion table and incorporate the sensory details into what is currently happening. What do you see, hear, smell, or feel?';
+
+	/// en: 'Something you WANT to happen, happens! Check your Keyed Event list. No keyed events prepared? Roll a Plot Point instead.'
+	String get keyedEvent => 'Something you WANT to happen, happens! Check your Keyed Event list. No keyed events prepared? Roll a Plot Point instead.';
+
+	/// en: 'A new NPC is present in the scene. Roll on NPC and Name tables, add to your character list. Could be person, creature, or important item.'
+	String get newCharacter => 'A new NPC is present in the scene. Roll on NPC and Name tables, add to your character list. Could be person, creature, or important item.';
+
+	/// en: 'Roll on your Character list. That NPC performs an action. If not present: flashback, scene change, or default to your companion.'
+	String get npcAction => 'Roll on your Character list. That NPC performs an action. If not present: flashback, scene change, or default to your companion.';
+
+	/// en: '✨ Whatever issue you are dealing with is SOLVED. ✨ This is your lifeline in an unforgiving world. No follow-up needed—accept this gift!'
+	String get plotArmor => '✨ Whatever issue you are dealing with is SOLVED. ✨ This is your lifeline in an unforgiving world. No follow-up needed—accept this gift!';
+
+	/// en: 'Something happens in a far away place that you don't yet know about. Roll Locations list or Location Grid. Add to News for next Settlement visit.'
+	String get remoteEvent => 'Something happens in a far away place that you don\'t yet know about. Roll Locations list or Location Grid. Add to News for next Settlement visit.';
+}
+
+// Path: randomEvent.focusPrompts
+class Translations$randomEvent$focusPrompts$en {
+	Translations$randomEvent$focusPrompts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What has changed while time passed?'
+	String get advanceTime => 'What has changed while time passed?';
+
+	/// en: 'Why did this thread end? What does it mean for the story?'
+	String get closeThread => 'Why did this thread end? What does it mean for the story?';
+
+	/// en: 'What connection between these threads was just revealed?'
+	String get convergeThread => 'What connection between these threads was just revealed?';
+
+	/// en: 'What obstacle or distraction pulls you away?'
+	String get divergeThread => 'What obstacle or distraction pulls you away?';
+
+	/// en: 'What sensory detail draws your attention right now?'
+	String get immersion => 'What sensory detail draws your attention right now?';
+
+	/// en: 'Which prepared event happens now?'
+	String get keyedEvent => 'Which prepared event happens now?';
+
+	/// en: 'Who or what appears in the scene?'
+	String get newCharacter => 'Who or what appears in the scene?';
+
+	/// en: 'What does this character do? Why now?'
+	String get npcAction => 'What does this character do? Why now?';
+
+	/// en: 'How is your current problem suddenly solved?'
+	String get plotArmor => 'How is your current problem suddenly solved?';
+
+	/// en: 'What happens far away that you don't yet know about?'
+	String get remoteEvent => 'What happens far away that you don\'t yet know about?';
+}
+
+// Path: randomEvent.focusGuidance
+class Translations$randomEvent$focusGuidance$en {
+	Translations$randomEvent$focusGuidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This is a bookkeeping prompt—don't just skip it! Time passing affects the world: weather changes, NPCs complete tasks, villains progress their plans.'
+	String get advanceTime => 'This is a bookkeeping prompt—don\'t just skip it! Time passing affects the world: weather changes, NPCs complete tasks, villains progress their plans.';
+
+	/// en: 'New threads will naturally form through play. It's only natural for threads to end without your intervention as time passes. This keeps your list manageable.'
+	String get closeThread => 'New threads will naturally form through play. It\'s only natural for threads to end without your intervention as time passes. This keeps your list manageable.';
+
+	/// en: 'Sometimes, seemingly unrelated storylines become more connected than you first thought. When this is revealed, it can produce an exciting and complex plot.'
+	String get convergeThread => 'Sometimes, seemingly unrelated storylines become more connected than you first thought. When this is revealed, it can produce an exciting and complex plot.';
+
+	/// en: 'Bad things happen. Sometimes your character gets distracted, outside forces intervene, or you come to a fork in the road. If current thread: maybe it splits into two threads.'
+	String get divergeThread => 'Bad things happen. Sometimes your character gets distracted, outside forces intervene, or you come to a fork in the road. If current thread: maybe it splits into two threads.';
+
+	/// en: 'Roll for a sense (See, Hear, Smell, Feel), a location (behind, in front, etc.), and optionally "what it causes" from the Emotion table. The darker emotions often present more interesting situations to overcome.'
+	String get immersion => 'Roll for a sense (See, Hear, Smell, Feel), a location (behind, in front, etc.), and optionally "what it causes" from the Emotion table. The darker emotions often present more interesting situations to overcome.';
+
+	/// en: 'Think of it like a timer—things you want to happen eventually. Examples: "Random Zombie Attack", "The BBEG appears", "Earthquake!"'
+	String get keyedEvent => 'Think of it like a timer—things you want to happen eventually. Examples: "Random Zombie Attack", "The BBEG appears", "Earthquake!"';
+
+	/// en: 'Characters don't need to be people—could be a sentient sword, a dragon, or an extremely important plot-based item. NPCs make the world come alive!'
+	String get newCharacter => 'Characters don\'t need to be people—could be a sentient sword, a dragon, or an extremely important plot-based item. NPCs make the world come alive!';
+
+	/// en: 'The NPC should act on their own—they aren't sitting around idle. Consider their personality, needs, and motives from the NPC tables.'
+	String get npcAction => 'The NPC should act on their own—they aren\'t sitting around idle. Consider their personality, needs, and motives from the NPC tables.';
+
+	/// en: 'This is rare—accept the gift! The oracle leans towards challenges and setbacks. Plot Armor is your lifeline. No need to explain it—just take the win.'
+	String get plotArmor => 'This is rare—accept the gift! The oracle leans towards challenges and setbacks. Plot Armor is your lifeline. No need to explain it—just take the win.';
+
+	/// en: 'The rest of the world is still progressing forward. This event may become known or relevant later—track it for future News rolls.'
+	String get remoteEvent => 'The rest of the world is still progressing forward. This event may become known or relevant later—track it for future News rolls.';
+}
+
+// Path: randomEvent.actions
+class Translations$randomEvent$actions$en {
+	Translations$randomEvent$actions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll Weather'
+	String get weather => 'Roll Weather';
+
+	/// en: 'Roll News'
+	String get news => 'Roll News';
+
+	/// en: 'Roll on Thread List'
+	String get threadList => 'Roll on Thread List';
+
+	/// en: 'Discover Meaning'
+	String get discoverMeaning => 'Discover Meaning';
+
+	/// en: 'Roll Immersion'
+	String get immersion => 'Roll Immersion';
+
+	/// en: 'Check Keyed Events'
+	String get keyedEventList => 'Check Keyed Events';
+
+	/// en: 'Roll Plot Point'
+	String get plotPoint => 'Roll Plot Point';
+
+	/// en: 'Generate NPC'
+	String get npc => 'Generate NPC';
+
+	/// en: 'Generate Name'
+	String get name => 'Generate Name';
+
+	/// en: 'Roll on Character List'
+	String get characterList => 'Roll on Character List';
+
+	/// en: 'NPC Action'
+	String get npcAction => 'NPC Action';
+
+	/// en: 'Use Companion'
+	String get companion => 'Use Companion';
+
+	/// en: 'Roll on Location List'
+	String get locationList => 'Roll on Location List';
+
+	/// en: 'Location Grid'
+	String get locationGrid => 'Location Grid';
+}
+
+// Path: randomEvent.actionHints
+class Translations$randomEvent$actionHints$en {
+	Translations$randomEvent$actionHints$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$randomEvent$actionHints$advanceTime$en advanceTime = Translations$randomEvent$actionHints$advanceTime$en.internal(_root);
+	late final Translations$randomEvent$actionHints$closeThread$en closeThread = Translations$randomEvent$actionHints$closeThread$en.internal(_root);
+	late final Translations$randomEvent$actionHints$convergeThread$en convergeThread = Translations$randomEvent$actionHints$convergeThread$en.internal(_root);
+	late final Translations$randomEvent$actionHints$divergeThread$en divergeThread = Translations$randomEvent$actionHints$divergeThread$en.internal(_root);
+	late final Translations$randomEvent$actionHints$immersion$en immersion = Translations$randomEvent$actionHints$immersion$en.internal(_root);
+	late final Translations$randomEvent$actionHints$keyedEvent$en keyedEvent = Translations$randomEvent$actionHints$keyedEvent$en.internal(_root);
+	late final Translations$randomEvent$actionHints$newCharacter$en newCharacter = Translations$randomEvent$actionHints$newCharacter$en.internal(_root);
+	late final Translations$randomEvent$actionHints$npcAction$en npcAction = Translations$randomEvent$actionHints$npcAction$en.internal(_root);
+	late final Translations$randomEvent$actionHints$remoteEvent$en remoteEvent = Translations$randomEvent$actionHints$remoteEvent$en.internal(_root);
+}
+
+// Path: randomEvent.tables
+class Translations$randomEvent$tables$en {
+	Translations$randomEvent$tables$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Modifier'
+	String get modifier => 'Modifier';
+
+	/// en: 'Idea'
+	String get idea => 'Idea';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'Person'
+	String get person => 'Person';
+
+	/// en: 'Object'
+	String get object => 'Object';
+}
+
+// Path: randomEvent.categoryDescriptions
+class Translations$randomEvent$categoryDescriptions$en {
+	Translations$randomEvent$categoryDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Abstract concepts—things to think about, motivations, or intangible elements.'
+	String get idea => 'Abstract concepts—things to think about, motivations, or intangible elements.';
+
+	/// en: 'Something that happens—plot triggers, occurrences, or changes in the story.'
+	String get event => 'Something that happens—plot triggers, occurrences, or changes in the story.';
+
+	/// en: 'An NPC archetype—consider rolling on the NPC tables for more detail.'
+	String get person => 'An NPC archetype—consider rolling on the NPC tables for more detail.';
+
+	/// en: 'A symbolic item—could be literal or represent something thematically.'
+	String get object => 'A symbolic item—could be literal or represent something thematically.';
+}
+
+// Path: randomEvent.results
+class Translations$randomEvent$results$en {
+	Translations$randomEvent$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random Event'
+	String get eventTitle => 'Random Event';
+
+	/// en: 'Random Event Focus'
+	String get focusTitle => 'Random Event Focus';
+
+	/// A full random event: focus and Modifier + Idea phrase, e.g. "Plot Armor: Strange Resource".
+	///
+	/// en: '{focus}: {phrase}'
+	String event({required Object focus, required Object phrase}) => '${focus}: ${phrase}';
+}
+
+// Path: randomEvent.display
+class Translations$randomEvent$display$en {
+	Translations$randomEvent$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Simple Mode: Use this in place of the Random Event Focus table.'
+	String get simpleModeTip => 'Simple Mode: Use this in place of the Random Event Focus table.';
+}
+
+// Path: randomEvent.dialog
+class Translations$randomEvent$dialog$en {
+	Translations$randomEvent$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random Tables'
+	String get title => 'Random Tables';
+
+	/// en: '"Discover Meaning" provides abstract concepts. These tables provide something more concrete for nouns.'
+	String get intro => '"Discover Meaning" provides abstract concepts. These tables provide something more concrete for nouns.';
+
+	/// en: 'Simple Mode / Alter Scene'
+	String get simpleMode => 'Simple Mode / Alter Scene';
+
+	/// en: 'Modifier + Idea'
+	String get modifierPlusIdea => 'Modifier + Idea';
+
+	/// en: 'Replaces Random Event table • 2d10'
+	String get modifierPlusIdeaHint => 'Replaces Random Event table • 2d10';
+
+	/// en: 'Individual Tables (d10)'
+	String get individualTables => 'Individual Tables (d10)';
+
+	/// en: 'Modifier + Category'
+	String get modifierPlusCategory => 'Modifier + Category';
+
+	/// en: 'Random'
+	String get randomCategory => 'Random';
+
+	/// Which d10 rolls pick which Idea category. Placeholders are the category names.
+	///
+	/// en: '1-3: {idea}, 4-6: {event} 7-8: {person}, 9-0: {object}'
+	String randomCategoryHint({required Object idea, required Object event, required Object person, required Object object}) => '1-3: ${idea}, 4-6: ${event}\n7-8: ${person}, 9-0: ${object}';
+
+	/// en: 'Scene triggers'
+	String get eventHint => 'Scene triggers';
+
+	/// en: 'NPC generation'
+	String get personHint => 'NPC generation';
+
+	/// en: 'Items & things'
+	String get objectHint => 'Items & things';
+
+	/// Button label: a modifier word plus a word from this category.
+	///
+	/// en: '+ {category}'
+	String plusCategory({required Object category}) => '+ ${category}';
+
+	/// Tooltip of the same button.
+	///
+	/// en: 'Modifier + {category}'
+	String modifierPlus({required Object category}) => 'Modifier + ${category}';
+
+	/// A few words from a table, then an ellipsis meaning there are more.
+	///
+	/// en: '{words}...'
+	String examples({required Object words}) => '${words}...';
+
+	/// Goes between example words in a list.
+	///
+	/// en: ', '
+	String get exampleSeparator => ', ';
+
+	/// en: 'Random Event Focus'
+	String get focusHeader => 'Random Event Focus';
+
+	/// en: 'For double blanks on Fate Check (primary die left)'
+	String get focusHint => 'For double blanks on Fate Check (primary die left)';
+
+	/// en: 'Focus Only'
+	String get focusOnly => 'Focus Only';
+
+	/// en: 'Full Event'
+	String get fullEvent => 'Full Event';
+
+	/// en: 'Event Focus Reference'
+	String get focusReference => 'Event Focus Reference';
+
+	/// Compact list of the 10 focuses with their d10 faces, in a small monospace font. Two lines; shorten names to fit.
+	///
+	/// en: '1 Advance Time 2 Close Thread 3 Converge 4 Diverge 5 Immersion 6 Keyed Event 7 New Character 8 NPC Action 9 Plot Armor 0 Remote'
+	String get focusReferenceCompact => '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote';
+
+	/// en: 'Tip: Use Color + Object for naming Establishments!'
+	String get tip => 'Tip: Use Color + Object for naming Establishments!';
 }
 
 // Path: results.dice
@@ -7873,6 +8738,78 @@ class Translations$ironsworn$dialog$preview$en {
 	String get cursed => 'd100 + Cursed d10';
 }
 
+// Path: nextScene.alterExamples.alterAdd
+class Translations$nextScene$alterExamples$alterAdd$en {
+	Translations$nextScene$alterExamples$alterAdd$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$nextScene$alterExamples$alterAdd$ally$en ally = Translations$nextScene$alterExamples$alterAdd$ally$en.internal(_root);
+	late final Translations$nextScene$alterExamples$alterAdd$enemy$en enemy = Translations$nextScene$alterExamples$alterAdd$enemy$en.internal(_root);
+	late final Translations$nextScene$alterExamples$alterAdd$environment$en environment = Translations$nextScene$alterExamples$alterAdd$environment$en.internal(_root);
+}
+
+// Path: nextScene.alterExamples.alterRemove
+class Translations$nextScene$alterExamples$alterRemove$en {
+	Translations$nextScene$alterExamples$alterRemove$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$nextScene$alterExamples$alterRemove$environmentArctic$en environmentArctic = Translations$nextScene$alterExamples$alterRemove$environmentArctic$en.internal(_root);
+	late final Translations$nextScene$alterExamples$alterRemove$enemy$en enemy = Translations$nextScene$alterExamples$alterRemove$enemy$en.internal(_root);
+	late final Translations$nextScene$alterExamples$alterRemove$community$en community = Translations$nextScene$alterExamples$alterRemove$community$en.internal(_root);
+}
+
+// Path: nextScene.dialog.exampleTypes
+class Translations$nextScene$dialog$exampleTypes$en {
+	Translations$nextScene$dialog$exampleTypes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Normal'
+	String get normal => 'Normal';
+
+	/// en: 'Alter+'
+	String get alterAdd => 'Alter+';
+
+	/// en: 'Alter−'
+	String get alterRemove => 'Alter−';
+
+	/// en: 'Int (+)'
+	String get interruptFavorable => 'Int (+)';
+
+	/// en: 'Int (−)'
+	String get interruptUnfavorable => 'Int (−)';
+}
+
+// Path: nextScene.dialog.exampleResults
+class Translations$nextScene$dialog$exampleResults$en {
+	Translations$nextScene$dialog$exampleResults$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Wake up as expected.'
+	String get normal => 'Wake up as expected.';
+
+	/// en: '"Ally" → Friend knocks on door.'
+	String get alterAdd => '"Ally" → Friend knocks on door.';
+
+	/// en: '"Arctic" → Hot, stalls closed.'
+	String get alterRemove => '"Arctic" → Hot, stalls closed.';
+
+	/// en: '"Reinforcements" → Sheriff catches thief.'
+	String get interruptFavorable => '"Reinforcements" → Sheriff catches thief.';
+
+	/// en: '"Battle" → Assassin visits!'
+	String get interruptUnfavorable => '"Battle" → Assassin visits!';
+}
+
 // Path: npcAction.dialog.modes
 class Translations$npcAction$dialog$modes$en {
 	Translations$npcAction$dialog$modes$en.internal(this._root);
@@ -7892,6 +8829,144 @@ class Translations$npcAction$dialog$modes$en {
 
 	/// en: 'offensive'
 	String get offensive => 'offensive';
+}
+
+// Path: randomEvent.actionHints.advanceTime
+class Translations$randomEvent$actionHints$advanceTime$en {
+	Translations$randomEvent$actionHints$advanceTime$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Update conditions'
+	String get weather => 'Update conditions';
+
+	/// en: 'If in settlement'
+	String get news => 'If in settlement';
+}
+
+// Path: randomEvent.actionHints.closeThread
+class Translations$randomEvent$actionHints$closeThread$en {
+	Translations$randomEvent$actionHints$closeThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Which thread ends'
+	String get threadList => 'Which thread ends';
+
+	/// en: 'Why did it end?'
+	String get discoverMeaning => 'Why did it end?';
+}
+
+// Path: randomEvent.actionHints.convergeThread
+class Translations$randomEvent$actionHints$convergeThread$en {
+	Translations$randomEvent$actionHints$convergeThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Which thread converges'
+	String get threadList => 'Which thread converges';
+
+	/// en: 'How are they connected?'
+	String get discoverMeaning => 'How are they connected?';
+}
+
+// Path: randomEvent.actionHints.divergeThread
+class Translations$randomEvent$actionHints$divergeThread$en {
+	Translations$randomEvent$actionHints$divergeThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Which thread diverges'
+	String get threadList => 'Which thread diverges';
+
+	/// en: 'What causes the split?'
+	String get discoverMeaning => 'What causes the split?';
+}
+
+// Path: randomEvent.actionHints.immersion
+class Translations$randomEvent$actionHints$immersion$en {
+	Translations$randomEvent$actionHints$immersion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sensory detail'
+	String get immersion => 'Sensory detail';
+}
+
+// Path: randomEvent.actionHints.keyedEvent
+class Translations$randomEvent$actionHints$keyedEvent$en {
+	Translations$randomEvent$actionHints$keyedEvent$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your prepared events'
+	String get keyedEventList => 'Your prepared events';
+
+	/// en: 'Fallback if no keyed events'
+	String get plotPoint => 'Fallback if no keyed events';
+}
+
+// Path: randomEvent.actionHints.newCharacter
+class Translations$randomEvent$actionHints$newCharacter$en {
+	Translations$randomEvent$actionHints$newCharacter$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll on NPC tables'
+	String get npc => 'Roll on NPC tables';
+
+	/// en: 'Roll 3d20'
+	String get name => 'Roll 3d20';
+}
+
+// Path: randomEvent.actionHints.npcAction
+class Translations$randomEvent$actionHints$npcAction$en {
+	Translations$randomEvent$actionHints$npcAction$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Which NPC acts'
+	String get characterList => 'Which NPC acts';
+
+	/// en: 'What they do'
+	String get npcAction => 'What they do';
+
+	/// en: 'If NPC not present'
+	String get companion => 'If NPC not present';
+}
+
+// Path: randomEvent.actionHints.remoteEvent
+class Translations$randomEvent$actionHints$remoteEvent$en {
+	Translations$randomEvent$actionHints$remoteEvent$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Where it happens'
+	String get locationList => 'Where it happens';
+
+	/// en: 'Alternative if no list'
+	String get locationGrid => 'Alternative if no list';
+
+	/// en: 'What happened there?'
+	String get discoverMeaning => 'What happened there?';
 }
 
 // Path: settlement.results.detailTitles
@@ -8348,6 +9423,96 @@ class Translations$details$guidance$texts$positiveEmotion$en with DetailGuidance
 		'A hidden compartment with supplies → Joy, hope',
 		'A note from an old friend → Warmth, nostalgia',
 	];
+}
+
+// Path: nextScene.alterExamples.alterAdd.ally
+class Translations$nextScene$alterExamples$alterAdd$ally$en {
+	Translations$nextScene$alterExamples$alterAdd$ally$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Ally'
+	String get focus => 'Ally';
+
+	/// en: 'A friend unexpectedly shows up'
+	String get text => 'A friend unexpectedly shows up';
+}
+
+// Path: nextScene.alterExamples.alterAdd.enemy
+class Translations$nextScene$alterExamples$alterAdd$enemy$en {
+	Translations$nextScene$alterExamples$alterAdd$enemy$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Enemy'
+	String get focus => 'Enemy';
+
+	/// en: 'A rival appears in the scene'
+	String get text => 'A rival appears in the scene';
+}
+
+// Path: nextScene.alterExamples.alterAdd.environment
+class Translations$nextScene$alterExamples$alterAdd$environment$en {
+	Translations$nextScene$alterExamples$alterAdd$environment$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Environment'
+	String get focus => 'Environment';
+
+	/// en: 'Weather or terrain becomes a factor'
+	String get text => 'Weather or terrain becomes a factor';
+}
+
+// Path: nextScene.alterExamples.alterRemove.environmentArctic
+class Translations$nextScene$alterExamples$alterRemove$environmentArctic$en {
+	Translations$nextScene$alterExamples$alterRemove$environmentArctic$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Environment → Arctic'
+	String get focus => 'Environment → Arctic';
+
+	/// en: 'An extremely hot morning; clear skies instead of snow'
+	String get text => 'An extremely hot morning; clear skies instead of snow';
+}
+
+// Path: nextScene.alterExamples.alterRemove.enemy
+class Translations$nextScene$alterExamples$alterRemove$enemy$en {
+	Translations$nextScene$alterExamples$alterRemove$enemy$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Enemy'
+	String get focus => 'Enemy';
+
+	/// en: 'Your foe is absent or distracted'
+	String get text => 'Your foe is absent or distracted';
+}
+
+// Path: nextScene.alterExamples.alterRemove.community
+class Translations$nextScene$alterExamples$alterRemove$community$en {
+	Translations$nextScene$alterExamples$alterRemove$community$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Community'
+	String get focus => 'Community';
+
+	/// en: 'The usual crowds are gone'
+	String get text => 'The usual crowds are gone';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -9616,6 +10781,48 @@ extension on Translations {
 			'location.dialog.zoomDescription' => 'Use iterative zooming:\n1. Grid overlays world map → roll to zoom in\n2. Grid overlays region → roll again\n3. Grid overlays settlement → roll for building\n4. Keep zooming until you have your answer',
 			'location.dialog.zoomUseFor' => 'Remote Events, hidden treasure locations',
 			'location.dialog.roll' => 'Roll 1d100',
+			'meaning.adjectives.0' => 'Ancient',
+			'meaning.adjectives.1' => 'Betray',
+			'meaning.adjectives.2' => 'Conceal',
+			'meaning.adjectives.3' => 'Dangerous',
+			'meaning.adjectives.4' => 'Helpful',
+			'meaning.adjectives.5' => 'Loud',
+			'meaning.adjectives.6' => 'Powerful',
+			'meaning.adjectives.7' => 'Reveal',
+			'meaning.adjectives.8' => 'Transform',
+			'meaning.adjectives.9' => 'Unexpected',
+			'meaning.adjectives.10' => 'Artificial',
+			'meaning.adjectives.11' => 'Burning',
+			'meaning.adjectives.12' => 'Communicate',
+			'meaning.adjectives.13' => 'Deceive',
+			'meaning.adjectives.14' => 'Dirty',
+			'meaning.adjectives.15' => 'Disagreeable',
+			'meaning.adjectives.16' => 'Oppose',
+			'meaning.adjectives.17' => 'Peaceful',
+			'meaning.adjectives.18' => 'Reassuring',
+			'meaning.adjectives.19' => 'Specialized',
+			'meaning.nouns.0' => 'Burden',
+			'meaning.nouns.1' => 'Complexity',
+			'meaning.nouns.2' => 'Conflict',
+			'meaning.nouns.3' => 'Control',
+			'meaning.nouns.4' => 'Direction',
+			'meaning.nouns.5' => 'Happiness',
+			'meaning.nouns.6' => 'Memory',
+			'meaning.nouns.7' => 'Move',
+			'meaning.nouns.8' => 'Shadow',
+			'meaning.nouns.9' => 'Trust',
+			'meaning.nouns.10' => 'Assist',
+			'meaning.nouns.11' => 'Break',
+			'meaning.nouns.12' => 'Command',
+			'meaning.nouns.13' => 'Delay',
+			'meaning.nouns.14' => 'Duration',
+			'meaning.nouns.15' => 'Failure',
+			'meaning.nouns.16' => 'Fight',
+			'meaning.nouns.17' => 'Leave',
+			'meaning.nouns.18' => 'Sacrifice',
+			'meaning.nouns.19' => 'Threshold',
+			'meaning.phrase' => ({required Object adjective, required Object noun}) => '${adjective} ${noun}',
+			'meaning.results.title' => 'Discover Meaning',
 			'monster.monsters.0.0' => 'Wolf',
 			'monster.monsters.0.1' => 'Ice Mephit',
 			'monster.monsters.0.2' => 'Winter Wolf',
@@ -9828,6 +11035,85 @@ extension on Translations {
 			'names.dialog.feminineHint' => '@+ (advantage)',
 			'names.dialog.examples' => 'Examples',
 			'names.dialog.examplesText' => '• Simple: Tolimaea, Mayosid, Nenetar\n• Masculine: Osuma, Likel, Risan\n• Feminine: Nedeli, Eyosi, Kisora',
+			'nextScene.sceneTypes.normal' => 'Normal',
+			'nextScene.sceneTypes.alterAdd' => 'Alter (Add Focus)',
+			'nextScene.sceneTypes.alterRemove' => 'Alter (Remove Focus)',
+			'nextScene.sceneTypes.interruptFavorable' => 'Interrupt (Favorable)',
+			'nextScene.sceneTypes.interruptUnfavorable' => 'Interrupt (Unfavorable)',
+			'nextScene.sceneDescriptions.normal' => 'The scene proceeds as expected.',
+			'nextScene.sceneDescriptions.alterAdd' => 'The scene is modified - add an element. Roll on the Focus table.',
+			'nextScene.sceneDescriptions.alterRemove' => 'The scene is modified - remove an element. Roll on the Focus table.',
+			'nextScene.sceneDescriptions.interruptFavorable' => 'The expected scene is interrupted by something favorable. Roll on the Plot Point table.',
+			'nextScene.sceneDescriptions.interruptUnfavorable' => 'The expected scene is interrupted by something unfavorable. Roll on the Plot Point table.',
+			'nextScene.followUps.focus' => 'Focus',
+			'nextScene.followUps.plotPoint' => 'Plot Point',
+			'nextScene.focuses.0' => 'Enemy',
+			'nextScene.focuses.1' => 'Monster',
+			'nextScene.focuses.2' => 'Event',
+			'nextScene.focuses.3' => 'Environment',
+			'nextScene.focuses.4' => 'Community',
+			'nextScene.focuses.5' => 'Person',
+			'nextScene.focuses.6' => 'Information',
+			'nextScene.focuses.7' => 'Location',
+			'nextScene.focuses.8' => 'Object',
+			'nextScene.focuses.9' => 'Ally',
+			'nextScene.alterGuidance.alterAdd' => 'Introduce or emphasize this element in the scene.',
+			'nextScene.alterGuidance.alterRemove' => 'Diminish or remove this element\'s influence from the scene.',
+			'nextScene.alterExamples.alterAdd.ally.focus' => 'Ally',
+			'nextScene.alterExamples.alterAdd.ally.text' => 'A friend unexpectedly shows up',
+			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Enemy',
+			'nextScene.alterExamples.alterAdd.enemy.text' => 'A rival appears in the scene',
+			_ => null,
+		} ?? switch (path) {
+			'nextScene.alterExamples.alterAdd.environment.focus' => 'Environment',
+			'nextScene.alterExamples.alterAdd.environment.text' => 'Weather or terrain becomes a factor',
+			'nextScene.alterExamples.alterRemove.environmentArctic.focus' => 'Environment → Arctic',
+			'nextScene.alterExamples.alterRemove.environmentArctic.text' => 'An extremely hot morning; clear skies instead of snow',
+			'nextScene.alterExamples.alterRemove.enemy.focus' => 'Enemy',
+			'nextScene.alterExamples.alterRemove.enemy.text' => 'Your foe is absent or distracted',
+			'nextScene.alterExamples.alterRemove.community.focus' => 'Community',
+			'nextScene.alterExamples.alterRemove.community.text' => 'The usual crowds are gone',
+			'nextScene.results.title' => 'Next Scene',
+			'nextScene.results.focusTitle' => 'Focus',
+			'nextScene.results.withFollowUp' => ({required Object scene, required Object followUp}) => '${scene} → ${followUp}',
+			'nextScene.display.rollFollowUp' => ({required Object table}) => '→ Roll ${table}',
+			'nextScene.display.focusLabel' => 'Focus: ',
+			'nextScene.display.addFocus' => ({required Object focus}) => 'Add "${focus}" to the scene',
+			'nextScene.display.removeFocus' => ({required Object focus}) => 'Remove "${focus}" from the scene',
+			'nextScene.display.examples' => 'Examples:',
+			'nextScene.display.exampleFocus' => ({required Object focus}) => '${focus}: ',
+			'nextScene.dialog.title' => 'Next Scene',
+			'nextScene.dialog.intro' => 'Challenge your expected next scene. Roll 2dF to see if the scene proceeds normally, is altered, or is interrupted.',
+			'nextScene.dialog.rollTransition' => 'Roll Scene Transition',
+			'nextScene.dialog.quickRoll' => 'Quick Roll (2dF)',
+			'nextScene.dialog.quickRollHint' => 'Scene type only, roll follow-up manually',
+			'nextScene.dialog.fullRoll' => 'Full Roll (Auto)',
+			'nextScene.dialog.fullRollHint' => 'Auto-rolls Focus (Alter) or Plot Point (Interrupt)',
+			'nextScene.dialog.fullRollSimpleHint' => 'Auto-rolls Modifier+Idea (Alter) or Plot Point (Interrupt)',
+			'nextScene.dialog.followUpTables' => 'Follow-up Tables',
+			'nextScene.dialog.focus' => 'Focus',
+			'nextScene.dialog.modPlusIdea' => 'Mod + Idea',
+			'nextScene.dialog.transitions' => '2dF Scene Transitions',
+			'nextScene.dialog.alterAdd' => 'Alter (Add)',
+			'nextScene.dialog.alterAddHint' => 'Roll Focus: Introduce or emphasize this element in the scene',
+			'nextScene.dialog.alterRemove' => 'Alter (Remove)',
+			'nextScene.dialog.alterRemoveHint' => 'Roll Focus: Diminish or remove this element\'s influence from the scene',
+			'nextScene.dialog.interruptFavorable' => 'Interrupt (+)',
+			'nextScene.dialog.interruptUnfavorable' => 'Interrupt (−)',
+			'nextScene.dialog.anyBlank' => 'Any ○',
+			'nextScene.dialog.normalOutcome' => '= Normal (proceeds as expected)',
+			'nextScene.dialog.simpleMode' => 'Simple Mode: Use Modifier + Idea instead of Focus for Alter',
+			'nextScene.dialog.exampleTitle' => 'Example: PC rents a room, expects to wake in morning',
+			'nextScene.dialog.exampleTypes.normal' => 'Normal',
+			'nextScene.dialog.exampleTypes.alterAdd' => 'Alter+',
+			'nextScene.dialog.exampleTypes.alterRemove' => 'Alter−',
+			'nextScene.dialog.exampleTypes.interruptFavorable' => 'Int (+)',
+			'nextScene.dialog.exampleTypes.interruptUnfavorable' => 'Int (−)',
+			'nextScene.dialog.exampleResults.normal' => 'Wake up as expected.',
+			'nextScene.dialog.exampleResults.alterAdd' => '"Ally" → Friend knocks on door.',
+			'nextScene.dialog.exampleResults.alterRemove' => '"Arctic" → Hot, stalls closed.',
+			'nextScene.dialog.exampleResults.interruptFavorable' => '"Reinforcements" → Sheriff catches thief.',
+			'nextScene.dialog.exampleResults.interruptUnfavorable' => '"Battle" → Assassin visits!',
 			'npcAction.personalities.0' => 'Cautious',
 			'npcAction.personalities.1' => 'Curious',
 			'npcAction.personalities.2' => 'Careless',
@@ -9898,8 +11184,6 @@ extension on Translations {
 			'npcAction.results.complexTitle' => 'Complex NPC',
 			'npcAction.results.dualPersonality' => ({required Object primary, required Object secondary}) => '${primary}, yet ${secondary}',
 			'npcAction.results.samePersonality' => ({required Object personality}) => 'Very ${personality}',
-			_ => null,
-		} ?? switch (path) {
 			'npcAction.results.followUp' => ({required Object from, required Object to}) => '${from} → ${to}',
 			'npcAction.results.profile' => ({required Object personality, required Object need, required Object motive}) => '${personality} / ${need} / ${motive}',
 			'npcAction.results.namedProfile' => ({required Object name, required Object profile}) => '${name}: ${profile}',
@@ -10130,6 +11414,173 @@ extension on Translations {
 			'quest.display.hook' => 'Quest Hook',
 			'quest.display.objective' => 'Objective',
 			'quest.display.chipCaption' => ({required Object caption}) => '(${caption})',
+			'randomEvent.focuses.advanceTime' => 'Advance Time',
+			'randomEvent.focuses.closeThread' => 'Close Thread',
+			'randomEvent.focuses.convergeThread' => 'Converge Thread',
+			'randomEvent.focuses.divergeThread' => 'Diverge Thread',
+			'randomEvent.focuses.immersion' => 'Immersion',
+			'randomEvent.focuses.keyedEvent' => 'Keyed Event',
+			'randomEvent.focuses.newCharacter' => 'New Character',
+			'randomEvent.focuses.npcAction' => 'NPC Action',
+			'randomEvent.focuses.plotArmor' => 'Plot Armor',
+			'randomEvent.focuses.remoteEvent' => 'Remote Event',
+			'randomEvent.focusDescriptions.advanceTime' => 'Time in-game has advanced. Day turns to night, seasons change, guards change patrol, rituals complete. Do bookkeeping: roll weather, check torches, eat rations. If in a settlement, roll News.',
+			'randomEvent.focusDescriptions.closeThread' => 'Roll on your thread list. That thread has ended without your intervention. Determine WHY it ended and what it means for the story, then remove it.',
+			'randomEvent.focusDescriptions.convergeThread' => 'Roll on your thread list. Something moves you closer to that thread, intertwining with your current storyline. What connection was just revealed?',
+			'randomEvent.focusDescriptions.divergeThread' => 'Roll on your thread list. Something moves you away from that thread. If current thread: perhaps it splits into two. What obstacle or distraction appeared?',
+			'randomEvent.focusDescriptions.immersion' => 'Roll on the Immersion table and incorporate the sensory details into what is currently happening. What do you see, hear, smell, or feel?',
+			'randomEvent.focusDescriptions.keyedEvent' => 'Something you WANT to happen, happens! Check your Keyed Event list. No keyed events prepared? Roll a Plot Point instead.',
+			'randomEvent.focusDescriptions.newCharacter' => 'A new NPC is present in the scene. Roll on NPC and Name tables, add to your character list. Could be person, creature, or important item.',
+			'randomEvent.focusDescriptions.npcAction' => 'Roll on your Character list. That NPC performs an action. If not present: flashback, scene change, or default to your companion.',
+			'randomEvent.focusDescriptions.plotArmor' => '✨ Whatever issue you are dealing with is SOLVED. ✨ This is your lifeline in an unforgiving world. No follow-up needed—accept this gift!',
+			'randomEvent.focusDescriptions.remoteEvent' => 'Something happens in a far away place that you don\'t yet know about. Roll Locations list or Location Grid. Add to News for next Settlement visit.',
+			'randomEvent.focusPrompts.advanceTime' => 'What has changed while time passed?',
+			'randomEvent.focusPrompts.closeThread' => 'Why did this thread end? What does it mean for the story?',
+			'randomEvent.focusPrompts.convergeThread' => 'What connection between these threads was just revealed?',
+			'randomEvent.focusPrompts.divergeThread' => 'What obstacle or distraction pulls you away?',
+			'randomEvent.focusPrompts.immersion' => 'What sensory detail draws your attention right now?',
+			'randomEvent.focusPrompts.keyedEvent' => 'Which prepared event happens now?',
+			'randomEvent.focusPrompts.newCharacter' => 'Who or what appears in the scene?',
+			'randomEvent.focusPrompts.npcAction' => 'What does this character do? Why now?',
+			'randomEvent.focusPrompts.plotArmor' => 'How is your current problem suddenly solved?',
+			'randomEvent.focusPrompts.remoteEvent' => 'What happens far away that you don\'t yet know about?',
+			'randomEvent.focusGuidance.advanceTime' => 'This is a bookkeeping prompt—don\'t just skip it! Time passing affects the world: weather changes, NPCs complete tasks, villains progress their plans.',
+			'randomEvent.focusGuidance.closeThread' => 'New threads will naturally form through play. It\'s only natural for threads to end without your intervention as time passes. This keeps your list manageable.',
+			'randomEvent.focusGuidance.convergeThread' => 'Sometimes, seemingly unrelated storylines become more connected than you first thought. When this is revealed, it can produce an exciting and complex plot.',
+			'randomEvent.focusGuidance.divergeThread' => 'Bad things happen. Sometimes your character gets distracted, outside forces intervene, or you come to a fork in the road. If current thread: maybe it splits into two threads.',
+			'randomEvent.focusGuidance.immersion' => 'Roll for a sense (See, Hear, Smell, Feel), a location (behind, in front, etc.), and optionally "what it causes" from the Emotion table. The darker emotions often present more interesting situations to overcome.',
+			'randomEvent.focusGuidance.keyedEvent' => 'Think of it like a timer—things you want to happen eventually. Examples: "Random Zombie Attack", "The BBEG appears", "Earthquake!"',
+			'randomEvent.focusGuidance.newCharacter' => 'Characters don\'t need to be people—could be a sentient sword, a dragon, or an extremely important plot-based item. NPCs make the world come alive!',
+			'randomEvent.focusGuidance.npcAction' => 'The NPC should act on their own—they aren\'t sitting around idle. Consider their personality, needs, and motives from the NPC tables.',
+			'randomEvent.focusGuidance.plotArmor' => 'This is rare—accept the gift! The oracle leans towards challenges and setbacks. Plot Armor is your lifeline. No need to explain it—just take the win.',
+			'randomEvent.focusGuidance.remoteEvent' => 'The rest of the world is still progressing forward. This event may become known or relevant later—track it for future News rolls.',
+			'randomEvent.actions.weather' => 'Roll Weather',
+			'randomEvent.actions.news' => 'Roll News',
+			'randomEvent.actions.threadList' => 'Roll on Thread List',
+			'randomEvent.actions.discoverMeaning' => 'Discover Meaning',
+			'randomEvent.actions.immersion' => 'Roll Immersion',
+			'randomEvent.actions.keyedEventList' => 'Check Keyed Events',
+			'randomEvent.actions.plotPoint' => 'Roll Plot Point',
+			'randomEvent.actions.npc' => 'Generate NPC',
+			'randomEvent.actions.name' => 'Generate Name',
+			'randomEvent.actions.characterList' => 'Roll on Character List',
+			'randomEvent.actions.npcAction' => 'NPC Action',
+			'randomEvent.actions.companion' => 'Use Companion',
+			'randomEvent.actions.locationList' => 'Roll on Location List',
+			'randomEvent.actions.locationGrid' => 'Location Grid',
+			'randomEvent.actionHints.advanceTime.weather' => 'Update conditions',
+			'randomEvent.actionHints.advanceTime.news' => 'If in settlement',
+			'randomEvent.actionHints.closeThread.threadList' => 'Which thread ends',
+			'randomEvent.actionHints.closeThread.discoverMeaning' => 'Why did it end?',
+			'randomEvent.actionHints.convergeThread.threadList' => 'Which thread converges',
+			'randomEvent.actionHints.convergeThread.discoverMeaning' => 'How are they connected?',
+			'randomEvent.actionHints.divergeThread.threadList' => 'Which thread diverges',
+			'randomEvent.actionHints.divergeThread.discoverMeaning' => 'What causes the split?',
+			'randomEvent.actionHints.immersion.immersion' => 'Sensory detail',
+			'randomEvent.actionHints.keyedEvent.keyedEventList' => 'Your prepared events',
+			'randomEvent.actionHints.keyedEvent.plotPoint' => 'Fallback if no keyed events',
+			'randomEvent.actionHints.newCharacter.npc' => 'Roll on NPC tables',
+			'randomEvent.actionHints.newCharacter.name' => 'Roll 3d20',
+			'randomEvent.actionHints.npcAction.characterList' => 'Which NPC acts',
+			'randomEvent.actionHints.npcAction.npcAction' => 'What they do',
+			'randomEvent.actionHints.npcAction.companion' => 'If NPC not present',
+			'randomEvent.actionHints.remoteEvent.locationList' => 'Where it happens',
+			'randomEvent.actionHints.remoteEvent.locationGrid' => 'Alternative if no list',
+			'randomEvent.actionHints.remoteEvent.discoverMeaning' => 'What happened there?',
+			'randomEvent.keyedEventExamples.0' => 'Random Zombie Attack',
+			'randomEvent.keyedEventExamples.1' => 'The BBEG appears',
+			'randomEvent.keyedEventExamples.2' => 'Earthquake!',
+			'randomEvent.keyedEventExamples.3' => 'The Ritual is Complete',
+			'randomEvent.modifierIdeaGuidance' => 'Use this result to alter the current scene or determine what happens next. Interpret the pairing creatively based on your current context.',
+			'randomEvent.tables.modifier' => 'Modifier',
+			'randomEvent.tables.idea' => 'Idea',
+			'randomEvent.tables.event' => 'Event',
+			'randomEvent.tables.person' => 'Person',
+			'randomEvent.tables.object' => 'Object',
+			'randomEvent.modifiers.0' => 'Change',
+			'randomEvent.modifiers.1' => 'Continue',
+			'randomEvent.modifiers.2' => 'Decrease',
+			'randomEvent.modifiers.3' => 'Extra',
+			'randomEvent.modifiers.4' => 'Increase',
+			'randomEvent.modifiers.5' => 'Mundane',
+			'randomEvent.modifiers.6' => 'Mysterious',
+			'randomEvent.modifiers.7' => 'Start',
+			'randomEvent.modifiers.8' => 'Stop',
+			'randomEvent.modifiers.9' => 'Strange',
+			'randomEvent.ideas.0' => 'Attention',
+			'randomEvent.ideas.1' => 'Communication',
+			'randomEvent.ideas.2' => 'Danger',
+			'randomEvent.ideas.3' => 'Element',
+			'randomEvent.ideas.4' => 'Food',
+			'randomEvent.ideas.5' => 'Home',
+			'randomEvent.ideas.6' => 'Resource',
+			'randomEvent.ideas.7' => 'Rumor',
+			'randomEvent.ideas.8' => 'Secret',
+			'randomEvent.ideas.9' => 'Vow',
+			'randomEvent.events.0' => 'Ambush',
+			'randomEvent.events.1' => 'Anomaly',
+			'randomEvent.events.2' => 'Blessing',
+			'randomEvent.events.3' => 'Caravan',
+			'randomEvent.events.4' => 'Curse',
+			'randomEvent.events.5' => 'Discovery',
+			'randomEvent.events.6' => 'Escape',
+			'randomEvent.events.7' => 'Journey',
+			'randomEvent.events.8' => 'Prophecy',
+			'randomEvent.events.9' => 'Ritual',
+			'randomEvent.people.0' => 'Criminal',
+			'randomEvent.people.1' => 'Entertainer',
+			'randomEvent.people.2' => 'Expert',
+			'randomEvent.people.3' => 'Mage',
+			'randomEvent.people.4' => 'Mercenary',
+			'randomEvent.people.5' => 'Noble',
+			'randomEvent.people.6' => 'Priest',
+			'randomEvent.people.7' => 'Ranger',
+			'randomEvent.people.8' => 'Soldier',
+			'randomEvent.people.9' => 'Transporter',
+			'randomEvent.objects.0' => 'Arrow',
+			'randomEvent.objects.1' => 'Candle',
+			'randomEvent.objects.2' => 'Cauldron',
+			'randomEvent.objects.3' => 'Chain',
+			'randomEvent.objects.4' => 'Claw',
+			'randomEvent.objects.5' => 'Hook',
+			'randomEvent.objects.6' => 'Hourglass',
+			'randomEvent.objects.7' => 'Quill',
+			'randomEvent.objects.8' => 'Rose',
+			'randomEvent.objects.9' => 'Skull',
+			'randomEvent.categoryDescriptions.idea' => 'Abstract concepts—things to think about, motivations, or intangible elements.',
+			'randomEvent.categoryDescriptions.event' => 'Something that happens—plot triggers, occurrences, or changes in the story.',
+			'randomEvent.categoryDescriptions.person' => 'An NPC archetype—consider rolling on the NPC tables for more detail.',
+			'randomEvent.categoryDescriptions.object' => 'A symbolic item—could be literal or represent something thematically.',
+			'randomEvent.phrase' => ({required Object modifier, required Object idea}) => '${modifier} ${idea}',
+			'randomEvent.results.eventTitle' => 'Random Event',
+			'randomEvent.results.focusTitle' => 'Random Event Focus',
+			'randomEvent.results.event' => ({required Object focus, required Object phrase}) => '${focus}: ${phrase}',
+			'randomEvent.display.simpleModeTip' => 'Simple Mode: Use this in place of the Random Event Focus table.',
+			'randomEvent.dialog.title' => 'Random Tables',
+			'randomEvent.dialog.intro' => '"Discover Meaning" provides abstract concepts. These tables provide something more concrete for nouns.',
+			'randomEvent.dialog.simpleMode' => 'Simple Mode / Alter Scene',
+			'randomEvent.dialog.modifierPlusIdea' => 'Modifier + Idea',
+			'randomEvent.dialog.modifierPlusIdeaHint' => 'Replaces Random Event table • 2d10',
+			'randomEvent.dialog.individualTables' => 'Individual Tables (d10)',
+			'randomEvent.dialog.modifierPlusCategory' => 'Modifier + Category',
+			'randomEvent.dialog.randomCategory' => 'Random',
+			'randomEvent.dialog.randomCategoryHint' => ({required Object idea, required Object event, required Object person, required Object object}) => '1-3: ${idea}, 4-6: ${event}\n7-8: ${person}, 9-0: ${object}',
+			'randomEvent.dialog.eventHint' => 'Scene triggers',
+			'randomEvent.dialog.personHint' => 'NPC generation',
+			'randomEvent.dialog.objectHint' => 'Items & things',
+			'randomEvent.dialog.plusCategory' => ({required Object category}) => '+ ${category}',
+			'randomEvent.dialog.modifierPlus' => ({required Object category}) => 'Modifier + ${category}',
+			'randomEvent.dialog.examples' => ({required Object words}) => '${words}...',
+			'randomEvent.dialog.exampleSeparator' => ', ',
+			'randomEvent.dialog.focusHeader' => 'Random Event Focus',
+			'randomEvent.dialog.focusHint' => 'For double blanks on Fate Check (primary die left)',
+			'randomEvent.dialog.focusOnly' => 'Focus Only',
+			'randomEvent.dialog.fullEvent' => 'Full Event',
+			'randomEvent.dialog.focusReference' => 'Event Focus Reference',
+			_ => null,
+		} ?? switch (path) {
+			'randomEvent.dialog.focusReferenceCompact' => '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote',
+			'randomEvent.dialog.tip' => 'Tip: Use Color + Object for naming Establishments!',
 			'results.dice.advantage' => 'ADV',
 			'results.dice.disadvantage' => 'DIS',
 			'results.dice.skew' => ({required Object skew}) => 'SKEW ${skew}',
@@ -10412,8 +11863,6 @@ extension on Translations {
 			'treasure.tables.treasure.qualities.4' => 'New',
 			'treasure.tables.treasure.qualities.5' => 'Ornate',
 			'treasure.tables.treasure.containers.0' => 'None',
-			_ => null,
-		} ?? switch (path) {
 			'treasure.tables.treasure.containers.1' => 'Pouch',
 			'treasure.tables.treasure.containers.2' => 'Box',
 			'treasure.tables.treasure.containers.3' => 'Satchel',
@@ -10642,6 +12091,8 @@ extension on Translations {
 			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
 			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.dialog.foundDone' => 'No longer lost - using d10',
 			'wilderness.dialog.markFound' => 'Mark Found',
 			'wilderness.dialog.lost' => 'LOST',

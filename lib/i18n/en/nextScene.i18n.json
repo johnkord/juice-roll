@@ -1,0 +1,131 @@
+{
+  "@@locale": "en",
+  "sceneTypes": {
+    "normal": "Normal",
+    "alterAdd": "Alter (Add Focus)",
+    "alterRemove": "Alter (Remove Focus)",
+    "interruptFavorable": "Interrupt (Favorable)",
+    "interruptUnfavorable": "Interrupt (Unfavorable)"
+  },
+  "@sceneTypes": "Next Scene outcomes from 2 Fate dice. Shown on a chip in the result card.",
+  "sceneDescriptions": {
+    "normal": "The scene proceeds as expected.",
+    "alterAdd": "The scene is modified - add an element. Roll on the Focus table.",
+    "alterRemove": "The scene is modified - remove an element. Roll on the Focus table.",
+    "interruptFavorable": "The expected scene is interrupted by something favorable. Roll on the Plot Point table.",
+    "interruptUnfavorable": "The expected scene is interrupted by something unfavorable. Roll on the Plot Point table."
+  },
+  "followUps": {
+    "focus": "Focus",
+    "plotPoint": "Plot Point"
+  },
+  "@followUps": "Table to roll after an Alter (Focus) or Interrupt (Plot Point) scene.",
+  "focuses": [
+    "Enemy",
+    "Monster",
+    "Event",
+    "Environment",
+    "Community",
+    "Person",
+    "Information",
+    "Location",
+    "Object",
+    "Ally"
+  ],
+  "@focuses": "Focus table, d10, rows 1-10 (0 is row 10). The element a scene adds or removes, e.g. Add \"Ally\" to the scene.",
+  "alterGuidance": {
+    "alterAdd": "Introduce or emphasize this element in the scene.",
+    "alterRemove": "Diminish or remove this element's influence from the scene."
+  },
+  "alterExamples": {
+    "alterAdd": {
+      "ally": {
+        "focus": "Ally",
+        "text": "A friend unexpectedly shows up"
+      },
+      "enemy": {
+        "focus": "Enemy",
+        "text": "A rival appears in the scene"
+      },
+      "environment": {
+        "focus": "Environment",
+        "text": "Weather or terrain becomes a factor"
+      }
+    },
+    "alterRemove": {
+      "environmentArctic": {
+        "focus": "Environment → Arctic",
+        "text": "An extremely hot morning; clear skies instead of snow"
+      },
+      "enemy": {
+        "focus": "Enemy",
+        "text": "Your foe is absent or distracted"
+      },
+      "community": {
+        "focus": "Community",
+        "text": "The usual crowds are gone"
+      }
+    }
+  },
+  "@alterExamples": "Example readings of an Alter scene. focus is shown in bold before the text: \"Ally: A friend unexpectedly shows up\". Use the same words as the focuses table.",
+  "results": {
+    "title": "Next Scene",
+    "focusTitle": "Focus",
+    "withFollowUp": "{scene} → {followUp}",
+    "@withFollowUp": "A scene type with the result of its follow-up roll, e.g. \"Alter (Add Focus) → Ally\"."
+  },
+  "display": {
+    "rollFollowUp": "→ Roll {table}",
+    "@rollFollowUp": "Reminder under a scene type. table is \"Focus\" or \"Plot Point\".",
+    "focusLabel": "Focus: ",
+    "@focusLabel": "Label before the rolled focus chip. Keep the trailing space.",
+    "addFocus": "Add \"{focus}\" to the scene",
+    "removeFocus": "Remove \"{focus}\" from the scene",
+    "examples": "Examples:",
+    "exampleFocus": "{focus}: ",
+    "@exampleFocus": "Bold label before an example reading. Keep the trailing space."
+  },
+  "dialog": {
+    "title": "Next Scene",
+    "intro": "Challenge your expected next scene. Roll 2dF to see if the scene proceeds normally, is altered, or is interrupted.",
+    "rollTransition": "Roll Scene Transition",
+    "quickRoll": "Quick Roll (2dF)",
+    "quickRollHint": "Scene type only, roll follow-up manually",
+    "fullRoll": "Full Roll (Auto)",
+    "fullRollHint": "Auto-rolls Focus (Alter) or Plot Point (Interrupt)",
+    "fullRollSimpleHint": "Auto-rolls Modifier+Idea (Alter) or Plot Point (Interrupt)",
+    "followUpTables": "Follow-up Tables",
+    "focus": "Focus",
+    "modPlusIdea": "Mod + Idea",
+    "@modPlusIdea": "Short button label for Modifier + Idea.",
+    "transitions": "2dF Scene Transitions",
+    "alterAdd": "Alter (Add)",
+    "alterAddHint": "Roll Focus: Introduce or emphasize this element in the scene",
+    "alterRemove": "Alter (Remove)",
+    "alterRemoveHint": "Roll Focus: Diminish or remove this element's influence from the scene",
+    "interruptFavorable": "Interrupt (+)",
+    "interruptUnfavorable": "Interrupt (−)",
+    "@alterAdd": "Short outcome labels in the dice reference. Keep them short.",
+    "anyBlank": "Any ○",
+    "@anyBlank": "Any blank Fate die. ○ is the blank die symbol; keep it.",
+    "normalOutcome": "= Normal (proceeds as expected)",
+    "simpleMode": "Simple Mode: Use Modifier + Idea instead of Focus for Alter",
+    "exampleTitle": "Example: PC rents a room, expects to wake in morning",
+    "exampleTypes": {
+      "normal": "Normal",
+      "alterAdd": "Alter+",
+      "alterRemove": "Alter−",
+      "interruptFavorable": "Int (+)",
+      "interruptUnfavorable": "Int (−)"
+    },
+    "@exampleTypes": "Very short scene type names in a 40px column.",
+    "exampleResults": {
+      "normal": "Wake up as expected.",
+      "alterAdd": "\"Ally\" → Friend knocks on door.",
+      "alterRemove": "\"Arctic\" → Hot, stalls closed.",
+      "interruptFavorable": "\"Reinforcements\" → Sheriff catches thief.",
+      "interruptUnfavorable": "\"Battle\" → Assassin visits!"
+    },
+    "@exampleResults": "How the example scene changes. The quoted word is the rolled focus or plot point."
+  }
+}

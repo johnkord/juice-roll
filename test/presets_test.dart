@@ -219,8 +219,8 @@ void main() {
 
     test('all scene types have display text and description', () {
       for (final type in SceneType.values) {
-        expect(type.displayText.isNotEmpty, isTrue);
-        expect(type.description.isNotEmpty, isTrue);
+        expect(type.label(t).isNotEmpty, isTrue);
+        expect(type.description(t).isNotEmpty, isTrue);
       }
     });
 
@@ -266,17 +266,17 @@ void main() {
       final result = randomEvent.generate();
 
       expect(result.diceResults.length, equals(3)); // 1d10 event + 2d10 idea
-      expect(result.focus.isNotEmpty, isTrue);
-      expect(result.modifier.isNotEmpty, isTrue);
-      expect(result.idea.isNotEmpty, isTrue);
+      expect(result.eventFocus.label(t).isNotEmpty, isTrue);
+      expect(result.modifierText(t).isNotEmpty, isTrue);
+      expect(result.ideaText(t).isNotEmpty, isTrue);
     });
 
     test('generateIdea returns valid idea', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.generateIdea();
 
-      expect(result.modifier.isNotEmpty, isTrue);
-      expect(result.idea.isNotEmpty, isTrue);
+      expect(result.modifierText(t).isNotEmpty, isTrue);
+      expect(result.ideaText(t).isNotEmpty, isTrue);
     });
 
     test('modifierWords list is not empty', () {
@@ -292,56 +292,56 @@ void main() {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollModifier();
 
-      expect(result.tableName, equals('Modifier'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(RandomEvent.modifierWords, contains(result.result));
+      expect(result.title(t), equals('Modifier'));
+      expect(result.resultText(t).isNotEmpty, isTrue);
+      expect(RandomEvent.modifierWords, contains(result.resultText(t)));
     });
 
     test('rollIdea returns valid idea', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollIdea();
 
-      expect(result.tableName, equals('Idea'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(RandomEvent.ideaWords, contains(result.result));
+      expect(result.title(t), equals('Idea'));
+      expect(result.resultText(t).isNotEmpty, isTrue);
+      expect(RandomEvent.ideaWords, contains(result.resultText(t)));
     });
 
     test('rollEvent returns valid event', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollEvent();
 
-      expect(result.tableName, equals('Event'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(RandomEvent.eventWords, contains(result.result));
+      expect(result.title(t), equals('Event'));
+      expect(result.resultText(t).isNotEmpty, isTrue);
+      expect(RandomEvent.eventWords, contains(result.resultText(t)));
     });
 
     test('rollPerson returns valid person', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollPerson();
 
-      expect(result.tableName, equals('Person'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(RandomEvent.personWords, contains(result.result));
+      expect(result.title(t), equals('Person'));
+      expect(result.resultText(t).isNotEmpty, isTrue);
+      expect(RandomEvent.personWords, contains(result.resultText(t)));
     });
 
     test('rollObject returns valid object', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollObject();
 
-      expect(result.tableName, equals('Object'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(RandomEvent.objectWords, contains(result.result));
+      expect(result.title(t), equals('Object'));
+      expect(result.resultText(t).isNotEmpty, isTrue);
+      expect(RandomEvent.objectWords, contains(result.resultText(t)));
     });
 
     test('rollModifierPlusIdea returns Modifier + Idea pair', () {
       final randomEvent = RandomEvent(RollEngine(SeededRandom(42)));
       final result = randomEvent.rollModifierPlusIdea();
 
-      expect(result.modifier.isNotEmpty, isTrue);
-      expect(result.idea.isNotEmpty, isTrue);
-      expect(result.ideaCategory, equals('Idea'));
-      expect(RandomEvent.modifierWords, contains(result.modifier));
-      expect(RandomEvent.ideaWords, contains(result.idea));
+      expect(result.modifierText(t).isNotEmpty, isTrue);
+      expect(result.ideaText(t).isNotEmpty, isTrue);
+      expect(result.category.label(t), equals('Idea'));
+      expect(RandomEvent.modifierWords, contains(result.modifierText(t)));
+      expect(RandomEvent.ideaWords, contains(result.ideaText(t)));
     });
 
     test('all individual tables have 10 entries', () {
@@ -358,9 +358,9 @@ void main() {
       final result = discoverMeaning.generate();
 
       expect(result.diceResults.length, equals(2)); // 2d20
-      expect(result.adjective.isNotEmpty, isTrue);
-      expect(result.noun.isNotEmpty, isTrue);
-      expect(result.meaning, contains(' '));
+      expect(result.adjectiveText(t).isNotEmpty, isTrue);
+      expect(result.nounText(t).isNotEmpty, isTrue);
+      expect(result.meaningText(t), contains(' '));
     });
 
     test('adjectives and nouns lists have 20 entries each', () {
