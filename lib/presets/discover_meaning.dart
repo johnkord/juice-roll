@@ -5,7 +5,6 @@ import '../data/meaning_data.dart';
 export '../models/results/discover_meaning_result.dart';
 
 import '../models/results/discover_meaning_result.dart';
-import '../models/results/random_event_result.dart' show TableWord;
 
 /// Discover Meaning preset for the Juice Oracle.
 /// Generates two-word prompts for open interpretation.
@@ -21,11 +20,6 @@ class DiscoverMeaning {
     final adjRoll = _rollEngine.rollDie(meaningRowCount);
     final nounRoll = _rollEngine.rollDie(meaningRowCount);
 
-    return DiscoverMeaningResult(
-      adjectiveRoll: adjRoll,
-      adjectiveWord: TableWord(adjRoll),
-      nounRoll: nounRoll,
-      nounWord: TableWord(nounRoll),
-    );
+    return DiscoverMeaningResult.fromRolls(adjRoll, nounRoll);
   }
 }

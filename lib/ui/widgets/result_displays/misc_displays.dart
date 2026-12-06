@@ -399,7 +399,7 @@ Widget buildSimpleNpcDisplay(
             borderRadius: BorderRadius.circular(8)),
         child: Text(
             t.settlement.display.simpleNpcDice(
-                nameDice: '${result.name.rolls.length}d10',
+                nameDice: '${result.name.rolls.length}d20',
                 profileDice: '3d10'),
             style: theme.textTheme.bodySmall?.copyWith(
                 fontFamily: JuiceTheme.fontFamilyMono,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/i18n/strings.g.dart';
@@ -6,6 +7,9 @@ import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'package:juice_roll/presets/challenge.dart';
 import 'package:juice_roll/ui/dialogs/challenge_dialog.dart';
+import 'package:juice_roll/ui/theme/juice_theme.dart';
+import 'package:juice_roll/ui/widgets/result_displays/challenge_displays.dart';
+import 'package:juice_roll/ui/widgets/roll_history.dart';
 
 import 'test_utils.dart';
 
@@ -216,6 +220,35 @@ void main() {
           findRichText: true),
       findsOneWidget,
     );
+  });
+
+  testWidgets('375px history keeps short options together and wraps long ones', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(375, 812);
+    addTearDown(tester.view.reset);
+    addTearDown(() => LocaleSettings.setLocaleSync(AppLocale.en));
+    final fonts = FontLoader(JuiceTheme.fontFamilySans)
+      ..addFont(rootBundle.load('assets/fonts/Roboto-Regular.ttf'))
+      ..addFont(rootBundle.load('assets/fonts/Roboto-Bold.ttf'));
+    await fonts.load();
+    registerChallengeDisplays();
+    final roll = FullChallengeResult(
+      physicalRoll: 3, physicalDc: 15, mentalRoll: 10, mentalDc: 17, dcMethod: DcMethod.random,
+    );
+    for (final locale in [AppLocale.en, AppLocale.ru]) {
+      LocaleSettings.setLocaleSync(locale);
+      await tester.pumpWidget(withTranslations(MaterialApp(
+        theme: JuiceTheme.themeData, home: Scaffold(body: RollHistory(history: [roll])),
+      )));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final t = locale.translations;
+      final left = tester.getTopLeft(find.text(roll.physicalSkillName(t)));
+      final right = tester.getTopLeft(find.text(roll.mentalSkillName(t)));
+      expect(right.dy, locale == AppLocale.en ? equals(left.dy) : greaterThan(left.dy));
+      expect(tester.getBottomRight(find.text(t.challenge.results.dc(dc: 17))).dx,
+          lessThanOrEqualTo(375));
+    }
   });
 
   group('Stored identifiers', () {

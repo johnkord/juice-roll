@@ -757,15 +757,17 @@ class SimpleNpcResult extends RollResult {
   SimpleNpcResult({
     required this.name,
     required this.profile,
+    List<int>? savedDice,
+    int? savedTotal,
     DateTime? timestamp,
   }) : super(
           type: RollType.settlement,
           description: _en.settlement.results.simpleNpcTitle,
-          diceResults: [
+          diceResults: savedDice ?? [
             ...name.diceResults,
             ...profile.diceResults,
           ],
-          total: name.total + profile.total,
+          total: savedTotal ?? name.total + profile.total,
           interpretation: _summary(_en, name, profile),
           timestamp: timestamp,
           metadata: {
@@ -805,32 +807,49 @@ class SimpleNpcResult extends RollResult {
   factory SimpleNpcResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final timestamp = DateTime.parse(json['timestamp'] as String);
+    final dice = (json['diceResults'] as List).cast<int>();
+    final total = json['total'] as int;
     final nameJson = safeMap(json['nameResult']);
     final profileJson = safeMap(json['profileResult']);
     if (nameJson != null && profileJson != null) {
       return SimpleNpcResult(
         name: NameResult.fromJson(nameJson),
         profile: SimpleNpcProfileResult.fromJson(profileJson),
+        savedDice: dice,
+        savedTotal: total,
         timestamp: timestamp,
       );
     }
-    // Sessions saved before the children were embedded keep only the text.
+    // Flat saves have 3 name dice, 3 profile dice, then any motive follow-up.
+    // Older readers sometimes re-saved the name as a single die.
+    final nameCount = dice.length >= 6 ? 3 : dice.length - 3;
+    if (nameCount < 1) {
+      throw const FormatException('Simple NPC is missing name or profile dice');
+    }
+    final profile = SimpleNpcProfileResult(
+      personalityRoll: dice[nameCount],
+      personality: meta['personality'] as String,
+      needRoll: dice[nameCount + 1],
+      need: meta['need'] as String,
+      motiveRoll: dice[nameCount + 2],
+      motive: meta['motive'] as String,
+      timestamp: timestamp,
+    );
+    // The factory can show the original interpretation if the table changed.
+    if (profile.personalityName(_en) != meta['personality'] ||
+        profile.needName(_en) != meta['need'] ||
+        profile.motiveName(_en) != meta['motive']) {
+      throw const FormatException('Unrecognized legacy NPC profile');
+    }
     return SimpleNpcResult(
-      name: NameResult(
-        rolls: [1],
-        syllables: [meta['name'] as String],
+      name: NameResult.fromLegacySimple(
+        rolls: dice.sublist(0, nameCount),
         name: meta['name'] as String,
-        style: NameStyle.neutral,
-        method: NameMethod.simple,
+        timestamp: timestamp,
       ),
-      profile: SimpleNpcProfileResult(
-        personalityRoll: 1,
-        personality: meta['personality'] as String,
-        needRoll: 1,
-        need: meta['need'] as String,
-        motiveRoll: 1,
-        motive: meta['motive'] as String,
-      ),
+      profile: profile,
+      savedDice: dice,
+      savedTotal: total,
       timestamp: timestamp,
     );
   }

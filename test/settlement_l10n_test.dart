@@ -315,6 +315,48 @@ void main() {
 
       expect(result.title(en), 'Simple NPC');
       expect(result.summary(en), 'Kalo: Curious, Shelter, Wealth');
+      final restored = _roundTrip(result) as SimpleNpcResult;
+      expect(restored.diceResults, [1, 2, 3, 4, 5, 6]);
+      expect(restored.total, 21);
+      expect(restored.name.nameText(AppLocale.ru.translations), 'Kalo');
+    });
+
+    test('legacy settlement NPC preserves the actual name dice and total', () {
+      final result = RollResultFactory.fromJson(_v1(
+        'SimpleNpcResult',
+        description: 'Simple NPC',
+        dice: [8, 5, 14, 7, 6, 3],
+        total: 43,
+        interpretation: 'Libarelle: Critical, Friendship, Experience',
+        metadata: {
+          'name': 'Libarelle', 'personality': 'Critical',
+          'need': 'Friendship', 'motive': 'Experience',
+        },
+      )) as SimpleNpcResult;
+      for (final npc in [result, _roundTrip(result) as SimpleNpcResult]) {
+        expect(npc.name.rolls, [8, 5, 14]);
+        expect(npc.diceResults, [8, 5, 14, 7, 6, 3]);
+        expect(npc.total, 43);
+        expect(npc.summary(en), 'Libarelle: Critical, Friendship, Experience');
+        expect(npc.name.nameText(AppLocale.ru.translations), isNot('Libarelle'));
+      }
+    });
+
+    test('an unmappable NPC profile keeps the saved prompt instead of guessing', () {
+      const prompt = 'Kalo: Watchful, Shelter, Wealth';
+      final saved = _v1('SimpleNpcResult',
+          description: 'Simple NPC',
+          dice: [1, 2, 3, 4, 5, 6],
+          total: 21,
+          interpretation: prompt,
+          metadata: {
+            'name': 'Kalo', 'personality': 'Watchful',
+            'need': 'Shelter', 'motive': 'Wealth',
+          });
+      final restored = _roundTrip(RollResultFactory.fromJson(saved));
+      expect(restored.summary(AppLocale.ru.translations), prompt);
+      expect(restored.diceResults, saved['diceResults']);
+      expect(restored.total, 21);
     });
   });
 

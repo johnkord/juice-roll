@@ -33,10 +33,9 @@ Widget _buildFullChallengeDisplay(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Row(children: [
+      Wrap(spacing: 12, runSpacing: 6, children: [
         _buildChallengeOptionChip(result.physicalSkillName(t), result.physicalDc,
             result.physicalRoll, JuiceTheme.danger, theme, t),
-        const SizedBox(width: 12),
         _buildChallengeOptionChip(result.mentalSkillName(t), result.mentalDc,
             result.mentalRoll, JuiceTheme.info, theme, t),
       ]),
@@ -62,11 +61,16 @@ Widget _buildChallengeOptionChip(
       mainAxisSize: MainAxisSize.min,
       children: [
         Row(mainAxisSize: MainAxisSize.min, children: [
-          Text(skill,
+          Flexible(
+            child: Text(
+              skill,
               style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: JuiceTheme.parchment,
-                  fontSize: 13)),
+                fontWeight: FontWeight.bold,
+                color: JuiceTheme.parchment,
+                fontSize: 13,
+              ),
+            ),
+          ),
           const SizedBox(width: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

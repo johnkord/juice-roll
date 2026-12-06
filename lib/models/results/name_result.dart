@@ -105,6 +105,25 @@ class NameResult extends RollResult {
     );
   }
 
+  factory NameResult.fromLegacySimple({
+    required List<int> rolls,
+    required String name,
+    required DateTime timestamp,
+  }) {
+    final parts = _legacyParts(NameMethod.simple, null, rolls, name);
+    return NameResult(
+      rolls: rolls,
+      syllables: parts == null
+          ? [name]
+          : _syllableTexts(AppLocale.en.translations, parts),
+      name: name,
+      style: NameStyle.neutral,
+      method: NameMethod.simple,
+      parts: parts,
+      timestamp: timestamp,
+    );
+  }
+
   @override
   String get className => 'NameResult';
 

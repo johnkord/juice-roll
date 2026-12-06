@@ -45,6 +45,16 @@ class DiscoverMeaningResult extends RollResult {
   @override
   String get className => 'DiscoverMeaningResult';
 
+  factory DiscoverMeaningResult.fromRolls(int adjective, int noun,
+          {DateTime? timestamp}) =>
+      DiscoverMeaningResult(
+        adjectiveRoll: adjective,
+        adjectiveWord: TableWord(adjective),
+        nounRoll: noun,
+        nounWord: TableWord(noun),
+        timestamp: timestamp,
+      );
+
   @override
   String title(Translations t) => t.meaning.results.title;
 

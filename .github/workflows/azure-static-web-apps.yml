@@ -40,7 +40,11 @@ jobs:
       - name: Check generated translations are up to date
         run: |
           dart run slang
-          git diff --exit-code -- lib/i18n
+          changes=$(git status --porcelain --untracked-files=all -- 'lib/i18n/strings*.g.dart')
+          if [ -n "$changes" ]; then
+            printf 'Regenerate and commit the translation sources:\n%s\n' "$changes"
+            exit 1
+          fi
 
       - name: Analyze Dart code
         run: flutter analyze

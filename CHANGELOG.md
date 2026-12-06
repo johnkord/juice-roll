@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- Russian headings use bundled fonts offline, and long Challenge options wrap on phones.
+- The language picker reports storage failures without changing the confirmed language.
+- Saved settlement NPCs keep their original dice and totals. Old Modified Idea rolls
+  show the translated words when the stored dice match, or the original text otherwise.
+- Scaled-value results retain their original roll time after reload.
+
 ## 1.1.0 - 2026-08-08
 
 ### Added

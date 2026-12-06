@@ -8,6 +8,7 @@
   "switchTo": "Перейти",
   "languageName": "Русский",
   "language": "Язык",
+  "languageSaveFailed": "Не удалось сохранить язык. Попробуйте ещё раз.",
   "systemLanguage": "Как в системе",
   "relativeTime": {
     "justNow": "Только что",

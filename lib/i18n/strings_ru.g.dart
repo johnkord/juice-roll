@@ -139,6 +139,7 @@ class _Translations$common$ru extends Translations$common$en {
 	@override String get switchTo => 'Перейти';
 	@override String get languageName => 'Русский';
 	@override String get language => 'Язык';
+	@override String get languageSaveFailed => 'Не удалось сохранить язык. Попробуйте ещё раз.';
 	@override String get systemLanguage => 'Как в системе';
 	@override late final _Translations$common$relativeTime$ru relativeTime = _Translations$common$relativeTime$ru._(_root);
 	@override String dateAtTime({required Object date, required Object time}) => '${date} в ${time}';
@@ -5720,6 +5721,7 @@ extension on TranslationsRu {
 			'common.switchTo' => 'Перейти',
 			'common.languageName' => 'Русский',
 			'common.language' => 'Язык',
+			'common.languageSaveFailed' => 'Не удалось сохранить язык. Попробуйте ещё раз.',
 			'common.systemLanguage' => 'Как в системе',
 			'common.relativeTime.justNow' => 'Только что',
 			'common.relativeTime.minutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('ru'))(n, one: '${n} мин назад', few: '${n} мин назад', many: '${n} мин назад', other: '${n} мин назад', ), 
@@ -6135,9 +6137,9 @@ extension on TranslationsRu {
 			'dialogGenerator.dialog.roll' => 'Бросить 2d10',
 			'dialogGenerator.dialog.rollNew' => 'Бросить (заново)',
 			'dialogGenerator.dialog.reset' => 'Вернуться к «Факту» (центр)',
-			'dialogGenerator.dialog.firstDie' => '1-й кубик (направление + тон):',
 			_ => null,
 		} ?? switch (path) {
+			'dialogGenerator.dialog.firstDie' => '1-й кубик (направление + тон):',
 			'dialogGenerator.dialog.secondDie' => '2-й кубик (о ком):',
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1–2: ${them}  •  3–5: ${me}  •  6–8: ${you}  •  9–0: ${us}',
 			'dice.results.advantage' => ({required Object dice}) => '${dice} (преимущество)',
@@ -6649,9 +6651,9 @@ extension on TranslationsRu {
 			'immersion.details.see.4' => 'что-то жидкое',
 			'immersion.details.see.5' => 'что-то природное',
 			'immersion.details.see.6' => 'что-то странное',
-			'immersion.details.see.7' => 'что-то круглое',
 			_ => null,
 		} ?? switch (path) {
+			'immersion.details.see.7' => 'что-то круглое',
 			'immersion.details.see.8' => 'что-то блестящее',
 			'immersion.details.see.9' => 'что-то с надписью',
 			'immersion.details.hear.0' => 'капель',
@@ -7163,9 +7165,9 @@ extension on TranslationsRu {
 			'nextScene.alterGuidance.alterRemove' => 'Ослабьте влияние этого элемента на сцену или уберите его.',
 			'nextScene.alterExamples.alterAdd.ally.focus' => 'Союзник',
 			'nextScene.alterExamples.alterAdd.ally.text' => 'Неожиданно появляется друг',
-			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Враг',
 			_ => null,
 		} ?? switch (path) {
+			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Враг',
 			'nextScene.alterExamples.alterAdd.enemy.text' => 'В сцене появляется соперник',
 			'nextScene.alterExamples.alterAdd.environment.focus' => 'Местность',
 			'nextScene.alterExamples.alterAdd.environment.text' => 'Погода или рельеф начинают играть роль',
@@ -7677,9 +7679,9 @@ extension on TranslationsRu {
 			'randomEvent.dialog.focusHeader' => 'Фокус случайного события',
 			'randomEvent.dialog.focusHint' => 'При двух пустых гранях в Проверке судьбы (основной кубик — левый)',
 			'randomEvent.dialog.focusOnly' => 'Только фокус',
-			'randomEvent.dialog.fullEvent' => 'Полное событие',
 			_ => null,
 		} ?? switch (path) {
+			'randomEvent.dialog.fullEvent' => 'Полное событие',
 			'randomEvent.dialog.focusReference' => 'Справка по фокусам',
 			'randomEvent.dialog.focusReferenceCompact' => '1 Время  2 Закрытие  3 Сближение  4 Уход  5 Погружение\n6 Заготовка  7 Персонаж  8 НИП  9 Броня  0 Далёкое',
 			'randomEvent.dialog.tip' => 'Совет: Цвет + Предмет — готовое название для заведения!',
@@ -8191,9 +8193,9 @@ extension on TranslationsRu {
 			'wilderness.dialog.disadvantage' => 'Помеха',
 			'wilderness.dialog.mapGuide' => 'Карта/проводник',
 			'wilderness.dialog.advantage' => 'Преимущество',
-			'wilderness.dialog.rollEncounter' => 'Бросить встречу',
 			_ => null,
 		} ?? switch (path) {
+			'wilderness.dialog.rollEncounter' => 'Бросить встречу',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'Что происходит? (${dice})',
 			'wilderness.dialog.lostBanner' => 'ЗАБЛУДИЛИСЬ — встречи бросаются на d6',
 			'wilderness.dialog.foundDone' => 'Нашли дорогу — снова d10',

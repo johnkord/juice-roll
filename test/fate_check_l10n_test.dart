@@ -117,6 +117,32 @@ void main() {
       expect(result.title(en), 'Expectation Check');
       expect(result.summary(en), 'Modified Idea: Ancient Weapon');
       expect(result.meaningResult, isNull);
+      expect(_roundTrip(result).diceResults, [0, 0, 12, 40]);
+    });
+
+    test('legacy Modified Idea localizes only when both dice explain the saved words', () {
+      for (final words in ['Deceive Memory', 'Handwritten prompt']) {
+        final result = RollResultFactory.fromJson(_v1(
+          'ExpectationCheckResult',
+          type: 'expectationCheck',
+          description: 'Expectation Check',
+          dice: [0, 0, 14, 7],
+          total: 0,
+          metadata: {'outcome': 'modifiedIdea', 'meaning': words},
+        ));
+        final ru = AppLocale.ru.translations;
+        final restored = _roundTrip(result) as ExpectationCheckResult;
+        expect(restored.diceResults, [0, 0, 14, 7]);
+        expect(restored.summary(en), 'Modified Idea: $words');
+        if (words == 'Deceive Memory') {
+          expect(restored.meaningResult?.adjectiveText(ru), ru.meaning.adjectives[13]);
+          expect(restored.meaningResult?.nounText(ru), ru.meaning.nouns[6]);
+          expect(restored.summary(ru), contains(restored.meaningResult!.summary(ru)));
+        } else {
+          expect(restored.meaningResult, isNull);
+          expect(restored.summary(ru), contains(words));
+        }
+      }
     });
 
     test('scale result keeps its text', () {
@@ -160,6 +186,10 @@ void main() {
 
       expect(result.title(en), 'Scaled Value');
       expect(result.summary(en), '100 → 0.0 (-100%)');
+      final time = DateTime.parse('2025-01-01T12:00:00.000');
+      expect(result.timestamp, time);
+      expect(result.scaleResult.timestamp, time);
+      expect(_roundTrip(result).timestamp, time);
     });
   });
 

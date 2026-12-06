@@ -33,7 +33,7 @@ Each file is a namespace: shared words, one app screen, or one oracle generator.
    flutter analyze
    flutter test
    ```
-7. Commit the JSON files and the regenerated `lib/i18n/strings*.g.dart`. CI fails if the generated files are out of date.
+7. Commit the JSON files and all regenerated `lib/i18n/strings*.g.dart`, including the new locale's file. CI checks for missing and untracked generated sources as well as stale ones.
 
 The language appears in About → Language automatically.
 

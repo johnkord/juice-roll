@@ -15,52 +15,62 @@ class LanguagePicker extends StatefulWidget {
 }
 
 class _LanguagePickerState extends State<LanguagePicker> {
-  AppLocale? _selected;
-  bool _loaded = false;
-
-  @override
-  void initState() {
-    super.initState();
-    LocaleService.savedLocale().then((locale) {
-      if (!mounted) return;
-      setState(() {
-        _selected = locale;
-        _loaded = true;
-      });
-    });
-  }
+  bool _saving = false;
+  bool _saveFailed = false;
 
   Future<void> _select(AppLocale? locale) async {
-    setState(() => _selected = locale);
-    await LocaleService.setLocale(locale);
+    setState(() {
+      _saving = true;
+      _saveFailed = false;
+    });
+    try {
+      await LocaleService.setLocale(locale);
+    } on LocaleStorageException {
+      if (mounted) setState(() => _saveFailed = true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    if (AppLocale.values.length < 2 || !_loaded) return const SizedBox.shrink();
+    if (AppLocale.values.length < 2) return const SizedBox.shrink();
 
     final t = context.t;
-    return Row(
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.translate, size: 18, color: JuiceTheme.gold),
-        const SizedBox(width: 8),
-        Text(t.common.language, style: TextStyle(color: JuiceTheme.parchment)),
-        const Spacer(),
-        DropdownButton<AppLocale?>(
-          value: _selected,
-          onChanged: _select,
-          items: [
-            DropdownMenuItem<AppLocale?>(
-              value: null,
-              child: Text(t.common.systemLanguage),
+        Row(
+          children: [
+            const Icon(Icons.translate, size: 18, color: JuiceTheme.gold),
+            const SizedBox(width: 8),
+            Expanded(
+                child: Text(t.common.language,
+                    style: TextStyle(color: JuiceTheme.parchment))),
+            DropdownButton<AppLocale?>(
+              value: LocaleService.savedLocale,
+              onChanged: _saving ? null : _select,
+              items: [
+                DropdownMenuItem<AppLocale?>(
+                  value: null,
+                  child: Text(t.common.systemLanguage),
+                ),
+                for (final locale in AppLocale.values)
+                  DropdownMenuItem<AppLocale?>(
+                    value: locale,
+                    child: Text(locale.translations.common.languageName),
+                  ),
+              ],
             ),
-            for (final locale in AppLocale.values)
-              DropdownMenuItem<AppLocale?>(
-                value: locale,
-                child: Text(locale.translations.common.languageName),
-              ),
           ],
         ),
+        if (_saveFailed)
+          Semantics(
+            liveRegion: true,
+            child: Text(t.common.languageSaveFailed,
+                style: TextStyle(color: Theme.of(context).colorScheme.error)),
+          ),
       ],
     );
   }

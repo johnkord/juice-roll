@@ -623,12 +623,14 @@ Widget buildExpectationCheckDisplay(
         _buildExpectationContextualGuidance(result.outcome, theme, t),
       ],
       // Show guidance and auto-rolled meaning for Modified Idea outcome
-      if (result.outcome.isModifiedIdea &&
-          result.hasMeaning &&
-          result.meaningResult != null) ...[
-        const SizedBox(height: 8),
-        _buildModifiedIdeaGuidanceWidget(
-            result.outcome, result.meaningResult!, theme, t),
+      if (result.outcome.isModifiedIdea) ...[
+        if (result.meaningResult case final meaning?) ...[
+          const SizedBox(height: 8),
+          _buildModifiedIdeaGuidanceWidget(result.outcome, meaning, theme, t),
+        ] else if (result.legacyMeaning case final text?) ...[
+          const SizedBox(height: 8),
+          Text(text),
+        ],
       ],
     ],
   );

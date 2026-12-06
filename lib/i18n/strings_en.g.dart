@@ -180,6 +180,9 @@ class Translations$common$en {
 	/// en: 'Language'
 	String get language => 'Language';
 
+	/// en: 'Language setting not saved. Please try again.'
+	String get languageSaveFailed => 'Language setting not saved. Please try again.';
+
 	/// Language picker option: follow the device language
 	///
 	/// en: 'System default'
@@ -9630,6 +9633,7 @@ extension on Translations {
 			'common.switchTo' => 'Switch',
 			'common.languageName' => 'English',
 			'common.language' => 'Language',
+			'common.languageSaveFailed' => 'Language setting not saved. Please try again.',
 			'common.systemLanguage' => 'System default',
 			'common.relativeTime.justNow' => 'Just now',
 			'common.relativeTime.minutesAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}m ago', other: '${n}m ago', ), 
@@ -10045,9 +10049,9 @@ extension on Translations {
 			'dialogGenerator.dialog.roll' => 'Roll 2d10',
 			'dialogGenerator.dialog.rollNew' => 'Roll (New)',
 			'dialogGenerator.dialog.reset' => 'Reset to Fact (center)',
-			'dialogGenerator.dialog.firstDie' => '1st Die (Direction + Tone):',
 			_ => null,
 		} ?? switch (path) {
+			'dialogGenerator.dialog.firstDie' => '1st Die (Direction + Tone):',
 			'dialogGenerator.dialog.secondDie' => '2nd Die (Subject):',
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}',
 			'dice.results.advantage' => ({required Object dice}) => '${dice} (advantage)',
@@ -10559,9 +10563,9 @@ extension on Translations {
 			'immersion.details.see.4' => 'Liquid',
 			'immersion.details.see.5' => 'Natural',
 			'immersion.details.see.6' => 'Odd',
-			'immersion.details.see.7' => 'Round',
 			_ => null,
 		} ?? switch (path) {
+			'immersion.details.see.7' => 'Round',
 			'immersion.details.see.8' => 'Shiny',
 			'immersion.details.see.9' => 'Written',
 			'immersion.details.hear.0' => 'Dripping',
@@ -11073,9 +11077,9 @@ extension on Translations {
 			'nextScene.alterGuidance.alterRemove' => 'Diminish or remove this element\'s influence from the scene.',
 			'nextScene.alterExamples.alterAdd.ally.focus' => 'Ally',
 			'nextScene.alterExamples.alterAdd.ally.text' => 'A friend unexpectedly shows up',
-			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Enemy',
 			_ => null,
 		} ?? switch (path) {
+			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Enemy',
 			'nextScene.alterExamples.alterAdd.enemy.text' => 'A rival appears in the scene',
 			'nextScene.alterExamples.alterAdd.environment.focus' => 'Environment',
 			'nextScene.alterExamples.alterAdd.environment.text' => 'Weather or terrain becomes a factor',
@@ -11587,9 +11591,9 @@ extension on Translations {
 			'randomEvent.dialog.focusHeader' => 'Random Event Focus',
 			'randomEvent.dialog.focusHint' => 'For double blanks on Fate Check (primary die left)',
 			'randomEvent.dialog.focusOnly' => 'Focus Only',
-			'randomEvent.dialog.fullEvent' => 'Full Event',
 			_ => null,
 		} ?? switch (path) {
+			'randomEvent.dialog.fullEvent' => 'Full Event',
 			'randomEvent.dialog.focusReference' => 'Event Focus Reference',
 			'randomEvent.dialog.focusReferenceCompact' => '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote',
 			'randomEvent.dialog.tip' => 'Tip: Use Color + Object for naming Establishments!',
@@ -12101,9 +12105,9 @@ extension on Translations {
 			'wilderness.dialog.disadvantage' => 'Disadvantage',
 			'wilderness.dialog.mapGuide' => 'Map/Guide',
 			'wilderness.dialog.advantage' => 'Advantage',
-			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
 			_ => null,
 		} ?? switch (path) {
+			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
 			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
 			'wilderness.dialog.foundDone' => 'No longer lost - using d10',

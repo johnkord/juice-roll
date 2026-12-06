@@ -109,6 +109,7 @@ class ExpectationCheckResult extends RollResult {
     required this.outcome,
     this.meaningResult,
     this.legacyMeaning,
+    List<int> legacyMeaningDice = const [],
     DateTime? timestamp,
   }) : super(
           type: RollType.expectationCheck,
@@ -118,7 +119,7 @@ class ExpectationCheckResult extends RollResult {
             if (meaningResult != null) ...[
               meaningResult.adjectiveRoll,
               meaningResult.nounRoll
-            ],
+            ] else ...legacyMeaningDice,
           ],
           total: fateSum,
           interpretation: _summary(
@@ -168,21 +169,40 @@ class ExpectationCheckResult extends RollResult {
 
   factory ExpectationCheckResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final dice = (json['diceResults'] as List).cast<int>();
     final fateDice = (meta['fateDice'] as List?)?.cast<int>() ??
-        (json['diceResults'] as List).take(2).cast<int>().toList();
+        dice.take(2).toList();
+    final timestamp = DateTime.parse(json['timestamp'] as String);
+    final outcome = ExpectationOutcome.values.firstWhere(
+      (e) => e.name == meta['outcome'],
+      orElse: () => ExpectationOutcome.expected,
+    );
     final meaningJson = safeMap(meta['meaningResult']);
+    final savedMeaning = meta['meaning'] as String?;
+    DiscoverMeaningResult? meaning;
+    if (meaningJson != null) {
+      meaning = DiscoverMeaningResult.fromJson(meaningJson);
+    } else if (dice case [0, 0, final adjective, final noun]
+        when outcome.isModifiedIdea && savedMeaning != null) {
+      final en = AppLocale.en.translations;
+      if (adjective >= 1 &&
+          adjective <= en.meaning.adjectives.length &&
+          noun >= 1 &&
+          noun <= en.meaning.nouns.length) {
+        final candidate = DiscoverMeaningResult.fromRolls(adjective, noun,
+            timestamp: timestamp);
+        if (candidate.meaningText(en) == savedMeaning) meaning = candidate;
+      }
+    }
     return ExpectationCheckResult(
       fateDice: fateDice,
       fateSum: meta['fateSum'] as int? ?? json['total'] as int,
-      outcome: ExpectationOutcome.values.firstWhere(
-        (e) => e.name == (meta['outcome'] as String),
-        orElse: () => ExpectationOutcome.expected,
-      ),
-      meaningResult: meaningJson == null
-          ? null
-          : DiscoverMeaningResult.fromJson(meaningJson),
-      legacyMeaning: meaningJson == null ? meta['meaning'] as String? : null,
-      timestamp: DateTime.parse(json['timestamp'] as String),
+      outcome: outcome,
+      meaningResult: meaning,
+      legacyMeaning: meaning == null ? savedMeaning : null,
+      legacyMeaningDice:
+          meaning == null ? dice.skip(fateDice.length).toList() : const [],
+      timestamp: timestamp,
     );
   }
 

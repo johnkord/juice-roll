@@ -34,8 +34,11 @@ async function getPrecacheDetails(page) {
   });
 }
 
-async function enableFlutterSemantics(page) {
-  const placeholder = page.getByRole('button', { name: 'Enable accessibility' });
+async function enableFlutterSemantics(page, detailsLabel = 'Details') {
+  const details = page.getByRole('button', { name: detailsLabel, exact: true });
+  const placeholder = page.locator('flt-semantics-placeholder');
+  await placeholder.or(details).first().waitFor({ state: 'attached' });
+  if (await details.isVisible()) return;
   const usesTouchOverlay = await placeholder.evaluate((element) => {
     const bounds = element.getBoundingClientRect();
     return bounds.width > 1 && bounds.height > 1;
@@ -46,19 +49,24 @@ async function enableFlutterSemantics(page) {
   } else {
     await placeholder.evaluate((element) => element.click());
   }
-  await page.getByRole('button', { name: 'Details', exact: true }).waitFor();
+  await details.waitFor();
 }
 
-test('opens every home-screen action offline without third-party requests', async ({ context, page }) => {
+function trackExternalRequests(page, baseURL, action) {
+  const origin = new URL(baseURL).origin;
   const externalRequests = new Map();
-  let currentAction = 'Startup';
   page.on('request', (request) => {
     const url = new URL(request.url());
-    if (url.origin !== 'http://127.0.0.1:4173') {
-      externalRequests.set(url.href, currentAction);
+    if (url.origin !== origin) {
+      externalRequests.set(url.href, action());
     }
   });
+  return externalRequests;
+}
 
+test('opens every home-screen action offline without third-party requests', async ({ context, page, baseURL }) => {
+  let currentAction = 'Startup';
+  const externalRequests = trackExternalRequests(page, baseURL, () => currentAction);
   await page.goto('/');
   await waitForWorkbox(page);
   await page.locator('flutter-view').waitFor();
@@ -111,6 +119,45 @@ test('opens every home-screen action offline without third-party requests', asyn
       .sort((left, right) => left.url.localeCompare(right.url)),
   ).toEqual([]);
 });
+
+for (const usePicker of [false, true]) {
+  test.describe(usePicker ? 'Russian selected in About' : 'Russian device language', () => {
+    test.use({ locale: usePicker ? 'en-US' : 'ru-RU' });
+
+    test('launches and reloads offline without external fonts', async ({ context, page, baseURL }) => {
+      let phase = 'Startup';
+      const externalRequests = trackExternalRequests(page, baseURL, () => phase);
+      await page.goto('/');
+      await waitForWorkbox(page);
+      if (usePicker) {
+        phase = 'Language picker';
+        await enableFlutterSemantics(page);
+        await page.getByRole('button', { name: 'About Juice Roll', exact: true }).click();
+        await page.getByRole('button', { name: 'System default', exact: true }).click();
+        await page.getByRole('menuitem', { name: 'Русский', exact: true }).click();
+        await page.getByRole('button', { name: 'Закрыть', exact: true }).click();
+        phase = 'Saved Russian choice';
+        await page.reload({ waitUntil: 'domcontentloaded' });
+      }
+      await enableFlutterSemantics(page, 'Детали');
+      await expect.poll(async () => (await getPrecacheDetails(page))?.abstractIconCount).toBe(60);
+      expect([...externalRequests]).toEqual([]);
+
+      phase = 'Offline reload';
+      const cdp = await context.newCDPSession(page);
+      await cdp.send('Network.enable');
+      await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+      await context.setOffline(true);
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await enableFlutterSemantics(page, 'Детали');
+      await page.getByRole('button', { name: 'О Juice Roll', exact: true }).click();
+      await expect(page.getByRole('button', {
+        name: usePicker ? 'Русский' : 'Как в системе', exact: true,
+      })).toBeVisible();
+      expect([...externalRequests]).toEqual([]);
+    });
+  });
+}
 
 test('installs a complete release and reloads offline', async ({ context, page }) => {
   await page.goto('/');

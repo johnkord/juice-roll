@@ -126,6 +126,7 @@ class ScaledValueResult extends RollResult {
     required this.scaleResult,
     required this.baseValue,
     required this.scaledValue,
+    super.timestamp,
   }) : super(
           type: RollType.scale,
           description: AppLocale.en.translations.scale.results.scaledValueTitle,
@@ -180,6 +181,7 @@ class ScaledValueResult extends RollResult {
   /// Deserialization - keep in sync with toJson above.
   factory ScaledValueResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final timestamp = DateTime.parse(json['timestamp'] as String);
     final scaleResultJson = safeMap(meta['scaleResult']);
 
     // Reconstruct ScaleResult from metadata
@@ -196,6 +198,7 @@ class ScaledValueResult extends RollResult {
         total: json['total'] as int,
         modifier: meta['modifier'] as String,
         multiplier: (meta['multiplier'] as num).toDouble(),
+        timestamp: timestamp,
       );
     }
 
@@ -203,6 +206,7 @@ class ScaledValueResult extends RollResult {
       scaleResult: scaleResult,
       baseValue: meta['baseValue'] as num,
       scaledValue: meta['scaledValue'] as num,
+      timestamp: timestamp,
     );
   }
 
