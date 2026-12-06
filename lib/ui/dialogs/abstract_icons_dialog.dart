@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/abstract_icons.dart';
 import '../shared/oracle_dialog.dart';
@@ -65,9 +66,10 @@ class AbstractIconsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.icons.dialog;
     return OracleDialog(
       icon: Icons.auto_awesome,
-      title: 'Abstract Icons',
+      title: l.title,
       accentColor: _iconColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -97,7 +99,7 @@ class AbstractIconsDialog extends StatelessWidget {
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'Visual Inspiration • Symbol Interpretation',
+                        l.tagline,
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -109,8 +111,7 @@ class AbstractIconsDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Roll 1d10 + 1d6 to pick an icon. These abstract images can be '
-                  'used for inspiration instead of words. Inspired by Rory\'s Story Cubes.',
+                  l.intro,
                   style: TextStyle(
                     fontSize: 10,
                     fontStyle: FontStyle.italic,
@@ -138,7 +139,7 @@ class AbstractIconsDialog extends StatelessWidget {
                     Icon(Icons.grid_view, size: 14, color: _gridColor),
                     const SizedBox(width: 6),
                     Text(
-                      'Icon Grid',
+                      l.iconGrid,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -154,7 +155,7 @@ class AbstractIconsDialog extends StatelessWidget {
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(
-                        '10 × 6 = 60 icons',
+                        l.gridSize,
                         style: TextStyle(
                           fontSize: 9,
                           fontFamily: JuiceTheme.fontFamilyMono,
@@ -300,7 +301,7 @@ class AbstractIconsDialog extends StatelessWidget {
                           Icon(Icons.casino, size: 12, color: JuiceTheme.rust),
                           const SizedBox(width: 4),
                           Text(
-                            '1d10 → Row',
+                            l.rowDie,
                             style: TextStyle(
                               fontSize: 10,
                               fontFamily: JuiceTheme.fontFamilyMono,
@@ -326,7 +327,7 @@ class AbstractIconsDialog extends StatelessWidget {
                           Icon(Icons.casino, size: 12, color: JuiceTheme.info),
                           const SizedBox(width: 4),
                           Text(
-                            '1d6 → Col',
+                            l.columnDie,
                             style: TextStyle(
                               fontSize: 10,
                               fontFamily: JuiceTheme.fontFamilyMono,
@@ -360,7 +361,7 @@ class AbstractIconsDialog extends StatelessWidget {
                         size: 14, color: JuiceTheme.gold),
                     const SizedBox(width: 6),
                     Text(
-                      'Uses',
+                      l.uses,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -371,14 +372,10 @@ class AbstractIconsDialog extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 6),
-                _buildUseCase(Icons.swap_horiz,
-                    'Alternative to word-based meaning tables'),
-                _buildUseCase(Icons.visibility,
-                    'Visual inspiration for scenes or encounters'),
-                _buildUseCase(Icons.psychology,
-                    'Interpret the symbol in your current context'),
-                _buildUseCase(
-                    Icons.layers, 'Use multiple icons for complex situations'),
+                _buildUseCase(Icons.swap_horiz, l.useMeaning),
+                _buildUseCase(Icons.visibility, l.useInspiration),
+                _buildUseCase(Icons.psychology, l.useInterpret),
+                _buildUseCase(Icons.layers, l.useMultiple),
               ],
             ),
           ),
@@ -419,7 +416,7 @@ class AbstractIconsDialog extends StatelessWidget {
                   Icon(Icons.auto_awesome, size: 20, color: JuiceTheme.inkDark),
                   const SizedBox(width: 10),
                   Text(
-                    'Roll 1d10 + 1d6',
+                    l.roll,
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -436,7 +433,7 @@ class AbstractIconsDialog extends StatelessWidget {
           // Grid reference footer
           Center(
             child: Text(
-              'Rows: 1-9, 0  •  Columns: 1-6',
+              l.gridReference,
               style: TextStyle(
                 fontSize: 10,
                 fontFamily: JuiceTheme.fontFamilyMono,

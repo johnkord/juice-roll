@@ -1,96 +1,45 @@
 /// Static table data for Name Generator.
 /// Extracted from name_generator.dart to separate data from logic.
-/// 
+///
+/// Syllables live in lib/i18n/<locale>/names.i18n.json, so a locale can
+/// transliterate them. This file keeps the patterns that drive the rolls.
+///
 /// Reference: meaning-name-generator.md tables (pages 61-64)
 library;
 
-/// Syllable table (d20) - First column
-/// Rows 1-5 have alternate forms: (f)a, (p)e, (v)i, (n)o, (s)u
-/// Use the vowel form at the start of a name, consonant form otherwise.
-const List<String> syllables1 = [
-  'a',    // 1 - or 'fa' if not at start
-  'e',    // 2 - or 'pe' if not at start
-  'i',    // 3 - or 'vi' if not at start
-  'o',    // 4 - or 'no' if not at start
-  'u',    // 5 - or 'su' if not at start
-  'de',   // 6
-  'ka',   // 7
-  'li',   // 8
-  'ma',   // 9
-  'ro',   // 10
-  'be',   // 11
-  'da',   // 12
-  'ki',   // 13
-  'le',   // 14
-  'mi',   // 15
-  'ne',   // 16
-  'ru',   // 17
-  'si',   // 18
-  'ta',   // 19
-  'to',   // 20
-];
+import '../i18n/strings.g.dart';
 
-/// Alternate forms for syllables1 rows 1-5 (consonant + vowel)
-/// Used when this syllable is not at the start of the name.
-const List<String> syllables1Alt = [
-  'fa',   // 1
-  'pe',   // 2
-  'vi',   // 3
-  'no',   // 4
-  'su',   // 5
-];
+/// One syllable of a generated name: syllable table column (1-3) and
+/// row (1-20).
+typedef NameSyllable = ({int column, int row});
 
-/// Syllable table (d20) - Second column
-const List<String> syllables2 = [
-  'hal',   // 1
-  'ris',   // 2
-  'del',   // 3
-  'mor',   // 4
-  'bar',   // 5
-  'net',   // 6
-  'kel',   // 7
-  'lim',   // 8
-  'tur',   // 9
-  'pen',   // 10
-  'rond',  // 11
-  'kay',   // 12
-  'jam',   // 13
-  'vash',  // 14
-  'zab',   // 15
-  'yos',   // 16
-  'gran',  // 17
-  'ched',  // 18
-  'sark',  // 19
-  'kic',   // 20
-];
+/// Text of a syllable.
+///
+/// Column 1 rows 1-5 are vowels at the start of a name, and consonant pairs
+/// ((f)a, (p)e, (v)i, (n)o, (s)u) anywhere else.
+String nameSyllableText(Translations t, NameSyllable syllable,
+    {required bool isFirst}) {
+  final s = t.names.syllables;
+  final index = syllable.row - 1;
+  return switch (syllable.column) {
+    1 when !isFirst && syllable.row <= 5 => s.column1Alt[index],
+    1 => s.column1[index],
+    2 => s.column2[index],
+    _ => s.column3[index],
+  };
+}
 
-/// Syllable table (d20) - Third column
-/// Rows 1-10: masculine-sounding endings
-/// Rows 11-20: feminine-sounding endings
-const List<String> syllables3 = [
-  'an',    // 1 - masculine
-  'ar',    // 2 - masculine
-  'er',    // 3 - masculine
-  'ian',   // 4 - masculine
-  'ic',    // 5 - masculine
-  'in',    // 6 - masculine
-  'o',     // 7 - masculine
-  'on',    // 8 - masculine
-  'or',    // 9 - masculine
-  'us',    // 10 - masculine
-  'a',     // 11 - feminine
-  'aea',   // 12 - feminine
-  'aya',   // 13 - feminine
-  'elle',  // 14 - feminine
-  'ene',   // 15 - feminine
-  'ess',   // 16 - feminine
-  'ette',  // 17 - feminine
-  'ice',   // 18 - feminine
-  'id',    // 19 - feminine
-  'osa',   // 20 - feminine
-];
+/// Text of a pattern suffix ('o', 'a' or 'i').
+String nameSuffixText(Translations t, String suffix) => switch (suffix) {
+      'o' => t.names.suffixes.o,
+      'a' => t.names.suffixes.a,
+      'i' => t.names.suffixes.i,
+      _ => suffix,
+    };
 
-/// Pattern definitions from the instructions
+/// Pattern definitions from the instructions.
+/// Digits are syllable columns, '-'/'+' limit column 3 to rows 1-10 / 11-20,
+/// and a trailing 'o', 'a' or 'i' is a suffix.
 const List<String> patterns = [
   '12o',    // 1
   '12',     // 2
@@ -113,3 +62,17 @@ const List<String> patterns = [
   '123-i',  // 19
   '123+',   // 20
 ];
+
+/// Syllable columns of a pattern, in order.
+List<int> patternColumns(String pattern) => [
+      for (final char in pattern.split(''))
+        if (char == '1' || char == '2' || char == '3') int.parse(char),
+    ];
+
+/// Suffix of a pattern, or null.
+String? patternSuffix(String pattern) {
+  for (final char in ['o', 'a', 'i']) {
+    if (pattern.contains(char)) return char;
+  }
+  return null;
+}
