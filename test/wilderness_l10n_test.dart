@@ -1,8 +1,14 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
+import 'package:juice_roll/presets/challenge.dart';
+import 'package:juice_roll/presets/dungeon_generator.dart';
 import 'package:juice_roll/presets/wilderness.dart';
+import 'package:juice_roll/ui/dialogs/wilderness_dialog.dart';
+
+import 'test_utils.dart';
 
 final en = AppLocale.en.translations;
 
@@ -193,6 +199,31 @@ void main() {
       expect(json['description'], 'Set Wilderness Position');
       expect(json['interpretation'], 'Tropical Forest');
       expect((json['metadata'] as Map)['environment'], 'Forest');
+    });
+  });
+
+  group('Dialog', () {
+    testWidgets('monster level hint shows the formula the roll uses',
+        (tester) async {
+      tester.view.physicalSize = const Size(1200, 4000);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(withTranslations(MaterialApp(
+        home: Scaffold(
+          body: WildernessDialog(
+            wilderness: Wilderness(),
+            // Mountains: +0@0. The dialog used to show 1d6+1@-.
+            wildernessState: const WildernessState(
+                environmentRow: 2, typeRow: 2, isLost: false),
+            onRoll: (_) {},
+            onStateChange: (_) {},
+            dungeonGenerator: DungeonGenerator(),
+            challenge: Challenge(),
+          ),
+        ),
+      )));
+
+      expect(find.text('Based on Mountains (1d6+0@0)', skipOffstage: false),
+          findsOneWidget);
     });
   });
 

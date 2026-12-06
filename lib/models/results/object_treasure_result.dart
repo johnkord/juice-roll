@@ -161,6 +161,7 @@ class ItemCreationResult extends RollResult {
     required this.property1,
     required this.property2,
     this.color,
+    DateTime? timestamp,
   }) : super(
           type: RollType.objectTreasure,
           description:
@@ -169,6 +170,7 @@ class ItemCreationResult extends RollResult {
           total: baseItem.total + property1.total + property2.total + (color?.total ?? 0),
           interpretation: _buildInterpretation(
               AppLocale.en.translations, baseItem, property1, property2, color),
+          timestamp: timestamp,
           metadata: {
             'baseItem': baseItem.toJson(),
             'property1': property1.toJson(),
@@ -214,6 +216,7 @@ class ItemCreationResult extends RollResult {
       property1: PropertyResult.fromJson(prop1Json),
       property2: PropertyResult.fromJson(prop2Json),
       color: colorJson != null ? DetailResult.fromJson(colorJson) : null,
+      timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 

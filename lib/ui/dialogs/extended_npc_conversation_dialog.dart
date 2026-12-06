@@ -4,6 +4,7 @@ import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/details.dart' show SkewType;
 import '../../presets/extended_npc_conversation.dart';
+import '../shared/companion_favor_style.dart';
 import '../shared/oracle_dialog.dart';
 import '../theme/juice_theme.dart';
 
@@ -439,16 +440,9 @@ class _ExtendedNpcConversationDialogState
                   ],
                 ),
                 const SizedBox(height: 8),
-                _buildFavorLevelRow(
-                    '1-20', l.favor.stronglyOpposed, JuiceTheme.danger),
-                _buildFavorLevelRow(
-                    '21-40', l.favor.hesitant, JuiceTheme.juiceOrange),
-                _buildFavorLevelRow('41-60', l.favor.neutralQuestioning,
-                    JuiceTheme.parchmentDark),
-                _buildFavorLevelRow(
-                    '61-80', l.favor.cautiousSupport, JuiceTheme.info),
-                _buildFavorLevelRow(
-                    '81-100', l.favor.stronglyInFavor, JuiceTheme.success),
+                for (final favor in CompanionFavor.values)
+                  _buildFavorLevelRow('${favor.minRoll}-${favor.maxRoll}',
+                      favor.label(t), favor.color),
               ],
             ),
           ),

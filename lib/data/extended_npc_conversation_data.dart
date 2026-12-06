@@ -41,29 +41,31 @@ String dialogTopicForRoll(Translations t, int roll) =>
 
 /// How much a companion response favors "the plan". Derived from the roll,
 /// not stored.
+///
+/// The table is only ordered at its ends: rows past 60 are mostly outbursts
+/// ("Watch out!", "Help!"), so only 89-100 clearly agree.
 enum CompanionFavor {
-  stronglyOpposed,
-  hesitant,
-  neutralQuestioning,
-  cautiousSupport,
-  stronglyInFavor;
+  opposed(1, 20),
+  mixed(21, 88),
+  inFavor(89, 100);
+
+  const CompanionFavor(this.minRoll, this.maxRoll);
+
+  final int minRoll;
+  final int maxRoll;
 
   static CompanionFavor fromRoll(int roll) {
-    if (roll <= 20) return stronglyOpposed;
-    if (roll <= 40) return hesitant;
-    if (roll <= 60) return neutralQuestioning;
-    if (roll <= 80) return cautiousSupport;
-    return stronglyInFavor;
+    if (roll <= opposed.maxRoll) return opposed;
+    if (roll <= mixed.maxRoll) return mixed;
+    return inFavor;
   }
 
   String label(Translations t) {
     final f = t.conversation.favor;
     return switch (this) {
-      stronglyOpposed => f.stronglyOpposed,
-      hesitant => f.hesitant,
-      neutralQuestioning => f.neutralQuestioning,
-      cautiousSupport => f.cautiousSupport,
-      stronglyInFavor => f.stronglyInFavor,
+      opposed => f.opposed,
+      mixed => f.mixed,
+      inFavor => f.inFavor,
     };
   }
 }

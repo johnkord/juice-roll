@@ -1580,9 +1580,9 @@ void main() {
         final result = npc.rollCompanionResponse();
         
         if (result.roll <= 20) {
-          expect(result.favor.label(t), equals('Strongly Opposed'));
-        } else if (result.roll >= 81) {
-          expect(result.favor.label(t), equals('Strongly In Favor'));
+          expect(result.favor.label(t), equals('Opposed'));
+        } else if (result.roll >= 89) {
+          expect(result.favor.label(t), equals('In Favor'));
         }
       }
     });

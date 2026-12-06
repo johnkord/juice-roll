@@ -1483,11 +1483,9 @@ class _Translations$conversation$favor$ru extends Translations$conversation$favo
 	final TranslationsRu _root; // ignore: unused_field
 
 	// Translations
-	@override String get stronglyOpposed => 'Резко против';
-	@override String get hesitant => 'Колеблется';
-	@override String get neutralQuestioning => 'Нейтрально/вопрос';
-	@override String get cautiousSupport => 'Осторожно за';
-	@override String get stronglyInFavor => 'Горячо за';
+	@override String get opposed => 'Против';
+	@override String get mixed => 'Неоднозначно';
+	@override String get inFavor => 'За';
 }
 
 // Path: conversation.results
@@ -1543,7 +1541,6 @@ class _Translations$conversation$dialog$ru extends Translations$conversation$dia
 	@override String get rollDialogTopic => 'Бросить тему разговора';
 	@override String get rollDialogTopicHint => 'О чём говорят НИП (1d100)';
 	@override String get favorLevels => 'Насколько спутник за';
-	@override late final _Translations$conversation$dialog$favor$ru favor = _Translations$conversation$dialog$favor$ru._(_root);
 	@override String get tip => 'Совет: для мини-игры с отслеживанием позиции откройте «Сетку диалога» (кнопка «Диалог»).';
 }
 
@@ -4563,20 +4560,6 @@ class _Translations$challenge$dialog$scenarios$ru extends Translations$challenge
 	@override String get martialArts => 'Показать боевое искусство или тайцзи';
 }
 
-// Path: conversation.dialog.favor
-class _Translations$conversation$dialog$favor$ru extends Translations$conversation$dialog$favor$en {
-	_Translations$conversation$dialog$favor$ru._(TranslationsRu root) : this._root = root, super.internal(root);
-
-	final TranslationsRu _root; // ignore: unused_field
-
-	// Translations
-	@override String get stronglyOpposed => 'Резко против';
-	@override String get hesitant => 'Колеблется';
-	@override String get neutralQuestioning => 'Нейтрально / вопрос';
-	@override String get cautiousSupport => 'Осторожно за';
-	@override String get stronglyInFavor => 'Горячо за';
-}
-
 // Path: details.guidance.texts
 class _Translations$details$guidance$texts$ru extends Translations$details$guidance$texts$en {
 	_Translations$details$guidance$texts$ru._(TranslationsRu root) : this._root = root, super.internal(root);
@@ -5897,11 +5880,9 @@ extension on TranslationsRu {
 			'conversation.dialogTopics.47' => 'Полезные знакомства',
 			'conversation.dialogTopics.48' => 'У кого настоящая власть',
 			'conversation.dialogTopics.49' => 'Почему власть пора сменить',
-			'conversation.favor.stronglyOpposed' => 'Резко против',
-			'conversation.favor.hesitant' => 'Колеблется',
-			'conversation.favor.neutralQuestioning' => 'Нейтрально/вопрос',
-			'conversation.favor.cautiousSupport' => 'Осторожно за',
-			'conversation.favor.stronglyInFavor' => 'Горячо за',
+			'conversation.favor.opposed' => 'Против',
+			'conversation.favor.mixed' => 'Неоднозначно',
+			'conversation.favor.inFavor' => 'За',
 			'conversation.results.informationTitle' => 'Сведения от НИП (2d100)',
 			'conversation.results.companionTitle' => 'Ответ спутника (1d100)',
 			'conversation.results.companionTitleInFavor' => 'Ответ спутника (1d100@+ за)',
@@ -5930,11 +5911,6 @@ extension on TranslationsRu {
 			'conversation.dialog.rollDialogTopic' => 'Бросить тему разговора',
 			'conversation.dialog.rollDialogTopicHint' => 'О чём говорят НИП (1d100)',
 			'conversation.dialog.favorLevels' => 'Насколько спутник за',
-			'conversation.dialog.favor.stronglyOpposed' => 'Резко против',
-			'conversation.dialog.favor.hesitant' => 'Колеблется',
-			'conversation.dialog.favor.neutralQuestioning' => 'Нейтрально / вопрос',
-			'conversation.dialog.favor.cautiousSupport' => 'Осторожно за',
-			'conversation.dialog.favor.stronglyInFavor' => 'Горячо за',
 			'conversation.dialog.tip' => 'Совет: для мини-игры с отслеживанием позиции откройте «Сетку диалога» (кнопка «Диалог»).',
 			'details.types.color' => 'Цвет',
 			'details.types.property' => 'Свойство',
@@ -6137,8 +6113,6 @@ extension on TranslationsRu {
 			'dialogGenerator.dialog.roll' => 'Бросить 2d10',
 			'dialogGenerator.dialog.rollNew' => 'Бросить (заново)',
 			'dialogGenerator.dialog.reset' => 'Вернуться к «Факту» (центр)',
-			_ => null,
-		} ?? switch (path) {
 			'dialogGenerator.dialog.firstDie' => '1-й кубик (направление + тон):',
 			'dialogGenerator.dialog.secondDie' => '2-й кубик (о ком):',
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1–2: ${them}  •  3–5: ${me}  •  6–8: ${you}  •  9–0: ${us}',
@@ -6146,6 +6120,8 @@ extension on TranslationsRu {
 			'dice.results.disadvantage' => ({required Object dice}) => '${dice} (помеха)',
 			'dice.results.skewed' => ({required Object dice, required Object skew}) => '${dice} (смещение ${skew})',
 			'dice.results.chose' => ({required Object chosen, required Object discarded}) => 'Выбрано ${chosen} вместо ${discarded}',
+			_ => null,
+		} ?? switch (path) {
 			'dice.dialog.title' => 'Бросок кубиков',
 			'dice.dialog.subtitle.standard' => 'Обычные многогранные кубики',
 			'dice.dialog.subtitle.fate' => 'Кубики Fate для проверок оракула',
@@ -6651,8 +6627,6 @@ extension on TranslationsRu {
 			'immersion.details.see.4' => 'что-то жидкое',
 			'immersion.details.see.5' => 'что-то природное',
 			'immersion.details.see.6' => 'что-то странное',
-			_ => null,
-		} ?? switch (path) {
 			'immersion.details.see.7' => 'что-то круглое',
 			'immersion.details.see.8' => 'что-то блестящее',
 			'immersion.details.see.9' => 'что-то с надписью',
@@ -6660,6 +6634,8 @@ extension on TranslationsRu {
 			'immersion.details.hear.1' => 'треск огня',
 			'immersion.details.hear.2' => 'шаги',
 			'immersion.details.hear.3' => 'рычание',
+			_ => null,
+		} ?? switch (path) {
 			'immersion.details.hear.4' => 'смех',
 			'immersion.details.hear.5' => 'музыку',
 			'immersion.details.hear.6' => 'царапанье',
@@ -7165,8 +7141,6 @@ extension on TranslationsRu {
 			'nextScene.alterGuidance.alterRemove' => 'Ослабьте влияние этого элемента на сцену или уберите его.',
 			'nextScene.alterExamples.alterAdd.ally.focus' => 'Союзник',
 			'nextScene.alterExamples.alterAdd.ally.text' => 'Неожиданно появляется друг',
-			_ => null,
-		} ?? switch (path) {
 			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Враг',
 			'nextScene.alterExamples.alterAdd.enemy.text' => 'В сцене появляется соперник',
 			'nextScene.alterExamples.alterAdd.environment.focus' => 'Местность',
@@ -7174,6 +7148,8 @@ extension on TranslationsRu {
 			'nextScene.alterExamples.alterRemove.environmentArctic.focus' => 'Местность → Арктика',
 			'nextScene.alterExamples.alterRemove.environmentArctic.text' => 'Утро выдалось жарким: вместо снега ясное небо',
 			'nextScene.alterExamples.alterRemove.enemy.focus' => 'Враг',
+			_ => null,
+		} ?? switch (path) {
 			'nextScene.alterExamples.alterRemove.enemy.text' => 'Вашего врага нет на месте, или он отвлёкся',
 			'nextScene.alterExamples.alterRemove.community.focus' => 'Община',
 			'nextScene.alterExamples.alterRemove.community.text' => 'Привычной толпы нет',
@@ -7679,8 +7655,6 @@ extension on TranslationsRu {
 			'randomEvent.dialog.focusHeader' => 'Фокус случайного события',
 			'randomEvent.dialog.focusHint' => 'При двух пустых гранях в Проверке судьбы (основной кубик — левый)',
 			'randomEvent.dialog.focusOnly' => 'Только фокус',
-			_ => null,
-		} ?? switch (path) {
 			'randomEvent.dialog.fullEvent' => 'Полное событие',
 			'randomEvent.dialog.focusReference' => 'Справка по фокусам',
 			'randomEvent.dialog.focusReferenceCompact' => '1 Время  2 Закрытие  3 Сближение  4 Уход  5 Погружение\n6 Заготовка  7 Персонаж  8 НИП  9 Броня  0 Далёкое',
@@ -7688,6 +7662,8 @@ extension on TranslationsRu {
 			'results.dice.advantage' => 'ПРЕИМ.',
 			'results.dice.disadvantage' => 'ПОМЕХА',
 			'results.dice.skew' => ({required Object skew}) => 'СМЕЩ. ${skew}',
+			_ => null,
+		} ?? switch (path) {
 			'results.dice.discarded' => 'Отброшено: ',
 			'results.rollTag' => ({required Object label, required Object roll}) => '${label}: ${roll}',
 			'scale.results.title' => 'Шкала',
@@ -8193,8 +8169,6 @@ extension on TranslationsRu {
 			'wilderness.dialog.disadvantage' => 'Помеха',
 			'wilderness.dialog.mapGuide' => 'Карта/проводник',
 			'wilderness.dialog.advantage' => 'Преимущество',
-			_ => null,
-		} ?? switch (path) {
 			'wilderness.dialog.rollEncounter' => 'Бросить встречу',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'Что происходит? (${dice})',
 			'wilderness.dialog.lostBanner' => 'ЗАБЛУДИЛИСЬ — встречи бросаются на d6',
@@ -8202,6 +8176,8 @@ extension on TranslationsRu {
 			'wilderness.dialog.markFound' => 'Нашли дорогу',
 			'wilderness.dialog.lost' => 'ЗАБЛУДИЛИСЬ',
 			'wilderness.dialog.weather' => 'Погода',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.dialog.hazard' => 'Опасность',
 			'wilderness.dialog.feature' => 'Ориентир',
 			'wilderness.dialog.monsterLevel' => 'Уровень монстра',

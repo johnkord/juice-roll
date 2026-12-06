@@ -345,7 +345,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
             subtitle: isInitialized
                 ? l.rollMonsterLevelHint(
                     environment: state.environmentName(context.t),
-                    formula: _getMonsterFormula(state.environmentRow),
+                    formula:
+                        '1d6${MonsterEncounter.getEnvironmentFormula(state.environmentRow)}',
                   )
                 : l.rollMonsterLevelDefaultHint,
             icon: Icons.catching_pokemon,
@@ -363,24 +364,6 @@ class _WildernessDialogState extends State<WildernessDialog> {
         ],
       ),
     );
-  }
-
-  String _getMonsterFormula(int environmentRow) {
-    // Monster formulas from the wilderness table
-    const formulas = [
-      '@-', // 1 Arctic
-      '+1@-', // 2 Mountains
-      '+1@-', // 3 Cavern
-      '+2', // 4 Hills
-      '+2@+', // 5 Grassland
-      '+3', // 6 Forest
-      '+3@+', // 7 Swamp
-      '+4', // 8 Water
-      '+4@+', // 9 Coast
-      '+4@+', // 10 Desert
-    ];
-    final index = (environmentRow - 1).clamp(0, 9);
-    return '1d6${formulas[index]}';
   }
 
   /// Roll an encounter and automatically roll any required follow-up

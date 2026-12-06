@@ -323,9 +323,21 @@ class DungeonAreaResult extends RollResult {
       chosenRoll: json['total'] as int,
       isDoubles: meta['isDoubles'] as bool,
       phaseChange: meta['phaseChange'] as bool,
-      // Note: passage is not reconstructed from JSON for simplicity
+      passage: _passageFromJson(json),
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
+  }
+
+  /// Reads the passage kept in metadata. Its dice follow the two area dice.
+  static DungeonDetailResult? _passageFromJson(Map<String, dynamic> json) {
+    final passage = safeMap((json['metadata'] as Map)['passage']);
+    final dice = (json['diceResults'] as List).cast<int>();
+    if (passage == null || dice.length <= 2) return null;
+    return DungeonDetailResult.fromJson({
+      'metadata': passage,
+      'diceResults': dice.sublist(2),
+      'timestamp': json['timestamp'],
+    });
   }
 
   static String _buildInterpretation(Translations t, DungeonAreaType area,
@@ -383,6 +395,7 @@ class FullDungeonAreaResult extends RollResult {
             'areaType': area.areaName(_en),
             'areaIsDoubles': area.isDoubles,
             'areaPhaseChange': area.phaseChange,
+            ...?area.passage?.flatMetadata('areaPassage'),
             ...condition.flatMetadata('condition'),
           },
         );
@@ -416,6 +429,10 @@ class FullDungeonAreaResult extends RollResult {
       chosenRoll: meta['areaChosenRoll'] as int,
       isDoubles: meta['areaIsDoubles'] as bool,
       phaseChange: meta['areaPhaseChange'] as bool,
+      passage: meta.containsKey('areaPassageRoll')
+          ? DungeonDetailResult.fromFlatMetadata(
+              meta, 'areaPassage', DungeonDetailKind.passage)
+          : null,
     );
 
     return FullDungeonAreaResult(
