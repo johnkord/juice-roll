@@ -1,8 +1,10 @@
 import '../core/roll_engine.dart';
 import '../data/name_generator_data.dart' as data;
+import '../data/name_generator_data.dart' show NameSyllable;
 
 // Re-export result class and enums for backward compatibility
 export '../models/results/name_result.dart';
+export '../data/name_generator_data.dart' show NameSyllable;
 
 import '../models/results/name_result.dart';
 
@@ -24,25 +26,12 @@ import '../models/results/name_result.dart';
 class NameGenerator {
   final RollEngine _rollEngine;
 
-  /// Syllable table (d20) - First column
-  /// Rows 1-5 have alternate forms: (f)a, (p)e, (v)i, (n)o, (s)u
-  /// Use the vowel form at the start of a name, consonant form otherwise.
-  static List<String> get syllables1 => data.syllables1;
-
-  /// Alternate forms for syllables1 rows 1-5 (consonant + vowel)
-  /// Used when this syllable is not at the start of the name.
-  static List<String> get syllables1Alt => data.syllables1Alt;
-
-  /// Syllable table (d20) - Second column
-  static List<String> get syllables2 => data.syllables2;
-
-  /// Syllable table (d20) - Third column
-  /// Rows 1-10: masculine-sounding endings
-  /// Rows 11-20: feminine-sounding endings
-  static List<String> get syllables3 => data.syllables3;
-
   /// Pattern definitions from the instructions
   static List<String> get patterns => data.patterns;
+
+  /// Syllable columns of a pattern, in order.
+  static List<int> patternColumns(String pattern) =>
+      data.patternColumns(pattern);
 
   NameGenerator([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -72,38 +61,28 @@ class NameGenerator {
   }
 
   NameResult _buildSimpleResult(int roll1, int roll2, int roll3) {
-    // For first syllable, use vowel form (rows 1-5) or regular form
-    final syl1 = syllables1[roll1 - 1];
-    final syl2 = syllables2[roll2 - 1];
-    final syl3 = syllables3[roll3 - 1];
-
-    // Capitalize first letter
-    final name = '$syl1$syl2$syl3';
-    final capitalizedName = name[0].toUpperCase() + name.substring(1).toLowerCase();
-
-    return NameResult(
+    return NameResult.fromParts(
       rolls: [roll1, roll2, roll3],
-      syllables: [syl1, syl2, syl3],
-      name: capitalizedName,
+      parts: [
+        (column: 1, row: roll1),
+        (column: 2, row: roll2),
+        (column: 3, row: roll3),
+      ],
       style: NameStyle.neutral,
       method: NameMethod.simple,
     );
   }
 
   NameResult _buildColumn1Result(int roll1, int roll2, int roll3) {
-    // First syllable uses vowel form if 1-5
-    final syl1 = syllables1[roll1 - 1];
-    // Second and third syllables use consonant form if 1-5
-    final syl2 = roll2 <= 5 ? syllables1Alt[roll2 - 1] : syllables1[roll2 - 1];
-    final syl3 = roll3 <= 5 ? syllables1Alt[roll3 - 1] : syllables1[roll3 - 1];
-
-    final name = '$syl1$syl2$syl3';
-    final capitalizedName = name[0].toUpperCase() + name.substring(1).toLowerCase();
-
-    return NameResult(
+    // Second and third syllables use the consonant form of rows 1-5,
+    // see nameSyllableText.
+    return NameResult.fromParts(
       rolls: [roll1, roll2, roll3],
-      syllables: [syl1, syl2, syl3],
-      name: capitalizedName,
+      parts: [
+        (column: 1, row: roll1),
+        (column: 1, row: roll2),
+        (column: 1, row: roll3),
+      ],
       style: NameStyle.neutral,
       method: NameMethod.column1,
     );
@@ -142,27 +121,15 @@ class NameGenerator {
   NameResult _generateFromPattern(int patternRoll, NameStyle style) {
     final pattern = patterns[patternRoll.clamp(1, 20) - 1];
     final rolls = <int>[patternRoll]; // Include the pattern roll
-    final syllables = <String>[];
-    String suffix = '';
+    final parts = <NameSyllable>[];
 
-    // Parse pattern and generate syllables
+    // Parse pattern and roll a syllable per column digit
     for (int i = 0; i < pattern.length; i++) {
       final char = pattern[i];
-      if (char == '1') {
+      if (char == '1' || char == '2') {
         final roll = _rollEngine.rollDie(20);
         rolls.add(roll);
-        // Use vowel form only if this is the first syllable
-        if (syllables.isEmpty && roll <= 5) {
-          syllables.add(syllables1[roll - 1]); // vowel form
-        } else if (roll <= 5) {
-          syllables.add(syllables1Alt[roll - 1]); // consonant form
-        } else {
-          syllables.add(syllables1[roll - 1]);
-        }
-      } else if (char == '2') {
-        final roll = _rollEngine.rollDie(20);
-        rolls.add(roll);
-        syllables.add(syllables2[roll - 1]);
+        parts.add((column: int.parse(char), row: roll));
       } else if (char == '3') {
         // Check for +/- modifier
         final hasPlus = i + 1 < pattern.length && pattern[i + 1] == '+';
@@ -178,19 +145,13 @@ class NameGenerator {
           roll = _rollEngine.rollDie(20);
         }
         rolls.add(roll);
-        syllables.add(syllables3[roll - 1]);
-      } else if (char == 'o' || char == 'a' || char == 'i') {
-        suffix = char;
+        parts.add((column: 3, row: roll));
       }
     }
 
-    final name = syllables.join('') + suffix;
-    final capitalizedName = name[0].toUpperCase() + name.substring(1).toLowerCase();
-
-    return NameResult(
+    return NameResult.fromParts(
       rolls: rolls,
-      syllables: syllables,
-      name: capitalizedName,
+      parts: parts,
       style: style,
       method: NameMethod.pattern,
       pattern: pattern,

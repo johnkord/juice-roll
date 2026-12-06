@@ -1,8 +1,12 @@
 import '../core/roll_engine.dart';
 import '../data/dialog_generator_data.dart' as data;
+import '../data/dialog_generator_data.dart'
+    show DialogFragment, DialogDirection, DialogTone, DialogSubject;
 
 // Re-export result class for backward compatibility
 export '../models/results/dialog_result.dart';
+export '../data/dialog_generator_data.dart'
+    show DialogFragment, DialogDirection, DialogTone, DialogSubject;
 
 import '../models/results/dialog_result.dart';
 
@@ -33,47 +37,26 @@ class DialogGenerator {
   /// Row 0-1: Past tense (italics in pocketfold)
   /// Row 2-4: Present tense
   /// Center (2,2): "Fact" - starting position
-  static List<List<String>> get grid => data.grid;
+  static List<List<DialogFragment>> get grid => data.grid;
 
   /// Direction mapping based on first d10 roll
   /// 1-2: Move up (Neutral tone)
   /// 3-5: Move left (Defensive tone)
   /// 6-8: Move right (Aggressive tone)
   /// 9-0: Move down (Helpful tone)
-  static String getDirection(int roll) {
-    final normalized = roll == 10 ? 0 : roll;
-    if (normalized >= 1 && normalized <= 2) return 'up';
-    if (normalized >= 3 && normalized <= 5) return 'left';
-    if (normalized >= 6 && normalized <= 8) return 'right';
-    return 'down'; // 9, 0
-  }
+  static DialogDirection getDirection(int roll) => DialogDirection.fromRoll(roll);
 
   /// Tone mapping based on first d10 roll
-  static String getTone(int roll) {
-    final normalized = roll == 10 ? 0 : roll;
-    if (normalized >= 1 && normalized <= 2) return 'Neutral';
-    if (normalized >= 3 && normalized <= 5) return 'Defensive';
-    if (normalized >= 6 && normalized <= 8) return 'Aggressive';
-    return 'Helpful'; // 9, 0
-  }
+  static DialogTone getTone(int roll) => DialogTone.fromRoll(roll);
 
   /// Subject mapping based on second d10 roll
-  static String getSubject(int roll) {
-    final normalized = roll == 10 ? 0 : roll;
-    if (normalized >= 1 && normalized <= 2) return 'Them';
-    if (normalized >= 3 && normalized <= 5) return 'Me';
-    if (normalized >= 6 && normalized <= 8) return 'You';
-    return 'Us'; // 9, 0
-  }
-
-  /// Dialog fragment descriptions for each type
-  static Map<String, String> get fragmentDescriptions => data.fragmentDescriptions;
+  static DialogSubject getSubject(int roll) => DialogSubject.fromRoll(roll);
 
   DialogGenerator([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
 
-  /// Get current position as human-readable string
-  String get currentPositionLabel => grid[_currentRow][_currentCol];
+  /// Fragment at the current position
+  DialogFragment get currentFragment => grid[_currentRow][_currentCol];
   
   /// Get whether current position is in the "past" rows
   bool get isCurrentPast => _currentRow <= 1;
@@ -118,20 +101,16 @@ class DialogGenerator {
   }
 
   /// Move in a direction with wrap-around
-  void _move(String direction) {
+  void _move(DialogDirection direction) {
     switch (direction) {
-      case 'up':
+      case DialogDirection.up:
         _currentRow = (_currentRow - 1 + 5) % 5;
-        break;
-      case 'down':
+      case DialogDirection.down:
         _currentRow = (_currentRow + 1) % 5;
-        break;
-      case 'left':
+      case DialogDirection.left:
         _currentCol = (_currentCol - 1 + 5) % 5;
-        break;
-      case 'right':
+      case DialogDirection.right:
         _currentCol = (_currentCol + 1) % 5;
-        break;
     }
   }
 
@@ -189,7 +168,6 @@ class DialogGenerator {
       newFragment: newFragment,
       isPast: isPast,
       isDoubles: isDoubles,
-      fragmentDescription: fragmentDescriptions[newFragment] ?? newFragment,
     );
   }
 
@@ -211,7 +189,7 @@ class DialogGenerator {
   }
   
   /// Get the entire grid for display purposes
-  List<List<String>> getGrid() => grid;
+  List<List<DialogFragment>> getGrid() => grid;
   
   /// Get a visual representation of the current state
   String getGridDisplay() {
@@ -219,7 +197,7 @@ class DialogGenerator {
     for (int r = 0; r < 5; r++) {
       for (int c = 0; c < 5; c++) {
         final isCurrentPos = r == _currentRow && c == _currentCol;
-        final cell = grid[r][c].padRight(8);
+        final cell = grid[r][c].name.padRight(8);
         if (isCurrentPos) {
           buffer.write('[${cell.trim()}]'.padRight(10));
         } else {

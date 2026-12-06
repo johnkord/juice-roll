@@ -1,0 +1,65 @@
+{
+  "@@locale": "en",
+  "syllables": {
+    "column1": ["a", "e", "i", "o", "u", "de", "ka", "li", "ma", "ro", "be", "da", "ki", "le", "mi", "ne", "ru", "si", "ta", "to"],
+    "@column1": "Name syllables, column 1, d20. Transliterate, don't translate; keeping the Latin syllables is fine. Rows 1-5 are used at the start of a name; later in a name they are replaced by column1Alt.",
+    "column1Alt": ["fa", "pe", "vi", "no", "su"],
+    "@column1Alt": "Forms of column 1 rows 1-5 used after the first syllable of a name. Transliterate, don't translate; keeping the Latin syllables is fine.",
+    "column2": ["hal", "ris", "del", "mor", "bar", "net", "kel", "lim", "tur", "pen", "rond", "kay", "jam", "vash", "zab", "yos", "gran", "ched", "sark", "kic"],
+    "@column2": "Name syllables, column 2, d20. Transliterate, don't translate; keeping the Latin syllables is fine.",
+    "column3": ["an", "ar", "er", "ian", "ic", "in", "o", "on", "or", "us", "a", "aea", "aya", "elle", "ene", "ess", "ette", "ice", "id", "osa"],
+    "@column3": "Name endings, column 3, d20. Rows 1-10 sound masculine, rows 11-20 feminine. Transliterate, don't translate; keeping the Latin syllables is fine."
+  },
+  "@syllables": "Syllables are glued together without spaces into one name, e.g. \"ka\" + \"lim\" + \"elle\" = \"Kalimelle\".",
+  "suffixes": {
+    "o": "o",
+    "a": "a",
+    "i": "i"
+  },
+  "@suffixes": "Vowel added at the end of a name by some patterns. Transliterate, don't translate; keeping the Latin letters is fine.",
+  "styles": {
+    "neutral": "Neutral",
+    "masculine": "Masculine (@-)",
+    "feminine": "Feminine (@+)"
+  },
+  "methods": {
+    "simple": "Simple (3d20)",
+    "column1": "Column 1 Only",
+    "pattern": "Pattern"
+  },
+  "results": {
+    "title": "Name Generator ({method})",
+    "patternTitle": "Name Generator ({style}, Pattern: {pattern})",
+    "@patternTitle": "{pattern} is a code like 23-o. Keep it as is."
+  },
+  "display": {
+    "masculine": "♂ Masc",
+    "feminine": "♀ Fem",
+    "pattern": "Pattern: {pattern}",
+    "column": "C{column}",
+    "@column": "Short label of a syllable table column, e.g. C1 for column 1.",
+    "suffix": "SUFFIX",
+    "methodSimple": "Method: 3d20 across columns 1-2-3",
+    "methodColumn1": "Method: 3d20 on column 1 only"
+  },
+  "dialog": {
+    "title": "Name Generator",
+    "simpleMethod": "Simple Method",
+    "simpleMethodHint": "Quick random names using 3d20",
+    "allColumns": "3d20 (Columns 1,2,3)",
+    "allColumnsHint": "Roll on all three columns",
+    "column1Only": "3d20 (Column 1 Only)",
+    "column1OnlyHint": "Roll on column 1 three times",
+    "patternMethod": "Pattern Method",
+    "patternMethodHint": "Use pattern column for structured names",
+    "neutral": "Neutral",
+    "neutralHint": "Roll 1d20 for pattern",
+    "masculine": "Masculine",
+    "masculineHint": "@- (disadvantage)",
+    "feminine": "Feminine",
+    "feminineHint": "@+ (advantage)",
+    "examples": "Examples",
+    "examplesText": "• Simple: Tolimaea, Mayosid, Nenetar\n• Masculine: Osuma, Likel, Risan\n• Feminine: Nedeli, Eyosi, Kisora",
+    "@examplesText": "Sample generated names. Transliterate them the same way as the syllables."
+  }
+}

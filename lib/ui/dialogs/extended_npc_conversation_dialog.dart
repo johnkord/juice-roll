@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/details.dart' show SkewType;
 import '../../presets/extended_npc_conversation.dart';
@@ -229,22 +230,22 @@ class _ExtendedNpcConversationDialogState
     );
   }
 
-  String _getSkewLabel() {
-    switch (_companionSkew) {
-      case SkewType.advantage:
-        return ' @+ In Favor';
-      case SkewType.disadvantage:
-        return ' @- Opposed';
-      case SkewType.none:
-        return '';
-    }
+  String _rollCompanionResponseHint(Translations t) {
+    final l = t.conversation.dialog;
+    return switch (_companionSkew) {
+      SkewType.advantage => l.rollCompanionResponseHintInFavor,
+      SkewType.disadvantage => l.rollCompanionResponseHintOpposed,
+      SkewType.none => l.rollCompanionResponseHint,
+    };
   }
 
   @override
   Widget build(BuildContext context) {
+    final t = context.t;
+    final l = t.conversation.dialog;
     return OracleDialog(
       icon: Icons.record_voice_over,
-      title: 'Extended NPC Conversation',
+      title: l.title,
       accentColor: _npcColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -274,7 +275,7 @@ class _ExtendedNpcConversationDialogState
                     const SizedBox(width: 6),
                     Expanded(
                       child: Text(
-                        'Plot Knowledge • Companion Responses • Dialog Topics',
+                        l.sections,
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -286,7 +287,7 @@ class _ExtendedNpcConversationDialogState
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Alternative to the Dialog Grid mini-game. NPCs make the world feel alive!',
+                  l.intro,
                   style: TextStyle(
                     fontSize: 10,
                     fontStyle: FontStyle.italic,
@@ -301,17 +302,16 @@ class _ExtendedNpcConversationDialogState
           // ═══════════════════════════════════════════════════════════════
           // INFORMATION SECTION (2d100)
           // ═══════════════════════════════════════════════════════════════
-          _buildSectionHeader('Information', Icons.info_outline,
+          _buildSectionHeader(l.information, Icons.info_outline,
               color: _infoColor),
           _buildInfoBox(
-            'Roll 2d100 to determine what an NPC is talking about. '
-            'Could be a response to asking for info, or something overheard.',
+            l.informationHint,
             color: _infoColor,
           ),
           const SizedBox(height: 8),
           _buildRollButton(
-            title: 'Roll Information',
-            subtitle: 'Type + Topic (2d100)',
+            title: l.rollInformation,
+            subtitle: l.rollInformationHint,
             icon: Icons.library_books,
             color: _infoColor,
             onTap: () {
@@ -325,11 +325,10 @@ class _ExtendedNpcConversationDialogState
           // ═══════════════════════════════════════════════════════════════
           // COMPANION RESPONSE SECTION (1d100)
           // ═══════════════════════════════════════════════════════════════
-          _buildSectionHeader('Companion Response', Icons.groups,
+          _buildSectionHeader(l.companionResponse, Icons.groups,
               color: _companionColor),
           _buildInfoBox(
-            'Responses to "the plan". Ordered such that bigger numbers '
-            'are more in favor, smaller numbers are more opposed.',
+            l.companionResponseHint,
             color: _companionColor,
           ),
           const SizedBox(height: 8),
@@ -348,7 +347,7 @@ class _ExtendedNpcConversationDialogState
                     Icon(Icons.tune, size: 12, color: JuiceTheme.parchmentDark),
                     const SizedBox(width: 4),
                     Text(
-                      'Attitude Bias',
+                      l.attitudeBias,
                       style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -362,11 +361,11 @@ class _ExtendedNpcConversationDialogState
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    _buildSkewChip('None', SkewType.none, Icons.horizontal_rule,
-                        JuiceTheme.parchmentDark),
-                    _buildSkewChip('@- Opposed', SkewType.disadvantage,
+                    _buildSkewChip(l.skewNone, SkewType.none,
+                        Icons.horizontal_rule, JuiceTheme.parchmentDark),
+                    _buildSkewChip(l.skewOpposed, SkewType.disadvantage,
                         Icons.thumb_down_outlined, _opposedColor),
-                    _buildSkewChip('@+ In Favor', SkewType.advantage,
+                    _buildSkewChip(l.skewInFavor, SkewType.advantage,
                         Icons.thumb_up_outlined, _favorColor),
                   ],
                 ),
@@ -375,8 +374,8 @@ class _ExtendedNpcConversationDialogState
           ),
           const SizedBox(height: 8),
           _buildRollButton(
-            title: 'Roll Companion Response',
-            subtitle: '1d100${_getSkewLabel()}',
+            title: l.rollCompanionResponse,
+            subtitle: _rollCompanionResponseHint(t),
             icon: Icons.question_answer,
             color: _companionColor,
             onTap: () {
@@ -391,16 +390,15 @@ class _ExtendedNpcConversationDialogState
           // ═══════════════════════════════════════════════════════════════
           // DIALOG TOPIC SECTION (1d100)
           // ═══════════════════════════════════════════════════════════════
-          _buildSectionHeader('Dialog Topic', Icons.topic, color: _topicColor),
+          _buildSectionHeader(l.dialogTopic, Icons.topic, color: _topicColor),
           _buildInfoBox(
-            'What are NPCs talking about? More topics than the standard table. '
-            'Also usable for News, letters, books, writing on walls, etc.',
+            l.dialogTopicHint,
             color: _topicColor,
           ),
           const SizedBox(height: 8),
           _buildRollButton(
-            title: 'Roll Dialog Topic',
-            subtitle: 'What NPCs are discussing (1d100)',
+            title: l.rollDialogTopic,
+            subtitle: l.rollDialogTopicHint,
             icon: Icons.forum,
             color: _topicColor,
             onTap: () {
@@ -430,7 +428,7 @@ class _ExtendedNpcConversationDialogState
                         size: 14, color: _companionColor),
                     const SizedBox(width: 6),
                     Text(
-                      'Response Favor Levels',
+                      l.favorLevels,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
@@ -442,15 +440,15 @@ class _ExtendedNpcConversationDialogState
                 ),
                 const SizedBox(height: 8),
                 _buildFavorLevelRow(
-                    '1-20', 'Strongly Opposed', JuiceTheme.danger),
+                    '1-20', l.favor.stronglyOpposed, JuiceTheme.danger),
                 _buildFavorLevelRow(
-                    '21-40', 'Hesitant', JuiceTheme.juiceOrange),
+                    '21-40', l.favor.hesitant, JuiceTheme.juiceOrange),
+                _buildFavorLevelRow('41-60', l.favor.neutralQuestioning,
+                    JuiceTheme.parchmentDark),
                 _buildFavorLevelRow(
-                    '41-60', 'Neutral / Questioning', JuiceTheme.parchmentDark),
+                    '61-80', l.favor.cautiousSupport, JuiceTheme.info),
                 _buildFavorLevelRow(
-                    '61-80', 'Cautious Support', JuiceTheme.info),
-                _buildFavorLevelRow(
-                    '81-100', 'Strongly In Favor', JuiceTheme.success),
+                    '81-100', l.favor.stronglyInFavor, JuiceTheme.success),
               ],
             ),
           ),
@@ -474,8 +472,7 @@ class _ExtendedNpcConversationDialogState
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
-                    'Tip: Use the Dialog Grid (Dialog button) for a more interactive '
-                    'mini-game experience with position tracking.',
+                    l.tip,
                     style: TextStyle(
                       fontSize: 10,
                       fontStyle: FontStyle.italic,

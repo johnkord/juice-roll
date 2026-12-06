@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/name_generator.dart';
 import '../theme/juice_theme.dart';
@@ -18,23 +19,24 @@ class NameGeneratorDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.names.dialog;
     return SimpleOracleDialog(
-      title: 'Name Generator',
+      title: l.title,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Simple Method section
-          const SectionHeader(
+          SectionHeader(
             icon: Icons.casino,
-            title: 'Simple Method',
-            subtitle: 'Quick random names using 3d20',
+            title: l.simpleMethod,
+            subtitle: l.simpleMethodHint,
             fontSize: 13,
           ),
           const SizedBox(height: 6),
           _NameDialogOption(
-            title: '3d20 (Columns 1,2,3)',
-            subtitle: 'Roll on all three columns',
+            title: l.allColumns,
+            subtitle: l.allColumnsHint,
             icon: Icons.grid_3x3,
             iconColor: JuiceTheme.gold,
             onTap: () {
@@ -44,8 +46,8 @@ class NameGeneratorDialog extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           _NameDialogOption(
-            title: '3d20 (Column 1 Only)',
-            subtitle: 'Roll on column 1 three times',
+            title: l.column1Only,
+            subtitle: l.column1OnlyHint,
             icon: Icons.view_column,
             iconColor: JuiceTheme.juiceOrange,
             onTap: () {
@@ -56,16 +58,16 @@ class NameGeneratorDialog extends StatelessWidget {
           const SizedBox(height: 12),
           
           // Pattern Method section
-          const SectionHeader(
+          SectionHeader(
             icon: Icons.pattern,
-            title: 'Pattern Method',
-            subtitle: 'Use pattern column for structured names',
+            title: l.patternMethod,
+            subtitle: l.patternMethodHint,
             fontSize: 13,
           ),
           const SizedBox(height: 6),
           _NameDialogOption(
-            title: 'Neutral',
-            subtitle: 'Roll 1d20 for pattern',
+            title: l.neutral,
+            subtitle: l.neutralHint,
             icon: Icons.balance,
             iconColor: JuiceTheme.parchmentDark,
             onTap: () {
@@ -79,8 +81,8 @@ class NameGeneratorDialog extends StatelessWidget {
             children: [
               Expanded(
                 child: _NameGenderOption(
-                  title: 'Masculine',
-                  subtitle: '@- (disadvantage)',
+                  title: l.masculine,
+                  subtitle: l.masculineHint,
                   icon: Icons.arrow_downward,
                   color: JuiceTheme.info,
                   onTap: () {
@@ -92,8 +94,8 @@ class NameGeneratorDialog extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: _NameGenderOption(
-                  title: 'Feminine',
-                  subtitle: '@+ (advantage)',
+                  title: l.feminine,
+                  subtitle: l.feminineHint,
                   icon: Icons.arrow_upward,
                   color: JuiceTheme.categoryCharacter,
                   onTap: () {
@@ -110,10 +112,8 @@ class NameGeneratorDialog extends StatelessWidget {
           OracleDialogExample(
             icon: Icons.lightbulb_outline,
             iconColor: JuiceTheme.gold,
-            title: 'Examples',
-            text: '• Simple: Tolimaea, Mayosid, Nenetar\n'
-                '• Masculine: Osuma, Likel, Risan\n'
-                '• Feminine: Nedeli, Eyosi, Kisora',
+            title: l.examples,
+            text: l.examplesText,
           ),
         ],
       ),

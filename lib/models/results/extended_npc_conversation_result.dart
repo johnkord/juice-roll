@@ -1,36 +1,54 @@
+import '../../data/extended_npc_conversation_data.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 import 'details_result.dart' show SkewType;
 
+String _informationLine(Translations t, int typeRoll, int topicRoll) =>
+    t.conversation.informationLine(
+      type: informationTypeForRoll(t, typeRoll),
+      topic: informationTopicForRoll(t, topicRoll),
+    );
+
 /// Result of rolling Information (2d100: Type + Topic).
+///
+/// Stores only the rolls: sessions saved before localization have them too,
+/// so the text is rebuilt from rolls in every language.
 class InformationResult extends RollResult {
   final int typeRoll;
   final int topicRoll;
-  final String informationType;
-  final String topic;
 
   InformationResult({
     required this.typeRoll,
     required this.topicRoll,
-    required this.informationType,
-    required this.topic,
     DateTime? timestamp,
   }) : super(
           type: RollType.npcAction,
-          description: 'NPC Information (2d100)',
+          description: AppLocale.en.translations.conversation.results.informationTitle,
           diceResults: [typeRoll, topicRoll],
           total: typeRoll + topicRoll,
-          interpretation: '$informationType $topic',
+          interpretation: _informationLine(AppLocale.en.translations, typeRoll, topicRoll),
           timestamp: timestamp,
           metadata: {
             'typeRoll': typeRoll,
             'topicRoll': topicRoll,
-            'informationType': informationType,
-            'topic': topic,
+            // English text is kept for older app versions reading this data.
+            'informationType': informationTypeForRoll(AppLocale.en.translations, typeRoll),
+            'topic': informationTopicForRoll(AppLocale.en.translations, topicRoll),
           },
         );
 
   @override
   String get className => 'InformationResult';
+
+  @override
+  String title(Translations t) => t.conversation.results.informationTitle;
+
+  @override
+  String summary(Translations t) => _informationLine(t, typeRoll, topicRoll);
+
+  String informationType(Translations t) => informationTypeForRoll(t, typeRoll);
+
+  String topic(Translations t) => informationTopicForRoll(t, topicRoll);
 
   factory InformationResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
@@ -38,53 +56,57 @@ class InformationResult extends RollResult {
     return InformationResult(
       typeRoll: meta['typeRoll'] as int? ?? diceResults[0],
       topicRoll: meta['topicRoll'] as int? ?? diceResults[1],
-      informationType: meta['informationType'] as String,
-      topic: meta['topic'] as String,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
   @override
-  String toString() => '$informationType $topic';
+  String toString() => 'Information: type $typeRoll, topic $topicRoll';
 }
 
 /// Result of rolling Companion Response (1d100).
 class CompanionResponseResult extends RollResult {
   final int roll;
-  final String response;
   final SkewType skew;
   final List<int> allRolls;
 
   CompanionResponseResult({
     required this.roll,
-    required this.response,
     required this.skew,
     required this.allRolls,
     DateTime? timestamp,
   }) : super(
           type: RollType.npcAction,
-          description: _buildDescription(skew),
+          description: _titleFor(AppLocale.en.translations, skew),
           diceResults: allRolls,
           total: roll,
-          interpretation: response,
+          interpretation: companionResponseForRoll(AppLocale.en.translations, roll),
           timestamp: timestamp,
           metadata: {
             'roll': roll,
-            'response': response,
             'skew': skew.name,
-            'favor': _getFavorLevel(roll),
+            // English text is kept for older app versions reading this data.
+            'response': companionResponseForRoll(AppLocale.en.translations, roll),
+            'favor': CompanionFavor.fromRoll(roll).label(AppLocale.en.translations),
           },
         );
 
   @override
   String get className => 'CompanionResponseResult';
 
+  @override
+  String title(Translations t) => _titleFor(t, skew);
+
+  @override
+  String summary(Translations t) => response(t);
+
+  String response(Translations t) => companionResponseForRoll(t, roll);
+
   factory CompanionResponseResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
     return CompanionResponseResult(
       roll: meta['roll'] as int? ?? diceResults[0],
-      response: meta['response'] as String,
       skew: SkewType.values.firstWhere(
         (s) => s.name == meta['skew'],
         orElse: () => SkewType.none,
@@ -94,67 +116,63 @@ class CompanionResponseResult extends RollResult {
     );
   }
 
-  static String _buildDescription(SkewType skew) {
-    switch (skew) {
-      case SkewType.advantage:
-        return 'Companion Response (1d100@+ In Favor)';
-      case SkewType.disadvantage:
-        return 'Companion Response (1d100@- Opposed)';
-      case SkewType.none:
-        return 'Companion Response (1d100)';
-    }
+  static String _titleFor(Translations t, SkewType skew) {
+    final r = t.conversation.results;
+    return switch (skew) {
+      SkewType.advantage => r.companionTitleInFavor,
+      SkewType.disadvantage => r.companionTitleOpposed,
+      SkewType.none => r.companionTitle,
+    };
   }
 
-  static String _getFavorLevel(int roll) {
-    if (roll <= 20) return 'Strongly Opposed';
-    if (roll <= 40) return 'Hesitant';
-    if (roll <= 60) return 'Neutral/Questioning';
-    if (roll <= 80) return 'Cautious Support';
-    return 'Strongly In Favor';
-  }
-
-  /// Get the favor level of the response
-  String get favorLevel => _getFavorLevel(roll);
+  /// How much the response favors the plan.
+  CompanionFavor get favor => CompanionFavor.fromRoll(roll);
 
   @override
-  String toString() => response;
+  String toString() => 'Companion Response: $roll (${favor.name})';
 }
 
 /// Result of rolling Extended NPC Dialog Topic (1d100).
 class DialogTopicResult extends RollResult {
   final int roll;
-  final String topic;
 
   DialogTopicResult({
     required this.roll,
-    required this.topic,
     DateTime? timestamp,
   }) : super(
           type: RollType.npcAction,
-          description: 'Dialog Topic (1d100)',
+          description: AppLocale.en.translations.conversation.results.dialogTopicTitle,
           diceResults: [roll],
           total: roll,
-          interpretation: topic,
+          interpretation: dialogTopicForRoll(AppLocale.en.translations, roll),
           timestamp: timestamp,
           metadata: {
             'roll': roll,
-            'topic': topic,
+            // English text is kept for older app versions reading this data.
+            'topic': dialogTopicForRoll(AppLocale.en.translations, roll),
           },
         );
 
   @override
   String get className => 'DialogTopicResult';
 
+  @override
+  String title(Translations t) => t.conversation.results.dialogTopicTitle;
+
+  @override
+  String summary(Translations t) => topic(t);
+
+  String topic(Translations t) => dialogTopicForRoll(t, roll);
+
   factory DialogTopicResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
     return DialogTopicResult(
       roll: meta['roll'] as int? ?? diceResults[0],
-      topic: meta['topic'] as String,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
   @override
-  String toString() => topic;
+  String toString() => 'Dialog Topic: $roll';
 }

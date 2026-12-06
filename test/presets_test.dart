@@ -1553,8 +1553,8 @@ void main() {
       final result = npc.rollCompanionResponse();
 
       expect(result.roll, inInclusiveRange(1, 100));
-      expect(result.response.isNotEmpty, isTrue);
-      expect(ExtendedNpcConversation.companionResponses, contains(result.response));
+      expect(result.response(t).isNotEmpty, isTrue);
+      expect(ExtendedNpcConversation.companionResponses(t), contains(result.response(t)));
     });
 
     test('rollCompanionResponse supports advantage for likely agreement', () {
@@ -1580,9 +1580,9 @@ void main() {
         final result = npc.rollCompanionResponse();
         
         if (result.roll <= 20) {
-          expect(result.favorLevel, equals('Strongly Opposed'));
+          expect(result.favor.label(t), equals('Strongly Opposed'));
         } else if (result.roll >= 81) {
-          expect(result.favorLevel, equals('Strongly In Favor'));
+          expect(result.favor.label(t), equals('Strongly In Favor'));
         }
       }
     });
@@ -1593,8 +1593,8 @@ void main() {
 
       expect(result.typeRoll, inInclusiveRange(1, 100));
       expect(result.topicRoll, inInclusiveRange(1, 100));
-      expect(result.informationType.isNotEmpty, isTrue);
-      expect(result.topic.isNotEmpty, isTrue);
+      expect(result.informationType(t).isNotEmpty, isTrue);
+      expect(result.topic(t).isNotEmpty, isTrue);
     });
 
     test('rollDialogTopic returns valid topic', () {
@@ -1602,15 +1602,15 @@ void main() {
       final result = npc.rollDialogTopic();
 
       expect(result.roll, inInclusiveRange(1, 100));
-      expect(result.topic.isNotEmpty, isTrue);
-      expect(ExtendedNpcConversation.dialogTopics, contains(result.topic));
+      expect(result.topic(t).isNotEmpty, isTrue);
+      expect(ExtendedNpcConversation.dialogTopics(t), contains(result.topic(t)));
     });
 
     test('all extended conversation tables have correct lengths', () {
-      expect(ExtendedNpcConversation.informationTypes.length, equals(100));
-      expect(ExtendedNpcConversation.informationTopics.length, equals(100));
-      expect(ExtendedNpcConversation.companionResponses.length, equals(100));
-      expect(ExtendedNpcConversation.dialogTopics.length, equals(100));
+      expect(ExtendedNpcConversation.informationTypes(t).length, equals(100));
+      expect(ExtendedNpcConversation.informationTopics(t).length, equals(100));
+      expect(ExtendedNpcConversation.companionResponses(t).length, equals(100));
+      expect(ExtendedNpcConversation.dialogTopics(t).length, equals(100));
     });
   });
 

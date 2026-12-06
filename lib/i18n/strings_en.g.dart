@@ -44,14 +44,18 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$challenge$en challenge = Translations$challenge$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$conversation$en conversation = Translations$conversation$en.internal(_root);
 	late final Translations$details$en details = Translations$details$en.internal(_root);
+	late final Translations$dialogGenerator$en dialogGenerator = Translations$dialogGenerator$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
 	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
+	late final Translations$icons$en icons = Translations$icons$en.internal(_root);
 	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
 	late final Translations$location$en location = Translations$location$en.internal(_root);
 	late final Translations$monster$en monster = Translations$monster$en.internal(_root);
+	late final Translations$names$en names = Translations$names$en.internal(_root);
 	late final Translations$npcAction$en npcAction = Translations$npcAction$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
@@ -185,6 +189,211 @@ class Translations$common$en {
 	String dateAtTime({required Object date, required Object time}) => '${date} at ${time}';
 }
 
+// Path: conversation
+class Translations$conversation$en {
+	Translations$conversation$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Extended NPC Conversation, Type of Information, d100. Row 1 covers rolls 1-3, row 2 rolls 4-6, and so on; the last row is roll 100. Each row is the first half of a sentence. It is followed by a row of informationTopics through informationLine, e.g. "A connection between a PC and" + "a beloved NPC". Rows end with a word that needs a continuation (and, involving, of, about). Pick forms that read well before any topic, or change informationLine (e.g. to "{type}: {topic}") if they can't agree.
+	List<String> get informationTypes => [
+		'A connection between a PC and',
+		'A connection between an antagonist and',
+		'A connection between an NPC and',
+		'A financial boon involving',
+		'A financial loss involving',
+		'A gain in influence involving',
+		'A loss of influence involving',
+		'A loss of opportunity involving',
+		'A material boon involving',
+		'A material loss involving',
+		'A mental boon involving',
+		'A mental loss involving',
+		'A negative change in',
+		'A physical boon involving',
+		'A physical loss involving',
+		'A positive change in',
+		'A significant insight related to',
+		'A spiritual boon involving',
+		'A spiritual loss involving',
+		'An additional opportunity involving',
+		'An alteration of',
+		'An ambush concerning',
+		'An emotional boon involving',
+		'An emotional loss involving',
+		'Historical/background knowledge about',
+		'Negative news about',
+		'Positive news about',
+		'The acquisition of an ability involving',
+		'The acquisition of authority involving',
+		'The identity of',
+		'The location of',
+		'The loss of an ability involving',
+		'The loss of authority involving',
+		'The truth is the exact opposite of what the PCs thought about',
+	];
+
+	/// Extended NPC Conversation, Topic of Information, d100, rows like informationTypes (3 rolls each, last row is roll 100). Second half of the sentence, shown after a row of informationTypes, e.g. "a beloved NPC" after "A connection between a PC and". Starts lowercase because it continues a sentence.
+	List<String> get informationTopics => [
+		'a beloved NPC',
+		'a benefactor for the PCs',
+		'a combative NPC',
+		'a dangerous location for the PCs',
+		'a despised NPC',
+		'a distant location',
+		'a group supportive to the PCs',
+		'a main antagonist',
+		'a necessary artifact for fulfilling a vow',
+		'a necessary object to complete a vow',
+		'a person with important information about a side quest',
+		'a person with important information about an important thread',
+		'a previously unknown character connected to the plot',
+		'a safe location for the PCs',
+		'a secret enemy hideout',
+		'a single PC',
+		'a special status for a main antagonist',
+		'a special status for a PC',
+		'a special status for an NPC',
+		'a traitor to the PCs',
+		'an enemy leader',
+		'an enemy servant',
+		'an enemy spy',
+		'an enemy stronghold',
+		'an enemy who is now an ally',
+		'an enemy\'s current plan',
+		'an enemy\'s future plan',
+		'an important thread',
+		'an oppositional group that is not a main antagonist',
+		'the current setting',
+		'the current short-term goal',
+		'the PCs as a whole',
+		'the road or passage to the next location',
+		'a foundational truth of the world',
+	];
+
+	/// Joins a row of informationTypes with a row of informationTopics into one sentence. Change the order or add punctuation if your language needs it.
+	///
+	/// en: '{type} {topic}'
+	String informationLine({required Object type, required Object topic}) => '${type} ${topic}';
+
+	/// Extended NPC Conversation, Companion Response, d100. Row 1 covers rolls 1-2, row 2 rolls 3-4, and so on. A companion's reply to "the plan", ordered from opposed (first rows) to in favor (last rows). Shown alone. "..." marks a gap the player fills in.
+	List<String> get companionResponses => [
+		'You must be joking if you think I\'ll do that.',
+		'I refuse to go along with that plan.',
+		'That would never work because... There must be a better way.',
+		'No way, that\'s too...',
+		'What benefit could... possibly bring us?',
+		'I\'m not comfortable with that idea.',
+		'We need to spend more time here doing...',
+		'Don\'t you think there\'s the risk of...?',
+		'Do we have enough... to do that?',
+		'It\'s one option, but I would prefer to...',
+		'You go ahead. I\'ll join you later.',
+		'I have my doubts, but maybe if we tweak it a bit...',
+		'I don\'t think that is right...',
+		'Yes, but first we have to...',
+		'There are other priorities to take care of first.',
+		'I\'m willing to give it a shot, but we need a backup plan.',
+		'Okay, I\'ll go along with it, but only if we take precautions.',
+		'I\'m in, but let\'s be careful not to overlook the consequences.',
+		'I don\'t see this ending well.',
+		'Can we also...?',
+		'Wait, what if we do the exact opposite?',
+		'What if we take a completely unexpected route to get to...?',
+		'I\'ve got a wild plan that just might work...',
+		'Yes, but how about we surprise them with...',
+		'We can do that, but we have to tone down the...',
+		'Who would that benefit?',
+		'What is the next step?',
+		'When should we...?',
+		'Where should we...?',
+		'How do you plan on...?',
+		'What do you want?',
+		'You just figured this out?',
+		'Did you consider...?',
+		'Ha!',
+		'That\'s a bit unfair.',
+		'That is a really bad idea!',
+		'There is something I need to tell you...',
+		'Why is this happening?',
+		'This is all very overwhelming!',
+		'Help!',
+		'Watch out!',
+		'Let\'s go!',
+		'I want to go home!',
+		'Now is not a good time!',
+		'Sure, I\'m on board with that.',
+		'Sounds good, I\'m in.',
+		'I\'m willing to give it a try.',
+		'Let\'s do it, no objections here.',
+		'Okay, I\'m with you on this one.',
+		'I\'m ready, let\'s go for it.',
+	];
+
+	/// Extended NPC Conversation, Dialog Topic, d100. Row 1 covers rolls 1-2, row 2 rolls 3-4, and so on. What NPCs are talking about. Shown alone, as a heading.
+	List<String> get dialogTopics => [
+		'A PC secret that has been made known',
+		'A personal injury',
+		'A recent change in the family of an NPC',
+		'A recent change in their own family',
+		'A recent inaction and the consequences',
+		'A significant death',
+		'A source of wealth',
+		'A specific location',
+		'An enemy secret that has been made known',
+		'Common knowledge about an enemy',
+		'Current events',
+		'Famous people',
+		'Famous places',
+		'General knowledge of a region',
+		'Important political connections',
+		'Important social connections',
+		'Information that has recently been discovered',
+		'Ingenious or outlandish ideas',
+		'Items of importance',
+		'Legends of heroic deeds',
+		'Legends of relics',
+		'Local warbands',
+		'Particular equipment of a trade, craft, or occupation',
+		'Particular skills of a trade, craft, or occupation',
+		'Powerful people',
+		'Recent political changes',
+		'Reported sightings of the First Born',
+		'Rumors of a PC\'s past',
+		'Rumors of an NPC\'s past',
+		'Shifting political alliances',
+		'Small jobs or side quests that need to be done',
+		'The acquisition of knowledge',
+		'The background of a PC',
+		'The background of an NPC',
+		'The background of the community',
+		'The culture of the community',
+		'The current leadership',
+		'The distribution of wealth',
+		'The failures of a PC',
+		'The failures of an NPC',
+		'The future of the community',
+		'The most valuable experiences',
+		'The quickest way to fame',
+		'The value of experience',
+		'Their own background',
+		'Their own failures',
+		'Upcoming events',
+		'Useful contacts',
+		'Where the power lies',
+		'Why the leadership needs to change',
+	];
+
+	/// How much a companion response favors the plan. Rolls 1-20, 21-40, 41-60, 61-80, 81-100.
+	late final Translations$conversation$favor$en favor = Translations$conversation$favor$en.internal(_root);
+
+	late final Translations$conversation$results$en results = Translations$conversation$results$en.internal(_root);
+	late final Translations$conversation$display$en display = Translations$conversation$display$en.internal(_root);
+	late final Translations$conversation$dialog$en dialog = Translations$conversation$dialog$en.internal(_root);
+}
+
 // Path: details
 class Translations$details$en {
 	Translations$details$en.internal(this._root);
@@ -259,6 +468,34 @@ class Translations$details$en {
 	late final Translations$details$guidance$en guidance = Translations$details$guidance$en.internal(_root);
 	late final Translations$details$results$en results = Translations$details$results$en.internal(_root);
 	late final Translations$details$dialog$en dialog = Translations$details$dialog$en.internal(_root);
+}
+
+// Path: dialogGenerator
+class Translations$dialogGenerator$en {
+	Translations$dialogGenerator$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dialog Grid cells: the kind of thing the NPC says. Shown in a small grid cell, keep them to one short word.
+	late final Translations$dialogGenerator$fragments$en fragments = Translations$dialogGenerator$fragments$en.internal(_root);
+
+	/// One line under the fragment name, explaining it.
+	late final Translations$dialogGenerator$fragmentDescriptions$en fragmentDescriptions = Translations$dialogGenerator$fragmentDescriptions$en.internal(_root);
+
+	/// Tone of the NPC, from the first d10. Inserted into results.move and results.doubles as {tone}.
+	late final Translations$dialogGenerator$tones$en tones = Translations$dialogGenerator$tones$en.internal(_root);
+
+	/// Who the NPC talks about, from the second d10. You = the PC, Me = the NPC itself, Them = third parties, Us = both. Inserted into results.move and results.doubles as {subject}.
+	late final Translations$dialogGenerator$subjects$en subjects = Translations$dialogGenerator$subjects$en.internal(_root);
+
+	/// Whether the NPC talks about the past (top two grid rows) or the present.
+	late final Translations$dialogGenerator$tenses$en tenses = Translations$dialogGenerator$tenses$en.internal(_root);
+
+	late final Translations$dialogGenerator$results$en results = Translations$dialogGenerator$results$en.internal(_root);
+	late final Translations$dialogGenerator$display$en display = Translations$dialogGenerator$display$en.internal(_root);
+	late final Translations$dialogGenerator$dialog$en dialog = Translations$dialogGenerator$dialog$en.internal(_root);
 }
 
 // Path: dungeon
@@ -452,6 +689,18 @@ class Translations$home$en {
 
 	late final Translations$home$buttons$en buttons = Translations$home$buttons$en.internal(_root);
 	late final Translations$home$history$en history = Translations$home$history$en.internal(_root);
+}
+
+// Path: icons
+class Translations$icons$en {
+	Translations$icons$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$icons$results$en results = Translations$icons$results$en.internal(_root);
+	late final Translations$icons$display$en display = Translations$icons$display$en.internal(_root);
+	late final Translations$icons$dialog$en dialog = Translations$icons$dialog$en.internal(_root);
 }
 
 // Path: immersion
@@ -678,6 +927,27 @@ class Translations$monster$en {
 	late final Translations$monster$results$en results = Translations$monster$results$en.internal(_root);
 	late final Translations$monster$display$en display = Translations$monster$display$en.internal(_root);
 	late final Translations$monster$dialog$en dialog = Translations$monster$dialog$en.internal(_root);
+}
+
+// Path: names
+class Translations$names$en {
+	Translations$names$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Syllables are glued together without spaces into one name, e.g. "ka" + "lim" + "elle" = "Kalimelle".
+	late final Translations$names$syllables$en syllables = Translations$names$syllables$en.internal(_root);
+
+	/// Vowel added at the end of a name by some patterns. Transliterate, don't translate; keeping the Latin letters is fine.
+	late final Translations$names$suffixes$en suffixes = Translations$names$suffixes$en.internal(_root);
+
+	late final Translations$names$styles$en styles = Translations$names$styles$en.internal(_root);
+	late final Translations$names$methods$en methods = Translations$names$methods$en.internal(_root);
+	late final Translations$names$results$en results = Translations$names$results$en.internal(_root);
+	late final Translations$names$display$en display = Translations$names$display$en.internal(_root);
+	late final Translations$names$dialog$en dialog = Translations$names$dialog$en.internal(_root);
 }
 
 // Path: npcAction
@@ -1483,6 +1753,153 @@ class Translations$common$relativeTime$en {
 	);
 }
 
+// Path: conversation.favor
+class Translations$conversation$favor$en {
+	Translations$conversation$favor$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Strongly Opposed'
+	String get stronglyOpposed => 'Strongly Opposed';
+
+	/// en: 'Hesitant'
+	String get hesitant => 'Hesitant';
+
+	/// en: 'Neutral/Questioning'
+	String get neutralQuestioning => 'Neutral/Questioning';
+
+	/// en: 'Cautious Support'
+	String get cautiousSupport => 'Cautious Support';
+
+	/// en: 'Strongly In Favor'
+	String get stronglyInFavor => 'Strongly In Favor';
+}
+
+// Path: conversation.results
+class Translations$conversation$results$en {
+	Translations$conversation$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC Information (2d100)'
+	String get informationTitle => 'NPC Information (2d100)';
+
+	/// en: 'Companion Response (1d100)'
+	String get companionTitle => 'Companion Response (1d100)';
+
+	/// Keep the dice notation 1d100@+ / 1d100@-.
+	///
+	/// en: 'Companion Response (1d100@+ In Favor)'
+	String get companionTitleInFavor => 'Companion Response (1d100@+ In Favor)';
+
+	/// en: 'Companion Response (1d100@- Opposed)'
+	String get companionTitleOpposed => 'Companion Response (1d100@- Opposed)';
+
+	/// en: 'Dialog Topic (1d100)'
+	String get dialogTopicTitle => 'Dialog Topic (1d100)';
+}
+
+// Path: conversation.display
+class Translations$conversation$display$en {
+	Translations$conversation$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badge on result cards. Keep it short.
+	///
+	/// en: 'DIALOG TOPIC'
+	String get dialogTopic => 'DIALOG TOPIC';
+}
+
+// Path: conversation.dialog
+class Translations$conversation$dialog$en {
+	Translations$conversation$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Extended NPC Conversation'
+	String get title => 'Extended NPC Conversation';
+
+	/// en: 'Plot Knowledge • Companion Responses • Dialog Topics'
+	String get sections => 'Plot Knowledge • Companion Responses • Dialog Topics';
+
+	/// en: 'Alternative to the Dialog Grid mini-game. NPCs make the world feel alive!'
+	String get intro => 'Alternative to the Dialog Grid mini-game. NPCs make the world feel alive!';
+
+	/// en: 'Information'
+	String get information => 'Information';
+
+	/// en: 'Roll 2d100 to determine what an NPC is talking about. Could be a response to asking for info, or something overheard.'
+	String get informationHint => 'Roll 2d100 to determine what an NPC is talking about. Could be a response to asking for info, or something overheard.';
+
+	/// en: 'Roll Information'
+	String get rollInformation => 'Roll Information';
+
+	/// en: 'Type + Topic (2d100)'
+	String get rollInformationHint => 'Type + Topic (2d100)';
+
+	/// en: 'Companion Response'
+	String get companionResponse => 'Companion Response';
+
+	/// en: 'Responses to "the plan". Ordered such that bigger numbers are more in favor, smaller numbers are more opposed.'
+	String get companionResponseHint => 'Responses to "the plan". Ordered such that bigger numbers are more in favor, smaller numbers are more opposed.';
+
+	/// en: 'Attitude Bias'
+	String get attitudeBias => 'Attitude Bias';
+
+	/// en: 'None'
+	String get skewNone => 'None';
+
+	/// Roll with disadvantage (@-) or advantage (@+). Keep the @- / @+ notation.
+	///
+	/// en: '@- Opposed'
+	String get skewOpposed => '@- Opposed';
+
+	/// en: '@+ In Favor'
+	String get skewInFavor => '@+ In Favor';
+
+	/// en: 'Roll Companion Response'
+	String get rollCompanionResponse => 'Roll Companion Response';
+
+	/// en: '1d100'
+	String get rollCompanionResponseHint => '1d100';
+
+	/// en: '1d100 @- Opposed'
+	String get rollCompanionResponseHintOpposed => '1d100 @- Opposed';
+
+	/// en: '1d100 @+ In Favor'
+	String get rollCompanionResponseHintInFavor => '1d100 @+ In Favor';
+
+	/// en: 'Dialog Topic'
+	String get dialogTopic => 'Dialog Topic';
+
+	/// en: 'What are NPCs talking about? More topics than the standard table. Also usable for News, letters, books, writing on walls, etc.'
+	String get dialogTopicHint => 'What are NPCs talking about? More topics than the standard table. Also usable for News, letters, books, writing on walls, etc.';
+
+	/// en: 'Roll Dialog Topic'
+	String get rollDialogTopic => 'Roll Dialog Topic';
+
+	/// en: 'What NPCs are discussing (1d100)'
+	String get rollDialogTopicHint => 'What NPCs are discussing (1d100)';
+
+	/// en: 'Response Favor Levels'
+	String get favorLevels => 'Response Favor Levels';
+
+	/// Same levels as favor, in the dialog's reference table next to roll ranges.
+	late final Translations$conversation$dialog$favor$en favor = Translations$conversation$dialog$favor$en.internal(_root);
+
+	/// en: 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.'
+	String get tip => 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.';
+}
+
 // Path: details.types
 class Translations$details$types$en {
 	Translations$details$types$en.internal(this._root);
@@ -1854,6 +2271,242 @@ class Translations$details$dialog$en {
 
 	/// en: 'Past'
 	String get past => 'Past';
+}
+
+// Path: dialogGenerator.fragments
+class Translations$dialogGenerator$fragments$en {
+	Translations$dialogGenerator$fragments$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Fact'
+	String get fact => 'Fact';
+
+	/// en: 'Query'
+	String get query => 'Query';
+
+	/// en: 'Need'
+	String get need => 'Need';
+
+	/// en: 'Want'
+	String get want => 'Want';
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Denial'
+	String get denial => 'Denial';
+
+	/// en: 'Support'
+	String get support => 'Support';
+}
+
+// Path: dialogGenerator.fragmentDescriptions
+class Translations$dialogGenerator$fragmentDescriptions$en {
+	Translations$dialogGenerator$fragmentDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC states a fact or observation'
+	String get fact => 'NPC states a fact or observation';
+
+	/// en: 'NPC asks a question'
+	String get query => 'NPC asks a question';
+
+	/// en: 'NPC expresses a need or requirement'
+	String get need => 'NPC expresses a need or requirement';
+
+	/// en: 'NPC expresses a desire or wish'
+	String get want => 'NPC expresses a desire or wish';
+
+	/// en: 'NPC describes or suggests an action'
+	String get action => 'NPC describes or suggests an action';
+
+	/// en: 'NPC denies, refuses, or disagrees'
+	String get denial => 'NPC denies, refuses, or disagrees';
+
+	/// en: 'NPC offers support or agreement'
+	String get support => 'NPC offers support or agreement';
+}
+
+// Path: dialogGenerator.tones
+class Translations$dialogGenerator$tones$en {
+	Translations$dialogGenerator$tones$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Neutral'
+	String get neutral => 'Neutral';
+
+	/// en: 'Defensive'
+	String get defensive => 'Defensive';
+
+	/// en: 'Aggressive'
+	String get aggressive => 'Aggressive';
+
+	/// en: 'Helpful'
+	String get helpful => 'Helpful';
+}
+
+// Path: dialogGenerator.subjects
+class Translations$dialogGenerator$subjects$en {
+	Translations$dialogGenerator$subjects$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Them'
+	String get them => 'Them';
+
+	/// en: 'Me'
+	String get me => 'Me';
+
+	/// en: 'You'
+	String get you => 'You';
+
+	/// en: 'Us'
+	String get us => 'Us';
+}
+
+// Path: dialogGenerator.tenses
+class Translations$dialogGenerator$tenses$en {
+	Translations$dialogGenerator$tenses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Past'
+	String get past => 'Past';
+
+	/// en: 'Present'
+	String get present => 'Present';
+}
+
+// Path: dialogGenerator.results
+class Translations$dialogGenerator$results$en {
+	Translations$dialogGenerator$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dialog'
+	String get title => 'Dialog';
+
+	/// History line for a move on the grid, e.g. "→ Query (Past) [Helpful tone about Them]".
+	///
+	/// en: '→ {fragment} ({tense}) [{tone} tone about {subject}]'
+	String move({required Object fragment, required Object tense, required Object tone, required Object subject}) => '→ ${fragment} (${tense}) [${tone} tone about ${subject}]';
+
+	/// en: '[{tone} tone about {subject}] DOUBLES - Conversation Ends'
+	String doubles({required Object tone, required Object subject}) => '[${tone} tone about ${subject}] DOUBLES - Conversation Ends';
+
+	/// Move from one grid cell to another. {arrow} is ↑, ↓, ← or →.
+	///
+	/// en: '{from} {arrow} {to}'
+	String movement({required Object from, required Object arrow, required Object to}) => '${from} ${arrow} ${to}';
+
+	/// en: 'Conversation ends (doubles)'
+	String get movementEnds => 'Conversation ends (doubles)';
+}
+
+// Path: dialogGenerator.display
+class Translations$dialogGenerator$display$en {
+	Translations$dialogGenerator$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'DOUBLES!'
+	String get doubles => 'DOUBLES!';
+
+	/// en: 'Conversation Ends'
+	String get conversationEnds => 'Conversation Ends';
+
+	/// en: 'The NPC wants to stop. They might be done talking, walk away, or retreat.'
+	String get conversationEndsHint => 'The NPC wants to stop. They might be done talking, walk away, or retreat.';
+
+	/// en: '📜 About the Past'
+	String get aboutPast => '📜 About the Past';
+
+	/// en: '📍 About the Present'
+	String get aboutPresent => '📍 About the Present';
+
+	/// en: 'Tone'
+	String get tone => 'Tone';
+
+	/// en: 'Subject'
+	String get subject => 'Subject';
+}
+
+// Path: dialogGenerator.dialog
+class Translations$dialogGenerator$dialog$en {
+	Translations$dialogGenerator$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC Dialog Grid'
+	String get title => 'NPC Dialog Grid';
+
+	/// en: 'A mini-game to generate NPC conversations.'
+	String get intro => 'A mini-game to generate NPC conversations.';
+
+	/// en: '• Tap any cell to set your starting position • Roll 2d10: 1st = Direction + Tone, 2nd = Subject • Doubles = Conversation ends • Edges wrap around'
+	String get rules => '• Tap any cell to set your starting position\n• Roll 2d10: 1st = Direction + Tone, 2nd = Subject\n• Doubles = Conversation ends\n• Edges wrap around';
+
+	/// Legend above the grid. The part inside past(...) is shown in italics, like the past rows.
+	///
+	/// en: 'Top 2 rows = {past(Past)} / Bottom 3 = {present(Present)}'
+	TextSpan gridLegend({required InlineSpanBuilder past, required InlineSpanBuilder present}) => TextSpan(children: [
+		const TextSpan(text: 'Top 2 rows = '),
+		past('Past'),
+		const TextSpan(text: ' / Bottom 3 = '),
+		present('Present'),
+	]);
+
+	/// en: 'Conversation Active'
+	String get conversationActive => 'Conversation Active';
+
+	/// en: 'Conversation Ended'
+	String get conversationEnded => 'Conversation Ended';
+
+	/// Label before the current grid cell. Keep the trailing space if your language needs one.
+	///
+	/// en: 'Current: '
+	String get current => 'Current: ';
+
+	/// en: 'Roll 2d10'
+	String get roll => 'Roll 2d10';
+
+	/// en: 'Roll (New)'
+	String get rollNew => 'Roll (New)';
+
+	/// Tooltip of the reset button. "Fact" is the center cell, see fragments.fact.
+	///
+	/// en: 'Reset to Fact (center)'
+	String get reset => 'Reset to Fact (center)';
+
+	/// en: '1st Die (Direction + Tone):'
+	String get firstDie => '1st Die (Direction + Tone):';
+
+	/// en: '2nd Die (Subject):'
+	String get secondDie => '2nd Die (Subject):';
+
+	/// Die ranges of the second d10. {them}, {me}, {you}, {us} are the subjects labels.
+	///
+	/// en: '1-2: {them} • 3-5: {me} • 6-8: {you} • 9-0: {us}'
+	String subjectLegend({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}';
 }
 
 // Path: dungeon.areaTypes
@@ -2989,6 +3642,83 @@ class Translations$home$history$en {
 	late final Translations$home$history$details$en details = Translations$home$history$details$en.internal(_root);
 }
 
+// Path: icons.results
+class Translations$icons$results$en {
+	Translations$icons$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Abstract Icons'
+	String get title => 'Abstract Icons';
+}
+
+// Path: icons.display
+class Translations$icons$display$en {
+	Translations$icons$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Row and column of the icon in the icon grid.
+	///
+	/// en: 'Grid: ({row}, {column})'
+	String grid({required Object row, required Object column}) => 'Grid: (${row}, ${column})';
+}
+
+// Path: icons.dialog
+class Translations$icons$dialog$en {
+	Translations$icons$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Abstract Icons'
+	String get title => 'Abstract Icons';
+
+	/// en: 'Visual Inspiration • Symbol Interpretation'
+	String get tagline => 'Visual Inspiration • Symbol Interpretation';
+
+	/// en: 'Roll 1d10 + 1d6 to pick an icon. These abstract images can be used for inspiration instead of words. Inspired by Rory's Story Cubes.'
+	String get intro => 'Roll 1d10 + 1d6 to pick an icon. These abstract images can be used for inspiration instead of words. Inspired by Rory\'s Story Cubes.';
+
+	/// en: 'Icon Grid'
+	String get iconGrid => 'Icon Grid';
+
+	/// en: '10 × 6 = 60 icons'
+	String get gridSize => '10 × 6 = 60 icons';
+
+	/// en: '1d10 → Row'
+	String get rowDie => '1d10 → Row';
+
+	/// en: '1d6 → Col'
+	String get columnDie => '1d6 → Col';
+
+	/// en: 'Uses'
+	String get uses => 'Uses';
+
+	/// en: 'Alternative to word-based meaning tables'
+	String get useMeaning => 'Alternative to word-based meaning tables';
+
+	/// en: 'Visual inspiration for scenes or encounters'
+	String get useInspiration => 'Visual inspiration for scenes or encounters';
+
+	/// en: 'Interpret the symbol in your current context'
+	String get useInterpret => 'Interpret the symbol in your current context';
+
+	/// en: 'Use multiple icons for complex situations'
+	String get useMultiple => 'Use multiple icons for complex situations';
+
+	/// en: 'Roll 1d10 + 1d6'
+	String get roll => 'Roll 1d10 + 1d6';
+
+	/// en: 'Rows: 1-9, 0 • Columns: 1-6'
+	String get gridReference => 'Rows: 1-9, 0  •  Columns: 1-6';
+}
+
 // Path: immersion.senses
 class Translations$immersion$senses$en {
 	Translations$immersion$senses$en.internal(this._root);
@@ -3620,6 +4350,261 @@ class Translations$monster$dialog$en {
 
 	/// en: 'Bandits, scouts, veterans'
 	String get humanoidsHint => 'Bandits, scouts, veterans';
+}
+
+// Path: names.syllables
+class Translations$names$syllables$en {
+	Translations$names$syllables$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Name syllables, column 1, d20. Transliterate, don't translate; keeping the Latin syllables is fine. Rows 1-5 are used at the start of a name; later in a name they are replaced by column1Alt.
+	List<String> get column1 => [
+		'a',
+		'e',
+		'i',
+		'o',
+		'u',
+		'de',
+		'ka',
+		'li',
+		'ma',
+		'ro',
+		'be',
+		'da',
+		'ki',
+		'le',
+		'mi',
+		'ne',
+		'ru',
+		'si',
+		'ta',
+		'to',
+	];
+
+	/// Forms of column 1 rows 1-5 used after the first syllable of a name. Transliterate, don't translate; keeping the Latin syllables is fine.
+	List<String> get column1Alt => [
+		'fa',
+		'pe',
+		'vi',
+		'no',
+		'su',
+	];
+
+	/// Name syllables, column 2, d20. Transliterate, don't translate; keeping the Latin syllables is fine.
+	List<String> get column2 => [
+		'hal',
+		'ris',
+		'del',
+		'mor',
+		'bar',
+		'net',
+		'kel',
+		'lim',
+		'tur',
+		'pen',
+		'rond',
+		'kay',
+		'jam',
+		'vash',
+		'zab',
+		'yos',
+		'gran',
+		'ched',
+		'sark',
+		'kic',
+	];
+
+	/// Name endings, column 3, d20. Rows 1-10 sound masculine, rows 11-20 feminine. Transliterate, don't translate; keeping the Latin syllables is fine.
+	List<String> get column3 => [
+		'an',
+		'ar',
+		'er',
+		'ian',
+		'ic',
+		'in',
+		'o',
+		'on',
+		'or',
+		'us',
+		'a',
+		'aea',
+		'aya',
+		'elle',
+		'ene',
+		'ess',
+		'ette',
+		'ice',
+		'id',
+		'osa',
+	];
+}
+
+// Path: names.suffixes
+class Translations$names$suffixes$en {
+	Translations$names$suffixes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'o'
+	String get o => 'o';
+
+	/// en: 'a'
+	String get a => 'a';
+
+	/// en: 'i'
+	String get i => 'i';
+}
+
+// Path: names.styles
+class Translations$names$styles$en {
+	Translations$names$styles$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Neutral'
+	String get neutral => 'Neutral';
+
+	/// en: 'Masculine (@-)'
+	String get masculine => 'Masculine (@-)';
+
+	/// en: 'Feminine (@+)'
+	String get feminine => 'Feminine (@+)';
+}
+
+// Path: names.methods
+class Translations$names$methods$en {
+	Translations$names$methods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Simple (3d20)'
+	String get simple => 'Simple (3d20)';
+
+	/// en: 'Column 1 Only'
+	String get column1 => 'Column 1 Only';
+
+	/// en: 'Pattern'
+	String get pattern => 'Pattern';
+}
+
+// Path: names.results
+class Translations$names$results$en {
+	Translations$names$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name Generator ({method})'
+	String title({required Object method}) => 'Name Generator (${method})';
+
+	/// {pattern} is a code like 23-o. Keep it as is.
+	///
+	/// en: 'Name Generator ({style}, Pattern: {pattern})'
+	String patternTitle({required Object style, required Object pattern}) => 'Name Generator (${style}, Pattern: ${pattern})';
+}
+
+// Path: names.display
+class Translations$names$display$en {
+	Translations$names$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '♂ Masc'
+	String get masculine => '♂ Masc';
+
+	/// en: '♀ Fem'
+	String get feminine => '♀ Fem';
+
+	/// en: 'Pattern: {pattern}'
+	String pattern({required Object pattern}) => 'Pattern: ${pattern}';
+
+	/// Short label of a syllable table column, e.g. C1 for column 1.
+	///
+	/// en: 'C{column}'
+	String column({required Object column}) => 'C${column}';
+
+	/// en: 'SUFFIX'
+	String get suffix => 'SUFFIX';
+
+	/// en: 'Method: 3d20 across columns 1-2-3'
+	String get methodSimple => 'Method: 3d20 across columns 1-2-3';
+
+	/// en: 'Method: 3d20 on column 1 only'
+	String get methodColumn1 => 'Method: 3d20 on column 1 only';
+}
+
+// Path: names.dialog
+class Translations$names$dialog$en {
+	Translations$names$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Name Generator'
+	String get title => 'Name Generator';
+
+	/// en: 'Simple Method'
+	String get simpleMethod => 'Simple Method';
+
+	/// en: 'Quick random names using 3d20'
+	String get simpleMethodHint => 'Quick random names using 3d20';
+
+	/// en: '3d20 (Columns 1,2,3)'
+	String get allColumns => '3d20 (Columns 1,2,3)';
+
+	/// en: 'Roll on all three columns'
+	String get allColumnsHint => 'Roll on all three columns';
+
+	/// en: '3d20 (Column 1 Only)'
+	String get column1Only => '3d20 (Column 1 Only)';
+
+	/// en: 'Roll on column 1 three times'
+	String get column1OnlyHint => 'Roll on column 1 three times';
+
+	/// en: 'Pattern Method'
+	String get patternMethod => 'Pattern Method';
+
+	/// en: 'Use pattern column for structured names'
+	String get patternMethodHint => 'Use pattern column for structured names';
+
+	/// en: 'Neutral'
+	String get neutral => 'Neutral';
+
+	/// en: 'Roll 1d20 for pattern'
+	String get neutralHint => 'Roll 1d20 for pattern';
+
+	/// en: 'Masculine'
+	String get masculine => 'Masculine';
+
+	/// en: '@- (disadvantage)'
+	String get masculineHint => '@- (disadvantage)';
+
+	/// en: 'Feminine'
+	String get feminine => 'Feminine';
+
+	/// en: '@+ (advantage)'
+	String get feminineHint => '@+ (advantage)';
+
+	/// en: 'Examples'
+	String get examples => 'Examples';
+
+	/// Sample generated names. Transliterate them the same way as the syllables.
+	///
+	/// en: '• Simple: Tolimaea, Mayosid, Nenetar • Masculine: Osuma, Likel, Risan • Feminine: Nedeli, Eyosi, Kisora'
+	String get examplesText => '• Simple: Tolimaea, Mayosid, Nenetar\n• Masculine: Osuma, Likel, Risan\n• Feminine: Nedeli, Eyosi, Kisora';
 }
 
 // Path: npcAction.motives
@@ -5697,6 +6682,30 @@ class Translations$challenge$dialog$scenarios$en {
 	String get martialArts => 'Display martial arts/tai chi';
 }
 
+// Path: conversation.dialog.favor
+class Translations$conversation$dialog$favor$en {
+	Translations$conversation$dialog$favor$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Strongly Opposed'
+	String get stronglyOpposed => 'Strongly Opposed';
+
+	/// en: 'Hesitant'
+	String get hesitant => 'Hesitant';
+
+	/// en: 'Neutral / Questioning'
+	String get neutralQuestioning => 'Neutral / Questioning';
+
+	/// en: 'Cautious Support'
+	String get cautiousSupport => 'Cautious Support';
+
+	/// en: 'Strongly In Favor'
+	String get stronglyInFavor => 'Strongly In Favor';
+}
+
 // Path: details.guidance.texts
 class Translations$details$guidance$texts$en {
 	Translations$details$guidance$texts$en.internal(this._root);
@@ -6796,6 +7805,214 @@ extension on Translations {
 			'common.relativeTime.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}h ago', other: '${n}h ago', ), 
 			'common.relativeTime.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}d ago', other: '${n}d ago', ), 
 			'common.dateAtTime' => ({required Object date, required Object time}) => '${date} at ${time}',
+			'conversation.informationTypes.0' => 'A connection between a PC and',
+			'conversation.informationTypes.1' => 'A connection between an antagonist and',
+			'conversation.informationTypes.2' => 'A connection between an NPC and',
+			'conversation.informationTypes.3' => 'A financial boon involving',
+			'conversation.informationTypes.4' => 'A financial loss involving',
+			'conversation.informationTypes.5' => 'A gain in influence involving',
+			'conversation.informationTypes.6' => 'A loss of influence involving',
+			'conversation.informationTypes.7' => 'A loss of opportunity involving',
+			'conversation.informationTypes.8' => 'A material boon involving',
+			'conversation.informationTypes.9' => 'A material loss involving',
+			'conversation.informationTypes.10' => 'A mental boon involving',
+			'conversation.informationTypes.11' => 'A mental loss involving',
+			'conversation.informationTypes.12' => 'A negative change in',
+			'conversation.informationTypes.13' => 'A physical boon involving',
+			'conversation.informationTypes.14' => 'A physical loss involving',
+			'conversation.informationTypes.15' => 'A positive change in',
+			'conversation.informationTypes.16' => 'A significant insight related to',
+			'conversation.informationTypes.17' => 'A spiritual boon involving',
+			'conversation.informationTypes.18' => 'A spiritual loss involving',
+			'conversation.informationTypes.19' => 'An additional opportunity involving',
+			'conversation.informationTypes.20' => 'An alteration of',
+			'conversation.informationTypes.21' => 'An ambush concerning',
+			'conversation.informationTypes.22' => 'An emotional boon involving',
+			'conversation.informationTypes.23' => 'An emotional loss involving',
+			'conversation.informationTypes.24' => 'Historical/background knowledge about',
+			'conversation.informationTypes.25' => 'Negative news about',
+			'conversation.informationTypes.26' => 'Positive news about',
+			'conversation.informationTypes.27' => 'The acquisition of an ability involving',
+			'conversation.informationTypes.28' => 'The acquisition of authority involving',
+			'conversation.informationTypes.29' => 'The identity of',
+			'conversation.informationTypes.30' => 'The location of',
+			'conversation.informationTypes.31' => 'The loss of an ability involving',
+			'conversation.informationTypes.32' => 'The loss of authority involving',
+			'conversation.informationTypes.33' => 'The truth is the exact opposite of what the PCs thought about',
+			'conversation.informationTopics.0' => 'a beloved NPC',
+			'conversation.informationTopics.1' => 'a benefactor for the PCs',
+			'conversation.informationTopics.2' => 'a combative NPC',
+			'conversation.informationTopics.3' => 'a dangerous location for the PCs',
+			'conversation.informationTopics.4' => 'a despised NPC',
+			'conversation.informationTopics.5' => 'a distant location',
+			'conversation.informationTopics.6' => 'a group supportive to the PCs',
+			'conversation.informationTopics.7' => 'a main antagonist',
+			'conversation.informationTopics.8' => 'a necessary artifact for fulfilling a vow',
+			'conversation.informationTopics.9' => 'a necessary object to complete a vow',
+			'conversation.informationTopics.10' => 'a person with important information about a side quest',
+			'conversation.informationTopics.11' => 'a person with important information about an important thread',
+			'conversation.informationTopics.12' => 'a previously unknown character connected to the plot',
+			'conversation.informationTopics.13' => 'a safe location for the PCs',
+			'conversation.informationTopics.14' => 'a secret enemy hideout',
+			'conversation.informationTopics.15' => 'a single PC',
+			'conversation.informationTopics.16' => 'a special status for a main antagonist',
+			'conversation.informationTopics.17' => 'a special status for a PC',
+			'conversation.informationTopics.18' => 'a special status for an NPC',
+			'conversation.informationTopics.19' => 'a traitor to the PCs',
+			'conversation.informationTopics.20' => 'an enemy leader',
+			'conversation.informationTopics.21' => 'an enemy servant',
+			'conversation.informationTopics.22' => 'an enemy spy',
+			'conversation.informationTopics.23' => 'an enemy stronghold',
+			'conversation.informationTopics.24' => 'an enemy who is now an ally',
+			'conversation.informationTopics.25' => 'an enemy\'s current plan',
+			'conversation.informationTopics.26' => 'an enemy\'s future plan',
+			'conversation.informationTopics.27' => 'an important thread',
+			'conversation.informationTopics.28' => 'an oppositional group that is not a main antagonist',
+			'conversation.informationTopics.29' => 'the current setting',
+			'conversation.informationTopics.30' => 'the current short-term goal',
+			'conversation.informationTopics.31' => 'the PCs as a whole',
+			'conversation.informationTopics.32' => 'the road or passage to the next location',
+			'conversation.informationTopics.33' => 'a foundational truth of the world',
+			'conversation.informationLine' => ({required Object type, required Object topic}) => '${type} ${topic}',
+			'conversation.companionResponses.0' => 'You must be joking if you think I\'ll do that.',
+			'conversation.companionResponses.1' => 'I refuse to go along with that plan.',
+			'conversation.companionResponses.2' => 'That would never work because... There must be a better way.',
+			'conversation.companionResponses.3' => 'No way, that\'s too...',
+			'conversation.companionResponses.4' => 'What benefit could... possibly bring us?',
+			'conversation.companionResponses.5' => 'I\'m not comfortable with that idea.',
+			'conversation.companionResponses.6' => 'We need to spend more time here doing...',
+			'conversation.companionResponses.7' => 'Don\'t you think there\'s the risk of...?',
+			'conversation.companionResponses.8' => 'Do we have enough... to do that?',
+			'conversation.companionResponses.9' => 'It\'s one option, but I would prefer to...',
+			'conversation.companionResponses.10' => 'You go ahead. I\'ll join you later.',
+			'conversation.companionResponses.11' => 'I have my doubts, but maybe if we tweak it a bit...',
+			'conversation.companionResponses.12' => 'I don\'t think that is right...',
+			'conversation.companionResponses.13' => 'Yes, but first we have to...',
+			'conversation.companionResponses.14' => 'There are other priorities to take care of first.',
+			'conversation.companionResponses.15' => 'I\'m willing to give it a shot, but we need a backup plan.',
+			'conversation.companionResponses.16' => 'Okay, I\'ll go along with it, but only if we take precautions.',
+			'conversation.companionResponses.17' => 'I\'m in, but let\'s be careful not to overlook the consequences.',
+			'conversation.companionResponses.18' => 'I don\'t see this ending well.',
+			'conversation.companionResponses.19' => 'Can we also...?',
+			'conversation.companionResponses.20' => 'Wait, what if we do the exact opposite?',
+			'conversation.companionResponses.21' => 'What if we take a completely unexpected route to get to...?',
+			'conversation.companionResponses.22' => 'I\'ve got a wild plan that just might work...',
+			'conversation.companionResponses.23' => 'Yes, but how about we surprise them with...',
+			'conversation.companionResponses.24' => 'We can do that, but we have to tone down the...',
+			'conversation.companionResponses.25' => 'Who would that benefit?',
+			'conversation.companionResponses.26' => 'What is the next step?',
+			'conversation.companionResponses.27' => 'When should we...?',
+			'conversation.companionResponses.28' => 'Where should we...?',
+			'conversation.companionResponses.29' => 'How do you plan on...?',
+			'conversation.companionResponses.30' => 'What do you want?',
+			'conversation.companionResponses.31' => 'You just figured this out?',
+			'conversation.companionResponses.32' => 'Did you consider...?',
+			'conversation.companionResponses.33' => 'Ha!',
+			'conversation.companionResponses.34' => 'That\'s a bit unfair.',
+			'conversation.companionResponses.35' => 'That is a really bad idea!',
+			'conversation.companionResponses.36' => 'There is something I need to tell you...',
+			'conversation.companionResponses.37' => 'Why is this happening?',
+			'conversation.companionResponses.38' => 'This is all very overwhelming!',
+			'conversation.companionResponses.39' => 'Help!',
+			'conversation.companionResponses.40' => 'Watch out!',
+			'conversation.companionResponses.41' => 'Let\'s go!',
+			'conversation.companionResponses.42' => 'I want to go home!',
+			'conversation.companionResponses.43' => 'Now is not a good time!',
+			'conversation.companionResponses.44' => 'Sure, I\'m on board with that.',
+			'conversation.companionResponses.45' => 'Sounds good, I\'m in.',
+			'conversation.companionResponses.46' => 'I\'m willing to give it a try.',
+			'conversation.companionResponses.47' => 'Let\'s do it, no objections here.',
+			'conversation.companionResponses.48' => 'Okay, I\'m with you on this one.',
+			'conversation.companionResponses.49' => 'I\'m ready, let\'s go for it.',
+			'conversation.dialogTopics.0' => 'A PC secret that has been made known',
+			'conversation.dialogTopics.1' => 'A personal injury',
+			'conversation.dialogTopics.2' => 'A recent change in the family of an NPC',
+			'conversation.dialogTopics.3' => 'A recent change in their own family',
+			'conversation.dialogTopics.4' => 'A recent inaction and the consequences',
+			'conversation.dialogTopics.5' => 'A significant death',
+			'conversation.dialogTopics.6' => 'A source of wealth',
+			'conversation.dialogTopics.7' => 'A specific location',
+			'conversation.dialogTopics.8' => 'An enemy secret that has been made known',
+			'conversation.dialogTopics.9' => 'Common knowledge about an enemy',
+			'conversation.dialogTopics.10' => 'Current events',
+			'conversation.dialogTopics.11' => 'Famous people',
+			'conversation.dialogTopics.12' => 'Famous places',
+			'conversation.dialogTopics.13' => 'General knowledge of a region',
+			'conversation.dialogTopics.14' => 'Important political connections',
+			'conversation.dialogTopics.15' => 'Important social connections',
+			'conversation.dialogTopics.16' => 'Information that has recently been discovered',
+			'conversation.dialogTopics.17' => 'Ingenious or outlandish ideas',
+			'conversation.dialogTopics.18' => 'Items of importance',
+			'conversation.dialogTopics.19' => 'Legends of heroic deeds',
+			'conversation.dialogTopics.20' => 'Legends of relics',
+			'conversation.dialogTopics.21' => 'Local warbands',
+			'conversation.dialogTopics.22' => 'Particular equipment of a trade, craft, or occupation',
+			'conversation.dialogTopics.23' => 'Particular skills of a trade, craft, or occupation',
+			'conversation.dialogTopics.24' => 'Powerful people',
+			'conversation.dialogTopics.25' => 'Recent political changes',
+			'conversation.dialogTopics.26' => 'Reported sightings of the First Born',
+			'conversation.dialogTopics.27' => 'Rumors of a PC\'s past',
+			'conversation.dialogTopics.28' => 'Rumors of an NPC\'s past',
+			'conversation.dialogTopics.29' => 'Shifting political alliances',
+			'conversation.dialogTopics.30' => 'Small jobs or side quests that need to be done',
+			'conversation.dialogTopics.31' => 'The acquisition of knowledge',
+			'conversation.dialogTopics.32' => 'The background of a PC',
+			'conversation.dialogTopics.33' => 'The background of an NPC',
+			'conversation.dialogTopics.34' => 'The background of the community',
+			'conversation.dialogTopics.35' => 'The culture of the community',
+			'conversation.dialogTopics.36' => 'The current leadership',
+			'conversation.dialogTopics.37' => 'The distribution of wealth',
+			'conversation.dialogTopics.38' => 'The failures of a PC',
+			'conversation.dialogTopics.39' => 'The failures of an NPC',
+			'conversation.dialogTopics.40' => 'The future of the community',
+			'conversation.dialogTopics.41' => 'The most valuable experiences',
+			'conversation.dialogTopics.42' => 'The quickest way to fame',
+			'conversation.dialogTopics.43' => 'The value of experience',
+			'conversation.dialogTopics.44' => 'Their own background',
+			'conversation.dialogTopics.45' => 'Their own failures',
+			'conversation.dialogTopics.46' => 'Upcoming events',
+			'conversation.dialogTopics.47' => 'Useful contacts',
+			'conversation.dialogTopics.48' => 'Where the power lies',
+			'conversation.dialogTopics.49' => 'Why the leadership needs to change',
+			'conversation.favor.stronglyOpposed' => 'Strongly Opposed',
+			'conversation.favor.hesitant' => 'Hesitant',
+			'conversation.favor.neutralQuestioning' => 'Neutral/Questioning',
+			'conversation.favor.cautiousSupport' => 'Cautious Support',
+			'conversation.favor.stronglyInFavor' => 'Strongly In Favor',
+			'conversation.results.informationTitle' => 'NPC Information (2d100)',
+			'conversation.results.companionTitle' => 'Companion Response (1d100)',
+			'conversation.results.companionTitleInFavor' => 'Companion Response (1d100@+ In Favor)',
+			'conversation.results.companionTitleOpposed' => 'Companion Response (1d100@- Opposed)',
+			'conversation.results.dialogTopicTitle' => 'Dialog Topic (1d100)',
+			'conversation.display.dialogTopic' => 'DIALOG TOPIC',
+			'conversation.dialog.title' => 'Extended NPC Conversation',
+			'conversation.dialog.sections' => 'Plot Knowledge • Companion Responses • Dialog Topics',
+			'conversation.dialog.intro' => 'Alternative to the Dialog Grid mini-game. NPCs make the world feel alive!',
+			'conversation.dialog.information' => 'Information',
+			'conversation.dialog.informationHint' => 'Roll 2d100 to determine what an NPC is talking about. Could be a response to asking for info, or something overheard.',
+			'conversation.dialog.rollInformation' => 'Roll Information',
+			'conversation.dialog.rollInformationHint' => 'Type + Topic (2d100)',
+			'conversation.dialog.companionResponse' => 'Companion Response',
+			'conversation.dialog.companionResponseHint' => 'Responses to "the plan". Ordered such that bigger numbers are more in favor, smaller numbers are more opposed.',
+			'conversation.dialog.attitudeBias' => 'Attitude Bias',
+			'conversation.dialog.skewNone' => 'None',
+			'conversation.dialog.skewOpposed' => '@- Opposed',
+			'conversation.dialog.skewInFavor' => '@+ In Favor',
+			'conversation.dialog.rollCompanionResponse' => 'Roll Companion Response',
+			'conversation.dialog.rollCompanionResponseHint' => '1d100',
+			'conversation.dialog.rollCompanionResponseHintOpposed' => '1d100 @- Opposed',
+			'conversation.dialog.rollCompanionResponseHintInFavor' => '1d100 @+ In Favor',
+			'conversation.dialog.dialogTopic' => 'Dialog Topic',
+			'conversation.dialog.dialogTopicHint' => 'What are NPCs talking about? More topics than the standard table. Also usable for News, letters, books, writing on walls, etc.',
+			'conversation.dialog.rollDialogTopic' => 'Roll Dialog Topic',
+			'conversation.dialog.rollDialogTopicHint' => 'What NPCs are discussing (1d100)',
+			'conversation.dialog.favorLevels' => 'Response Favor Levels',
+			'conversation.dialog.favor.stronglyOpposed' => 'Strongly Opposed',
+			'conversation.dialog.favor.hesitant' => 'Hesitant',
+			'conversation.dialog.favor.neutralQuestioning' => 'Neutral / Questioning',
+			'conversation.dialog.favor.cautiousSupport' => 'Cautious Support',
+			'conversation.dialog.favor.stronglyInFavor' => 'Strongly In Favor',
+			'conversation.dialog.tip' => 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.',
 			'details.types.color' => 'Color',
 			'details.types.property' => 'Property',
 			'details.types.detail' => 'Detail',
@@ -6951,6 +8168,57 @@ extension on Translations {
 			'details.dialog.present' => 'Present',
 			'details.dialog.distant' => 'Distant',
 			'details.dialog.past' => 'Past',
+			'dialogGenerator.fragments.fact' => 'Fact',
+			'dialogGenerator.fragments.query' => 'Query',
+			'dialogGenerator.fragments.need' => 'Need',
+			'dialogGenerator.fragments.want' => 'Want',
+			'dialogGenerator.fragments.action' => 'Action',
+			'dialogGenerator.fragments.denial' => 'Denial',
+			'dialogGenerator.fragments.support' => 'Support',
+			'dialogGenerator.fragmentDescriptions.fact' => 'NPC states a fact or observation',
+			'dialogGenerator.fragmentDescriptions.query' => 'NPC asks a question',
+			'dialogGenerator.fragmentDescriptions.need' => 'NPC expresses a need or requirement',
+			'dialogGenerator.fragmentDescriptions.want' => 'NPC expresses a desire or wish',
+			'dialogGenerator.fragmentDescriptions.action' => 'NPC describes or suggests an action',
+			'dialogGenerator.fragmentDescriptions.denial' => 'NPC denies, refuses, or disagrees',
+			'dialogGenerator.fragmentDescriptions.support' => 'NPC offers support or agreement',
+			'dialogGenerator.tones.neutral' => 'Neutral',
+			'dialogGenerator.tones.defensive' => 'Defensive',
+			'dialogGenerator.tones.aggressive' => 'Aggressive',
+			'dialogGenerator.tones.helpful' => 'Helpful',
+			'dialogGenerator.subjects.them' => 'Them',
+			'dialogGenerator.subjects.me' => 'Me',
+			'dialogGenerator.subjects.you' => 'You',
+			'dialogGenerator.subjects.us' => 'Us',
+			'dialogGenerator.tenses.past' => 'Past',
+			'dialogGenerator.tenses.present' => 'Present',
+			'dialogGenerator.results.title' => 'Dialog',
+			'dialogGenerator.results.move' => ({required Object fragment, required Object tense, required Object tone, required Object subject}) => '→ ${fragment} (${tense}) [${tone} tone about ${subject}]',
+			'dialogGenerator.results.doubles' => ({required Object tone, required Object subject}) => '[${tone} tone about ${subject}] DOUBLES - Conversation Ends',
+			'dialogGenerator.results.movement' => ({required Object from, required Object arrow, required Object to}) => '${from} ${arrow} ${to}',
+			'dialogGenerator.results.movementEnds' => 'Conversation ends (doubles)',
+			'dialogGenerator.display.doubles' => 'DOUBLES!',
+			'dialogGenerator.display.conversationEnds' => 'Conversation Ends',
+			'dialogGenerator.display.conversationEndsHint' => 'The NPC wants to stop. They might be done talking, walk away, or retreat.',
+			'dialogGenerator.display.aboutPast' => '📜 About the Past',
+			'dialogGenerator.display.aboutPresent' => '📍 About the Present',
+			'dialogGenerator.display.tone' => 'Tone',
+			'dialogGenerator.display.subject' => 'Subject',
+			'dialogGenerator.dialog.title' => 'NPC Dialog Grid',
+			'dialogGenerator.dialog.intro' => 'A mini-game to generate NPC conversations.',
+			'dialogGenerator.dialog.rules' => '• Tap any cell to set your starting position\n• Roll 2d10: 1st = Direction + Tone, 2nd = Subject\n• Doubles = Conversation ends\n• Edges wrap around',
+			'dialogGenerator.dialog.gridLegend' => ({required InlineSpanBuilder past, required InlineSpanBuilder present}) => TextSpan(children: [ const TextSpan(text: 'Top 2 rows = '), past('Past'), const TextSpan(text: ' / Bottom 3 = '), present('Present'), ]), 
+			'dialogGenerator.dialog.conversationActive' => 'Conversation Active',
+			'dialogGenerator.dialog.conversationEnded' => 'Conversation Ended',
+			'dialogGenerator.dialog.current' => 'Current: ',
+			'dialogGenerator.dialog.roll' => 'Roll 2d10',
+			'dialogGenerator.dialog.rollNew' => 'Roll (New)',
+			'dialogGenerator.dialog.reset' => 'Reset to Fact (center)',
+			'dialogGenerator.dialog.firstDie' => '1st Die (Direction + Tone):',
+			'dialogGenerator.dialog.secondDie' => '2nd Die (Subject):',
+			_ => null,
+		} ?? switch (path) {
+			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}',
 			'dungeon.areaTypes.passage' => 'Passage',
 			'dungeon.areaTypes.smallChamber3Doors' => 'Small Chamber: 3 Doors',
 			'dungeon.areaTypes.largeChamber3Doors' => 'Large Chamber: 3 Doors',
@@ -7207,8 +8475,6 @@ extension on Translations {
 			'expectationCheck.results.title' => 'Expectation Check',
 			'expectationCheck.results.withMeaning' => ({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}',
 			'expectationCheck.display.twistedForYou' => 'Expectation twisted in your favor',
-			_ => null,
-		} ?? switch (path) {
 			'expectationCheck.display.twistedAgainstYou' => 'Expectation twisted against you',
 			'expectationCheck.display.twistHeader' => 'Use this to twist your expectation:',
 			'expectationCheck.display.modifier' => 'Modifier',
@@ -7394,6 +8660,22 @@ extension on Translations {
 			'home.history.details.rolledAt' => ({required Object time}) => 'Rolled at ${time}',
 			'home.history.details.setPosition' => 'Set as Current Position',
 			'home.history.details.positionSet' => ({required Object position}) => '📍 Set position: ${position}',
+			'icons.results.title' => 'Abstract Icons',
+			'icons.display.grid' => ({required Object row, required Object column}) => 'Grid: (${row}, ${column})',
+			'icons.dialog.title' => 'Abstract Icons',
+			'icons.dialog.tagline' => 'Visual Inspiration • Symbol Interpretation',
+			'icons.dialog.intro' => 'Roll 1d10 + 1d6 to pick an icon. These abstract images can be used for inspiration instead of words. Inspired by Rory\'s Story Cubes.',
+			'icons.dialog.iconGrid' => 'Icon Grid',
+			'icons.dialog.gridSize' => '10 × 6 = 60 icons',
+			'icons.dialog.rowDie' => '1d10 → Row',
+			'icons.dialog.columnDie' => '1d6 → Col',
+			'icons.dialog.uses' => 'Uses',
+			'icons.dialog.useMeaning' => 'Alternative to word-based meaning tables',
+			'icons.dialog.useInspiration' => 'Visual inspiration for scenes or encounters',
+			'icons.dialog.useInterpret' => 'Interpret the symbol in your current context',
+			'icons.dialog.useMultiple' => 'Use multiple icons for complex situations',
+			'icons.dialog.roll' => 'Roll 1d10 + 1d6',
+			'icons.dialog.gridReference' => 'Rows: 1-9, 0  •  Columns: 1-6',
 			'immersion.senses.see' => 'See',
 			'immersion.senses.hear' => 'Hear',
 			'immersion.senses.smell' => 'Smell',
@@ -7448,6 +8730,8 @@ extension on Translations {
 			'immersion.where.7' => 'Next To You',
 			'immersion.where.8' => 'On The Ground',
 			'immersion.where.9' => 'Under',
+			_ => null,
+		} ?? switch (path) {
 			'immersion.negativeEmotions.0' => 'Despair',
 			'immersion.negativeEmotions.1' => 'Panic',
 			'immersion.negativeEmotions.2' => 'Fear',
@@ -7668,6 +8952,106 @@ extension on Translations {
 			'monster.dialog.naturePlantsHint' => 'Blights, hags, plant creatures',
 			'monster.dialog.humanoids' => '** (Humanoids)',
 			'monster.dialog.humanoidsHint' => 'Bandits, scouts, veterans',
+			'names.syllables.column1.0' => 'a',
+			'names.syllables.column1.1' => 'e',
+			'names.syllables.column1.2' => 'i',
+			'names.syllables.column1.3' => 'o',
+			'names.syllables.column1.4' => 'u',
+			'names.syllables.column1.5' => 'de',
+			'names.syllables.column1.6' => 'ka',
+			'names.syllables.column1.7' => 'li',
+			'names.syllables.column1.8' => 'ma',
+			'names.syllables.column1.9' => 'ro',
+			'names.syllables.column1.10' => 'be',
+			'names.syllables.column1.11' => 'da',
+			'names.syllables.column1.12' => 'ki',
+			'names.syllables.column1.13' => 'le',
+			'names.syllables.column1.14' => 'mi',
+			'names.syllables.column1.15' => 'ne',
+			'names.syllables.column1.16' => 'ru',
+			'names.syllables.column1.17' => 'si',
+			'names.syllables.column1.18' => 'ta',
+			'names.syllables.column1.19' => 'to',
+			'names.syllables.column1Alt.0' => 'fa',
+			'names.syllables.column1Alt.1' => 'pe',
+			'names.syllables.column1Alt.2' => 'vi',
+			'names.syllables.column1Alt.3' => 'no',
+			'names.syllables.column1Alt.4' => 'su',
+			'names.syllables.column2.0' => 'hal',
+			'names.syllables.column2.1' => 'ris',
+			'names.syllables.column2.2' => 'del',
+			'names.syllables.column2.3' => 'mor',
+			'names.syllables.column2.4' => 'bar',
+			'names.syllables.column2.5' => 'net',
+			'names.syllables.column2.6' => 'kel',
+			'names.syllables.column2.7' => 'lim',
+			'names.syllables.column2.8' => 'tur',
+			'names.syllables.column2.9' => 'pen',
+			'names.syllables.column2.10' => 'rond',
+			'names.syllables.column2.11' => 'kay',
+			'names.syllables.column2.12' => 'jam',
+			'names.syllables.column2.13' => 'vash',
+			'names.syllables.column2.14' => 'zab',
+			'names.syllables.column2.15' => 'yos',
+			'names.syllables.column2.16' => 'gran',
+			'names.syllables.column2.17' => 'ched',
+			'names.syllables.column2.18' => 'sark',
+			'names.syllables.column2.19' => 'kic',
+			'names.syllables.column3.0' => 'an',
+			'names.syllables.column3.1' => 'ar',
+			'names.syllables.column3.2' => 'er',
+			'names.syllables.column3.3' => 'ian',
+			'names.syllables.column3.4' => 'ic',
+			'names.syllables.column3.5' => 'in',
+			'names.syllables.column3.6' => 'o',
+			'names.syllables.column3.7' => 'on',
+			'names.syllables.column3.8' => 'or',
+			'names.syllables.column3.9' => 'us',
+			'names.syllables.column3.10' => 'a',
+			'names.syllables.column3.11' => 'aea',
+			'names.syllables.column3.12' => 'aya',
+			'names.syllables.column3.13' => 'elle',
+			'names.syllables.column3.14' => 'ene',
+			'names.syllables.column3.15' => 'ess',
+			'names.syllables.column3.16' => 'ette',
+			'names.syllables.column3.17' => 'ice',
+			'names.syllables.column3.18' => 'id',
+			'names.syllables.column3.19' => 'osa',
+			'names.suffixes.o' => 'o',
+			'names.suffixes.a' => 'a',
+			'names.suffixes.i' => 'i',
+			'names.styles.neutral' => 'Neutral',
+			'names.styles.masculine' => 'Masculine (@-)',
+			'names.styles.feminine' => 'Feminine (@+)',
+			'names.methods.simple' => 'Simple (3d20)',
+			'names.methods.column1' => 'Column 1 Only',
+			'names.methods.pattern' => 'Pattern',
+			'names.results.title' => ({required Object method}) => 'Name Generator (${method})',
+			'names.results.patternTitle' => ({required Object style, required Object pattern}) => 'Name Generator (${style}, Pattern: ${pattern})',
+			'names.display.masculine' => '♂ Masc',
+			'names.display.feminine' => '♀ Fem',
+			'names.display.pattern' => ({required Object pattern}) => 'Pattern: ${pattern}',
+			'names.display.column' => ({required Object column}) => 'C${column}',
+			'names.display.suffix' => 'SUFFIX',
+			'names.display.methodSimple' => 'Method: 3d20 across columns 1-2-3',
+			'names.display.methodColumn1' => 'Method: 3d20 on column 1 only',
+			'names.dialog.title' => 'Name Generator',
+			'names.dialog.simpleMethod' => 'Simple Method',
+			'names.dialog.simpleMethodHint' => 'Quick random names using 3d20',
+			'names.dialog.allColumns' => '3d20 (Columns 1,2,3)',
+			'names.dialog.allColumnsHint' => 'Roll on all three columns',
+			'names.dialog.column1Only' => '3d20 (Column 1 Only)',
+			'names.dialog.column1OnlyHint' => 'Roll on column 1 three times',
+			'names.dialog.patternMethod' => 'Pattern Method',
+			'names.dialog.patternMethodHint' => 'Use pattern column for structured names',
+			'names.dialog.neutral' => 'Neutral',
+			'names.dialog.neutralHint' => 'Roll 1d20 for pattern',
+			'names.dialog.masculine' => 'Masculine',
+			'names.dialog.masculineHint' => '@- (disadvantage)',
+			'names.dialog.feminine' => 'Feminine',
+			'names.dialog.feminineHint' => '@+ (advantage)',
+			'names.dialog.examples' => 'Examples',
+			'names.dialog.examplesText' => '• Simple: Tolimaea, Mayosid, Nenetar\n• Masculine: Osuma, Likel, Risan\n• Feminine: Nedeli, Eyosi, Kisora',
 			'npcAction.personalities.0' => 'Cautious',
 			'npcAction.personalities.1' => 'Curious',
 			'npcAction.personalities.2' => 'Careless',
@@ -7721,8 +9105,6 @@ extension on Translations {
 			'npcAction.columns.personality' => 'Personality',
 			'npcAction.columns.need' => 'Need',
 			'npcAction.columns.motive' => 'Motive/Topic',
-			_ => null,
-		} ?? switch (path) {
 			'npcAction.columns.action' => 'Action',
 			'npcAction.columns.combat' => 'Combat',
 			'npcAction.needSkews.none' => 'None',
@@ -7862,6 +9244,8 @@ extension on Translations {
 			'plotPoint.categories.mystery' => 'Mystery',
 			'plotPoint.categories.social' => 'Social',
 			'plotPoint.categories.personal' => 'Personal',
+			_ => null,
+		} ?? switch (path) {
 			'plotPoint.events.action.0' => 'Abduction',
 			'plotPoint.events.action.1' => 'Barrier',
 			'plotPoint.events.action.2' => 'Battle',
@@ -8235,8 +9619,6 @@ extension on Translations {
 			'treasure.tables.trinket.qualities.5' => 'Magic',
 			'treasure.tables.trinket.materials.0' => 'Wood',
 			'treasure.tables.trinket.materials.1' => 'Bone',
-			_ => null,
-		} ?? switch (path) {
 			'treasure.tables.trinket.materials.2' => 'Leather',
 			'treasure.tables.trinket.materials.3' => 'Silver',
 			'treasure.tables.trinket.materials.4' => 'Gold',
@@ -8376,6 +9758,8 @@ extension on Translations {
 			'wilderness.environments.2' => 'Cavern',
 			'wilderness.environments.3' => 'Hills',
 			'wilderness.environments.4' => 'Grassland',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.environments.5' => 'Forest',
 			'wilderness.environments.6' => 'Swamp',
 			'wilderness.environments.7' => 'Water',
