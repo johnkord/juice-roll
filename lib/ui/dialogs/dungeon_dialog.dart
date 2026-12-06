@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/dungeon_generator.dart';
 import '../shared/shared.dart';
 import '../theme/juice_theme.dart';
+
+enum _DungeonMode { onePass, twoPass }
 
 /// Dialog for Dungeon Generator options.
 /// Includes One-Pass and Two-Pass modes, encounters, traps, and more.
@@ -120,9 +123,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
   }
 
   // Build a themed mode chip (One-Pass / Two-Pass)
-  Widget _buildModeChip(String label, bool isSelected, Color color) {
+  Widget _buildModeChip(
+      _DungeonMode mode, String label, bool isSelected, Color color) {
     return GestureDetector(
-      onTap: () => _setTwoPassMode(label == 'Two-Pass'),
+      onTap: () => _setTwoPassMode(mode == _DungeonMode.twoPass),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
@@ -137,7 +141,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              label == 'One-Pass' ? Icons.route : Icons.layers,
+              mode == _DungeonMode.onePass ? Icons.route : Icons.layers,
               size: 14,
               color: isSelected ? color : Colors.grey.shade500,
             ),
@@ -338,24 +342,26 @@ class _DungeonDialogState extends State<DungeonDialog> {
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
+    final l = context.t.dungeon.dialog;
+    final deadEnd = DungeonAreaType.smallChamber1Door.label(context.t);
 
     // Determine current status text based on mode
     final String statusText;
     final Color statusColor;
     if (_isTwoPassMode) {
       if (_twoPassHasFirstDoubles) {
-        statusText = '1d10@- (after 1st doubles)';
+        statusText = l.status.twoPassAfterDoubles;
         statusColor = _phaseEnteringColor;
       } else {
-        statusText = '1d10@+ (until 1st doubles)';
+        statusText = l.status.twoPassBeforeDoubles;
         statusColor = _phaseExploringColor;
       }
     } else {
       if (_isEntering) {
-        statusText = '1d10@- Entering (until doubles)';
+        statusText = l.status.entering;
         statusColor = _phaseEnteringColor;
       } else {
-        statusText = '1d10@+ Exploring (after doubles)';
+        statusText = l.status.exploring;
         statusColor = _phaseExploringColor;
       }
     }
@@ -409,9 +415,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
             // Two-Pass doubles indicators
             if (_isTwoPassMode) ...[
               _buildCompactDoublesIndicator(
-                  '1st', _twoPassHasFirstDoubles, _phaseEnteringColor),
+                  l.firstDoubles, _twoPassHasFirstDoubles, _phaseEnteringColor),
               const SizedBox(width: 4),
-              _buildCompactDoublesIndicator('2nd', false, _encounterColor),
+              _buildCompactDoublesIndicator(
+                  l.secondDoubles, false, _encounterColor),
             ],
           ],
         ),
@@ -425,7 +432,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Dungeon Generator',
+              l.title,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -436,7 +443,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
           ),
           IconButton(
             onPressed: _resetMap,
-            tooltip: 'Reset dungeon map',
+            tooltip: l.resetTooltip,
             constraints: const BoxConstraints.tightFor(
               width: 44,
               height: 44,
@@ -486,13 +493,13 @@ class _DungeonDialogState extends State<DungeonDialog> {
                       children: [
                         // Dungeon Name Section
                         SectionHeader(
-                            title: 'Dungeon Name',
+                            title: l.nameSection,
                             icon: Icons.castle,
                             color: _dungeonColor,
                             fontSize: 13),
                         DialogOption(
-                          title: 'Generate Name (3d10)',
-                          subtitle: '[Dungeon] of the [Description] [Subject]',
+                          title: l.generateName,
+                          subtitle: l.generateNameHint,
                           onTap: () {
                             widget
                                 .onRoll(widget.dungeonGenerator.generateName());
@@ -503,7 +510,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
 
                         // ============ UNIFIED MAP GENERATION SECTION ============
                         SectionHeader(
-                            title: 'Map Generation',
+                            title: l.mapSection,
                             icon: Icons.map,
                             color: _dungeonColor,
                             fontSize: 13),
@@ -513,27 +520,19 @@ class _DungeonDialogState extends State<DungeonDialog> {
                         Row(
                           children: [
                             Expanded(
-                                child: _buildModeChip('One-Pass',
-                                    !_isTwoPassMode, _dungeonColor)),
+                                child: _buildModeChip(_DungeonMode.onePass,
+                                    l.onePass, !_isTwoPassMode, _dungeonColor)),
                             const SizedBox(width: 8),
                             Expanded(
-                                child: _buildModeChip('Two-Pass',
-                                    _isTwoPassMode, JuiceTheme.mystic)),
+                                child: _buildModeChip(_DungeonMode.twoPass,
+                                    l.twoPass, _isTwoPassMode, JuiceTheme.mystic)),
                           ],
                         ),
                         const SizedBox(height: 8),
 
                         // Mode-specific explanation
                         _buildInfoBox(
-                          _isTwoPassMode
-                              ? 'Two-Pass: Pre-generate map, then explore\n'
-                                  '• Start 1d10@+ → 1st doubles → 1d10@-\n'
-                                  '• 2nd doubles → STOP (remaining = dead ends)\n'
-                                  '• Roll encounters during exploration phase'
-                              : 'One-Pass: Explore as you generate\n'
-                                  '• Start 1d10@- → doubles → switch to 1d10@+\n'
-                                  '• Roll encounters as you enter each room\n'
-                                  '• Mimics "Skyrim" style: long way in, shortcut out',
+                          _isTwoPassMode ? l.twoPassInfo : l.onePassInfo,
                           color: _isTwoPassMode
                               ? JuiceTheme.mystic
                               : _dungeonColor,
@@ -542,10 +541,11 @@ class _DungeonDialogState extends State<DungeonDialog> {
 
                         // Map Generation Buttons
                         DialogOption(
-                          title: 'Next Area',
+                          title: l.nextArea,
                           subtitle: _isTwoPassMode
-                              ? 'Layout only (${_useAdvantage ? "1d10@+" : "1d10@-"})'
-                              : 'Area + Passage if applicable',
+                              ? l.layoutOnly(
+                                  dice: _useAdvantage ? '1d10@+' : '1d10@-')
+                              : l.areaAndPassage,
                           onTap: () {
                             if (_isTwoPassMode) {
                               // Two-Pass mode: use generateTwoPassArea
@@ -561,8 +561,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               if (result.isSecondDoubles) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → Small Chamber: 1 Door'),
+                                    content: Text(l.secondDoublesStop(
+                                        deadEnd: deadEnd)),
                                     backgroundColor:
                                         const Color(0xFF8B3A3A), // Dark danger
                                     duration: const Duration(seconds: 4),
@@ -573,8 +573,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                 _setTwoPassFirstDoubles(true);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 1st DOUBLES! Switching to @- for remaining areas'),
+                                    content: Text(l.firstDoublesSwitch),
                                     backgroundColor:
                                         const Color(0xFF8B5513), // Dark rust
                                   ),
@@ -596,8 +595,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                 _setPhase(false);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 DOUBLES! Switched to Exploring phase (@+)'),
+                                    content: Text(l.doublesExploring),
                                     backgroundColor:
                                         const Color(0xFF4A6B4A), // Dark success
                                   ),
@@ -608,10 +606,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Full Area + Condition',
+                          title: l.fullArea,
                           subtitle: _isTwoPassMode
-                              ? 'Area + Condition (no encounters)'
-                              : 'Area + Condition + Passage',
+                              ? l.fullAreaTwoPassHint
+                              : l.fullAreaHint,
                           onTap: () {
                             if (_isTwoPassMode) {
                               // Two-Pass mode: use generateTwoPassArea (already includes condition)
@@ -627,8 +625,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               if (result.isSecondDoubles) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → Small Chamber: 1 Door'),
+                                    content: Text(l.secondDoublesStop(
+                                        deadEnd: deadEnd)),
                                     backgroundColor:
                                         const Color(0xFF8B3A3A), // Dark danger
                                     duration: const Duration(seconds: 4),
@@ -639,8 +637,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                 _setTwoPassFirstDoubles(true);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 1st DOUBLES! Switching to @- for remaining areas'),
+                                    content: Text(l.firstDoublesSwitch),
                                     backgroundColor:
                                         const Color(0xFF8B5513), // Dark rust
                                   ),
@@ -664,8 +661,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                 _setPhase(false);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
-                                    content: const Text(
-                                        '🎲 DOUBLES! Switched to Exploring phase (@+)'),
+                                    content: Text(l.doublesExploring),
                                     backgroundColor:
                                         const Color(0xFF4A6B4A), // Dark success
                                   ),
@@ -676,9 +672,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Passage',
-                          subtitle:
-                              'Manual passage roll (${_getPassageDieLabel()}${_getPassageSkewLabel()})',
+                          title: l.passage,
+                          subtitle: l.passageHint(
+                              dice:
+                                  '${_getPassageDieLabel()}${_getPassageSkewLabel()}'),
                           onTap: () {
                             widget
                                 .onRoll(widget.dungeonGenerator.generatePassage(
@@ -689,9 +686,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Condition',
-                          subtitle:
-                              'Room state (${_getPassageDieLabel()}${_getPassageSkewLabel()})',
+                          title: l.condition,
+                          subtitle: l.conditionHint(
+                              dice:
+                                  '${_getPassageDieLabel()}${_getPassageSkewLabel()}'),
                           onTap: () {
                             widget.onRoll(
                                 widget.dungeonGenerator.generateCondition(
@@ -720,7 +718,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                       size: 14, color: JuiceTheme.mystic),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Passage/Condition Settings',
+                                    l.passageSettings,
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
@@ -731,8 +729,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                'd6 = Linear/Unoccupied  •  d10 = Branching/Occupied\n'
-                                '@- = Smaller/Worse  •  @+ = Larger/Better',
+                                l.passageSettingsHint,
                                 style: TextStyle(
                                   fontSize: 9,
                                   fontStyle: FontStyle.italic,
@@ -780,7 +777,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                         const Divider(),
                         // Encounter Settings
                         SectionHeader(
-                            title: 'Dungeon Encounter',
+                            title: l.encounterSection,
                             icon: Icons.warning_amber_rounded,
                             color: _encounterColor,
                             fontSize: 13),
@@ -797,7 +794,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T',
+                                l.encounterHeading,
                                 style: TextStyle(
                                     fontSize: 10,
                                     fontFamily: JuiceTheme.fontFamilyMono,
@@ -806,9 +803,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                'd6 = Lingering 10+ min in unsafe area\n'
-                                'd10 = Entering area first time\n'
-                                '@+ = Better Encounters, @- = Worse',
+                                l.encounterSettingsHint,
                                 style: TextStyle(
                                   fontSize: 10,
                                   fontStyle: FontStyle.italic,
@@ -821,13 +816,13 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                 runSpacing: 6,
                                 children: [
                                   _buildDieChip(
-                                      'd6 Linger',
+                                      l.linger,
                                       _isLingering,
                                       _encounterColor,
                                       () =>
                                           setState(() => _isLingering = true)),
                                   _buildDieChip(
-                                      'd10 Entry',
+                                      l.entry,
                                       !_isLingering,
                                       _encounterColor,
                                       () =>
@@ -854,9 +849,10 @@ class _DungeonDialogState extends State<DungeonDialog> {
                         ),
                         const SizedBox(height: 8),
                         DialogOption(
-                          title: 'Encounter Type',
-                          subtitle:
-                              'What do you find? (${_getEncounterDieLabel()}${_getEncounterSkewLabel()})',
+                          title: l.encounterType,
+                          subtitle: l.encounterTypeHint(
+                              dice:
+                                  '${_getEncounterDieLabel()}${_getEncounterSkewLabel()}'),
                           onTap: () {
                             widget.onRoll(
                                 widget.dungeonGenerator.rollEncounterType(
@@ -867,8 +863,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Full Encounter',
-                          subtitle: 'Type + Monster/Trap/Feature if applicable',
+                          title: l.fullEncounter,
+                          subtitle: l.fullEncounterHint,
                           onTap: () {
                             widget.onRoll(
                                 widget.dungeonGenerator.rollFullEncounter(
@@ -880,13 +876,13 @@ class _DungeonDialogState extends State<DungeonDialog> {
                         ),
                         const Divider(),
                         SectionHeader(
-                            title: 'Encounter Details',
+                            title: l.detailsSection,
                             icon: Icons.pest_control,
                             color: _trapColor,
                             fontSize: 13),
                         DialogOption(
-                          title: 'Monster (2d10)',
-                          subtitle: 'Descriptor + Ability',
+                          title: l.monster,
+                          subtitle: l.monsterHint,
                           onTap: () {
                             widget.onRoll(widget.dungeonGenerator
                                 .rollMonsterDescription());
@@ -894,17 +890,16 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Trap (2d10)',
-                          subtitle: 'Action + Subject',
+                          title: l.trap,
+                          subtitle: l.trapHint,
                           onTap: () {
                             widget.onRoll(widget.dungeonGenerator.rollTrap());
                             Navigator.pop(context);
                           },
                         ),
                         DialogOption(
-                          title: 'Trap Procedure (Searching)',
-                          subtitle:
-                              'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate',
+                          title: l.trapSearching,
+                          subtitle: l.trapSearchingHint,
                           onTap: () {
                             widget.onRoll(widget.dungeonGenerator
                                 .rollTrapProcedure(isSearching: true));
@@ -912,9 +907,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Trap Procedure (Passive)',
-                          subtitle:
-                              'Trap + DC (Passive): Pass=Locate, Fail=Trigger',
+                          title: l.trapPassive,
+                          subtitle: l.trapPassiveHint,
                           onTap: () {
                             widget.onRoll(widget.dungeonGenerator
                                 .rollTrapProcedure(isSearching: false));
@@ -922,8 +916,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
                           },
                         ),
                         DialogOption(
-                          title: 'Feature (1d10)',
-                          subtitle: 'Library, Mural, Mushrooms, Prison...',
+                          title: l.feature,
+                          subtitle: l.featureHint,
                           onTap: () {
                             widget
                                 .onRoll(widget.dungeonGenerator.rollFeature());
@@ -949,7 +943,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                       size: 14, color: _trapColor),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Trap Procedure',
+                                    l.trapProcedure,
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 11,
@@ -959,15 +953,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                '1. BEFORE encounter: decide to search (10 min) or not\n'
-                                '2. If searching: Active Perception @+ vs DC\n'
-                                '   • Pass = AVOID (completely bypass)\n'
-                                '   • Fail = LOCATE (must disarm/bypass)\n'
-                                '3. If NOT searching: Passive Perception vs DC\n'
-                                '   • Pass = LOCATE (must disarm/bypass)\n'
-                                '   • Fail = TRIGGER (suffer consequences)\n\n'
-                                'Note: Lingering >10 min in non-Safety room = roll\n'
-                                'another encounter (d6). Only 1 action per room is "free".',
+                                l.trapProcedureSteps,
                                 style: TextStyle(
                                   fontSize: 10,
                                   color: JuiceTheme.parchment85,
@@ -994,7 +980,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                                       size: 14, color: JuiceTheme.sepia),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Encounter Reference',
+                                    l.encounterReference,
                                     style: TextStyle(
                                         fontWeight: FontWeight.bold,
                                         fontSize: 10,
@@ -1004,11 +990,7 @@ class _DungeonDialogState extends State<DungeonDialog> {
                               ),
                               const SizedBox(height: 6),
                               Text(
-                                '1: Monster    6: Known\n'
-                                '2: Nat Hazard 7: Trap\n'
-                                '3: Challenge  8: Feature\n'
-                                '4: Immersion  9: Key\n'
-                                '5: Safety     0: Treasure',
+                                l.encounterReferenceTable,
                                 style: TextStyle(
                                   fontSize: 9,
                                   fontFamily: JuiceTheme.fontFamilyMono,
@@ -1051,7 +1033,8 @@ class _DungeonDialogState extends State<DungeonDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text('Close', style: TextStyle(color: _dungeonColor)),
+          child: Text(context.t.common.close,
+              style: TextStyle(color: _dungeonColor)),
         ),
       ],
     );

@@ -4,7 +4,7 @@
 /// To regenerate, run: `dart run slang`
 ///
 /// Locales: 1
-/// Strings: 161
+/// Strings: 1381
 
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
@@ -160,4 +160,78 @@ class AppLocaleUtils extends BaseAppLocaleUtils<AppLocale, Translations> {
 	static AppLocale findDeviceLocale() => instance.findDeviceLocale();
 	static List<Locale> get supportedLocales => instance.supportedLocales;
 	static List<String> get supportedLocalesRaw => instance.supportedLocalesRaw;
+}
+
+// interfaces generated as mixins
+
+mixin DetailColor {
+	String get short;
+	String get full;
+
+	@override
+	bool operator ==(Object other) {
+		if (identical(this, other)) return true;
+		if (other is! DetailColor) return false;
+
+		final fields = $fields;
+		final otherFields = other.$fields;
+		for (int i = 0; i < fields.length; i++) {
+			if (fields[i] != otherFields[i]) return false;
+		}
+
+		return true;
+	}
+
+	@override
+	int get hashCode {
+		final fields = $fields;
+		int result = fields.first.hashCode;
+		for (final element in fields.skip(1)) {
+			result *= element.hashCode;
+		}
+
+		return result;
+	}
+
+	List<Object?> get $fields => [
+		short,
+		full,
+	];
+}
+
+mixin DetailGuidanceText {
+	String get description;
+	String get prompt;
+	List<String> get examples;
+
+	@override
+	bool operator ==(Object other) {
+		if (identical(this, other)) return true;
+		if (other is! DetailGuidanceText) return false;
+
+		final fields = $fields;
+		final otherFields = other.$fields;
+		for (int i = 0; i < fields.length; i++) {
+			if (fields[i] != otherFields[i]) return false;
+		}
+
+		return true;
+	}
+
+	@override
+	int get hashCode {
+		final fields = $fields;
+		int result = fields.first.hashCode;
+		for (final element in fields.skip(1)) {
+			result *= element.hashCode;
+		}
+
+		return result;
+	}
+
+	List<Object?> get $fields => [
+		description,
+		prompt,
+		examples,
+	];
 }

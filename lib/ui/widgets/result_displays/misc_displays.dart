@@ -18,6 +18,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
+
 import '../../../core/fate_dice_formatter.dart';
 import '../../../models/roll_result.dart';
 import '../../../presets/abstract_icons.dart';
@@ -34,15 +36,17 @@ import '../result_display_registry.dart';
 
 /// Register all miscellaneous display builders with the registry.
 void registerMiscDisplays() {
-  ResultDisplayRegistry.register<PayThePriceResult>(buildPayThePriceDisplay);
-  ResultDisplayRegistry.register<QuestResult>(buildQuestDisplay);
-  ResultDisplayRegistry.register<InterruptPlotPointResult>(
+  ResultDisplayRegistry.registerLocalized<PayThePriceResult>(
+      buildPayThePriceDisplay);
+  ResultDisplayRegistry.registerLocalized<QuestResult>(buildQuestDisplay);
+  ResultDisplayRegistry.registerLocalized<InterruptPlotPointResult>(
       buildInterruptDisplay);
   ResultDisplayRegistry.register<SimpleNpcResult>(buildSimpleNpcDisplay);
-  ResultDisplayRegistry.register<ItemCreationResult>(buildItemCreationDisplay);
-  ResultDisplayRegistry.register<ObjectTreasureResult>(
+  ResultDisplayRegistry.registerLocalized<ItemCreationResult>(
+      buildItemCreationDisplay);
+  ResultDisplayRegistry.registerLocalized<ObjectTreasureResult>(
       buildObjectTreasureDisplay);
-  ResultDisplayRegistry.register<FateRollResult>(buildFateRollDisplay);
+  ResultDisplayRegistry.registerLocalized<FateRollResult>(buildFateRollDisplay);
   ResultDisplayRegistry.register<DialogResult>(buildDialogDisplay);
   ResultDisplayRegistry.register<AbstractIconResult>(buildAbstractIconDisplay);
   ResultDisplayRegistry.register<InformationResult>(buildInformationDisplay);
@@ -57,11 +61,13 @@ void registerMiscDisplays() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for PayThePriceResult - shows consequence with optional major twist.
-Widget buildPayThePriceDisplay(RollResult r, ThemeData theme) {
-  final result = r as PayThePriceResult;
+Widget buildPayThePriceDisplay(
+    PayThePriceResult result, ThemeData theme, Translations t) {
   final color = result.isMajorTwist ? JuiceTheme.danger : JuiceTheme.rust;
   final icon = result.isMajorTwist ? Icons.bolt : Icons.warning_amber;
-  final label = result.isMajorTwist ? 'MAJOR PLOT TWIST' : 'PAY THE PRICE';
+  final label = result.isMajorTwist
+      ? t.payThePrice.display.majorTwistBadge
+      : t.payThePrice.display.consequenceBadge;
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -123,7 +129,7 @@ Widget buildPayThePriceDisplay(RollResult r, ThemeData theme) {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                result.result,
+                result.outcome(t),
                 style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
@@ -144,8 +150,7 @@ Widget buildPayThePriceDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for QuestResult - shows quest sentence with component chips.
-Widget buildQuestDisplay(RollResult r, ThemeData theme) {
-  final result = r as QuestResult;
+Widget buildQuestDisplay(QuestResult result, ThemeData theme, Translations t) {
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,7 +170,7 @@ Widget buildQuestDisplay(RollResult r, ThemeData theme) {
               children: [
                 Icon(Icons.auto_stories, size: 14, color: JuiceTheme.rust),
                 const SizedBox(width: 6),
-                Text('Quest Hook',
+                Text(t.quest.display.hook,
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
@@ -175,7 +180,7 @@ Widget buildQuestDisplay(RollResult r, ThemeData theme) {
             ),
             const SizedBox(height: 6),
             Text(
-              result.questSentence,
+              result.questSentence(t),
               style: TextStyle(
                   fontFamily: JuiceTheme.fontFamilySerif,
                   fontSize: 14,
@@ -196,35 +201,42 @@ Widget buildQuestDisplay(RollResult r, ThemeData theme) {
           _buildQuestComponentChip(
               roll: result.objectiveRoll,
               subRoll: null,
-              label: result.objective,
-              category: 'Objective',
+              label: result.objective(t),
+              caption: t.quest.display.chipCaption(
+                  caption: t.quest.display.objective),
               color: JuiceTheme.info),
           _buildQuestComponentChip(
               roll: result.descriptionRoll,
               subRoll: result.descriptionSubRoll,
-              label: result.descriptionExpanded ?? result.description,
-              category: result.descriptionExpanded != null
-                  ? result.description
+              label: result.descriptionExpanded(t) ??
+                  result.descriptionEntry(t),
+              caption: result.descriptionExpanded(t) != null
+                  ? t.quest.display
+                      .chipCaption(caption: result.descriptionEntry(t))
                   : null,
               color: JuiceTheme.success),
           _buildQuestComponentChip(
               roll: result.focusRoll,
               subRoll: result.focusSubRoll,
-              label: result.focusExpanded ?? result.focus,
-              category: result.focusExpanded != null ? result.focus : null,
+              label: result.focusExpanded(t) ?? result.focus.label(t),
+              caption: result.focusExpanded(t) != null
+                  ? t.quest.display.chipCaption(caption: result.focus.label(t))
+                  : null,
               color: JuiceTheme.gold),
           _buildQuestComponentChip(
               roll: result.prepositionRoll,
               subRoll: null,
-              label: result.preposition,
-              category: null,
+              label: result.preposition(t),
+              caption: null,
               color: JuiceTheme.mystic),
           _buildQuestComponentChip(
               roll: result.locationRoll,
               subRoll: result.locationSubRoll,
-              label: result.locationExpanded ?? result.location,
-              category:
-                  result.locationExpanded != null ? result.location : null,
+              label: result.locationExpanded(t) ?? result.location.label(t),
+              caption: result.locationExpanded(t) != null
+                  ? t.quest.display
+                      .chipCaption(caption: result.location.label(t))
+                  : null,
               color: JuiceTheme.rust),
         ],
       ),
@@ -237,7 +249,7 @@ Widget _buildQuestComponentChip(
     {required int roll,
     required int? subRoll,
     required String label,
-    required String? category,
+    required String? caption,
     required Color color}) {
   final rollText = subRoll != null ? '$roll→$subRoll' : '$roll';
 
@@ -272,8 +284,8 @@ Widget _buildQuestComponentChip(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
                     color: JuiceTheme.parchment)),
-            if (category != null)
-              Text('($category)',
+            if (caption != null)
+              Text(caption,
                   style: TextStyle(
                       fontSize: 9, color: color, fontStyle: FontStyle.italic)),
           ],
@@ -288,8 +300,8 @@ Widget _buildQuestComponentChip(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for InterruptPlotPointResult - shows category and event.
-Widget buildInterruptDisplay(RollResult r, ThemeData theme) {
-  final result = r as InterruptPlotPointResult;
+Widget buildInterruptDisplay(
+    InterruptPlotPointResult result, ThemeData theme, Translations t) {
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
@@ -315,7 +327,7 @@ Widget buildInterruptDisplay(RollResult r, ThemeData theme) {
                         fontWeight: FontWeight.bold,
                         color: const Color.fromARGB(255, 206, 101, 255))),
                 const SizedBox(width: 8),
-                Text(result.category,
+                Text(result.categoryLabel(t),
                     style: const TextStyle(
                         fontWeight: FontWeight.bold,
                         color: Color.fromARGB(255, 206, 101, 255))),
@@ -351,7 +363,7 @@ Widget buildInterruptDisplay(RollResult r, ThemeData theme) {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(result.event,
+              child: Text(result.eventLabel(t),
                   style: TextStyle(
                       fontFamily: JuiceTheme.fontFamilySerif,
                       fontSize: 14,
@@ -436,8 +448,8 @@ Widget buildSimpleNpcDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for ItemCreationResult - shows item with base and properties.
-Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
-  final result = r as ItemCreationResult;
+Widget buildItemCreationDisplay(
+    ItemCreationResult result, ThemeData theme, Translations t) {
   final categoryColor = _getTreasureCategoryColor(result.baseItem.category);
   final categoryIcon = _getTreasureCategoryIcon(result.baseItem.category);
 
@@ -458,13 +470,13 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(result.baseItem.category,
+                Text(result.baseItem.title(t),
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: categoryColor,
                         letterSpacing: 0.5)),
-                Text(result.baseItem.fullDescription,
+                Text(result.baseItem.fullDescription(t),
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -489,7 +501,7 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             Row(children: [
               Icon(Icons.auto_fix_high, size: 12, color: JuiceTheme.mystic),
               const SizedBox(width: 4),
-              Text('Properties',
+              Text(t.treasure.display.properties,
                   style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -497,10 +509,14 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
             ]),
             const SizedBox(height: 6),
             Text(
-                '${result.property1.intensityDescription} ${result.property1.property}',
+                t.treasure.display.property(
+                    intensity: result.property1.intensityDescription,
+                    property: result.property1.property),
                 style: theme.textTheme.bodySmall),
             Text(
-                '${result.property2.intensityDescription} ${result.property2.property}',
+                t.treasure.display.property(
+                    intensity: result.property2.intensityDescription,
+                    property: result.property2.property),
                 style: theme.textTheme.bodySmall),
           ],
         ),
@@ -539,8 +555,8 @@ Widget buildItemCreationDisplay(RollResult r, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for ObjectTreasureResult - shows treasure category with properties.
-Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
-  final result = r as ObjectTreasureResult;
+Widget buildObjectTreasureDisplay(
+    ObjectTreasureResult result, ThemeData theme, Translations t) {
   final categoryColor = _getTreasureCategoryColor(result.category);
   final categoryIcon = _getTreasureCategoryIcon(result.category);
 
@@ -561,13 +577,13 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(result.category,
+                Text(result.title(t),
                     style: TextStyle(
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         color: categoryColor,
                         letterSpacing: 0.5)),
-                Text(result.fullDescription,
+                Text(result.fullDescription(t),
                     style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
@@ -583,29 +599,11 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
         spacing: 6,
         runSpacing: 4,
         children: [
-          if (result.rolls.isNotEmpty)
+          for (var i = 0; i < 3; i++)
             _buildTreasurePropertyChip(
-              result.columnLabels.isNotEmpty
-                  ? result.columnLabels[0]
-                  : 'Quality',
-              result.quality,
-              result.rolls.length > 1 ? result.rolls[1] : result.rolls[0],
-              categoryColor,
-            ),
-          if (result.rolls.length > 2)
-            _buildTreasurePropertyChip(
-              result.columnLabels.length > 1
-                  ? result.columnLabels[1]
-                  : 'Material',
-              result.material,
-              result.rolls[2],
-              categoryColor,
-            ),
-          if (result.rolls.length > 3)
-            _buildTreasurePropertyChip(
-              result.columnLabels.length > 2 ? result.columnLabels[2] : 'Type',
-              result.itemType,
-              result.rolls[3],
+              result.columnLabels(t)[i],
+              result.values(t)[i],
+              result.rows[i],
               categoryColor,
             ),
         ],
@@ -626,43 +624,27 @@ Widget buildObjectTreasureDisplay(RollResult r, ThemeData theme) {
 }
 
 /// Get color for treasure category.
-Color _getTreasureCategoryColor(String category) {
-  switch (category) {
-    case 'Trinket':
-      return JuiceTheme.sepia;
-    case 'Treasure':
-      return JuiceTheme.gold;
-    case 'Document':
-      return JuiceTheme.parchmentDark;
-    case 'Accessory':
-      return JuiceTheme.mystic;
-    case 'Weapon':
-      return JuiceTheme.danger;
-    case 'Armor':
-      return JuiceTheme.info;
-    default:
-      return JuiceTheme.gold;
-  }
+Color _getTreasureCategoryColor(ObjectCategory category) {
+  return switch (category) {
+    ObjectCategory.trinket => JuiceTheme.sepia,
+    ObjectCategory.treasure => JuiceTheme.gold,
+    ObjectCategory.document => JuiceTheme.parchmentDark,
+    ObjectCategory.accessory => JuiceTheme.mystic,
+    ObjectCategory.weapon => JuiceTheme.danger,
+    ObjectCategory.armor => JuiceTheme.info,
+  };
 }
 
 /// Get icon for treasure category.
-IconData _getTreasureCategoryIcon(String category) {
-  switch (category) {
-    case 'Trinket':
-      return Icons.auto_awesome;
-    case 'Treasure':
-      return Icons.paid;
-    case 'Document':
-      return Icons.description;
-    case 'Accessory':
-      return Icons.watch;
-    case 'Weapon':
-      return Icons.gpp_maybe;
-    case 'Armor':
-      return Icons.shield;
-    default:
-      return Icons.diamond;
-  }
+IconData _getTreasureCategoryIcon(ObjectCategory category) {
+  return switch (category) {
+    ObjectCategory.trinket => Icons.auto_awesome,
+    ObjectCategory.treasure => Icons.paid,
+    ObjectCategory.document => Icons.description,
+    ObjectCategory.accessory => Icons.watch,
+    ObjectCategory.weapon => Icons.gpp_maybe,
+    ObjectCategory.armor => Icons.shield,
+  };
 }
 
 /// Build property chip for treasure.
@@ -708,21 +690,22 @@ Widget _buildTreasurePropertyChip(
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Build display for FateRollResult - shows fate dice with symbols.
-Widget buildFateRollDisplay(RollResult r, ThemeData theme) {
-  final result = r as FateRollResult;
+Widget buildFateRollDisplay(
+    FateRollResult result, ThemeData theme, Translations t) {
+  final l = t.fateCheck.fateRoll;
   final total = result.total;
   Color resultColor;
   String resultLabel;
 
   if (total > 0) {
     resultColor = JuiceTheme.success;
-    resultLabel = 'Positive (+$total)';
+    resultLabel = l.positive(total: total);
   } else if (total < 0) {
     resultColor = JuiceTheme.danger;
-    resultLabel = 'Negative ($total)';
+    resultLabel = l.negative(total: total);
   } else {
     resultColor = JuiceTheme.gold;
-    resultLabel = 'Neutral (0)';
+    resultLabel = l.neutral;
   }
 
   return Column(

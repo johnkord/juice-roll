@@ -1,3 +1,5 @@
+import '../i18n/strings.g.dart';
+
 /// Types of rolls that can be performed.
 enum RollType {
   // Basic dice
@@ -103,6 +105,15 @@ class RollResult {
     this.metadata,
     this.imagePath,
   }) : timestamp = timestamp ?? DateTime.now();
+
+  /// Title in the current language.
+  ///
+  /// Results that store table rows and IDs override this. Others show the
+  /// English [description] they were created with.
+  String title(Translations t) => description;
+
+  /// Result text in the current language. See [title].
+  String? summary(Translations t) => interpretation;
 
   /// Get the class name for serialization.
   /// Subclasses should override this to return their specific class name.

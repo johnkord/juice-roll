@@ -1,131 +1,58 @@
 /// Static table data for Immersion generator.
 /// Extracted from immersion.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/immersion.i18n.json.
+///
 /// Reference: immersion.md tables
 library;
 
-/// Senses categories (first d10 determines column)
-const Map<int, String> senseCategories = {
-  1: 'See',
-  2: 'See',
-  3: 'See',
-  4: 'Hear',
-  5: 'Hear',
-  6: 'Hear',
-  7: 'Smell',
-  8: 'Smell',
-  9: 'Feel',
-  0: 'Feel', // 10 = 0
-};
+import '../i18n/strings.g.dart';
 
-/// See details - d10
-const List<String> seeDetails = [
-  'Broken',    // 1
-  'Colorful',  // 2
-  'Discarded', // 3
-  'Edible',    // 4
-  'Liquid',    // 5
-  'Natural',   // 6
-  'Odd',       // 7
-  'Round',     // 8
-  'Shiny',     // 9
-  'Written',   // 0/10
-];
+/// Sense column of the Immersion table: the first d10 picks the column
+/// of details.
+///
+/// Persisted by [name]: renaming a value breaks saved sessions.
+enum Sense {
+  see,
+  hear,
+  smell,
+  feel;
 
-/// Hear details - d10
-const List<String> hearDetails = [
-  'Dripping',   // 1
-  'Fire',       // 2
-  'Footsteps',  // 3
-  'Growling',   // 4
-  'Laughter',   // 5
-  'Music',      // 6
-  'Scratching', // 7
-  'Silence',    // 8
-  'Talking',    // 9
-  'Wind',       // 0/10
-];
+  /// Sense for a d10 (or d6) roll: 1-3 see, 4-6 hear, 7-8 smell, 9-0 feel.
+  static Sense fromRoll(int roll) => switch (roll) {
+        1 || 2 || 3 => see,
+        4 || 5 || 6 => hear,
+        7 || 8 => smell,
+        _ => feel,
+      };
 
-/// Smell details - d10
-const List<String> smellDetails = [
-  'Alcohol', // 1
-  'Blood',   // 2
-  'Smoke',   // 3
-  'Cooking', // 4
-  'Decay',   // 5
-  'Dust',    // 6
-  'Flowers', // 7
-  'Leather', // 8
-  'Oil',     // 9
-  'Soil',    // 0/10
-];
+  String label(Translations t) => switch (this) {
+        see => t.immersion.senses.see,
+        hear => t.immersion.senses.hear,
+        smell => t.immersion.senses.smell,
+        feel => t.immersion.senses.feel,
+      };
 
-/// Feel details - d10
-const List<String> feelDetails = [
-  'Cold',     // 1
-  'Damp',     // 2
-  'Flexible', // 3
-  'Furry',    // 4
-  'Rough',    // 5
-  'Sharp',    // 6
-  'Slippery', // 7
-  'Smooth',   // 8
-  'Sticky',   // 9
-  'Warm',     // 0/10
-];
+  /// Detail table for this sense, d10 rows 1-10.
+  List<String> details(Translations t) => switch (this) {
+        see => t.immersion.details.see,
+        hear => t.immersion.details.hear,
+        smell => t.immersion.details.smell,
+        feel => t.immersion.details.feel,
+      };
 
-/// Where? locations - d10
-const List<String> whereLocations = [
-  'Above',            // 1
-  'Behind',           // 2
-  'In Front',         // 3
-  'In The Air',       // 4
-  'In The Distance',  // 5
-  'In The Next Room', // 6
-  'In The Shadows',   // 7
-  'Next To You',      // 8
-  'On The Ground',    // 9
-  'Under',            // 0/10
-];
-
-/// Negative emotions - d10
-const List<String> negativeEmotions = [
-  'Despair',    // 1
-  'Panic',      // 2
-  'Fear',       // 3
-  'Disgust',    // 4
-  'Anger',      // 5
-  'Sadness',    // 6
-  'Arrogance',  // 7
-  'Confusion',  // 8
-  'Apathy',     // 9
-  'Deja Vu',    // 0/10
-];
-
-/// Positive emotions (opposites) - d10
-const List<String> positiveEmotions = [
-  'Hope',         // 1
-  'Relief',       // 2
-  'Courage',      // 3
-  'Desire',       // 4
-  'Calm',         // 5
-  'Joy',          // 6
-  'Selflessness', // 7
-  'Clarity',      // 8
-  'Nostalgia',    // 9
-  'Awe',          // 0/10
-];
-
-/// Causes - d10
-const List<String> causes = [
-  'help is on the way',          // 1
-  'it is getting closer',        // 2
-  'it may be valuable',          // 3
-  'of a childhood event',        // 4
-  'of a recent memory',          // 5
-  'the source is unknown',       // 6
-  'then it is suddenly gone',    // 7
-  'you recognize it',            // 8
-  'you were warned about it',    // 9
-  "you weren't expecting it",    // 0/10
-];
+  /// Reads a value saved by name, or by English label in sessions saved
+  /// before senses were stored by name.
+  static Sense? parse({String? name, String? legacyLabel}) {
+    for (final value in values) {
+      if (value.name == name) return value;
+    }
+    if (legacyLabel != null) {
+      final en = AppLocale.en.translations;
+      for (final value in values) {
+        if (value.label(en) == legacyLabel) return value;
+      }
+    }
+    return null;
+  }
+}

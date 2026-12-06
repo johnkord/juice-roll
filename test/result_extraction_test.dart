@@ -11,6 +11,7 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
@@ -506,7 +507,6 @@ void main() {
       // Classes with known serialization issues that exist pre-refactor
       // These are bugs in the original fromJson implementations, not refactor issues
       const classesWithKnownSerializationIssues = {
-        'ExpectationCheckResult',  // diceResults not fully preserved (meaning rolls embedded differently)
         'NpcProfileResult',         // diceResults recomputed on restore  
         'SimpleNpcResult',          // diceResults recomputed on restore
         'DungeonDetailResult',      // description reconstructed differently
@@ -617,7 +617,7 @@ void main() {
           try {
             final instance = testCase.createInstance();
             // Call build to verify it doesn't throw
-            ResultDisplayRegistry.build(instance, theme);
+            ResultDisplayRegistry.build(instance, theme, AppLocale.en.translations);
             // Success if we got here without throwing
           } catch (e) {
             failures.add('${testCase.className}: builder threw: $e');

@@ -18,15 +18,19 @@ import 'package:juice_roll/presets/wilderness.dart';
 import 'package:juice_roll/presets/scale.dart';
 import 'package:juice_roll/presets/extended_npc_conversation.dart';
 import 'package:juice_roll/core/roll_engine.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'test_utils.dart';
+
+final t = AppLocale.en.translations;
 
 void main() {
   group('FateCheck', () {
     test('likelihoods contains expected values', () {
-      expect(FateCheck.likelihoods, contains('Even Odds'));
-      expect(FateCheck.likelihoods, contains('Likely'));
-      expect(FateCheck.likelihoods, contains('Unlikely'));
+      final likelihoods = Likelihood.values.map((l) => l.label(t));
+      expect(likelihoods, contains('Even Odds'));
+      expect(likelihoods, contains('Likely'));
+      expect(likelihoods, contains('Unlikely'));
     });
 
     test('check returns valid outcome with fate dice and intensity', () {
@@ -61,7 +65,7 @@ void main() {
       final fateCheck = FateCheck(RollEngine(SeededRandom(42)));
       final result = fateCheck.check();
 
-      expect(result.intensityDescription.isNotEmpty, isTrue);
+      expect(result.intensityDescription(t).isNotEmpty, isTrue);
     });
 
     test('fateSymbols returns readable representation', () {
@@ -120,14 +124,14 @@ void main() {
 
     test('all outcomes have display text', () {
       for (final outcome in FateCheckOutcome.values) {
-        expect(outcome.displayText.isNotEmpty, isTrue);
+        expect(outcome.label(t).isNotEmpty, isTrue);
       }
     });
 
     test('all special triggers have display text and description', () {
       for (final trigger in SpecialTrigger.values) {
-        expect(trigger.displayText.isNotEmpty, isTrue);
-        expect(trigger.description.isNotEmpty, isTrue);
+        expect(trigger.label(t).isNotEmpty, isTrue);
+        expect(trigger.description(t).isNotEmpty, isTrue);
       }
     });
 
@@ -190,8 +194,8 @@ void main() {
 
     test('all outcomes have display text and description', () {
       for (final outcome in ExpectationOutcome.values) {
-        expect(outcome.displayText.isNotEmpty, isTrue);
-        expect(outcome.description.isNotEmpty, isTrue);
+        expect(outcome.label(t).isNotEmpty, isTrue);
+        expect(outcome.description(t).isNotEmpty, isTrue);
       }
     });
   });
@@ -623,7 +627,7 @@ void main() {
       final payThePrice = PayThePrice(RollEngine(SeededRandom(42)));
       final result = payThePrice.rollConsequence();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.outcome(t).isNotEmpty, isTrue);
       expect(result.isMajorTwist, isFalse);
     });
 
@@ -631,16 +635,16 @@ void main() {
       final payThePrice = PayThePrice(RollEngine(SeededRandom(42)));
       final result = payThePrice.rollMajorTwist();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.outcome(t).isNotEmpty, isTrue);
       expect(result.isMajorTwist, isTrue);
     });
 
     test('consequences list is not empty', () {
-      expect(PayThePrice.consequences.isNotEmpty, isTrue);
+      expect(t.payThePrice.consequences.isNotEmpty, isTrue);
     });
 
     test('majorTwists list is not empty', () {
-      expect(PayThePrice.majorTwists.isNotEmpty, isTrue);
+      expect(t.payThePrice.majorTwists.isNotEmpty, isTrue);
     });
   });
 
@@ -652,8 +656,8 @@ void main() {
       // At minimum 5 rolls (objective, description, focus, preposition, location)
       // Plus optional sub-rolls for italicized entries
       expect(result.diceResults.length, greaterThanOrEqualTo(5));
-      expect(result.questSentence.isNotEmpty, isTrue);
-      expect(result.questSentence, contains(' '));
+      expect(result.questSentence(t).isNotEmpty, isTrue);
+      expect(result.questSentence(t), contains(' '));
     });
 
     test('expands italicized focus entries', () {
@@ -664,10 +668,10 @@ void main() {
         
         // If focus is one that needs expansion, verify it was expanded
         final italicFocuses = {'Monster', 'Event', 'Environment', 'Person', 'Location', 'Object'};
-        if (italicFocuses.contains(result.focus)) {
-          expect(result.focusExpanded, isNotNull, reason: 'Focus "${result.focus}" should be expanded');
+        if (italicFocuses.contains(result.focus.label(t))) {
+          expect(result.focusExpanded(t), isNotNull, reason: 'Focus "${result.focus.label(t)}" should be expanded');
           expect(result.focusSubRoll, isNotNull);
-          expect(result.focusDisplay, contains('('));
+          expect(result.focusDisplay(t), contains('('));
         }
       }
     });
@@ -683,10 +687,10 @@ void main() {
           'Dungeon Feature', 'Dungeon', 'Environment', 'Event',
           'Natural Hazard', 'Settlement', 'Wilderness Feature'
         };
-        if (italicLocations.contains(result.location)) {
-          expect(result.locationExpanded, isNotNull, reason: 'Location "${result.location}" should be expanded');
+        if (italicLocations.contains(result.location.label(t))) {
+          expect(result.locationExpanded(t), isNotNull, reason: 'Location "${result.location.label(t)}" should be expanded');
           expect(result.locationSubRoll, isNotNull);
-          expect(result.locationDisplay, contains('('));
+          expect(result.locationDisplay(t), contains('('));
         }
       }
     });
@@ -697,12 +701,14 @@ void main() {
       final interrupt = InterruptPlotPoint(RollEngine(SeededRandom(42)));
       final result = interrupt.generate();
 
-      expect(result.category.isNotEmpty, isTrue);
-      expect(result.event.isNotEmpty, isTrue);
+      expect(result.categoryLabel(t).isNotEmpty, isTrue);
+      expect(result.eventLabel(t).isNotEmpty, isTrue);
     });
 
     test('categories and events are properly structured', () {
-      expect(InterruptPlotPoint.categories.length, equals(10));
+      for (final category in InterruptCategory.values) {
+        expect(category.events(t).length, equals(10));
+      }
     });
   });
 
@@ -780,33 +786,33 @@ void main() {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateTrinket();
 
-      expect(result.category, equals('Trinket'));
-      expect(result.quality.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Trinket'));
+      expect(result.quality(t).isNotEmpty, isTrue);
     });
 
     test('generateWeapon returns valid weapon', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateWeapon();
 
-      expect(result.category, equals('Weapon'));
-      expect(result.quality.isNotEmpty, isTrue);
-      expect(result.material.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Weapon'));
+      expect(result.quality(t).isNotEmpty, isTrue);
+      expect(result.material(t).isNotEmpty, isTrue);
     });
 
     test('generateArmor returns valid armor', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generateArmor();
 
-      expect(result.category, equals('Armor'));
-      expect(result.quality.isNotEmpty, isTrue);
-      expect(result.itemType.isNotEmpty, isTrue);
+      expect(result.title(t), equals('Armor'));
+      expect(result.quality(t).isNotEmpty, isTrue);
+      expect(result.itemType(t).isNotEmpty, isTrue);
     });
 
     test('generate returns treasure from any category', () {
       final treasure = ObjectTreasure(RollEngine(SeededRandom(42)));
       final result = treasure.generate();
 
-      expect(ObjectTreasure.treasureCategories.contains(result.category), isTrue);
+      expect(ObjectCategory.values.contains(result.category), isTrue);
     });
 
     test('generateFullItem returns item with base + 2 properties', () {
@@ -814,8 +820,8 @@ void main() {
       final result = treasure.generateFullItem();
 
       // Verify base item
-      expect(result.baseItem.category.isNotEmpty, isTrue);
-      expect(result.baseItem.quality.isNotEmpty, isTrue);
+      expect(result.baseItem.title(t).isNotEmpty, isTrue);
+      expect(result.baseItem.quality(t).isNotEmpty, isTrue);
       
       // Verify two properties
       expect(result.property1.property.isNotEmpty, isTrue);
@@ -843,7 +849,7 @@ void main() {
       final interpretation = result.interpretation!;
       
       // Should contain base item category
-      expect(interpretation.contains(result.baseItem.category), isTrue);
+      expect(interpretation.contains(result.baseItem.title(t)), isTrue);
       
       // Should contain properties
       expect(interpretation.contains(result.property1.property), isTrue);
@@ -866,7 +872,7 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollPhysicalChallenge();
 
-      expect(result.skill.isNotEmpty, isTrue);
+      expect(result.skillName(t).isNotEmpty, isTrue);
       expect(result.challengeType, equals(ChallengeType.physical));
       expect(result.suggestedDc, inInclusiveRange(8, 17));
     });
@@ -875,7 +881,7 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollMentalChallenge();
 
-      expect(result.skill.isNotEmpty, isTrue);
+      expect(result.skillName(t).isNotEmpty, isTrue);
       expect(result.challengeType, equals(ChallengeType.mental));
       expect(result.suggestedDc, inInclusiveRange(8, 17));
     });
@@ -884,12 +890,12 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollFullChallenge();
 
-      expect(result.physicalSkill.isNotEmpty, isTrue);
-      expect(result.mentalSkill.isNotEmpty, isTrue);
+      expect(result.physicalSkillName(t).isNotEmpty, isTrue);
+      expect(result.mentalSkillName(t).isNotEmpty, isTrue);
       expect(result.physicalDc, inInclusiveRange(8, 17));
       expect(result.mentalDc, inInclusiveRange(8, 17));
-      expect(Challenge.physicalChallenges, contains(result.physicalSkill));
-      expect(Challenge.mentalChallenges, contains(result.mentalSkill));
+      expect(t.challenge.physicalSkills, contains(result.physicalSkillName(t)));
+      expect(t.challenge.mentalSkills, contains(result.mentalSkillName(t)));
     });
 
     test('rollDc returns valid DC with different skews', () {
@@ -898,17 +904,17 @@ void main() {
       // Test random DC
       final randomDc = challenge.rollDc();
       expect(randomDc.dc, inInclusiveRange(8, 17));
-      expect(randomDc.method, contains('Random'));
+      expect(randomDc.method.label(t), contains('Random'));
       
       // Test easy DC (advantage)
       final easyDc = challenge.rollDc(skew: DcSkew.advantage);
       expect(easyDc.dc, inInclusiveRange(8, 17));
-      expect(easyDc.method, contains('Easy'));
+      expect(easyDc.method.label(t), contains('Easy'));
       
       // Test hard DC (disadvantage)
       final hardDc = challenge.rollDc(skew: DcSkew.disadvantage);
       expect(hardDc.dc, inInclusiveRange(8, 17));
-      expect(hardDc.method, contains('Hard'));
+      expect(hardDc.method.label(t), contains('Hard'));
     });
 
     test('rollBalancedDc returns valid DC using bell curve', () {
@@ -916,7 +922,7 @@ void main() {
       final result = challenge.rollBalancedDc();
 
       expect(result.dc, inInclusiveRange(8, 17));
-      expect(result.method, contains('Balanced'));
+      expect(result.method.label(t), contains('Balanced'));
     });
   });
 
@@ -957,7 +963,7 @@ void main() {
           expect(result.historyResult, isNotNull);
           expect(result.propertyResult, isNull);
           expect(result.historyResult!.result.isNotEmpty, isTrue);
-          expect(result.followUpText, equals(result.historyResult!.result));
+          expect(result.followUpText(t), equals(result.historyResult!.result));
           foundHistory = true;
         }
       }
@@ -997,7 +1003,7 @@ void main() {
           expect(result.hasFollowUp, isFalse);
           expect(result.historyResult, isNull);
           expect(result.propertyResult, isNull);
-          expect(result.followUpText, isNull);
+          expect(result.followUpText(t), isNull);
           foundOther = true;
         }
       }
@@ -1011,26 +1017,26 @@ void main() {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateSensoryDetail();
 
-      expect(result.sense.isNotEmpty, isTrue);
-      expect(result.detail.isNotEmpty, isTrue);
+      expect(result.senseLabel(t).isNotEmpty, isTrue);
+      expect(result.detail(t).isNotEmpty, isTrue);
     });
 
     test('generateEmotionalAtmosphere returns complete atmosphere', () {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateEmotionalAtmosphere();
 
-      expect(result.negativeEmotion.isNotEmpty, isTrue);
-      expect(result.positiveEmotion.isNotEmpty, isTrue);
-      expect(result.cause.isNotEmpty, isTrue);
+      expect(result.negativeEmotion(t).isNotEmpty, isTrue);
+      expect(result.positiveEmotion(t).isNotEmpty, isTrue);
+      expect(result.cause(t).isNotEmpty, isTrue);
     });
 
     test('generateSensoryDetail includes where location', () {
       final immersion = Immersion(RollEngine(SeededRandom(42)));
       final result = immersion.generateSensoryDetail();
 
-      expect(result.sense.isNotEmpty, isTrue);
-      expect(result.detail.isNotEmpty, isTrue);
-      expect(result.where.isNotEmpty, isTrue);
+      expect(result.senseLabel(t).isNotEmpty, isTrue);
+      expect(result.detail(t).isNotEmpty, isTrue);
+      expect(result.where(t).isNotEmpty, isTrue);
     });
 
     test('generateFullImmersion returns both sensory and emotional', () {
@@ -1047,13 +1053,13 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateName();
 
-      expect(result.dungeonType.isNotEmpty, isTrue);
-      expect(result.descriptionWord.isNotEmpty, isTrue);
-      expect(result.subject.isNotEmpty, isTrue);
-      expect(result.name, contains(' of the '));
-      expect(DungeonGenerator.dungeonTypes, contains(result.dungeonType));
-      expect(DungeonGenerator.dungeonDescriptions, contains(result.descriptionWord));
-      expect(DungeonGenerator.dungeonSubjects, contains(result.subject));
+      expect(result.typeName(t).isNotEmpty, isTrue);
+      expect(result.descriptionName(t).isNotEmpty, isTrue);
+      expect(result.subjectName(t).isNotEmpty, isTrue);
+      expect(result.displayName(t), contains(' of the '));
+      expect(t.dungeon.names.types, contains(result.typeName(t)));
+      expect(t.dungeon.names.descriptions, contains(result.descriptionName(t)));
+      expect(t.dungeon.names.subjects, contains(result.subjectName(t)));
     });
 
     test('generateNextArea returns valid area with entering phase', () {
@@ -1061,8 +1067,8 @@ void main() {
       final result = dungeon.generateNextArea(isEntering: true);
 
       expect(result.phase, equals(DungeonPhase.entering));
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(DungeonGenerator.areaTypes, contains(result.areaType));
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(DungeonAreaType.rows, contains(result.areaType));
       expect(result.chosenRoll, inInclusiveRange(1, 10));
     });
 
@@ -1071,8 +1077,8 @@ void main() {
       final result = dungeon.generateNextArea(isEntering: false);
 
       expect(result.phase, equals(DungeonPhase.exploring));
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(DungeonGenerator.areaTypes, contains(result.areaType));
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(DungeonAreaType.rows, contains(result.areaType));
     });
 
     test('generateNextArea detects doubles for phase change', () {
@@ -1096,9 +1102,9 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generatePassage();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Passage'));
-      expect(DungeonGenerator.passageTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Passage'));
+      expect(t.dungeon.passages, contains(result.resultName(t)));
     });
 
     test('generatePassage respects die size', () {
@@ -1117,26 +1123,26 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateCondition();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Condition'));
-      expect(DungeonGenerator.roomConditions, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Condition'));
+      expect(t.dungeon.conditions, contains(result.resultName(t)));
     });
 
     test('generateFullArea returns area and condition', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateFullArea();
 
-      expect(result.area.areaType.isNotEmpty, isTrue);
-      expect(result.condition.result.isNotEmpty, isTrue);
+      expect(result.area.areaName(t).isNotEmpty, isTrue);
+      expect(result.condition.resultName(t).isNotEmpty, isTrue);
     });
 
     test('rollEncounterType returns valid encounter', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollEncounterType();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Encounter'));
-      expect(DungeonGenerator.encounterTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Encounter'));
+      expect(DungeonEncounterType.values, contains(result.encounterType));
     });
 
     test('rollEncounterType uses d6 when lingering', () {
@@ -1144,69 +1150,69 @@ void main() {
       final result = dungeon.rollEncounterType(isLingering: true);
 
       expect(result.roll, inInclusiveRange(1, 6));
-      expect(result.description, contains('d6'));
+      expect(result.title(t), contains('d6'));
     });
 
     test('rollMonsterDescription returns valid monster', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollMonsterDescription();
 
-      expect(result.descriptor.isNotEmpty, isTrue);
-      expect(result.ability.isNotEmpty, isTrue);
-      expect(DungeonGenerator.monsterDescriptors, contains(result.descriptor));
-      expect(DungeonGenerator.monsterAbilities, contains(result.ability));
+      expect(result.descriptorName(t).isNotEmpty, isTrue);
+      expect(result.abilityName(t).isNotEmpty, isTrue);
+      expect(t.dungeon.monster.descriptors, contains(result.descriptorName(t)));
+      expect(t.dungeon.monster.abilities, contains(result.abilityName(t)));
     });
 
     test('rollTrap returns valid trap', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrap();
 
-      expect(result.action.isNotEmpty, isTrue);
-      expect(result.subject.isNotEmpty, isTrue);
-      expect(DungeonGenerator.trapActions, contains(result.action));
-      expect(DungeonGenerator.trapSubjects, contains(result.subject));
+      expect(result.actionName(t).isNotEmpty, isTrue);
+      expect(result.subjectName(t).isNotEmpty, isTrue);
+      expect(t.dungeon.trap.actions, contains(result.actionName(t)));
+      expect(t.dungeon.trap.subjects, contains(result.subjectName(t)));
     });
 
     test('rollTrapProcedure returns trap with DC when searching', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrapProcedure(isSearching: true);
 
-      expect(result.trap.action.isNotEmpty, isTrue);
-      expect(result.trap.subject.isNotEmpty, isTrue);
+      expect(result.trap.actionName(t).isNotEmpty, isTrue);
+      expect(result.trap.subjectName(t).isNotEmpty, isTrue);
       expect(result.dc, inInclusiveRange(8, 17));
       expect(result.isSearching, isTrue);
-      expect(result.passOutcome, equals('AVOID'));
-      expect(result.failOutcome, equals('LOCATE'));
+      expect(result.passOutcome.label(t), equals('AVOID'));
+      expect(result.failOutcome.label(t), equals('LOCATE'));
     });
 
     test('rollTrapProcedure returns trap with DC when not searching', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrapProcedure(isSearching: false);
 
-      expect(result.trap.action.isNotEmpty, isTrue);
-      expect(result.trap.subject.isNotEmpty, isTrue);
+      expect(result.trap.actionName(t).isNotEmpty, isTrue);
+      expect(result.trap.subjectName(t).isNotEmpty, isTrue);
       expect(result.dc, inInclusiveRange(8, 17));
       expect(result.isSearching, isFalse);
-      expect(result.passOutcome, equals('LOCATE'));
-      expect(result.failOutcome, equals('TRIGGER'));
+      expect(result.passOutcome.label(t), equals('LOCATE'));
+      expect(result.failOutcome.label(t), equals('TRIGGER'));
     });
 
     test('rollFeature returns valid feature', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollFeature();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Feature'));
-      expect(DungeonGenerator.featureTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Feature'));
+      expect(t.dungeon.features, contains(result.resultName(t)));
     });
 
     test('rollNaturalHazard returns valid hazard from Wilderness table', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollNaturalHazard();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Natural Hazard'));
-      expect(Wilderness.naturalHazards, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Natural Hazard'));
+      expect(t.wilderness.naturalHazards, contains(result.resultName(t)));
     });
 
     test('rollFullEncounter expands Monster encounter', () {
@@ -1215,10 +1221,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Monster') {
+        if (result.encounterRoll.resultName(t) == 'Monster') {
           expect(result.monster, isNotNull);
-          expect(result.monster!.descriptor.isNotEmpty, isTrue);
-          expect(result.monster!.ability.isNotEmpty, isTrue);
+          expect(result.monster!.descriptorName(t).isNotEmpty, isTrue);
+          expect(result.monster!.abilityName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1231,10 +1237,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Trap') {
+        if (result.encounterRoll.resultName(t) == 'Trap') {
           expect(result.trap, isNotNull);
-          expect(result.trap!.action.isNotEmpty, isTrue);
-          expect(result.trap!.subject.isNotEmpty, isTrue);
+          expect(result.trap!.actionName(t).isNotEmpty, isTrue);
+          expect(result.trap!.subjectName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1247,9 +1253,9 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Feature') {
+        if (result.encounterRoll.resultName(t) == 'Feature') {
           expect(result.feature, isNotNull);
-          expect(result.feature!.result.isNotEmpty, isTrue);
+          expect(result.feature!.resultName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1262,10 +1268,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Natural Hazard') {
+        if (result.encounterRoll.resultName(t) == 'Natural Hazard') {
           expect(result.naturalHazard, isNotNull);
-          expect(result.naturalHazard!.result.isNotEmpty, isTrue);
-          expect(Wilderness.naturalHazards, contains(result.naturalHazard!.result));
+          expect(result.naturalHazard!.resultName(t).isNotEmpty, isTrue);
+          expect(t.wilderness.naturalHazards, contains(result.naturalHazard!.resultName(t)));
           return;
         }
       }
@@ -1277,8 +1283,8 @@ void main() {
       final result = dungeon.generateTwoPassArea(hasFirstDoubles: false);
 
       expect(result.hadFirstDoubles, isFalse);
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(result.condition.result.isNotEmpty, isTrue);
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(result.condition.resultName(t).isNotEmpty, isTrue);
     });
 
     test('generateTwoPassArea uses disadvantage after first doubles', () {
@@ -1286,7 +1292,7 @@ void main() {
       final result = dungeon.generateTwoPassArea(hasFirstDoubles: true);
 
       expect(result.hadFirstDoubles, isTrue);
-      expect(result.areaType.isNotEmpty, isTrue);
+      expect(result.areaName(t).isNotEmpty, isTrue);
     });
 
     test('generateTwoPassArea detects second doubles to stop map generation', () {
@@ -1310,9 +1316,9 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.generateTwoPassArea(hasFirstDoubles: false);
         
-        if (result.areaType == 'Passage') {
+        if (result.areaName(t) == 'Passage') {
           expect(result.passage, isNotNull);
-          expect(result.passage!.result.isNotEmpty, isTrue);
+          expect(result.passage!.resultName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1320,23 +1326,23 @@ void main() {
     });
 
     test('all dungeon tables have correct lengths', () {
-      expect(DungeonGenerator.areaTypes.length, equals(10));
-      expect(DungeonGenerator.passageTypes.length, equals(10));
-      expect(DungeonGenerator.roomConditions.length, equals(10));
-      expect(DungeonGenerator.dungeonTypes.length, equals(10));
-      expect(DungeonGenerator.dungeonDescriptions.length, equals(10));
-      expect(DungeonGenerator.dungeonSubjects.length, equals(10));
-      expect(DungeonGenerator.encounterTypes.length, equals(10));
-      expect(DungeonGenerator.monsterDescriptors.length, equals(10));
-      expect(DungeonGenerator.monsterAbilities.length, equals(10));
-      expect(DungeonGenerator.trapActions.length, equals(10));
-      expect(DungeonGenerator.trapSubjects.length, equals(10));
-      expect(DungeonGenerator.featureTypes.length, equals(10));
+      expect(DungeonAreaType.rows.length, equals(10));
+      expect(t.dungeon.passages.length, equals(10));
+      expect(t.dungeon.conditions.length, equals(10));
+      expect(t.dungeon.names.types.length, equals(10));
+      expect(t.dungeon.names.descriptions.length, equals(10));
+      expect(t.dungeon.names.subjects.length, equals(10));
+      expect(DungeonEncounterType.values.length, equals(10));
+      expect(t.dungeon.monster.descriptors.length, equals(10));
+      expect(t.dungeon.monster.abilities.length, equals(10));
+      expect(t.dungeon.trap.actions.length, equals(10));
+      expect(t.dungeon.trap.subjects.length, equals(10));
+      expect(t.dungeon.features.length, equals(10));
     });
 
     test('DungeonPhase has correct display text', () {
-      expect(DungeonPhase.entering.displayText, equals('Entering (1d10@-)'));
-      expect(DungeonPhase.exploring.displayText, equals('Exploring (1d10@+)'));
+      expect(DungeonPhase.entering.displayText(t), equals('Entering (1d10@-)'));
+      expect(DungeonPhase.exploring.displayText(t), equals('Exploring (1d10@+)'));
     });
   });
 
@@ -1345,9 +1351,9 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.initializeRandom();
 
-      expect(result.environment.isNotEmpty, isTrue);
-      expect(result.typeName.isNotEmpty, isTrue);
-      expect(Wilderness.environments, contains(result.environment));
+      expect(result.environmentName(t).isNotEmpty, isTrue);
+      expect(result.typeName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.environments, contains(result.environmentName(t)));
       expect(result.envRoll, inInclusiveRange(1, 10));
       expect(result.typeRoll, inInclusiveRange(1, 10));
       expect(result.isTransition, isFalse);
@@ -1357,7 +1363,7 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.initializeAt(3, typeRow: 4, isLost: true);
 
-      expect(result.environment, equals('Cavern'));
+      expect(result.environmentName(t), equals('Cavern'));
       expect(result.typeRoll, equals(4));
       expect(result.newState, isNotNull);
       expect(result.newState!.isLost, isTrue);
@@ -1370,7 +1376,7 @@ void main() {
       final result = wilderness.transition(initResult.newState);
 
       expect(result.isTransition, isTrue);
-      expect(result.previousEnvironment, isNotNull);
+      expect(result.previousEnvironmentName(t), isNotNull);
       expect(result.envFateDice.length, equals(2));
       expect(result.envFateDice.every((d) => d >= -1 && d <= 1), isTrue);
       expect(result.typeFateDie, inInclusiveRange(-1, 1));
@@ -1429,8 +1435,8 @@ void main() {
 
       expect(result.environmentSkew, equals('-'));
       expect(result.typeModifier, equals(0));
-      expect(result.weather.isNotEmpty, isTrue);
-      expect(Wilderness.weatherTypes, contains(result.weather));
+      expect(result.weatherName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.weather, contains(result.weatherName(t)));
     });
 
     test('rollWeather returns correct weather for environment/type combo', () {
@@ -1449,18 +1455,18 @@ void main() {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.rollNaturalHazard();
 
-      expect(result.detailType, equals('Natural Hazard'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(Wilderness.naturalHazards, contains(result.result));
+      expect(result.title(t), equals('Natural Hazard'));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.naturalHazards, contains(result.resultName(t)));
     });
 
     test('rollFeature returns valid wilderness feature', () {
       final wilderness = Wilderness(RollEngine(SeededRandom(42)));
       final result = wilderness.rollFeature();
 
-      expect(result.detailType, equals('Feature'));
-      expect(result.result.isNotEmpty, isTrue);
-      expect(Wilderness.features, contains(result.result));
+      expect(result.title(t), equals('Feature'));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(t.wilderness.features, contains(result.resultName(t)));
     });
 
     test('rollMonsterLevel uses environment formula', () {
@@ -1491,15 +1497,15 @@ void main() {
 
     test('encounter types have correct italic marking', () {
       // Verify that italicized encounters (those requiring follow-up) are marked
-      expect(Wilderness.isEncounterItalic(0), isTrue); // Natural Hazard
-      expect(Wilderness.isEncounterItalic(1), isTrue); // Monster
-      expect(Wilderness.isEncounterItalic(2), isTrue); // Weather
-      expect(Wilderness.isEncounterItalic(3), isTrue); // Challenge
-      expect(Wilderness.isEncounterItalic(4), isTrue); // Dungeon
-      expect(Wilderness.isEncounterItalic(5), isFalse); // River/Road
-      expect(Wilderness.isEncounterItalic(6), isTrue); // Feature
-      expect(Wilderness.isEncounterItalic(8), isFalse); // Advance Plot
-      expect(Wilderness.isEncounterItalic(9), isFalse); // Destination/Lost
+      expect(WildernessEncounter.naturalHazard.isItalic, isTrue);
+      expect(WildernessEncounter.monster.isItalic, isTrue);
+      expect(WildernessEncounter.weather.isItalic, isTrue);
+      expect(WildernessEncounter.challenge.isItalic, isTrue);
+      expect(WildernessEncounter.dungeon.isItalic, isTrue);
+      expect(WildernessEncounter.riverRoad.isItalic, isFalse);
+      expect(WildernessEncounter.feature.isItalic, isTrue);
+      expect(WildernessEncounter.advancePlot.isItalic, isFalse);
+      expect(WildernessEncounter.destinationLost.isItalic, isFalse);
     });
 
     test('WildernessState provides all computed properties', () {
@@ -1507,11 +1513,11 @@ void main() {
       final initResult = wilderness.initializeAt(5, typeRow: 6, isLost: true);
       final state = initResult.newState!;
 
-      expect(state.environment, equals('Grassland'));
-      expect(state.typeName, equals('Tropical'));
+      expect(state.environmentName(t), equals('Grassland'));
+      expect(state.typeName(t), equals('Tropical'));
       expect(state.typeModifier, equals(3));
       expect(state.environmentSkew, equals('0'));
-      expect(state.fullDescription, equals('Tropical Grassland'));
+      expect(state.fullDescription(t), equals('Tropical Grassland'));
       expect(state.isLost, isTrue);
     });
 
@@ -1531,12 +1537,12 @@ void main() {
     });
 
     test('all wilderness tables have correct lengths', () {
-      expect(Wilderness.environments.length, equals(10));
+      expect(t.wilderness.environments.length, equals(10));
       expect(Wilderness.types.length, equals(10));
-      expect(Wilderness.encounters.length, equals(10));
-      expect(Wilderness.weatherTypes.length, equals(10));
-      expect(Wilderness.naturalHazards.length, equals(10));
-      expect(Wilderness.features.length, equals(10));
+      expect(WildernessEncounter.values.length, equals(10));
+      expect(t.wilderness.weather.length, equals(10));
+      expect(t.wilderness.naturalHazards.length, equals(10));
+      expect(t.wilderness.features.length, equals(10));
       expect(Wilderness.monsterFormulas.length, equals(10));
     });
   });
@@ -1641,8 +1647,8 @@ void main() {
       final restored = FullImmersionResult.fromJson(json);
 
       expect(restored.sensory.sense, equals(original.sensory.sense));
-      expect(restored.sensory.detail, equals(original.sensory.detail));
-      expect(restored.emotional.selectedEmotion, equals(original.emotional.selectedEmotion));
+      expect(restored.sensory.detail(t), equals(original.sensory.detail(t)));
+      expect(restored.emotional.selectedEmotion(t), equals(original.emotional.selectedEmotion(t)));
     });
 
     test('FullImmersionResult factory deserialization returns correct type', () {

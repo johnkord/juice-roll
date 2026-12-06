@@ -8,6 +8,7 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../presets/details.dart';
 import '../../../presets/immersion.dart';
 import '../../theme/juice_theme.dart';
@@ -15,11 +16,11 @@ import '../result_display_registry.dart';
 
 /// Register all Immersion display builders with the registry.
 void registerImmersionDisplays() {
-  ResultDisplayRegistry.register<SensoryDetailResult>(
+  ResultDisplayRegistry.registerLocalized<SensoryDetailResult>(
       _buildSensoryDetailDisplay);
-  ResultDisplayRegistry.register<EmotionalAtmosphereResult>(
+  ResultDisplayRegistry.registerLocalized<EmotionalAtmosphereResult>(
       _buildEmotionalAtmosphereDisplay);
-  ResultDisplayRegistry.register<FullImmersionResult>(
+  ResultDisplayRegistry.registerLocalized<FullImmersionResult>(
       _buildFullImmersionDisplay);
 }
 
@@ -28,42 +29,62 @@ void registerImmersionDisplays() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 /// Get icon for sense type
-IconData _getSenseIcon(String sense) {
-  switch (sense.toLowerCase()) {
-    case 'see':
-      return Icons.visibility;
-    case 'hear':
-      return Icons.hearing;
-    case 'smell':
-      return Icons.air;
-    case 'feel':
-      return Icons.touch_app;
-    default:
-      return Icons.sensors;
-  }
-}
+IconData _getSenseIcon(Sense sense) => switch (sense) {
+      Sense.see => Icons.visibility,
+      Sense.hear => Icons.hearing,
+      Sense.smell => Icons.air,
+      Sense.feel => Icons.touch_app,
+    };
 
 /// Get color for sense type
-Color _getSenseColor(String sense) {
-  switch (sense.toLowerCase()) {
-    case 'see':
-      return JuiceTheme.info;
-    case 'hear':
-      return JuiceTheme.mystic;
-    case 'smell':
-      return JuiceTheme.success;
-    case 'feel':
-      return JuiceTheme.gold;
-    default:
-      return JuiceTheme.rust;
-  }
+Color _getSenseColor(Sense sense) => switch (sense) {
+      Sense.see => JuiceTheme.info,
+      Sense.hear => JuiceTheme.mystic,
+      Sense.smell => JuiceTheme.success,
+      Sense.feel => JuiceTheme.gold,
+    };
+
+/// "You see something broken above", with the rolled parts highlighted.
+TextSpan _sensorySentence(
+    SensoryDetailResult result, Color senseColor, Translations t) {
+  return t.immersion.display.sensory(
+    sense: TextSpan(
+      text: result.senseLabel(t).toLowerCase(),
+      style: TextStyle(fontWeight: FontWeight.bold, color: senseColor),
+    ),
+    detail: TextSpan(
+      text: result.detail(t).toLowerCase(),
+      style: TextStyle(fontWeight: FontWeight.bold, color: JuiceTheme.rust),
+    ),
+    where: TextSpan(
+      text: result.where(t).toLowerCase(),
+      style: TextStyle(
+        fontStyle: FontStyle.italic,
+        color: JuiceTheme.info,
+      ),
+    ),
+  );
+}
+
+/// "because it is getting closer", with the cause highlighted.
+TextSpan _becauseSentence(EmotionalAtmosphereResult result, Translations t) {
+  return t.immersion.display.because(
+    cause: TextSpan(
+      text: result.cause(t),
+      style: TextStyle(
+        fontWeight: FontWeight.w600,
+        color: JuiceTheme.rust,
+      ),
+    ),
+  );
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // SENSORY DETAIL DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildSensoryDetailDisplay(SensoryDetailResult result, ThemeData theme) {
+Widget _buildSensoryDetailDisplay(
+    SensoryDetailResult result, ThemeData theme, Translations t) {
   final senseColor = _getSenseColor(result.sense);
   final senseIcon = _getSenseIcon(result.sense);
 
@@ -84,7 +105,8 @@ Widget _buildSensoryDetailDisplay(SensoryDetailResult result, ThemeData theme) {
           // Skew indicator if present
           if (result.skew != SkewType.none) ...[
             const SizedBox(width: 6),
-            _buildSkewIndicator(result.skew, isEmotional: false, theme: theme),
+            _buildSkewIndicator(result.skew,
+                isEmotional: false, theme: theme, t: t),
           ],
         ],
       ),
@@ -120,7 +142,7 @@ Widget _buildSensoryDetailDisplay(SensoryDetailResult result, ThemeData theme) {
                     borderRadius: BorderRadius.circular(4),
                   ),
                   child: Text(
-                    result.sense.toUpperCase(),
+                    result.senseLabel(t).toUpperCase(),
                     style: theme.textTheme.bodySmall?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: senseColor,
@@ -138,28 +160,7 @@ Widget _buildSensoryDetailDisplay(SensoryDetailResult result, ThemeData theme) {
                   color: JuiceTheme.sepia,
                   height: 1.3,
                 ),
-                children: [
-                  const TextSpan(text: 'You '),
-                  TextSpan(
-                    text: result.sense.toLowerCase(),
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, color: senseColor),
-                  ),
-                  const TextSpan(text: ' something '),
-                  TextSpan(
-                    text: result.detail.toLowerCase(),
-                    style: TextStyle(
-                        fontWeight: FontWeight.bold, color: JuiceTheme.rust),
-                  ),
-                  const TextSpan(text: ' '),
-                  TextSpan(
-                    text: result.where.toLowerCase(),
-                    style: TextStyle(
-                      fontStyle: FontStyle.italic,
-                      color: JuiceTheme.info,
-                    ),
-                  ),
-                ],
+                children: [_sensorySentence(result, senseColor, t)],
               ),
             ),
           ],
@@ -174,7 +175,7 @@ Widget _buildSensoryDetailDisplay(SensoryDetailResult result, ThemeData theme) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildEmotionalAtmosphereDisplay(
-    EmotionalAtmosphereResult result, ThemeData theme) {
+    EmotionalAtmosphereResult result, ThemeData theme, Translations t) {
   final polarityColor =
       result.isPositive ? JuiceTheme.success : JuiceTheme.danger;
 
@@ -195,7 +196,8 @@ Widget _buildEmotionalAtmosphereDisplay(
           // Skew indicator if present
           if (result.skew != SkewType.none) ...[
             const SizedBox(width: 6),
-            _buildSkewIndicator(result.skew, isEmotional: true, theme: theme),
+            _buildSkewIndicator(result.skew,
+                isEmotional: true, theme: theme, t: t),
           ],
         ],
       ),
@@ -238,7 +240,7 @@ Widget _buildEmotionalAtmosphereDisplay(
                 ),
                 const SizedBox(width: 8),
                 Text(
-                  result.selectedEmotion,
+                  result.selectedEmotion(t),
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                     color: polarityColor,
@@ -247,9 +249,11 @@ Widget _buildEmotionalAtmosphereDisplay(
                 const Spacer(),
                 // Show the pair
                 Text(
-                  result.isPositive
-                      ? '(vs ${result.negativeEmotion})'
-                      : '(vs ${result.positiveEmotion})',
+                  t.immersion.display.versus(
+                    emotion: result.isPositive
+                        ? result.negativeEmotion(t)
+                        : result.positiveEmotion(t),
+                  ),
                   style: theme.textTheme.bodySmall?.copyWith(
                     color: JuiceTheme.parchmentDark60,
                     fontStyle: FontStyle.italic,
@@ -265,16 +269,7 @@ Widget _buildEmotionalAtmosphereDisplay(
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.sepia,
                 ),
-                children: [
-                  const TextSpan(text: 'because '),
-                  TextSpan(
-                    text: result.cause,
-                    style: TextStyle(
-                      fontWeight: FontWeight.w600,
-                      color: JuiceTheme.rust,
-                    ),
-                  ),
-                ],
+                children: [_becauseSentence(result, t)],
               ),
             ),
           ],
@@ -288,7 +283,8 @@ Widget _buildEmotionalAtmosphereDisplay(
 // FULL IMMERSION DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildFullImmersionDisplay(FullImmersionResult result, ThemeData theme) {
+Widget _buildFullImmersionDisplay(
+    FullImmersionResult result, ThemeData theme, Translations t) {
   final senseColor = _getSenseColor(result.sensory.sense);
   final senseIcon = _getSenseIcon(result.sensory.sense);
   final polarityColor =
@@ -432,26 +428,7 @@ Widget _buildFullImmersionDisplay(FullImmersionResult result, ThemeData theme) {
                     height: 1.3,
                   ),
                   children: [
-                    const TextSpan(text: 'You '),
-                    TextSpan(
-                      text: result.sensory.sense.toLowerCase(),
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: senseColor),
-                    ),
-                    const TextSpan(text: ' something '),
-                    TextSpan(
-                      text: result.sensory.detail.toLowerCase(),
-                      style: TextStyle(
-                          fontWeight: FontWeight.bold, color: JuiceTheme.rust),
-                    ),
-                    const TextSpan(text: ' '),
-                    TextSpan(
-                      text: result.sensory.where.toLowerCase(),
-                      style: TextStyle(
-                        fontStyle: FontStyle.italic,
-                        color: JuiceTheme.info,
-                      ),
-                    ),
+                    _sensorySentence(result.sensory, senseColor, t),
                   ],
                 ),
               ),
@@ -504,12 +481,15 @@ Widget _buildFullImmersionDisplay(FullImmersionResult result, ThemeData theme) {
                         color: JuiceTheme.sepia,
                       ),
                       children: [
-                        const TextSpan(text: 'It causes '),
-                        TextSpan(
-                          text: result.emotional.selectedEmotion.toLowerCase(),
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: polarityColor,
+                        t.immersion.display.causes(
+                          emotion: TextSpan(
+                            text: result.emotional
+                                .selectedEmotion(t)
+                                .toLowerCase(),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: polarityColor,
+                            ),
                           ),
                         ),
                       ],
@@ -521,16 +501,7 @@ Widget _buildFullImmersionDisplay(FullImmersionResult result, ThemeData theme) {
                       style: theme.textTheme.bodySmall?.copyWith(
                         color: JuiceTheme.parchmentDark80,
                       ),
-                      children: [
-                        const TextSpan(text: 'because '),
-                        TextSpan(
-                          text: result.emotional.cause,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            color: JuiceTheme.rust,
-                          ),
-                        ),
-                      ],
+                      children: [_becauseSentence(result.emotional, t)],
                     ),
                   ),
                 ],
@@ -735,7 +706,9 @@ Widget _buildFateDiceBadge(
 }
 
 Widget _buildSkewIndicator(SkewType skew,
-    {required bool isEmotional, required ThemeData theme}) {
+    {required bool isEmotional,
+    required ThemeData theme,
+    required Translations t}) {
   final isAdvantage = skew == SkewType.advantage;
   final color = isAdvantage ? JuiceTheme.success : JuiceTheme.danger;
   final icon = isEmotional
@@ -743,9 +716,10 @@ Widget _buildSkewIndicator(SkewType skew,
           ? Icons.sentiment_very_satisfied
           : Icons.sentiment_very_dissatisfied)
       : (isAdvantage ? Icons.arrow_upward : Icons.arrow_downward);
+  final d = t.immersion.display;
   final label = isEmotional
-      ? (isAdvantage ? 'Positive' : 'Negative')
-      : (isAdvantage ? 'Closer' : 'Further');
+      ? (isAdvantage ? d.positive : d.negative)
+      : (isAdvantage ? d.closer : d.further);
 
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),

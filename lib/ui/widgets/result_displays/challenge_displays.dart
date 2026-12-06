@@ -9,37 +9,39 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
 import '../../../presets/challenge.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
 
 /// Register all Challenge display builders with the registry.
 void registerChallengeDisplays() {
-  ResultDisplayRegistry.register<FullChallengeResult>(
+  ResultDisplayRegistry.registerLocalized<FullChallengeResult>(
       _buildFullChallengeDisplay);
-  ResultDisplayRegistry.register<ChallengeSkillResult>(
+  ResultDisplayRegistry.registerLocalized<ChallengeSkillResult>(
       _buildChallengeSkillDisplay);
-  ResultDisplayRegistry.register<DcResult>(_buildDcDisplay);
-  ResultDisplayRegistry.register<QuickDcResult>(_buildQuickDcDisplay);
+  ResultDisplayRegistry.registerLocalized<DcResult>(_buildDcDisplay);
+  ResultDisplayRegistry.registerLocalized<QuickDcResult>(_buildQuickDcDisplay);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // FULL CHALLENGE DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildFullChallengeDisplay(FullChallengeResult result, ThemeData theme) {
+Widget _buildFullChallengeDisplay(
+    FullChallengeResult result, ThemeData theme, Translations t) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Row(children: [
-        _buildChallengeOptionChip(result.physicalSkill, result.physicalDc,
-            result.physicalRoll, JuiceTheme.danger, theme),
+        _buildChallengeOptionChip(result.physicalSkillName(t), result.physicalDc,
+            result.physicalRoll, JuiceTheme.danger, theme, t),
         const SizedBox(width: 12),
-        _buildChallengeOptionChip(result.mentalSkill, result.mentalDc,
-            result.mentalRoll, JuiceTheme.info, theme),
+        _buildChallengeOptionChip(result.mentalSkillName(t), result.mentalDc,
+            result.mentalRoll, JuiceTheme.info, theme, t),
       ]),
       const SizedBox(height: 6),
-      Text('(${result.dcMethod})',
+      Text(t.challenge.display.method(method: result.dcMethod.label(t)),
           style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
     ],
   );
@@ -47,7 +49,7 @@ Widget _buildFullChallengeDisplay(FullChallengeResult result, ThemeData theme) {
 
 /// Builds a chip showing: "Skill DC X" with the roll indicator
 Widget _buildChallengeOptionChip(
-    String skill, int dc, int roll, Color color, ThemeData theme) {
+    String skill, int dc, int roll, Color color, ThemeData theme, Translations t) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(
@@ -72,7 +74,7 @@ Widget _buildChallengeOptionChip(
               color: JuiceTheme.gold20,
               borderRadius: BorderRadius.circular(4),
             ),
-            child: Text('DC $dc',
+            child: Text(t.challenge.results.dc(dc: dc),
                 style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: JuiceTheme.gold,
@@ -80,7 +82,7 @@ Widget _buildChallengeOptionChip(
           ),
         ]),
         const SizedBox(height: 2),
-        Text('Roll: $roll',
+        Text(t.challenge.display.roll(roll: roll),
             style: TextStyle(
                 fontFamily: JuiceTheme.fontFamilyMono,
                 color: color,
@@ -95,12 +97,13 @@ Widget _buildChallengeOptionChip(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildChallengeSkillDisplay(
-    ChallengeSkillResult result, ThemeData theme) {
-  final color = result.challengeType == ChallengeType.physical
-      ? JuiceTheme.danger
-      : JuiceTheme.info;
-  return _buildChallengeChip(
-      result.challengeType.name, result.skill, result.roll, color, theme);
+    ChallengeSkillResult result, ThemeData theme, Translations t) {
+  final color = switch (result.challengeType) {
+    ChallengeType.physical => JuiceTheme.danger,
+    ChallengeType.mental => JuiceTheme.info,
+  };
+  return _buildChallengeChip(result.challengeType.label(t),
+      result.skillName(t), result.roll, color, theme);
 }
 
 Widget _buildChallengeChip(
@@ -132,7 +135,7 @@ Widget _buildChallengeChip(
 // DC DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildDcDisplay(DcResult result, ThemeData theme) {
+Widget _buildDcDisplay(DcResult result, ThemeData theme, Translations t) {
   return Row(children: [
     Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -145,11 +148,11 @@ Widget _buildDcDisplay(DcResult result, ThemeData theme) {
               color: JuiceTheme.gold)),
     ),
     const SizedBox(width: 8),
-    Text('DC ${result.dc}',
+    Text(t.challenge.results.dc(dc: result.dc),
         style: theme.textTheme.titleMedium
             ?.copyWith(fontWeight: FontWeight.bold, color: JuiceTheme.gold)),
     const SizedBox(width: 8),
-    Text('(${result.method})',
+    Text(t.challenge.display.method(method: result.method.label(t)),
         style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey)),
   ]);
 }
@@ -158,7 +161,8 @@ Widget _buildDcDisplay(DcResult result, ThemeData theme) {
 // QUICK DC DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildQuickDcDisplay(QuickDcResult result, ThemeData theme) {
+Widget _buildQuickDcDisplay(
+    QuickDcResult result, ThemeData theme, Translations t) {
   return Row(children: [
     Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -171,7 +175,7 @@ Widget _buildQuickDcDisplay(QuickDcResult result, ThemeData theme) {
               color: JuiceTheme.gold)),
     ),
     const SizedBox(width: 8),
-    Text('DC ${result.dc}',
+    Text(t.challenge.results.dc(dc: result.dc),
         style: theme.textTheme.titleMedium
             ?.copyWith(fontWeight: FontWeight.bold, color: JuiceTheme.gold)),
   ]);

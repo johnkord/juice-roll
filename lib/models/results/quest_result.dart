@@ -1,50 +1,49 @@
+import '../../data/quest_data.dart';
+import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
+import 'json_utils.dart';
+
+export '../../data/quest_data.dart'
+    show QuestExpansion, QuestFocus, QuestLocation;
 
 /// Result of a Quest generation.
 /// Generates full quest descriptions with objective, description, focus,
 /// preposition, and location components. Some components can be expanded
 /// with sub-table references.
+///
+/// Each roll is also the table row (1-10).
 class QuestResult extends RollResult {
   final int objectiveRoll;
-  final String objective;
   final int descriptionRoll;
-  @override
-  // ignore: overridden_fields
-  final String description;
   final int? descriptionSubRoll;
-  final String? descriptionExpanded;
+
+  /// Text rolled on another generator's table for an italic entry. See
+  /// [_subText].
+  final String? descriptionSubText;
   final int focusRoll;
-  final String focus;
   final int? focusSubRoll;
-  final String? focusExpanded;
+  final String? focusSubText;
   final int prepositionRoll;
-  final String preposition;
   final int locationRoll;
-  final String location;
   final int? locationSubRoll;
-  final String? locationExpanded;
+  final String? locationSubText;
 
   QuestResult({
     required this.objectiveRoll,
-    required this.objective,
     required this.descriptionRoll,
-    required this.description,
     this.descriptionSubRoll,
-    this.descriptionExpanded,
+    this.descriptionSubText,
     required this.focusRoll,
-    required this.focus,
     this.focusSubRoll,
-    this.focusExpanded,
+    this.focusSubText,
     required this.prepositionRoll,
-    required this.preposition,
     required this.locationRoll,
-    required this.location,
     this.locationSubRoll,
-    this.locationExpanded,
+    this.locationSubText,
     DateTime? timestamp,
   }) : super(
           type: RollType.quest,
-          description: 'Quest',
+          description: AppLocale.en.translations.quest.results.title,
           diceResults: [
             objectiveRoll,
             descriptionRoll,
@@ -63,110 +62,153 @@ class QuestResult extends RollResult {
               prepositionRoll +
               locationRoll +
               (locationSubRoll ?? 0),
-          interpretation: _buildInterpretation(
-            objective,
-            description,
-            descriptionExpanded,
-            focus,
-            focusExpanded,
-            preposition,
-            location,
-            locationExpanded,
-          ),
+          // Built from the rows, see the interpretation and metadata getters.
+          interpretation: null,
           timestamp: timestamp,
-          metadata: {
-            'objective': objective,
-            'objectiveRoll': objectiveRoll,
-            'description': description,
-            'descriptionRoll': descriptionRoll,
-            if (descriptionExpanded != null)
-              'descriptionExpanded': descriptionExpanded,
-            if (descriptionSubRoll != null)
-              'descriptionSubRoll': descriptionSubRoll,
-            'focus': focus,
-            'focusRoll': focusRoll,
-            if (focusExpanded != null) 'focusExpanded': focusExpanded,
-            if (focusSubRoll != null) 'focusSubRoll': focusSubRoll,
-            'preposition': preposition,
-            'prepositionRoll': prepositionRoll,
-            'location': location,
-            'locationRoll': locationRoll,
-            if (locationExpanded != null) 'locationExpanded': locationExpanded,
-            if (locationSubRoll != null) 'locationSubRoll': locationSubRoll,
-          },
+          metadata: null,
         );
 
   @override
   String get className => 'QuestResult';
 
+  @override
+  String? get interpretation => questSentence(AppLocale.en.translations);
+
+  @override
+  Map<String, dynamic> get metadata {
+    final en = AppLocale.en.translations;
+    return {
+      'objectiveRoll': objectiveRoll,
+      'descriptionRoll': descriptionRoll,
+      if (descriptionSubRoll != null) 'descriptionSubRoll': descriptionSubRoll,
+      'focusRoll': focusRoll,
+      if (focusSubRoll != null) 'focusSubRoll': focusSubRoll,
+      'prepositionRoll': prepositionRoll,
+      'locationRoll': locationRoll,
+      if (locationSubRoll != null) 'locationSubRoll': locationSubRoll,
+      // English text is kept for older app versions reading this data.
+      'objective': objective(en),
+      'description': descriptionEntry(en),
+      if (descriptionExpanded(en) case final text?) 'descriptionExpanded': text,
+      'focus': focus.label(en),
+      if (focusExpanded(en) case final text?) 'focusExpanded': text,
+      'preposition': preposition(en),
+      'location': location.label(en),
+      if (locationExpanded(en) case final text?) 'locationExpanded': text,
+    };
+  }
+
+  @override
+  String title(Translations t) => t.quest.results.title;
+
+  @override
+  String summary(Translations t) => questSentence(t);
+
+  QuestFocus get focus => QuestFocus.fromRoll(focusRoll);
+  QuestLocation get location => QuestLocation.fromRoll(locationRoll);
+
+  String objective(Translations t) => t.quest.objectives[objectiveRoll - 1];
+  String descriptionEntry(Translations t) =>
+      t.quest.descriptions[descriptionRoll - 1];
+  String preposition(Translations t) =>
+      t.quest.prepositions[prepositionRoll - 1];
+
+  /// Word rolled for an italic description entry, or null.
+  String? descriptionExpanded(Translations t) => _subText(
+      t,
+      questDescriptionExpansion(descriptionRoll),
+      descriptionSubRoll,
+      descriptionSubText);
+
+  /// Word rolled for an italic focus entry, or null.
+  String? focusExpanded(Translations t) =>
+      _subText(t, focus.expansion, focusSubRoll, focusSubText);
+
+  /// Word rolled for an italic location entry, or null.
+  String? locationExpanded(Translations t) =>
+      _subText(t, location.expansion, locationSubRoll, locationSubText);
+
+  /// Wilderness tables are localized, so they render from the sub-roll.
+  /// Other generators' tables are not yet: their text is stored as rolled.
+  static String? _subText(
+    Translations t,
+    QuestExpansion? expansion,
+    int? subRoll,
+    String? storedText,
+  ) {
+    if (expansion == null || subRoll == null) return storedText;
+    return switch (expansion) {
+      QuestExpansion.environment => t.wilderness.environments[subRoll - 1],
+      QuestExpansion.naturalHazard => t.wilderness.naturalHazards[subRoll - 1],
+      QuestExpansion.wildernessFeature => t.wilderness.features[subRoll - 1],
+      _ => storedText,
+    };
+  }
+
   factory QuestResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
+    final en = AppLocale.en.translations;
+    final focusLabels = [for (final f in QuestFocus.values) f.label(en)];
+    final locationLabels = [for (final l in QuestLocation.values) l.label(en)];
     return QuestResult(
-      objectiveRoll: meta['objectiveRoll'] as int? ?? 1,
-      objective: meta['objective'] as String,
-      descriptionRoll: meta['descriptionRoll'] as int? ?? 1,
-      description: meta['description'] as String,
+      objectiveRoll: meta['objectiveRoll'] as int? ??
+          legacyRow(en.quest.objectives, meta['objective']) ??
+          1,
+      descriptionRoll: meta['descriptionRoll'] as int? ??
+          legacyRow(en.quest.descriptions, meta['description']) ??
+          1,
       descriptionSubRoll: meta['descriptionSubRoll'] as int?,
-      descriptionExpanded: meta['descriptionExpanded'] as String?,
-      focusRoll: meta['focusRoll'] as int? ?? 1,
-      focus: meta['focus'] as String,
+      descriptionSubText: meta['descriptionExpanded'] as String?,
+      focusRoll: meta['focusRoll'] as int? ??
+          legacyRow(focusLabels, meta['focus']) ??
+          1,
       focusSubRoll: meta['focusSubRoll'] as int?,
-      focusExpanded: meta['focusExpanded'] as String?,
-      prepositionRoll: meta['prepositionRoll'] as int? ?? 1,
-      preposition: meta['preposition'] as String,
-      locationRoll: meta['locationRoll'] as int? ?? 1,
-      location: meta['location'] as String,
+      focusSubText: meta['focusExpanded'] as String?,
+      prepositionRoll: meta['prepositionRoll'] as int? ??
+          legacyRow(en.quest.prepositions, meta['preposition']) ??
+          1,
+      locationRoll: meta['locationRoll'] as int? ??
+          legacyRow(locationLabels, meta['location']) ??
+          1,
       locationSubRoll: meta['locationSubRoll'] as int?,
-      locationExpanded: meta['locationExpanded'] as String?,
+      locationSubText: meta['locationExpanded'] as String?,
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
-  static String _buildInterpretation(
-    String objective,
-    String description,
-    String? descriptionExpanded,
-    String focus,
-    String? focusExpanded,
-    String preposition,
-    String location,
-    String? locationExpanded,
-  ) {
-    final descText = descriptionExpanded != null
-        ? '$descriptionExpanded ($description)'
-        : description;
-    final focusText = focusExpanded != null ? '$focusExpanded ($focus)' : focus;
-    final locationText =
-        locationExpanded != null ? '$locationExpanded ($location)' : location;
-    return '$objective the $descText $focusText $preposition the $locationText';
-  }
+  String _withExpansion(Translations t, String entry, String? expanded) =>
+      expanded == null ? entry : t.quest.expanded(value: expanded, entry: entry);
 
   /// Get the display text for the description (with expansion if available).
-  String get descriptionDisplay => descriptionExpanded != null
-      ? '$descriptionExpanded ($description)'
-      : description;
+  String descriptionDisplay(Translations t) =>
+      _withExpansion(t, descriptionEntry(t), descriptionExpanded(t));
 
   /// Get the display text for the focus (with expansion if available).
-  String get focusDisplay =>
-      focusExpanded != null ? '$focusExpanded ($focus)' : focus;
+  String focusDisplay(Translations t) =>
+      _withExpansion(t, focus.label(t), focusExpanded(t));
 
   /// Get the display text for the location (with expansion if available).
-  String get locationDisplay =>
-      locationExpanded != null ? '$locationExpanded ($location)' : location;
+  String locationDisplay(Translations t) =>
+      _withExpansion(t, location.label(t), locationExpanded(t));
 
   /// Get the full quest sentence.
-  String get questSentence =>
-      '$objective the $descriptionDisplay $focusDisplay $preposition the $locationDisplay';
+  String questSentence(Translations t) => t.quest.sentence(
+        objective: objective(t),
+        description: descriptionDisplay(t),
+        focus: focusDisplay(t),
+        preposition: preposition(t),
+        location: locationDisplay(t),
+      );
 
   /// Check if the description was expanded from a sub-table.
-  bool get hasDescriptionExpansion => descriptionExpanded != null;
+  bool get hasDescriptionExpansion => descriptionSubRoll != null;
 
   /// Check if the focus was expanded from a sub-table.
-  bool get hasFocusExpansion => focusExpanded != null;
+  bool get hasFocusExpansion => focusSubRoll != null;
 
   /// Check if the location was expanded from a sub-table.
-  bool get hasLocationExpansion => locationExpanded != null;
+  bool get hasLocationExpansion => locationSubRoll != null;
 
   @override
-  String toString() => 'Quest: $questSentence';
+  String toString() => 'Quest: ${questSentence(AppLocale.en.translations)}';
 }

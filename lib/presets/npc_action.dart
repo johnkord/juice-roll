@@ -1,3 +1,4 @@
+import '../i18n/strings.g.dart';
 import '../core/roll_engine.dart';
 import '../data/npc_action_data.dart' as data;
 
@@ -11,7 +12,6 @@ import 'name_generator.dart';
 import 'next_scene.dart';
 import 'random_event.dart';
 import 'settlement.dart';
-import 'wilderness.dart';
 
 /// NPC Action preset for the Juice Oracle.
 /// Determines NPC behavior using npc-action.md tables.
@@ -188,7 +188,7 @@ class NpcAction {
         break;
       case 'Environment':
         // Use wilderness environments
-        expanded = Wilderness.environments[subIndex];
+        expanded = AppLocale.en.translations.wilderness.environments[subIndex];
         break;
       case 'Person':
         // Use person words from random event

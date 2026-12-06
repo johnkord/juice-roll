@@ -1,0 +1,79 @@
+{
+  "@@locale": "en",
+  "categories": {
+    "action": "Action",
+    "tension": "Tension",
+    "mystery": "Mystery",
+    "social": "Social",
+    "personal": "Personal"
+  },
+  "@categories": "Interrupt / Plot Point table, column headers. The first d10 picks the column: 1-2 Action, 3-4 Tension, 5-6 Mystery, 7-8 Social, 9-0 Personal.",
+  "events": {
+    "action": [
+      "Abduction",
+      "Barrier",
+      "Battle",
+      "Chase",
+      "Collateral",
+      "Crash",
+      "Culmination",
+      "Distraction",
+      "Harm",
+      "Intensify"
+    ],
+    "tension": [
+      "Choice",
+      "Depletion",
+      "Enemy",
+      "Intimidation",
+      "Night",
+      "Public",
+      "Recurrence",
+      "Remote",
+      "Shady",
+      "Trapped"
+    ],
+    "mystery": [
+      "Alternate",
+      "Behavior",
+      "Connected",
+      "Information",
+      "Intercept",
+      "Lucky",
+      "Reappearance",
+      "Revelation",
+      "Secret",
+      "Source"
+    ],
+    "social": [
+      "Agreement",
+      "Gathering",
+      "Government",
+      "Inadequate",
+      "Injustice",
+      "Misbehave",
+      "Outcast",
+      "Outside",
+      "Reinforcements",
+      "Savior"
+    ],
+    "personal": [
+      "Animosity",
+      "Connection",
+      "Dependent",
+      "Ethical",
+      "Flee",
+      "Friend",
+      "Help",
+      "Home",
+      "Humiliation",
+      "Offer"
+    ]
+  },
+  "@events": "Interrupt / Plot Point table, one column per category, d10 rows 1-10 in roll order. Single-word prompts, shown after the category, see results.summary.",
+  "results": {
+    "title": "Interrupt / Plot Point",
+    "summary": "{category}: {event}",
+    "@summary": "Category and event, e.g. \"Mystery: Secret\"."
+  }
+}

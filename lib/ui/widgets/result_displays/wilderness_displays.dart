@@ -12,6 +12,8 @@ library;
 
 import 'package:flutter/material.dart';
 
+import '../../../i18n/strings.g.dart';
+
 import '../../../core/fate_dice_formatter.dart';
 import '../../../presets/location.dart';
 import '../../../presets/monster_encounter.dart';
@@ -21,11 +23,11 @@ import '../result_display_registry.dart';
 
 /// Register all Wilderness and Monster display builders with the registry.
 void registerWildernessDisplays() {
-  ResultDisplayRegistry.register<WildernessAreaResult>(
+  ResultDisplayRegistry.registerLocalized<WildernessAreaResult>(
       _buildWildernessAreaDisplay);
-  ResultDisplayRegistry.register<WildernessEncounterResult>(
+  ResultDisplayRegistry.registerLocalized<WildernessEncounterResult>(
       _buildWildernessEncounterDisplay);
-  ResultDisplayRegistry.register<WildernessWeatherResult>(
+  ResultDisplayRegistry.registerLocalized<WildernessWeatherResult>(
       _buildWildernessWeatherDisplay);
   ResultDisplayRegistry.register<FullMonsterEncounterResult>(
       _buildFullMonsterEncounterDisplay);
@@ -41,7 +43,7 @@ void registerWildernessDisplays() {
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildWildernessAreaDisplay(
-    WildernessAreaResult result, ThemeData theme) {
+    WildernessAreaResult result, ThemeData theme, Translations t) {
   final exploreColor = JuiceTheme.categoryExplore;
 
   // For manual set, show a simpler display
@@ -63,7 +65,7 @@ Widget _buildWildernessAreaDisplay(
               Icon(Icons.pin_drop, size: 12, color: JuiceTheme.juiceOrange),
               const SizedBox(width: 4),
               Text(
-                'POSITION SET',
+                t.wilderness.display.positionSet,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: JuiceTheme.juiceOrange,
                   fontWeight: FontWeight.bold,
@@ -88,7 +90,7 @@ Widget _buildWildernessAreaDisplay(
               Icon(Icons.landscape, size: 18, color: exploreColor),
               const SizedBox(width: 8),
               Text(
-                result.fullDescription,
+                result.fullDescription(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: JuiceTheme.fontFamilySerif,
@@ -123,7 +125,9 @@ Widget _buildWildernessAreaDisplay(
                 size: 12, color: exploreColor),
             const SizedBox(width: 4),
             Text(
-              result.isTransition ? 'TRANSITION' : 'INITIALIZE',
+              result.isTransition
+                  ? t.wilderness.display.transition
+                  : t.wilderness.display.initialize,
               style: theme.textTheme.labelSmall?.copyWith(
                 color: exploreColor,
                 fontWeight: FontWeight.bold,
@@ -194,7 +198,7 @@ Widget _buildWildernessAreaDisplay(
       ),
       const SizedBox(height: 8),
       // Transition arrow and result
-      if (result.isTransition && result.previousEnvironment != null)
+      if (result.isTransition && result.previousEnvironmentName(t) != null)
         Row(
           children: [
             Container(
@@ -204,7 +208,7 @@ Widget _buildWildernessAreaDisplay(
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                result.previousEnvironment!,
+                result.previousEnvironmentName(t)!,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: JuiceTheme.sepia,
                 ),
@@ -229,7 +233,7 @@ Widget _buildWildernessAreaDisplay(
                     Icon(Icons.landscape, size: 16, color: exploreColor),
                     const SizedBox(width: 6),
                     Text(
-                      result.fullDescription,
+                      result.fullDescription(t),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontFamily: JuiceTheme.fontFamilySerif,
@@ -256,7 +260,7 @@ Widget _buildWildernessAreaDisplay(
               Icon(Icons.landscape, size: 16, color: exploreColor),
               const SizedBox(width: 6),
               Text(
-                result.fullDescription,
+                result.fullDescription(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: JuiceTheme.fontFamilySerif,
@@ -275,79 +279,68 @@ Widget _buildWildernessAreaDisplay(
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildWildernessEncounterDisplay(
-    WildernessEncounterResult result, ThemeData theme) {
+    WildernessEncounterResult result, ThemeData theme, Translations t) {
   final exploreColor = JuiceTheme.categoryExplore;
 
   // Determine encounter color based on type
   Color encounterColor = exploreColor;
   IconData encounterIcon = Icons.explore;
 
-  if (result.encounter == 'Natural Hazard') {
-    encounterColor = JuiceTheme.danger;
-    encounterIcon = Icons.warning;
-  } else if (result.encounter == 'Monster') {
-    encounterColor = JuiceTheme.categoryCombat;
-    encounterIcon = Icons.pest_control;
-  } else if (result.encounter == 'Destination/Lost') {
-    encounterColor =
-        result.becameLost ? JuiceTheme.juiceOrange : JuiceTheme.info;
-    encounterIcon = result.becameLost ? Icons.explore_off : Icons.flag;
-  } else if (result.encounter == 'River/Road') {
-    encounterColor = result.becameFound ? JuiceTheme.info : JuiceTheme.mystic;
-    encounterIcon = Icons.route;
-  } else if (result.encounter == 'Weather') {
-    encounterColor = JuiceTheme.info;
-    encounterIcon = Icons.cloud;
-  } else if (result.encounter == 'Challenge') {
-    encounterColor = JuiceTheme.mystic;
-    encounterIcon = Icons.fitness_center;
-  } else if (result.encounter == 'Feature') {
-    encounterColor = JuiceTheme.sepia;
-    encounterIcon = Icons.auto_awesome;
-  } else if (result.encounter == 'Dungeon') {
-    encounterColor = JuiceTheme.rust;
-    encounterIcon = Icons.castle;
-  } else if (result.encounter.contains('Settlement') ||
-      result.encounter.contains('Camp')) {
-    encounterColor = JuiceTheme.gold;
-    encounterIcon = Icons.home;
+  switch (result.encounter) {
+    case WildernessEncounter.naturalHazard:
+      encounterColor = JuiceTheme.danger;
+      encounterIcon = Icons.warning;
+    case WildernessEncounter.monster:
+      encounterColor = JuiceTheme.categoryCombat;
+      encounterIcon = Icons.pest_control;
+    case WildernessEncounter.destinationLost:
+      encounterColor =
+          result.becameLost ? JuiceTheme.juiceOrange : JuiceTheme.info;
+      encounterIcon = result.becameLost ? Icons.explore_off : Icons.flag;
+    case WildernessEncounter.riverRoad:
+      encounterColor = result.becameFound ? JuiceTheme.info : JuiceTheme.mystic;
+      encounterIcon = Icons.route;
+    case WildernessEncounter.weather:
+      encounterColor = JuiceTheme.info;
+      encounterIcon = Icons.cloud;
+    case WildernessEncounter.challenge:
+      encounterColor = JuiceTheme.mystic;
+      encounterIcon = Icons.fitness_center;
+    case WildernessEncounter.feature:
+      encounterColor = JuiceTheme.sepia;
+      encounterIcon = Icons.auto_awesome;
+    case WildernessEncounter.dungeon:
+      encounterColor = JuiceTheme.rust;
+      encounterIcon = Icons.castle;
+    case WildernessEncounter.settlementCamp:
+      encounterColor = JuiceTheme.gold;
+      encounterIcon = Icons.home;
+    case WildernessEncounter.advancePlot:
+      break;
   }
 
   // Build the encounter text with italic styling where appropriate
-  Widget encounterText;
-  if (result.partialItalic != null) {
-    // Settlement/Camp - only "Settlement" is italic
-    encounterText = RichText(
-      text: TextSpan(
-        children: [
-          TextSpan(
-            text: result.partialItalic!,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              fontFamily: JuiceTheme.fontFamilySerif,
-              color: encounterColor,
-              fontStyle: FontStyle.italic,
-            ),
-          ),
-          TextSpan(
-            text: '/${result.encounter.split('/').last}',
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              fontFamily: JuiceTheme.fontFamilySerif,
-              color: encounterColor,
-            ),
-          ),
-        ],
+  final encounterStyle = theme.textTheme.titleMedium?.copyWith(
+    fontWeight: FontWeight.bold,
+    fontFamily: JuiceTheme.fontFamilySerif,
+    color: encounterColor,
+  );
+  final Widget encounterText;
+  if (result.encounter == WildernessEncounter.settlementCamp) {
+    encounterText = Text.rich(
+      t.wilderness.settlementCampRich(
+        italic: (text) => TextSpan(
+          text: text,
+          style: const TextStyle(fontStyle: FontStyle.italic),
+        ),
       ),
+      style: encounterStyle,
     );
   } else {
     encounterText = Text(
-      result.encounter,
-      style: theme.textTheme.titleMedium?.copyWith(
-        fontWeight: FontWeight.bold,
-        fontFamily: JuiceTheme.fontFamilySerif,
-        color: encounterColor,
-        fontStyle: result.isItalic ? FontStyle.italic : FontStyle.normal,
+      result.encounter.label(t),
+      style: encounterStyle?.copyWith(
+        fontStyle: result.encounter.isItalic ? FontStyle.italic : FontStyle.normal,
       ),
     );
   }
@@ -371,7 +364,7 @@ Widget _buildWildernessEncounterDisplay(
                 Icon(Icons.shuffle, size: 12, color: exploreColor),
                 const SizedBox(width: 4),
                 Text(
-                  'ENCOUNTER',
+                  t.wilderness.display.encounter,
                   style: theme.textTheme.labelSmall?.copyWith(
                     color: exploreColor,
                     fontWeight: FontWeight.bold,
@@ -412,7 +405,7 @@ Widget _buildWildernessEncounterDisplay(
                       size: 10, color: JuiceTheme.juiceOrange),
                   const SizedBox(width: 3),
                   Text(
-                    'LOST',
+                    t.wilderness.display.lost,
                     style: TextStyle(
                       fontSize: 10,
                       color: JuiceTheme.juiceOrange,
@@ -462,7 +455,7 @@ Widget _buildWildernessEncounterDisplay(
                       size: 12, color: JuiceTheme.juiceOrange),
                   const SizedBox(width: 4),
                   Text(
-                    'Now Lost!',
+                    t.wilderness.display.nowLost,
                     style: TextStyle(
                         fontSize: 11,
                         color: JuiceTheme.juiceOrange,
@@ -487,7 +480,7 @@ Widget _buildWildernessEncounterDisplay(
                   Icon(Icons.check_circle, size: 12, color: JuiceTheme.success),
                   const SizedBox(width: 4),
                   Text(
-                    'Found!',
+                    t.wilderness.display.found,
                     style: TextStyle(
                         fontSize: 11,
                         color: JuiceTheme.success,
@@ -500,7 +493,7 @@ Widget _buildWildernessEncounterDisplay(
         ],
       ),
       // Show follow-up result with arrow notation if present
-      if (result.followUpResult != null) ...[
+      if (result.followUpText(t) case final followUpText?) ...[
         const SizedBox(height: 8),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -543,7 +536,7 @@ Widget _buildWildernessEncounterDisplay(
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            result.followUpResult!,
+                            followUpText,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               fontWeight: FontWeight.w500,
                               fontFamily: JuiceTheme.fontFamilySerif,
@@ -552,9 +545,7 @@ Widget _buildWildernessEncounterDisplay(
                         ),
                       ],
                     ),
-                    if (result.followUpData != null &&
-                        result.encounter == 'Monster' &&
-                        result.followUpData!['hasBoss'] == true) ...[
+                    if (result.bossMonster case final boss?) ...[
                       const SizedBox(height: 4),
                       Container(
                         padding: const EdgeInsets.symmetric(
@@ -570,7 +561,7 @@ Widget _buildWildernessEncounterDisplay(
                                 size: 12, color: JuiceTheme.categoryCombat),
                             const SizedBox(width: 4),
                             Text(
-                              'Boss: ${result.followUpData!['bossMonster']}',
+                              t.wilderness.display.boss(name: boss),
                               style: theme.textTheme.bodySmall?.copyWith(
                                 color: JuiceTheme.categoryCombat,
                                 fontWeight: FontWeight.bold,
@@ -595,7 +586,7 @@ Widget _buildWildernessEncounterDisplay(
                 size: 14, color: JuiceTheme.sepia50),
             const SizedBox(width: 4),
             Text(
-              _getFollowUpHint(result.encounter),
+              _getFollowUpHint(result.encounter, t),
               style: TextStyle(
                 color: JuiceTheme.sepia70,
                 fontSize: 12,
@@ -610,43 +601,30 @@ Widget _buildWildernessEncounterDisplay(
 }
 
 /// Get theme color for follow-up section based on encounter type.
-Color _getFollowUpThemeColor(String encounter) {
-  switch (encounter) {
-    case 'Monster':
-      return JuiceTheme.categoryCombat;
-    case 'Natural Hazard':
-      return JuiceTheme.danger;
-    case 'Weather':
-      return JuiceTheme.info;
-    case 'Challenge':
-      return JuiceTheme.mystic;
-    case 'Dungeon':
-      return JuiceTheme.rust;
-    case 'Feature':
-      return JuiceTheme.sepia;
-    default:
-      return JuiceTheme.categoryExplore;
-  }
+Color _getFollowUpThemeColor(WildernessEncounter encounter) {
+  return switch (encounter) {
+    WildernessEncounter.monster => JuiceTheme.categoryCombat,
+    WildernessEncounter.naturalHazard => JuiceTheme.danger,
+    WildernessEncounter.weather => JuiceTheme.info,
+    WildernessEncounter.challenge => JuiceTheme.mystic,
+    WildernessEncounter.dungeon => JuiceTheme.rust,
+    WildernessEncounter.feature => JuiceTheme.sepia,
+    _ => JuiceTheme.categoryExplore,
+  };
 }
 
 /// Get hint text for follow-up actions based on encounter type.
-String _getFollowUpHint(String encounter) {
-  switch (encounter) {
-    case 'Monster':
-      return 'Roll Monster Encounter';
-    case 'Natural Hazard':
-      return 'Roll Natural Hazard';
-    case 'Weather':
-      return 'Roll Weather';
-    case 'Challenge':
-      return 'Roll Challenge';
-    case 'Dungeon':
-      return 'Roll Dungeon';
-    case 'Feature':
-      return 'Roll Feature';
-    default:
-      return 'Roll for details';
-  }
+String _getFollowUpHint(WildernessEncounter encounter, Translations t) {
+  final hint = t.wilderness.display.followUpHint;
+  return switch (encounter) {
+    WildernessEncounter.monster => hint.monster,
+    WildernessEncounter.naturalHazard => hint.naturalHazard,
+    WildernessEncounter.weather => hint.weather,
+    WildernessEncounter.challenge => hint.challenge,
+    WildernessEncounter.dungeon => hint.dungeon,
+    WildernessEncounter.feature => hint.feature,
+    _ => hint.other,
+  };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -654,7 +632,7 @@ String _getFollowUpHint(String encounter) {
 // ═══════════════════════════════════════════════════════════════════════════
 
 Widget _buildWildernessWeatherDisplay(
-    WildernessWeatherResult result, ThemeData theme) {
+    WildernessWeatherResult result, ThemeData theme, Translations t) {
   return Row(children: [
     Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -668,7 +646,7 @@ Widget _buildWildernessWeatherDisplay(
               color: Colors.blue)),
     ),
     const SizedBox(width: 8),
-    Text(result.weather,
+    Text(result.weatherName(t),
         style:
             theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
   ]);

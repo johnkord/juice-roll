@@ -1,8 +1,10 @@
+import '../i18n/strings.g.dart';
 import '../core/roll_engine.dart';
-import '../data/dungeon_data.dart' as data;
-import 'wilderness.dart';
+import '../data/dungeon_data.dart';
 
 // Re-export result classes for backward compatibility
+export '../data/dungeon_data.dart'
+    show DungeonAreaType, DungeonEncounterType, DungeonDetailKind, TrapOutcome;
 export '../models/results/dungeon_result.dart';
 
 import '../models/results/dungeon_result.dart';
@@ -24,52 +26,19 @@ import '../models/results/dungeon_result.dart';
 /// - Advantage: Interconnected Dungeons with many Exits
 /// 
 /// **Data Separation:**
-/// Static table data is stored in data/dungeon_data.dart.
-/// This class provides backward-compatible static accessors.
+/// Table structure is stored in data/dungeon_data.dart, display text in
+/// i18n/<locale>/dungeon.i18n.json.
 
 class DungeonGenerator {
   final RollEngine _rollEngine;
 
-  // ========== Static Accessors (delegate to data file) ==========
+  // English until Quest and NPC Action are localized.
+  static List<String> get monsterDescriptors =>
+      AppLocale.en.translations.dungeon.monster.descriptors;
 
-  /// Next Area results - d10
-  static List<String> get areaTypes => data.dungeonAreaTypes;
-
-  /// Passage details - d10
-  static List<String> get passageTypes => data.dungeonPassageTypes;
-
-  /// Room condition - d10
-  static List<String> get roomConditions => data.dungeonRoomConditions;
-
-  /// Dungeon types - d10
-  static List<String> get dungeonTypes => data.dungeonTypes;
-
-  /// Dungeon name descriptions - d10
-  static List<String> get dungeonDescriptions => data.dungeonDescriptions;
-
-  /// Dungeon name subjects - d10
-  static List<String> get dungeonSubjects => data.dungeonSubjects;
-
-  /// Dungeon encounter types - d10
-  static List<String> get encounterTypes => data.dungeonEncounterTypes;
-
-  /// Monster descriptors - Column 1 of Monster table (d10)
-  static List<String> get monsterDescriptors => data.dungeonMonsterDescriptors;
-
-  /// Monster special abilities - Column 2 of Monster table (d10)
-  static List<String> get monsterAbilities => data.dungeonMonsterAbilities;
-
-  /// Trap actions - Column 1 of Trap table (d10)
-  static List<String> get trapActions => data.dungeonTrapActions;
-
-  /// Trap subjects - Column 2 of Trap table (d10)
-  static List<String> get trapSubjects => data.dungeonTrapSubjects;
-
-  /// Feature types - d10
-  static List<String> get featureTypes => data.dungeonFeatureTypes;
-
-  /// Trap procedure info
-  static String get trapProcedure => data.dungeonTrapProcedure;
+  // English until Quest is localized.
+  static List<String> get featureTypes =>
+      AppLocale.en.translations.dungeon.features;
 
   DungeonGenerator([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -82,17 +51,10 @@ class DungeonGenerator {
     final descRoll = _rollEngine.rollDie(10);
     final subjRoll = _rollEngine.rollDie(10);
 
-    final dungeonType = dungeonTypes[typeRoll - 1];
-    final description = dungeonDescriptions[descRoll - 1];
-    final subject = dungeonSubjects[subjRoll - 1];
-
     return DungeonNameResult(
       typeRoll: typeRoll,
-      dungeonType: dungeonType,
       descriptionRoll: descRoll,
-      description: description,
       subjectRoll: subjRoll,
-      subject: subject,
     );
   }
 
@@ -118,14 +80,14 @@ class DungeonGenerator {
     }
     
     final areaRoll = result.chosenSum;
-    final areaType = areaTypes[areaRoll - 1];
+    final areaType = DungeonAreaType.fromRoll(areaRoll);
     
     // Check for doubles (triggers phase change)
     final isDoubles = result.sum1 == result.sum2;
     
     // If area is Passage and includePassage is true, roll on Passage table
     DungeonDetailResult? passage;
-    if (includePassage && areaType == 'Passage') {
+    if (includePassage && areaType == DungeonAreaType.passage) {
       passage = generatePassage(useD6: useD6ForPassage, skew: passageSkew);
     }
 
@@ -134,7 +96,6 @@ class DungeonGenerator {
       roll1: result.sum1,
       roll2: result.sum2,
       chosenRoll: areaRoll,
-      areaType: areaType,
       isDoubles: isDoubles,
       phaseChange: isDoubles,
       passage: passage,
@@ -159,15 +120,11 @@ class DungeonGenerator {
       diceResults = [roll];
     }
     
-    final passage = passageTypes[roll - 1];
-    final dieLabel = useD6 ? 'd6' : 'd10';
-    final skewLabel = skew == AdvantageType.advantage ? '@+' : skew == AdvantageType.disadvantage ? '@-' : '';
-
     return DungeonDetailResult(
-      detailType: 'Passage',
+      kind: DungeonDetailKind.passage,
       roll: roll,
-      result: passage,
-      description: 'Passage ($dieLabel$skewLabel)',
+      dieSize: useD6 ? 6 : 10,
+      skew: skew,
       diceResultsList: diceResults,
     );
   }
@@ -190,15 +147,11 @@ class DungeonGenerator {
       diceResults = [roll];
     }
     
-    final condition = roomConditions[roll - 1];
-    final dieLabel = useD6 ? 'd6' : 'd10';
-    final skewLabel = skew == AdvantageType.advantage ? '@+' : skew == AdvantageType.disadvantage ? '@-' : '';
-
     return DungeonDetailResult(
-      detailType: 'Condition',
+      kind: DungeonDetailKind.condition,
       roll: roll,
-      result: condition,
-      description: 'Condition ($dieLabel$skewLabel)',
+      dieSize: useD6 ? 6 : 10,
+      skew: skew,
       diceResultsList: diceResults,
     );
   }
@@ -253,15 +206,11 @@ class DungeonGenerator {
       diceResults = [roll];
     }
     
-    final encounterType = encounterTypes[roll - 1];
-    final dieLabel = isLingering ? 'd6' : 'd10';
-    final skewLabel = skew == AdvantageType.advantage ? '@+' : skew == AdvantageType.disadvantage ? '@-' : '';
-
     return DungeonDetailResult(
-      detailType: 'Encounter',
+      kind: DungeonDetailKind.encounter,
       roll: roll,
-      result: encounterType,
-      description: 'Encounter ($dieLabel$skewLabel)',
+      dieSize: dieSize,
+      skew: skew,
       diceResultsList: diceResults,
     );
   }
@@ -271,14 +220,9 @@ class DungeonGenerator {
     final descRoll = _rollEngine.rollDie(10);
     final abilityRoll = _rollEngine.rollDie(10);
 
-    final descriptor = monsterDescriptors[descRoll - 1];
-    final ability = monsterAbilities[abilityRoll - 1];
-
     return DungeonMonsterResult(
       descriptorRoll: descRoll,
-      descriptor: descriptor,
       abilityRoll: abilityRoll,
-      ability: ability,
     );
   }
 
@@ -287,14 +231,9 @@ class DungeonGenerator {
     final actionRoll = _rollEngine.rollDie(10);
     final subjectRoll = _rollEngine.rollDie(10);
 
-    final action = trapActions[actionRoll - 1];
-    final subject = trapSubjects[subjectRoll - 1];
-
     return DungeonTrapResult(
       actionRoll: actionRoll,
-      action: action,
       subjectRoll: subjectRoll,
-      subject: subject,
     );
   }
 
@@ -361,12 +300,10 @@ class DungeonGenerator {
   /// Roll for a dungeon feature (1d10)
   DungeonDetailResult rollFeature() {
     final roll = _rollEngine.rollDie(10);
-    final feature = featureTypes[roll - 1];
 
     return DungeonDetailResult(
-      detailType: 'Feature',
+      kind: DungeonDetailKind.feature,
       roll: roll,
-      result: feature,
     );
   }
 
@@ -375,13 +312,11 @@ class DungeonGenerator {
   DungeonDetailResult rollNaturalHazard({bool isLingering = false}) {
     final dieSize = isLingering ? 6 : 10;
     final roll = _rollEngine.rollDie(dieSize);
-    final hazard = Wilderness.naturalHazards[roll - 1];
 
     return DungeonDetailResult(
-      detailType: 'Natural Hazard',
+      kind: DungeonDetailKind.naturalHazard,
       roll: roll,
-      result: hazard,
-      description: 'Natural Hazard (d$dieSize)',
+      dieSize: dieSize,
     );
   }
 
@@ -390,7 +325,6 @@ class DungeonGenerator {
   /// [skew] determines encounter quality: advantage = better, disadvantage = worse.
   DungeonEncounterResult rollFullEncounter({bool isLingering = false, AdvantageType skew = AdvantageType.none}) {
     final encounterRoll = rollEncounterType(isLingering: isLingering, skew: skew);
-    final encounterType = encounterRoll.result;
 
     DungeonMonsterResult? monster;
     DungeonTrapResult? trap;
@@ -398,15 +332,23 @@ class DungeonGenerator {
     DungeonDetailResult? naturalHazard;
 
     // Based on encounter type, roll for additional details
-    if (encounterType == 'Monster') {
-      monster = rollMonsterDescription();
-    } else if (encounterType == 'Trap') {
-      trap = rollTrap();
-    } else if (encounterType == 'Feature') {
-      feature = rollFeature();
-    } else if (encounterType == 'Natural Hazard') {
-      // Roll on Natural Hazard table - uses d6 if lingering
-      naturalHazard = rollNaturalHazard(isLingering: isLingering);
+    switch (DungeonEncounterType.fromRoll(encounterRoll.roll)) {
+      case DungeonEncounterType.monster:
+        monster = rollMonsterDescription();
+      case DungeonEncounterType.trap:
+        trap = rollTrap();
+      case DungeonEncounterType.feature:
+        feature = rollFeature();
+      case DungeonEncounterType.naturalHazard:
+        // Roll on Natural Hazard table - uses d6 if lingering
+        naturalHazard = rollNaturalHazard(isLingering: isLingering);
+      case DungeonEncounterType.challenge ||
+            DungeonEncounterType.immersion ||
+            DungeonEncounterType.safety ||
+            DungeonEncounterType.known ||
+            DungeonEncounterType.key ||
+            DungeonEncounterType.treasure:
+        break;
     }
 
     return DungeonEncounterResult(
@@ -448,12 +390,11 @@ class DungeonGenerator {
     }
     
     final areaRoll = result.chosenSum;
-    final areaType = areaTypes[areaRoll - 1];
     final isDoubles = result.sum1 == result.sum2;
 
     // Generate passage detail if applicable
     DungeonDetailResult? passage;
-    if (areaType == 'Passage') {
+    if (DungeonAreaType.fromRoll(areaRoll) == DungeonAreaType.passage) {
       passage = generatePassage(useD6: useD6ForPassage, skew: passageSkew);
     }
 
@@ -464,7 +405,6 @@ class DungeonGenerator {
       roll1: result.sum1,
       roll2: result.sum2,
       chosenRoll: areaRoll,
-      areaType: areaType,
       isDoubles: isDoubles,
       hadFirstDoubles: hasFirstDoubles,
       isSecondDoubles: hasFirstDoubles && isDoubles,

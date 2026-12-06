@@ -42,10 +42,22 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$about$en about = Translations$about$en.internal(_root);
+	late final Translations$challenge$en challenge = Translations$challenge$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$details$en details = Translations$details$en.internal(_root);
+	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
+	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
+	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
+	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
+	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
+	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
+	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
+	late final Translations$scale$en scale = Translations$scale$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
+	late final Translations$treasure$en treasure = Translations$treasure$en.internal(_root);
+	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
 }
 
 // Path: about
@@ -67,6 +79,56 @@ class Translations$about$en {
 
 	/// en: 'Happy adventuring!'
 	String get footer => 'Happy adventuring!';
+}
+
+// Path: challenge
+class Translations$challenge$en {
+	Translations$challenge$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Challenge table, physical column, d10 rows 1-10 in roll order (row 10 is the 0 face). Skill names as in D&D-style games. Stays in this order.
+	List<String> get physicalSkills => [
+		'Medicine',
+		'Survival',
+		'Animal Handling',
+		'Performance',
+		'Intimidation',
+		'Perception',
+		'Sleight of Hand',
+		'Stealth',
+		'Acrobatics',
+		'Athletics',
+	];
+
+	/// Challenge table, mental column, d10 rows 1-10 in roll order (row 10 is the 0 face). Stays in this order.
+	List<String> get mentalSkills => [
+		'Tool',
+		'Nature',
+		'Investigate',
+		'Persuasion',
+		'Deception',
+		'Language',
+		'Religion',
+		'Arcana',
+		'History',
+		'Insight',
+	];
+
+	/// Kind of challenge. Shown on dialog buttons.
+	late final Translations$challenge$types$en types = Translations$challenge$types$en.internal(_root);
+
+	/// How a DC was rolled. Joined with dice notation through results.dcMethod.
+	late final Translations$challenge$dcMethods$en dcMethods = Translations$challenge$dcMethods$en.internal(_root);
+
+	/// Plain-language band for a percentage chance, from lowest to highest.
+	late final Translations$challenge$chances$en chances = Translations$challenge$chances$en.internal(_root);
+
+	late final Translations$challenge$results$en results = Translations$challenge$results$en.internal(_root);
+	late final Translations$challenge$display$en display = Translations$challenge$display$en.internal(_root);
+	late final Translations$challenge$dialog$en dialog = Translations$challenge$dialog$en.internal(_root);
 }
 
 // Path: common
@@ -119,6 +181,227 @@ class Translations$common$en {
 	String dateAtTime({required Object date, required Object time}) => '${date} at ${time}';
 }
 
+// Path: details
+class Translations$details$en {
+	Translations$details$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Names of the Details tables. Shown as result titles in the history.
+	late final Translations$details$types$en types = Translations$details$types$en.internal(_root);
+
+	/// Details table, color column, d10 rows 1-10 in roll order (a 0 on the die is row 10). full is shown alone, e.g. "Crimson Red". short is the first word, used in names like "The Crimson Hourglass" (settlement establishments).
+	List<DetailColor> get colors => [
+		Translations$details$colors$0$en.internal(_root),
+		Translations$details$colors$1$en.internal(_root),
+		Translations$details$colors$2$en.internal(_root),
+		Translations$details$colors$3$en.internal(_root),
+		Translations$details$colors$4$en.internal(_root),
+		Translations$details$colors$5$en.internal(_root),
+		Translations$details$colors$6$en.internal(_root),
+		Translations$details$colors$7$en.internal(_root),
+		Translations$details$colors$8$en.internal(_root),
+		Translations$details$colors$9$en.internal(_root),
+	];
+
+	/// Details table, property column, d10 rows 1-10. Shown with an intensity: "{property} ({intensity})", e.g. "Age (Major)".
+	List<String> get properties => [
+		'Age',
+		'Durability',
+		'Familiarity',
+		'Power',
+		'Quality',
+		'Rarity',
+		'Size',
+		'Style',
+		'Value',
+		'Weight',
+	];
+
+	/// Property intensity, d6 rows 1-6 from weakest to strongest. Shown after a property: "Age (Major)".
+	List<String> get intensities => [
+		'Minimal',
+		'Minor',
+		'Mundane',
+		'Moderate',
+		'Major',
+		'Maximum',
+	];
+
+	/// Shown for an intensity that is not on the d6 table (damaged saved data).
+	///
+	/// en: 'Unknown'
+	String get unknownIntensity => 'Unknown';
+
+	/// Details table, detail column, d10 rows 1-10. PC = player character, NPC = non-player character, Thread = an open plot line or quest.
+	late final Translations$details$modifiers$en modifiers = Translations$details$modifiers$en.internal(_root);
+
+	/// Details table, history column, d10 rows 1-10 from the distant past to the present moment.
+	List<String> get histories => [
+		'Backstory',
+		'Past Thread',
+		'Previous Thread',
+		'Past Scene',
+		'Previous Scene',
+		'Current Thread',
+		'Past Action',
+		'Current Scene',
+		'Previous Action',
+		'Current Action',
+	];
+
+	late final Translations$details$guidance$en guidance = Translations$details$guidance$en.internal(_root);
+	late final Translations$details$results$en results = Translations$details$results$en.internal(_root);
+	late final Translations$details$dialog$en dialog = Translations$details$dialog$en.internal(_root);
+}
+
+// Path: dungeon
+class Translations$dungeon$en {
+	Translations$dungeon$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon Next Area table, d10. Passage is rolled on both 1 and 10. smallChamber1Door is also the dead end every unrevealed path becomes when a two-pass map stops.
+	late final Translations$dungeon$areaTypes$en areaTypes = Translations$dungeon$areaTypes$en.internal(_root);
+
+	/// Dungeon passage table, d10 (d6 for linear dungeons), rows in roll order. Shown after "Passage: ".
+	List<String> get passages => [
+		'Dead End',
+		'Narrow Crawlspace',
+		'Bridge',
+		'Long',
+		'Wide',
+		'Expected',
+		'Right Angle Turn',
+		'Side Passage',
+		'3-Way Intersection',
+		'4-Way Intersection',
+	];
+
+	/// Dungeon room condition table, d10 (d6 for unoccupied rooms), from worst to best. Shown after "Condition: " and in parentheses after an area.
+	List<String> get conditions => [
+		'Partially Collapsed',
+		'Holes in Floor',
+		'Flooded',
+		'Ashes / Burned',
+		'Damaged',
+		'Expected',
+		'Stripped Bare',
+		'Used as Campsite',
+		'Converted to Other Use',
+		'Pristine',
+	];
+
+	late final Translations$dungeon$names$en names = Translations$dungeon$names$en.internal(_root);
+
+	/// Dungeon encounter table, d10 (d6 when lingering), in roll order.
+	late final Translations$dungeon$encounters$en encounters = Translations$dungeon$encounters$en.internal(_root);
+
+	late final Translations$dungeon$monster$en monster = Translations$dungeon$monster$en.internal(_root);
+	late final Translations$dungeon$trap$en trap = Translations$dungeon$trap$en.internal(_root);
+
+	/// Dungeon feature table, d10.
+	List<String> get features => [
+		'Library',
+		'Mural',
+		'Mushrooms',
+		'Prison',
+		'Runes',
+		'Shrine',
+		'Storage',
+		'Vault',
+		'Well',
+		'Workshop',
+	];
+
+	/// Names of single dungeon tables. Used in result titles: results.detailTitle and results.detailWithDice.
+	late final Translations$dungeon$detailKinds$en detailKinds = Translations$dungeon$detailKinds$en.internal(_root);
+
+	/// One-pass map phases: entering rolls with disadvantage until doubles, then exploring rolls with advantage.
+	late final Translations$dungeon$phases$en phases = Translations$dungeon$phases$en.internal(_root);
+
+	/// Trap procedure outcomes. Uppercase in the reference rules: keep them short and emphatic.
+	late final Translations$dungeon$trapOutcomes$en trapOutcomes = Translations$dungeon$trapOutcomes$en.internal(_root);
+
+	late final Translations$dungeon$trapOutcomeDescriptions$en trapOutcomeDescriptions = Translations$dungeon$trapOutcomeDescriptions$en.internal(_root);
+	late final Translations$dungeon$results$en results = Translations$dungeon$results$en.internal(_root);
+	late final Translations$dungeon$display$en display = Translations$dungeon$display$en.internal(_root);
+	late final Translations$dungeon$dialog$en dialog = Translations$dungeon$dialog$en.internal(_root);
+}
+
+// Path: expectationCheck
+class Translations$expectationCheck$en {
+	Translations$expectationCheck$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$expectationCheck$outcomes$en outcomes = Translations$expectationCheck$outcomes$en.internal(_root);
+	late final Translations$expectationCheck$results$en results = Translations$expectationCheck$results$en.internal(_root);
+	late final Translations$expectationCheck$display$en display = Translations$expectationCheck$display$en.internal(_root);
+	late final Translations$expectationCheck$dialog$en dialog = Translations$expectationCheck$dialog$en.internal(_root);
+}
+
+// Path: fateCheck
+class Translations$fateCheck$en {
+	Translations$fateCheck$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Fate Check columns: how likely the player thinks the answer is Yes. Shown on dialog buttons and in the result title.
+	late final Translations$fateCheck$likelihoods$en likelihoods = Translations$fateCheck$likelihoods$en.internal(_root);
+
+	late final Translations$fateCheck$outcomes$en outcomes = Translations$fateCheck$outcomes$en.internal(_root);
+	late final Translations$fateCheck$triggers$en triggers = Translations$fateCheck$triggers$en.internal(_root);
+
+	/// Intensity die (d6), rows 1-6 from weakest to strongest. In English all six start with M.
+	List<String> get intensities => [
+		'Minimal',
+		'Minor',
+		'Mundane',
+		'Moderate',
+		'Major',
+		'Maximum',
+	];
+
+	/// en: 'Unknown'
+	String get intensityUnknown => 'Unknown';
+
+	/// Intensity d6, rows 1-6. Shown under "Yes, because..." and "No, because..." answers. Starts with the matching intensities row.
+	List<String> get becauseExamples => [
+		'Minimal: The reason is barely relevant, a trivial detail or weak justification.',
+		'Minor: The reason is small, a slight influence or minor factor.',
+		'Mundane: The reason is ordinary, a typical or expected cause.',
+		'Moderate: The reason is significant, a clear and meaningful cause.',
+		'Major: The reason is dramatic, a strong and impactful justification.',
+		'Maximum: The reason is overwhelming, a total or game-changing cause.',
+	];
+
+	/// Intensity d6, rows 1-6. Narrative prompt shown under becauseExamples.
+	List<String> get becausePrompts => [
+		'Because... it barely matters. (e.g. a passing comment, a weak wind, a minor distraction)',
+		'Because... something small tipped the scales. (e.g. a subtle clue, a minor obstacle)',
+		'Because... it was the expected outcome. (e.g. routine, average, what you thought would happen)',
+		'Because... a clear reason stands out. (e.g. a strong clue, a direct cause, a meaningful event)',
+		'Because... something dramatic happened. (e.g. a major twist, a powerful force, a big reveal)',
+		'Because... the reason is overwhelming. (e.g. fate intervenes, a total reversal, a game-changer)',
+	];
+
+	late final Translations$fateCheck$results$en results = Translations$fateCheck$results$en.internal(_root);
+	late final Translations$fateCheck$display$en display = Translations$fateCheck$display$en.internal(_root);
+
+	/// Plain Fate dice roll (dice roller, not Fate Check): direction of the total.
+	late final Translations$fateCheck$fateRoll$en fateRoll = Translations$fateCheck$fateRoll$en.internal(_root);
+
+	late final Translations$fateCheck$dialog$en dialog = Translations$fateCheck$dialog$en.internal(_root);
+}
+
 // Path: home
 class Translations$home$en {
 	Translations$home$en.internal(this._root);
@@ -167,6 +450,209 @@ class Translations$home$en {
 	late final Translations$home$history$en history = Translations$home$history$en.internal(_root);
 }
 
+// Path: immersion
+class Translations$immersion$en {
+	Translations$immersion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Immersion table, sense column (d10: 1-3 see, 4-6 hear, 7-8 smell, 9-0 feel). Used as a verb in "You {sense} something {detail} {where}".
+	late final Translations$immersion$senses$en senses = Translations$immersion$senses$en.internal(_root);
+
+	/// Immersion table, detail column for each sense, d10 rows 1-10. Goes after "something": "You hear something dripping".
+	late final Translations$immersion$details$en details = Translations$immersion$details$en.internal(_root);
+
+	/// Immersion table, where column, d10 rows 1-10 from closest to furthest. Ends the sentence "You see something shiny {where}".
+	List<String> get where => [
+		'Above',
+		'Behind',
+		'In Front',
+		'In The Air',
+		'In The Distance',
+		'In The Next Room',
+		'In The Shadows',
+		'Next To You',
+		'On The Ground',
+		'Under',
+	];
+
+	/// Immersion table, negative emotions, d10 rows 1-10. Row N is the opposite of positiveEmotions row N. Rows 1-6 are the basic emotions (d6). Used in "It causes {emotion} because {cause}".
+	List<String> get negativeEmotions => [
+		'Despair',
+		'Panic',
+		'Fear',
+		'Disgust',
+		'Anger',
+		'Sadness',
+		'Arrogance',
+		'Confusion',
+		'Apathy',
+		'Deja Vu',
+	];
+
+	/// Immersion table, positive emotions, d10 rows 1-10. Row N is the opposite of negativeEmotions row N.
+	List<String> get positiveEmotions => [
+		'Hope',
+		'Relief',
+		'Courage',
+		'Desire',
+		'Calm',
+		'Joy',
+		'Selflessness',
+		'Clarity',
+		'Nostalgia',
+		'Awe',
+	];
+
+	/// Immersion table, cause column, d10 rows 1-10. Lower case: each finishes the sentence "... because {cause}".
+	List<String> get causes => [
+		'help is on the way',
+		'it is getting closer',
+		'it may be valuable',
+		'of a childhood event',
+		'of a recent memory',
+		'the source is unknown',
+		'then it is suddenly gone',
+		'you recognize it',
+		'you were warned about it',
+		'you weren\'t expecting it',
+	];
+
+	late final Translations$immersion$results$en results = Translations$immersion$results$en.internal(_root);
+	late final Translations$immersion$display$en display = Translations$immersion$display$en.internal(_root);
+	late final Translations$immersion$dialog$en dialog = Translations$immersion$dialog$en.internal(_root);
+}
+
+// Path: payThePrice
+class Translations$payThePrice$en {
+	Translations$payThePrice$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Pay the Price table, d10 rows 1-10 in roll order. The consequence of a failed check, shown alone on the result card.
+	List<String> get consequences => [
+		'Action has Unintended Effect',
+		'Current Situation Worsens',
+		'Delayed / Disadvantaged',
+		'Forced to Act Against Intentions',
+		'New Danger / Foe Revealed',
+		'Person / Community Exposed to Danger',
+		'Separated from Person / Thing',
+		'Something of Value Lost / Destroyed',
+		'Surprise Complication',
+		'Trusted Person Betrays You',
+	];
+
+	/// Major Plot Twist table, d10 rows 1-10. Used instead of consequences on a critical failure. Shown alone on the result card.
+	List<String> get majorTwists => [
+		'Actions Benefit Enemy',
+		'Assumption Is False',
+		'Dark Secret Revealed',
+		'Enemy Gains New Allies',
+		'Enemy Shares a Common Goal',
+		'It was all a Diversion',
+		'Secret Alliance Revealed',
+		'Someone Returns Unexpectedly',
+		'Unrelated Situations Connected',
+		'You are too late',
+	];
+
+	late final Translations$payThePrice$results$en results = Translations$payThePrice$results$en.internal(_root);
+	late final Translations$payThePrice$display$en display = Translations$payThePrice$display$en.internal(_root);
+	late final Translations$payThePrice$dialog$en dialog = Translations$payThePrice$dialog$en.internal(_root);
+}
+
+// Path: plotPoint
+class Translations$plotPoint$en {
+	Translations$plotPoint$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Interrupt / Plot Point table, column headers. The first d10 picks the column: 1-2 Action, 3-4 Tension, 5-6 Mystery, 7-8 Social, 9-0 Personal.
+	late final Translations$plotPoint$categories$en categories = Translations$plotPoint$categories$en.internal(_root);
+
+	/// Interrupt / Plot Point table, one column per category, d10 rows 1-10 in roll order. Single-word prompts, shown after the category, see results.summary.
+	late final Translations$plotPoint$events$en events = Translations$plotPoint$events$en.internal(_root);
+
+	late final Translations$plotPoint$results$en results = Translations$plotPoint$results$en.internal(_root);
+}
+
+// Path: quest
+class Translations$quest$en {
+	Translations$quest$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Quest table, objective column, d10 rows 1-10 in roll order. A verb that starts the quest sentence, see "sentence".
+	List<String> get objectives => [
+		'Attain',
+		'Create',
+		'Deliver',
+		'Destroy',
+		'Fetch',
+		'Infiltrate',
+		'Investigate',
+		'Negotiate',
+		'Protect',
+		'Survive',
+	];
+
+	/// Quest table, description column, d10 rows 1-10. An adjective placed before the focus. Row 3 (Colorful) also rolls a color, shown as "expanded".
+	List<String> get descriptions => [
+		'Abandoned',
+		'Cold',
+		'Colorful',
+		'Connected',
+		'Dark',
+		'Friendly',
+		'Hidden',
+		'Mystical',
+		'Remote',
+		'Wounded',
+	];
+
+	/// Quest table, focus column, d10. A noun after the description. Monster, Event, Environment, Person, Location and Object also roll a word on another table, shown as "expanded".
+	late final Translations$quest$focuses$en focuses = Translations$quest$focuses$en.internal(_root);
+
+	/// Quest table, preposition column, d10 rows 1-10. Joins the focus and the location in the quest sentence.
+	List<String> get prepositions => [
+		'Around',
+		'Behind',
+		'In Front Of',
+		'Near',
+		'On Top Of',
+		'At',
+		'From',
+		'Inside Of',
+		'Outside Of',
+		'Under',
+	];
+
+	/// Quest table, location column, d10. Ends the quest sentence. All rows except Community, Outpost and Transportation also roll a word on another table, shown as "expanded".
+	late final Translations$quest$locations$en locations = Translations$quest$locations$en.internal(_root);
+
+	/// The quest hook, e.g. "Protect the Hidden Ally Near the Outpost". Each part may be an "expanded" entry. Reorder freely; the parts are single table entries.
+	///
+	/// en: '{objective} the {description} {focus} {preposition} the {location}'
+	String sentence({required Object objective, required Object description, required Object focus, required Object preposition, required Object location}) => '${objective} the ${description} ${focus} ${preposition} the ${location}';
+
+	/// A table entry with the word rolled for it on another table, e.g. "Crimson (Colorful)" or "Forest (Environment)".
+	///
+	/// en: '{value} ({entry})'
+	String expanded({required Object value, required Object entry}) => '${value} (${entry})';
+
+	late final Translations$quest$results$en results = Translations$quest$results$en.internal(_root);
+	late final Translations$quest$display$en display = Translations$quest$display$en.internal(_root);
+}
+
 // Path: results
 class Translations$results$en {
 	Translations$results$en.internal(this._root);
@@ -182,6 +668,24 @@ class Translations$results$en {
 	String rollTag({required Object label, required Object roll}) => '${label}: ${roll}';
 }
 
+// Path: scale
+class Translations$scale$en {
+	Translations$scale$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$scale$results$en results = Translations$scale$results$en.internal(_root);
+
+	/// Shown next to the Scale result.
+	late final Translations$scale$guidance$en guidance = Translations$scale$guidance$en.internal(_root);
+
+	/// Example uses of each Scale result (plus10 = +10%, minus50 = -50%, ...). Three rows each: shop price, monster HP, travel time. Shown as a bulleted list.
+	late final Translations$scale$examples$en examples = Translations$scale$examples$en.internal(_root);
+
+	late final Translations$scale$display$en display = Translations$scale$display$en.internal(_root);
+}
+
 // Path: sessions
 class Translations$sessions$en {
 	Translations$sessions$en.internal(this._root);
@@ -194,6 +698,127 @@ class Translations$sessions$en {
 	late final Translations$sessions$details$en details = Translations$sessions$details$en.internal(_root);
 	late final Translations$sessions$settings$en settings = Translations$sessions$settings$en.internal(_root);
 	late final Translations$sessions$persistenceError$en persistenceError = Translations$sessions$persistenceError$en.internal(_root);
+}
+
+// Path: treasure
+class Translations$treasure$en {
+	Translations$treasure$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Object/Treasure table, first d6: the item category. Shown as the result title and on the dialog cards.
+	late final Translations$treasure$categories$en categories = Translations$treasure$categories$en.internal(_root);
+
+	/// Column names of the Object/Treasure table. Shown as small labels next to the rolled value.
+	late final Translations$treasure$columns$en columns = Translations$treasure$columns$en.internal(_root);
+
+	late final Translations$treasure$tables$en tables = Translations$treasure$tables$en.internal(_root);
+	late final Translations$treasure$descriptions$en descriptions = Translations$treasure$descriptions$en.internal(_root);
+	late final Translations$treasure$results$en results = Translations$treasure$results$en.internal(_root);
+	late final Translations$treasure$display$en display = Translations$treasure$display$en.internal(_root);
+	late final Translations$treasure$dialog$en dialog = Translations$treasure$dialog$en.internal(_root);
+}
+
+// Path: wilderness
+class Translations$wilderness$en {
+	Translations$wilderness$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Wilderness table, environment column, rows 1-10 in roll order. Stays in this order.
+	List<String> get environments => [
+		'Arctic',
+		'Mountains',
+		'Cavern',
+		'Hills',
+		'Grassland',
+		'Forest',
+		'Swamp',
+		'Water',
+		'Coast',
+		'Desert',
+	];
+
+	/// Wilderness table, type column, rows 1-10. Shown before an environment: "{type} {environment}", e.g. "Tropical Grassland".
+	List<String> get types => [
+		'Snowy',
+		'Rocky',
+		'Expansive',
+		'Windy',
+		'Scrub',
+		'Tropical',
+		'Dark',
+		'Exotic',
+		'Sandy',
+		'Arid',
+	];
+
+	/// Wilderness encounter table, d10.
+	late final Translations$wilderness$encounters$en encounters = Translations$wilderness$encounters$en.internal(_root);
+
+	/// Same as encounters.settlementCamp. The part inside italic(...) is shown in italics: the reference table italicizes only that word.
+	///
+	/// en: '{italic(Settlement)}/Camp'
+	TextSpan settlementCampRich({required InlineSpanBuilder italic}) => TextSpan(children: [
+		italic('Settlement'),
+		const TextSpan(text: '/Camp'),
+	]);
+
+	/// Wilderness weather table, rows 1-10 from coldest to hottest.
+	List<String> get weather => [
+		'Blizzard',
+		'Snow Flurries',
+		'Freezing Cold',
+		'Thunder Storm',
+		'Heavy Rain',
+		'Light Rain',
+		'Heavy Clouds',
+		'High Winds',
+		'Clear Skies',
+		'Scorching Heat',
+	];
+
+	/// Wilderness natural hazard table, d10.
+	List<String> get naturalHazards => [
+		'Creature Tracks',
+		'Dust Storm',
+		'Flood',
+		'Fog',
+		'Rockslide',
+		'Unstable Ground',
+		'Crevice',
+		'Escarpment',
+		'River Crossing',
+		'Thick Plants',
+	];
+
+	/// Wilderness feature table, d10.
+	List<String> get features => [
+		'Bones',
+		'Cairn',
+		'Chasm',
+		'Circle',
+		'Spring',
+		'Grave',
+		'Monument',
+		'Tower',
+		'Tree',
+		'Well',
+	];
+
+	/// A wilderness area, e.g. "Tropical Grassland". Reorder if your language puts adjectives after nouns.
+	///
+	/// en: '{type} {environment}'
+	String area({required Object type, required Object environment}) => '${type} ${environment}';
+
+	late final Translations$wilderness$results$en results = Translations$wilderness$results$en.internal(_root);
+	late final Translations$wilderness$followUp$en followUp = Translations$wilderness$followUp$en.internal(_root);
+	late final Translations$wilderness$display$en display = Translations$wilderness$display$en.internal(_root);
+	late final Translations$wilderness$dialog$en dialog = Translations$wilderness$dialog$en.internal(_root);
 }
 
 // Path: about.whatIsJuice
@@ -262,6 +887,256 @@ class Translations$about$developer$en {
 	String get source => 'Source';
 }
 
+// Path: challenge.types
+class Translations$challenge$types$en {
+	Translations$challenge$types$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Physical'
+	String get physical => 'Physical';
+
+	/// en: 'Mental'
+	String get mental => 'Mental';
+}
+
+// Path: challenge.dcMethods
+class Translations$challenge$dcMethods$en {
+	Translations$challenge$dcMethods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random'
+	String get random => 'Random';
+
+	/// en: 'Easy'
+	String get easy => 'Easy';
+
+	/// en: 'Hard'
+	String get hard => 'Hard';
+
+	/// en: 'Balanced'
+	String get balanced => 'Balanced';
+}
+
+// Path: challenge.chances
+class Translations$challenge$chances$en {
+	Translations$challenge$chances$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Very Unlikely'
+	String get veryUnlikely => 'Very Unlikely';
+
+	/// en: 'Unlikely'
+	String get unlikely => 'Unlikely';
+
+	/// en: 'Possible'
+	String get possible => 'Possible';
+
+	/// en: 'Even Odds'
+	String get evenOdds => 'Even Odds';
+
+	/// en: 'Likely'
+	String get likely => 'Likely';
+
+	/// en: 'Very Likely'
+	String get veryLikely => 'Very Likely';
+
+	/// en: 'Almost Certain'
+	String get almostCertain => 'Almost Certain';
+}
+
+// Path: challenge.results
+class Translations$challenge$results$en {
+	Translations$challenge$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Challenge'
+	String get fullTitle => 'Challenge';
+
+	/// en: 'DC'
+	String get dcTitle => 'DC';
+
+	/// en: 'Quick DC'
+	String get quickDcTitle => 'Quick DC';
+
+	/// en: 'Physical Challenge'
+	String get physicalTitle => 'Physical Challenge';
+
+	/// en: 'Mental Challenge'
+	String get mentalTitle => 'Mental Challenge';
+
+	/// en: '% Chance'
+	String get percentTitle => '% Chance';
+
+	/// Difficulty class with its number, e.g. "DC 12". Keep "DC" unless your language has a standard abbreviation.
+	///
+	/// en: 'DC {dc}'
+	String dc({required Object dc}) => 'DC ${dc}';
+
+	/// A DC method with its dice, e.g. "Easy (1d10@+)". {dice} is dice notation.
+	///
+	/// en: '{method} ({dice})'
+	String dcMethod({required Object method, required Object dice}) => '${method} (${dice})';
+
+	/// A rolled DC with its method, e.g. "DC 12 (Easy (1d10@+))".
+	///
+	/// en: 'DC {dc} ({method})'
+	String dcWithMethod({required Object dc, required Object method}) => 'DC ${dc} (${method})';
+
+	/// A skill with its DC, e.g. "Stealth (DC 12)".
+	///
+	/// en: '{skill} (DC {dc})'
+	String skill({required Object skill, required Object dc}) => '${skill} (DC ${dc})';
+
+	/// Physical skill or mental skill: the player passes one of them. e.g. "Stealth (DC 12) OR Nature (DC 9)".
+	///
+	/// en: '{physical} (DC {physicalDc}) OR {mental} (DC {mentalDc})'
+	String full({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} (DC ${physicalDc}) OR ${mental} (DC ${mentalDc})';
+
+	/// A range of percentages, e.g. "34-50%".
+	///
+	/// en: '{min}-{max}%'
+	String percentRange({required Object min, required Object max}) => '${min}-${max}%';
+}
+
+// Path: challenge.display
+class Translations$challenge$display$en {
+	Translations$challenge$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Die roll under a skill on the result card.
+	///
+	/// en: 'Roll: {roll}'
+	String roll({required Object roll}) => 'Roll: ${roll}';
+
+	/// DC method under a result, in parentheses.
+	///
+	/// en: '({method})'
+	String method({required Object method}) => '(${method})';
+}
+
+// Path: challenge.dialog
+class Translations$challenge$dialog$en {
+	Translations$challenge$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Challenge'
+	String get title => 'Challenge';
+
+	/// en: 'Challenge Procedure'
+	String get procedureTitle => 'Challenge Procedure';
+
+	/// Four numbered steps, one per line.
+	///
+	/// en: '1. Roll Physical + Mental challenge with DCs 2. Create a situation where both make sense 3. Choose ONE path - only need to pass one! 4. Fail = Pay The Price (may lock out other option)'
+	String get procedure => '1. Roll Physical + Mental challenge with DCs\n2. Create a situation where both make sense\n3. Choose ONE path - only need to pass one!\n4. Fail = Pay The Price (may lock out other option)';
+
+	/// en: 'Full Challenge'
+	String get fullChallenge => 'Full Challenge';
+
+	/// en: 'Rolls 1 Physical + 1 Mental with separate DCs for each:'
+	String get fullChallengeHint => 'Rolls 1 Physical + 1 Mental with separate DCs for each:';
+
+	/// Buttons that roll a full challenge. Hints are tiny: keep them short.
+	///
+	/// en: 'Random DCs'
+	String get randomDcs => 'Random DCs';
+
+	/// en: '1d10 each'
+	String get randomDcsHint => '1d10 each';
+
+	/// en: 'Easy DCs'
+	String get easyDcs => 'Easy DCs';
+
+	/// en: 'advantage'
+	String get easyDcsHint => 'advantage';
+
+	/// en: 'Hard DCs'
+	String get hardDcs => 'Hard DCs';
+
+	/// en: 'disadvantage'
+	String get hardDcsHint => 'disadvantage';
+
+	/// en: 'DC Methods'
+	String get dcMethods => 'DC Methods';
+
+	/// en: '5 ways to generate a DC:'
+	String get dcMethodsHint => '5 ways to generate a DC:';
+
+	/// en: 'Quick DC'
+	String get quickDc => 'Quick DC';
+
+	/// en: 'Random DC'
+	String get randomDc => 'Random DC';
+
+	/// en: 'Balanced DC'
+	String get balancedDc => 'Balanced DC';
+
+	/// 1d100 roll weighted like a bell curve. Keep it very short.
+	///
+	/// en: '1d100 bell'
+	String get balancedDcHint => '1d100 bell';
+
+	/// en: 'Easy DC'
+	String get easyDc => 'Easy DC';
+
+	/// en: 'Hard DC'
+	String get hardDc => 'Hard DC';
+
+	/// Tiny hints under DC buttons: the range of DCs a method gives.
+	///
+	/// en: 'middle DCs'
+	String get middleDcs => 'middle DCs';
+
+	/// en: 'lower DC'
+	String get lowerDc => 'lower DC';
+
+	/// en: 'higher DC'
+	String get higherDc => 'higher DC';
+
+	/// en: 'Individual Skills'
+	String get individualSkills => 'Individual Skills';
+
+	/// Three sample skills from the table, then an ellipsis.
+	///
+	/// en: '{first}, {second}, {third}...'
+	String skillsHint({required Object first, required Object second, required Object third}) => '${first}, ${second}, ${third}...';
+
+	/// en: 'Examples'
+	String get examples => 'Examples';
+
+	/// Example challenge: a physical skill, a mental skill and a scene that fits both.
+	///
+	/// en: '{physical} or {mental} - {scenario}'
+	TextSpan example({required InlineSpan physical, required InlineSpan mental, required InlineSpan scenario}) => TextSpan(children: [
+		physical,
+		const TextSpan(text: ' or '),
+		mental,
+		const TextSpan(text: ' - '),
+		scenario,
+	]);
+
+	/// Example scenes. elusiveCreature fits Stealth or Nature, natives fits Sleight of Hand or Language, martialArts fits Acrobatics or Religion.
+	late final Translations$challenge$dialog$scenarios$en scenarios = Translations$challenge$dialog$scenarios$en.internal(_root);
+}
+
 // Path: common.relativeTime
 class Translations$common$relativeTime$en {
 	Translations$common$relativeTime$en.internal(this._root);
@@ -290,6 +1165,1286 @@ class Translations$common$relativeTime$en {
 		one: '${n}d ago',
 		other: '${n}d ago',
 	);
+}
+
+// Path: details.types
+class Translations$details$types$en {
+	Translations$details$types$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Color'
+	String get color => 'Color';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Detail'
+	String get detail => 'Detail';
+
+	/// en: 'History'
+	String get history => 'History';
+}
+
+// Path: details.colors.0
+class Translations$details$colors$0$en with DetailColor {
+	Translations$details$colors$0$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Shade'
+	@override String get short => 'Shade';
+
+	/// en: 'Shade Black'
+	@override String get full => 'Shade Black';
+}
+
+// Path: details.colors.1
+class Translations$details$colors$1$en with DetailColor {
+	Translations$details$colors$1$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Leather'
+	@override String get short => 'Leather';
+
+	/// en: 'Leather Brown'
+	@override String get full => 'Leather Brown';
+}
+
+// Path: details.colors.2
+class Translations$details$colors$2$en with DetailColor {
+	Translations$details$colors$2$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Highlight'
+	@override String get short => 'Highlight';
+
+	/// en: 'Highlight Yellow'
+	@override String get full => 'Highlight Yellow';
+}
+
+// Path: details.colors.3
+class Translations$details$colors$3$en with DetailColor {
+	Translations$details$colors$3$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Forest'
+	@override String get short => 'Forest';
+
+	/// en: 'Forest Green'
+	@override String get full => 'Forest Green';
+}
+
+// Path: details.colors.4
+class Translations$details$colors$4$en with DetailColor {
+	Translations$details$colors$4$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Cobalt'
+	@override String get short => 'Cobalt';
+
+	/// en: 'Cobalt Blue'
+	@override String get full => 'Cobalt Blue';
+}
+
+// Path: details.colors.5
+class Translations$details$colors$5$en with DetailColor {
+	Translations$details$colors$5$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Crimson'
+	@override String get short => 'Crimson';
+
+	/// en: 'Crimson Red'
+	@override String get full => 'Crimson Red';
+}
+
+// Path: details.colors.6
+class Translations$details$colors$6$en with DetailColor {
+	Translations$details$colors$6$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Royal'
+	@override String get short => 'Royal';
+
+	/// en: 'Royal Violet'
+	@override String get full => 'Royal Violet';
+}
+
+// Path: details.colors.7
+class Translations$details$colors$7$en with DetailColor {
+	Translations$details$colors$7$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Metallic'
+	@override String get short => 'Metallic';
+
+	/// en: 'Metallic Silver'
+	@override String get full => 'Metallic Silver';
+}
+
+// Path: details.colors.8
+class Translations$details$colors$8$en with DetailColor {
+	Translations$details$colors$8$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Midas'
+	@override String get short => 'Midas';
+
+	/// en: 'Midas Gold'
+	@override String get full => 'Midas Gold';
+}
+
+// Path: details.colors.9
+class Translations$details$colors$9$en with DetailColor {
+	Translations$details$colors$9$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Holy'
+	@override String get short => 'Holy';
+
+	/// en: 'Holy White'
+	@override String get full => 'Holy White';
+}
+
+// Path: details.modifiers
+class Translations$details$modifiers$en {
+	Translations$details$modifiers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Negative Emotion'
+	String get negativeEmotion => 'Negative Emotion';
+
+	/// en: 'Disfavors PC'
+	String get disfavorsPc => 'Disfavors PC';
+
+	/// en: 'Disfavors Thread'
+	String get disfavorsThread => 'Disfavors Thread';
+
+	/// en: 'Disfavors NPC'
+	String get disfavorsNpc => 'Disfavors NPC';
+
+	/// en: 'History'
+	String get history => 'History';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Favors NPC'
+	String get favorsNpc => 'Favors NPC';
+
+	/// en: 'Favors Thread'
+	String get favorsThread => 'Favors Thread';
+
+	/// en: 'Favors PC'
+	String get favorsPc => 'Favors PC';
+
+	/// en: 'Positive Emotion'
+	String get positiveEmotion => 'Positive Emotion';
+}
+
+// Path: details.guidance
+class Translations$details$guidance$en {
+	Translations$details$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// How to read each detail result, from the Juice Oracle instructions. prompt is shown under the result; description and examples explain it.
+	late final Translations$details$guidance$texts$en texts = Translations$details$guidance$texts$en.internal(_root);
+
+	/// Hint under a detail result: what to roll next. Thread list and Character list are the player's own lists.
+	late final Translations$details$guidance$followUpRolls$en followUpRolls = Translations$details$guidance$followUpRolls$en.internal(_root);
+
+	late final Translations$details$guidance$skewNotes$en skewNotes = Translations$details$guidance$skewNotes$en.internal(_root);
+}
+
+// Path: details.results
+class Translations$details$results$en {
+	Translations$details$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Properties'
+	String get propertiesTitle => 'Properties';
+
+	/// A property with its intensity, e.g. "Age (Major)".
+	///
+	/// en: '{property} ({intensity})'
+	String property({required Object property, required Object intensity}) => '${property} (${intensity})';
+
+	/// Two rolled properties, e.g. "Age (Major) + Weight (Minor)".
+	///
+	/// en: '{first} + {second}'
+	String properties({required Object first, required Object second}) => '${first} + ${second}';
+
+	/// A color with its emoji swatch, e.g. "🟥 Crimson Red".
+	///
+	/// en: '{emoji} {text}'
+	String withEmoji({required Object emoji, required Object text}) => '${emoji} ${text}';
+
+	/// A detail result and the follow-up roll it asked for, e.g. "History → Past Scene".
+	///
+	/// en: '{detail} → {followUp}'
+	String followUp({required Object detail, required Object followUp}) => '${detail} → ${followUp}';
+}
+
+// Path: details.dialog
+class Translations$details$dialog$en {
+	Translations$details$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Details'
+	String get title => 'Details';
+
+	/// Where the tables are in the Juice Oracle booklet.
+	///
+	/// en: 'Front Page'
+	String get subtitle => 'Front Page';
+
+	/// en: 'Add flavor to NPCs, items, settlements, or interpret oracle results.'
+	String get intro => 'Add flavor to NPCs, items, settlements, or interpret oracle results.';
+
+	/// en: 'Color'
+	String get colorTitle => 'Color';
+
+	/// en: 'Eye/hair color, armor accents, banners, dragon species...'
+	String get colorDescription => 'Eye/hair color, armor accents, banners, dragon species...';
+
+	/// en: 'Roll Color'
+	String get rollColor => 'Roll Color';
+
+	/// en: 'Property'
+	String get propertyTitle => 'Property';
+
+	/// Uppercase badge. Keep it short.
+	///
+	/// en: 'ESSENTIAL'
+	String get essential => 'ESSENTIAL';
+
+	/// Quote from the Juice Oracle author.
+	///
+	/// en: '"If you only take one table from this whole thing, take this one."'
+	String get propertyQuote => '"If you only take one table from this whole thing, take this one."';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Age • Size • Value • Style • Power • Quality...'
+	String get propertyExamples => 'Age • Size • Value • Style • Power • Quality...';
+
+	/// en: 'Intensity'
+	String get intensity => 'Intensity';
+
+	/// en: 'Minimal → Minor → Mundane → Major → Max'
+	String get intensityScale => 'Minimal → Minor → Mundane → Major → Max';
+
+	/// en: 'Property ×2'
+	String get twoProperties => 'Property ×2';
+
+	/// en: 'Recommended'
+	String get recommended => 'Recommended';
+
+	/// en: '×1'
+	String get oneProperty => '×1';
+
+	/// en: 'Single'
+	String get single => 'Single';
+
+	/// en: 'Detail'
+	String get detailTitle => 'Detail';
+
+	/// en: 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.'
+	String get detailDescription => 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.';
+
+	/// en: 'Roll Detail'
+	String get rollDetail => 'Roll Detail';
+
+	/// en: 'Emotion / Favors / Disfavors (PC, Thread, NPC)'
+	String get rollDetailHint => 'Emotion / Favors / Disfavors (PC, Thread, NPC)';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'History'
+	String get historyTitle => 'History';
+
+	/// en: 'Tie elements to the past: backstory, past scenes, previous actions, or threads.'
+	String get historyDescription => 'Tie elements to the past: backstory, past scenes, previous actions, or threads.';
+
+	/// en: 'Roll History'
+	String get rollHistory => 'Roll History';
+
+	/// en: 'Backstory → Past Thread → Current Action...'
+	String get rollHistoryHint => 'Backstory → Past Thread → Current Action...';
+
+	/// en: 'Recent'
+	String get recent => 'Recent';
+
+	/// en: 'Present'
+	String get present => 'Present';
+
+	/// en: 'Distant'
+	String get distant => 'Distant';
+
+	/// en: 'Past'
+	String get past => 'Past';
+}
+
+// Path: dungeon.areaTypes
+class Translations$dungeon$areaTypes$en {
+	Translations$dungeon$areaTypes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Small Chamber: 3 Doors'
+	String get smallChamber3Doors => 'Small Chamber: 3 Doors';
+
+	/// en: 'Large Chamber: 3 Doors'
+	String get largeChamber3Doors => 'Large Chamber: 3 Doors';
+
+	/// en: 'Small Chamber: 2 Doors'
+	String get smallChamber2Doors => 'Small Chamber: 2 Doors';
+
+	/// en: 'Small Chamber: 1 Door'
+	String get smallChamber1Door => 'Small Chamber: 1 Door';
+
+	/// en: 'Locked Door'
+	String get lockedDoor => 'Locked Door';
+
+	/// en: 'Known / Expected'
+	String get knownExpected => 'Known / Expected';
+
+	/// en: 'Exit / Stairs'
+	String get exitStairs => 'Exit / Stairs';
+
+	/// en: 'Connection to Previous Area'
+	String get connection => 'Connection to Previous Area';
+}
+
+// Path: dungeon.names
+class Translations$dungeon$names$en {
+	Translations$dungeon$names$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon name, first d10: the kind of place. Joined by names.full.
+	List<String> get types => [
+		'Catacombs',
+		'Cavern',
+		'Crypt',
+		'Fortress',
+		'Hideout',
+		'Lair',
+		'Mine',
+		'Ruins',
+		'Sanctuary',
+		'Temple',
+	];
+
+	/// Dungeon name, second d10: an adjective for the subject. Joined by names.full.
+	List<String> get descriptions => [
+		'Bloodstained',
+		'Chaotic',
+		'Endless',
+		'Fallen',
+		'Forbidden',
+		'Forgotten',
+		'Shattered',
+		'Shrouded',
+		'Silent',
+		'Unknown',
+	];
+
+	/// Dungeon name, third d10: a noun. Joined by names.full.
+	List<String> get subjects => [
+		'Blades',
+		'Blight',
+		'Darkness',
+		'Fury',
+		'Lies',
+		'Madness',
+		'Mist',
+		'Prophecy',
+		'Runes',
+		'Terror',
+	];
+
+	/// Dungeon name, e.g. "Ruins of the Shattered Lies". Words are rolled at random, so pick forms that read well together.
+	///
+	/// en: '{type} of the {description} {subject}'
+	String full({required Object type, required Object description, required Object subject}) => '${type} of the ${description} ${subject}';
+}
+
+// Path: dungeon.encounters
+class Translations$dungeon$encounters$en {
+	Translations$dungeon$encounters$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Challenge'
+	String get challenge => 'Challenge';
+
+	/// en: 'Immersion'
+	String get immersion => 'Immersion';
+
+	/// en: 'Safety'
+	String get safety => 'Safety';
+
+	/// en: 'Known'
+	String get known => 'Known';
+
+	/// en: 'Trap'
+	String get trap => 'Trap';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Key'
+	String get key => 'Key';
+
+	/// en: 'Treasure'
+	String get treasure => 'Treasure';
+}
+
+// Path: dungeon.monster
+class Translations$dungeon$monster$en {
+	Translations$dungeon$monster$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon monster table, column 1, d10: what the creature is like. Joined by monster.full.
+	List<String> get descriptors => [
+		'Agile',
+		'Beast',
+		'Clothed',
+		'Composite',
+		'Decayed',
+		'Elemental',
+		'Inscribed',
+		'Intimidating',
+		'Levitating',
+		'Nightmarish',
+	];
+
+	/// Dungeon monster table, column 2, d10: its special ability. Joined by monster.full.
+	List<String> get abilities => [
+		'Climb',
+		'Detect',
+		'Drain',
+		'Entangle',
+		'Illusion',
+		'Immune',
+		'Magic',
+		'Paralyze',
+		'Pierce',
+		'Ranged',
+	];
+
+	/// A dungeon monster, e.g. "Agile creature with Climb".
+	///
+	/// en: '{descriptor} creature with {ability}'
+	String full({required Object descriptor, required Object ability}) => '${descriptor} creature with ${ability}';
+}
+
+// Path: dungeon.trap
+class Translations$dungeon$trap$en {
+	Translations$dungeon$trap$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon trap table, column 1, d10: what the trap does. Joined by trap.full.
+	List<String> get actions => [
+		'Ambush',
+		'Collapse',
+		'Divert',
+		'Imitate',
+		'Lure',
+		'Obscure',
+		'Summon',
+		'Surprise',
+		'Surround',
+		'Trigger',
+	];
+
+	/// Dungeon trap table, column 2, d10: what it involves. Joined by trap.full.
+	List<String> get subjects => [
+		'Alarm',
+		'Barrier',
+		'Decay',
+		'Denizen',
+		'Fall',
+		'Fire',
+		'Light',
+		'Path',
+		'Poison',
+		'Projectile',
+	];
+
+	/// A dungeon trap, e.g. "Ambush trap with Fire".
+	///
+	/// en: '{action} trap with {subject}'
+	String full({required Object action, required Object subject}) => '${action} trap with ${subject}';
+}
+
+// Path: dungeon.detailKinds
+class Translations$dungeon$detailKinds$en {
+	Translations$dungeon$detailKinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Condition'
+	String get condition => 'Condition';
+
+	/// en: 'Encounter'
+	String get encounter => 'Encounter';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+}
+
+// Path: dungeon.phases
+class Translations$dungeon$phases$en {
+	Translations$dungeon$phases$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Entering'
+	String get entering => 'Entering';
+
+	/// en: 'Exploring'
+	String get exploring => 'Exploring';
+}
+
+// Path: dungeon.trapOutcomes
+class Translations$dungeon$trapOutcomes$en {
+	Translations$dungeon$trapOutcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'AVOID'
+	String get avoid => 'AVOID';
+
+	/// en: 'LOCATE'
+	String get locate => 'LOCATE';
+
+	/// en: 'TRIGGER'
+	String get trigger => 'TRIGGER';
+}
+
+// Path: dungeon.trapOutcomeDescriptions
+class Translations$dungeon$trapOutcomeDescriptions$en {
+	Translations$dungeon$trapOutcomeDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You find the trap and completely bypass it. No issues.'
+	String get avoid => 'You find the trap and completely bypass it. No issues.';
+
+	/// en: 'You find the trap but must disarm or bypass it.'
+	String get locate => 'You find the trap but must disarm or bypass it.';
+
+	/// en: 'You trigger the trap and suffer the consequences.'
+	String get trigger => 'You trigger the trap and suffer the consequences.';
+}
+
+// Path: dungeon.results
+class Translations$dungeon$results$en {
+	Translations$dungeon$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dungeon Name'
+	String get nameTitle => 'Dungeon Name';
+
+	/// {dice} is a formula like 1d10@-.
+	///
+	/// en: '{phase} ({dice})'
+	String phaseWithDice({required Object phase, required Object dice}) => '${phase} (${dice})';
+
+	/// {phase} is results.phaseWithDice, e.g. "Entering (1d10@-)".
+	///
+	/// en: 'Dungeon Area ({phase})'
+	String areaTitle({required Object phase}) => 'Dungeon Area (${phase})';
+
+	/// en: 'Dungeon Area'
+	String get fullAreaTitle => 'Dungeon Area';
+
+	/// Title of a single dungeon table roll without dice. {kind} is from detailKinds.
+	///
+	/// en: 'Dungeon {kind}'
+	String detailTitle({required Object kind}) => 'Dungeon ${kind}';
+
+	/// Title of a single dungeon table roll, e.g. "Passage (d6@+)". {kind} is from detailKinds.
+	///
+	/// en: '{kind} ({dice})'
+	String detailWithDice({required Object kind, required Object dice}) => '${kind} (${dice})';
+
+	/// en: 'Dungeon Monster'
+	String get monsterTitle => 'Dungeon Monster';
+
+	/// en: 'Dungeon Trap'
+	String get trapTitle => 'Dungeon Trap';
+
+	/// en: 'Dungeon Encounter'
+	String get encounterTitle => 'Dungeon Encounter';
+
+	/// en: 'Trap Procedure'
+	String get trapProcedureTitle => 'Trap Procedure';
+
+	late final Translations$dungeon$results$twoPassTitle$en twoPassTitle = Translations$dungeon$results$twoPassTitle$en.internal(_root);
+
+	/// An area with the passage rolled for it, e.g. "Passage: Long".
+	///
+	/// en: '{area}: {passage}'
+	String withPassage({required Object area, required Object passage}) => '${area}: ${passage}';
+
+	/// en: '{text} (DOUBLES! Switch to Exploring)'
+	String doublesSwitch({required Object text}) => '${text} (DOUBLES! Switch to Exploring)';
+
+	/// Appended to an area when both dice match.
+	///
+	/// en: '{text} (DOUBLES!)'
+	String doubles({required Object text}) => '${text} (DOUBLES!)';
+
+	/// An area with its room condition, e.g. "Locked Door (Flooded)".
+	///
+	/// en: '{area} ({condition})'
+	String withCondition({required Object area, required Object condition}) => '${area} (${condition})';
+
+	/// A two-pass area reached through a passage.
+	///
+	/// en: '{text} via {passage}'
+	String via({required Object text, required Object passage}) => '${text} via ${passage}';
+
+	/// {deadEnd} is areaTypes.smallChamber1Door.
+	///
+	/// en: '{text} [2nd DOUBLES - All unrevealed paths become {deadEnd}]'
+	String secondDoubles({required Object text, required Object deadEnd}) => '${text} [2nd DOUBLES - All unrevealed paths become ${deadEnd}]';
+
+	/// en: '{text} [DOUBLES - Switch to @- for remaining areas]'
+	String firstDoubles({required Object text}) => '${text} [DOUBLES - Switch to @- for remaining areas]';
+
+	/// An encounter type with the roll that describes it, e.g. "Trap: Ambush trap with Fire".
+	///
+	/// en: '{encounter}: {detail}'
+	String withDetail({required Object encounter, required Object detail}) => '${encounter}: ${detail}';
+
+	/// en: 'Perception DC {dc}'
+	String perceptionDc({required Object dc}) => 'Perception DC ${dc}';
+
+	/// en: 'Perception DC {dc} (Easy)'
+	String perceptionDcEasy({required Object dc}) => 'Perception DC ${dc} (Easy)';
+
+	/// en: 'Perception DC {dc} (Hard)'
+	String perceptionDcHard({required Object dc}) => 'Perception DC ${dc} (Hard)';
+
+	/// en: 'Searching (10 min, @+): Pass={pass}, Fail={fail}'
+	String searching({required Object pass, required Object fail}) => 'Searching (10 min, @+): Pass=${pass}, Fail=${fail}';
+
+	/// {pass} and {fail} are from trapOutcomes.
+	///
+	/// en: 'Passive Perception: Pass={pass}, Fail={fail}'
+	String passive({required Object pass, required Object fail}) => 'Passive Perception: Pass=${pass}, Fail=${fail}';
+}
+
+// Path: dungeon.display
+class Translations$dungeon$display$en {
+	Translations$dungeon$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Encounter: {type}'
+	String encounter({required Object type}) => 'Encounter: ${type}';
+
+	/// en: 'Monster: {monster}'
+	String monster({required Object monster}) => 'Monster: ${monster}';
+
+	/// en: 'Trap: {trap}'
+	String trap({required Object trap}) => 'Trap: ${trap}';
+
+	/// en: '🎲 DOUBLES!'
+	String get doubles => '🎲 DOUBLES!';
+
+	/// en: 'Passage: {passage}'
+	String passage({required Object passage}) => 'Passage: ${passage}';
+
+	/// en: 'Condition: {condition}'
+	String condition({required Object condition}) => 'Condition: ${condition}';
+
+	/// en: '⚡ Secret/Treasure!'
+	String get secretTreasure => '⚡ Secret/Treasure!';
+
+	/// en: 'DC {dc}'
+	String dc({required Object dc}) => 'DC ${dc}';
+}
+
+// Path: dungeon.dialog
+class Translations$dungeon$dialog$en {
+	Translations$dungeon$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dungeon Generator'
+	String get title => 'Dungeon Generator';
+
+	/// en: 'Reset dungeon map'
+	String get resetTooltip => 'Reset dungeon map';
+
+	/// Sticky header that shows which die to roll next.
+	late final Translations$dungeon$dialog$status$en status = Translations$dungeon$dialog$status$en.internal(_root);
+
+	/// Tiny checkbox labels in the header: first and second doubles of a two-pass map.
+	///
+	/// en: '1st'
+	String get firstDoubles => '1st';
+
+	/// en: '2nd'
+	String get secondDoubles => '2nd';
+
+	/// en: 'Dungeon Name'
+	String get nameSection => 'Dungeon Name';
+
+	/// en: 'Generate Name (3d10)'
+	String get generateName => 'Generate Name (3d10)';
+
+	/// en: '[Dungeon] of the [Description] [Subject]'
+	String get generateNameHint => '[Dungeon] of the [Description] [Subject]';
+
+	/// en: 'Map Generation'
+	String get mapSection => 'Map Generation';
+
+	/// en: 'One-Pass'
+	String get onePass => 'One-Pass';
+
+	/// en: 'Two-Pass'
+	String get twoPass => 'Two-Pass';
+
+	/// en: 'Two-Pass: Pre-generate map, then explore • Start 1d10@+ → 1st doubles → 1d10@- • 2nd doubles → STOP (remaining = dead ends) • Roll encounters during exploration phase'
+	String get twoPassInfo => 'Two-Pass: Pre-generate map, then explore\n• Start 1d10@+ → 1st doubles → 1d10@-\n• 2nd doubles → STOP (remaining = dead ends)\n• Roll encounters during exploration phase';
+
+	/// en: 'One-Pass: Explore as you generate • Start 1d10@- → doubles → switch to 1d10@+ • Roll encounters as you enter each room • Mimics "Skyrim" style: long way in, shortcut out'
+	String get onePassInfo => 'One-Pass: Explore as you generate\n• Start 1d10@- → doubles → switch to 1d10@+\n• Roll encounters as you enter each room\n• Mimics "Skyrim" style: long way in, shortcut out';
+
+	/// en: 'Next Area'
+	String get nextArea => 'Next Area';
+
+	/// {dice} is a formula like 1d10@+.
+	///
+	/// en: 'Layout only ({dice})'
+	String layoutOnly({required Object dice}) => 'Layout only (${dice})';
+
+	/// en: 'Area + Passage if applicable'
+	String get areaAndPassage => 'Area + Passage if applicable';
+
+	/// {deadEnd} is areaTypes.smallChamber1Door.
+	///
+	/// en: '🎲 2nd DOUBLES! STOP MAP GENERATION All remaining paths → {deadEnd}'
+	String secondDoublesStop({required Object deadEnd}) => '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → ${deadEnd}';
+
+	/// en: '🎲 1st DOUBLES! Switching to @- for remaining areas'
+	String get firstDoublesSwitch => '🎲 1st DOUBLES! Switching to @- for remaining areas';
+
+	/// en: '🎲 DOUBLES! Switched to Exploring phase (@+)'
+	String get doublesExploring => '🎲 DOUBLES! Switched to Exploring phase (@+)';
+
+	/// en: 'Full Area + Condition'
+	String get fullArea => 'Full Area + Condition';
+
+	/// en: 'Area + Condition (no encounters)'
+	String get fullAreaTwoPassHint => 'Area + Condition (no encounters)';
+
+	/// en: 'Area + Condition + Passage'
+	String get fullAreaHint => 'Area + Condition + Passage';
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Manual passage roll ({dice})'
+	String passageHint({required Object dice}) => 'Manual passage roll (${dice})';
+
+	/// en: 'Condition'
+	String get condition => 'Condition';
+
+	/// en: 'Room state ({dice})'
+	String conditionHint({required Object dice}) => 'Room state (${dice})';
+
+	/// en: 'Passage/Condition Settings'
+	String get passageSettings => 'Passage/Condition Settings';
+
+	/// en: 'd6 = Linear/Unoccupied • d10 = Branching/Occupied @- = Smaller/Worse • @+ = Larger/Better'
+	String get passageSettingsHint => 'd6 = Linear/Unoccupied  •  d10 = Branching/Occupied\n@- = Smaller/Worse  •  @+ = Larger/Better';
+
+	/// en: 'Dungeon Encounter'
+	String get encounterSection => 'Dungeon Encounter';
+
+	/// Shorthand from the reference sheet: every 10 minutes roll 1d6 (natural hazard d6); trap: 10 minutes active perception with advantage avoids or locates, passive perception locates or triggers.
+	///
+	/// en: '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T'
+	String get encounterHeading => '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T';
+
+	/// en: 'd6 = Lingering 10+ min in unsafe area d10 = Entering area first time @+ = Better Encounters, @- = Worse'
+	String get encounterSettingsHint => 'd6 = Lingering 10+ min in unsafe area\nd10 = Entering area first time\n@+ = Better Encounters, @- = Worse';
+
+	/// en: 'd6 Linger'
+	String get linger => 'd6 Linger';
+
+	/// en: 'd10 Entry'
+	String get entry => 'd10 Entry';
+
+	/// en: 'Encounter Type'
+	String get encounterType => 'Encounter Type';
+
+	/// en: 'What do you find? ({dice})'
+	String encounterTypeHint({required Object dice}) => 'What do you find? (${dice})';
+
+	/// en: 'Full Encounter'
+	String get fullEncounter => 'Full Encounter';
+
+	/// en: 'Type + Monster/Trap/Feature if applicable'
+	String get fullEncounterHint => 'Type + Monster/Trap/Feature if applicable';
+
+	/// en: 'Encounter Details'
+	String get detailsSection => 'Encounter Details';
+
+	/// en: 'Monster (2d10)'
+	String get monster => 'Monster (2d10)';
+
+	/// en: 'Descriptor + Ability'
+	String get monsterHint => 'Descriptor + Ability';
+
+	/// en: 'Trap (2d10)'
+	String get trap => 'Trap (2d10)';
+
+	/// en: 'Action + Subject'
+	String get trapHint => 'Action + Subject';
+
+	/// en: 'Trap Procedure (Searching)'
+	String get trapSearching => 'Trap Procedure (Searching)';
+
+	/// en: 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate'
+	String get trapSearchingHint => 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate';
+
+	/// en: 'Trap Procedure (Passive)'
+	String get trapPassive => 'Trap Procedure (Passive)';
+
+	/// en: 'Trap + DC (Passive): Pass=Locate, Fail=Trigger'
+	String get trapPassiveHint => 'Trap + DC (Passive): Pass=Locate, Fail=Trigger';
+
+	/// en: 'Feature (1d10)'
+	String get feature => 'Feature (1d10)';
+
+	/// The first rows of the features table.
+	///
+	/// en: 'Library, Mural, Mushrooms, Prison...'
+	String get featureHint => 'Library, Mural, Mushrooms, Prison...';
+
+	/// en: 'Trap Procedure'
+	String get trapProcedure => 'Trap Procedure';
+
+	/// en: '1. BEFORE encounter: decide to search (10 min) or not 2. If searching: Active Perception @+ vs DC • Pass = AVOID (completely bypass) • Fail = LOCATE (must disarm/bypass) 3. If NOT searching: Passive Perception vs DC • Pass = LOCATE (must disarm/bypass) • Fail = TRIGGER (suffer consequences) Note: Lingering >10 min in non-Safety room = roll another encounter (d6). Only 1 action per room is "free".'
+	String get trapProcedureSteps => '1. BEFORE encounter: decide to search (10 min) or not\n2. If searching: Active Perception @+ vs DC\n   • Pass = AVOID (completely bypass)\n   • Fail = LOCATE (must disarm/bypass)\n3. If NOT searching: Passive Perception vs DC\n   • Pass = LOCATE (must disarm/bypass)\n   • Fail = TRIGGER (suffer consequences)\n\nNote: Lingering >10 min in non-Safety room = roll\nanother encounter (d6). Only 1 action per room is "free".';
+
+	/// en: 'Encounter Reference'
+	String get encounterReference => 'Encounter Reference';
+
+	/// The encounter table in two columns, shown in a monospace font. Keep the columns aligned with spaces; abbreviate long names.
+	///
+	/// en: '1: Monster 6: Known 2: Nat Hazard 7: Trap 3: Challenge 8: Feature 4: Immersion 9: Key 5: Safety 0: Treasure'
+	String get encounterReferenceTable => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure';
+}
+
+// Path: expectationCheck.outcomes
+class Translations$expectationCheck$outcomes$en {
+	Translations$expectationCheck$outcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Expectation Check results (2dF), shown as the main result chip.
+	late final Translations$expectationCheck$outcomes$labels$en labels = Translations$expectationCheck$outcomes$labels$en.internal(_root);
+
+	late final Translations$expectationCheck$outcomes$descriptions$en descriptions = Translations$expectationCheck$outcomes$descriptions$en.internal(_root);
+
+	/// Same results read as NPC behavior.
+	late final Translations$expectationCheck$outcomes$npcBehavior$en npcBehavior = Translations$expectationCheck$outcomes$npcBehavior$en.internal(_root);
+
+	late final Translations$expectationCheck$outcomes$guidance$en guidance = Translations$expectationCheck$outcomes$guidance$en.internal(_root);
+
+	/// Questions shown under a Modified Idea result as a bulleted list.
+	List<String> get modifiedIdeaPrompts => [
+		'What new element does this add to the situation?',
+		'How does this change what you expected to happen?',
+	];
+}
+
+// Path: expectationCheck.results
+class Translations$expectationCheck$results$en {
+	Translations$expectationCheck$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation Check'
+	String get title => 'Expectation Check';
+
+	/// Summary of a Modified Idea result. {meaning} is the auto-rolled Modifier + Idea pair, e.g. "Ancient Weapon".
+	///
+	/// en: '{outcome}: {meaning}'
+	String withMeaning({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}';
+}
+
+// Path: expectationCheck.display
+class Translations$expectationCheck$display$en {
+	Translations$expectationCheck$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation twisted in your favor'
+	String get twistedForYou => 'Expectation twisted in your favor';
+
+	/// en: 'Expectation twisted against you'
+	String get twistedAgainstYou => 'Expectation twisted against you';
+
+	/// en: 'Use this to twist your expectation:'
+	String get twistHeader => 'Use this to twist your expectation:';
+
+	/// en: 'Modifier'
+	String get modifier => 'Modifier';
+
+	/// en: 'Idea'
+	String get idea => 'Idea';
+
+	/// en: 'Ask yourself:'
+	String get askYourself => 'Ask yourself:';
+}
+
+// Path: expectationCheck.dialog
+class Translations$expectationCheck$dialog$en {
+	Translations$expectationCheck$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expectation Check'
+	String get title => 'Expectation Check';
+
+	/// en: 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.'
+	String get intro => 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.';
+
+	/// en: 'Story Events'
+	String get storyEvents => 'Story Events';
+
+	/// en: '"The tavern is busy..."'
+	String get storyEventsExample => '"The tavern is busy..."';
+
+	/// en: 'NPC Behavior'
+	String get npcBehavior => 'NPC Behavior';
+
+	/// en: '"Guard will let me pass..."'
+	String get npcBehaviorExample => '"Guard will let me pass..."';
+
+	/// Keep the dice notation 2dF.
+	///
+	/// en: '2dF Outcomes'
+	String get outcomes => '2dF Outcomes';
+
+	/// Short result names in a tight two-column grid. An asterisk marks chips with a help tooltip, an exclamation mark an intensified result.
+	late final Translations$expectationCheck$dialog$chips$en chips = Translations$expectationCheck$dialog$chips$en.internal(_root);
+
+	late final Translations$expectationCheck$dialog$tooltips$en tooltips = Translations$expectationCheck$dialog$tooltips$en.internal(_root);
+
+	/// en: 'Roll 2dF'
+	String get roll => 'Roll 2dF';
+
+	/// en: 'Test your expectation'
+	String get rollHint => 'Test your expectation';
+
+	/// en: 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!'
+	String get tip => 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!';
+}
+
+// Path: fateCheck.likelihoods
+class Translations$fateCheck$likelihoods$en {
+	Translations$fateCheck$likelihoods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Unlikely'
+	String get unlikely => 'Unlikely';
+
+	/// en: 'Even Odds'
+	String get evenOdds => 'Even Odds';
+
+	/// en: 'Likely'
+	String get likely => 'Likely';
+}
+
+// Path: fateCheck.outcomes
+class Translations$fateCheck$outcomes$en {
+	Translations$fateCheck$outcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Fate Check answers, shown as the main result chip. The trailing dots invite the player to finish the sentence.
+	late final Translations$fateCheck$outcomes$labels$en labels = Translations$fateCheck$outcomes$labels$en.internal(_root);
+
+	/// One-line explanation of each answer. Capitalized words are emphasis.
+	late final Translations$fateCheck$outcomes$descriptions$en descriptions = Translations$fateCheck$outcomes$descriptions$en.internal(_root);
+
+	/// Shown under answers the player has to interpret.
+	late final Translations$fateCheck$outcomes$guidance$en guidance = Translations$fateCheck$outcomes$guidance$en.internal(_root);
+
+	/// Example interpretations, all for the question "Is the tavern busy?". Shown as a bulleted list.
+	late final Translations$fateCheck$outcomes$examples$en examples = Translations$fateCheck$outcomes$examples$en.internal(_root);
+}
+
+// Path: fateCheck.triggers
+class Translations$fateCheck$triggers$en {
+	Translations$fateCheck$triggers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Special results of double blanks on the Fate dice. Shown as a badge.
+	late final Translations$fateCheck$triggers$labels$en labels = Translations$fateCheck$triggers$labels$en.internal(_root);
+
+	late final Translations$fateCheck$triggers$descriptions$en descriptions = Translations$fateCheck$triggers$descriptions$en.internal(_root);
+
+	/// en: 'What did you assume to be true in your question? That assumption is wrong - discover why.'
+	String get invalidAssumptionGuidance => 'What did you assume to be true in your question? That assumption is wrong - discover why.';
+
+	/// Question → what turned out to be true. Shown as a bulleted list.
+	List<String> get invalidAssumptionExamples => [
+		'"Is the tavern busy?" → The tavern is closed',
+		'"Is the mushroom poisonous?" → It\'s not a mushroom at all',
+	];
+}
+
+// Path: fateCheck.results
+class Translations$fateCheck$results$en {
+	Translations$fateCheck$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Result title. {likelihood} is one of likelihoods.
+	///
+	/// en: 'Fate Check ({likelihood})'
+	String title({required Object likelihood}) => 'Fate Check (${likelihood})';
+
+	/// Joins parts of a result summary: answer, special trigger, random event. E.g. "Yes, but... + Random Event! + Advance Time: Ancient Weapon".
+	///
+	/// en: '{first} + {second}'
+	String join({required Object first, required Object second}) => '${first} + ${second}';
+}
+
+// Path: fateCheck.display
+class Translations$fateCheck$display$en {
+	Translations$fateCheck$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'What helps your character?'
+	String get helpsCharacter => 'What helps your character?';
+
+	/// en: 'What hurts your character?'
+	String get hurtsCharacter => 'What hurts your character?';
+
+	/// en: 'Examples:'
+	String get examples => 'Examples:';
+
+	/// en: 'What assumption was wrong?'
+	String get wrongAssumption => 'What assumption was wrong?';
+
+	/// {intensity} is one of intensities, {value} is the d6 roll.
+	///
+	/// en: 'Why? Intensity: {intensity} ({value})'
+	String why({required Object intensity, required Object value}) => 'Why? Intensity: ${intensity} (${value})';
+
+	/// Labels at both ends of the 1-6 intensity bar.
+	///
+	/// en: 'Minor'
+	String get scaleMin => 'Minor';
+
+	/// en: 'Major'
+	String get scaleMax => 'Major';
+
+	/// {intensity} is one of intensities.
+	///
+	/// en: 'Intensity: {intensity}'
+	String intensity({required Object intensity}) => 'Intensity: ${intensity}';
+
+	/// {focus} is the Random Event focus, e.g. "Advance Time".
+	///
+	/// en: 'Focus: {focus}'
+	String focus({required Object focus}) => 'Focus: ${focus}';
+
+	/// Random Event modifier and idea words, e.g. "Ancient Weapon".
+	///
+	/// en: '{modifier} {idea}'
+	String event({required Object modifier, required Object idea}) => '${modifier} ${idea}';
+}
+
+// Path: fateCheck.fateRoll
+class Translations$fateCheck$fateRoll$en {
+	Translations$fateCheck$fateRoll$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Positive (+{total})'
+	String positive({required Object total}) => 'Positive (+${total})';
+
+	/// {total} already carries its minus sign.
+	///
+	/// en: 'Negative ({total})'
+	String negative({required Object total}) => 'Negative (${total})';
+
+	/// en: 'Neutral (0)'
+	String get neutral => 'Neutral (0)';
+}
+
+// Path: fateCheck.dialog
+class Translations$fateCheck$dialog$en {
+	Translations$fateCheck$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Fate Check'
+	String get title => 'Fate Check';
+
+	/// en: 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.'
+	String get intro => 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.';
+
+	/// en: 'How likely is it?'
+	String get howLikely => 'How likely is it?';
+
+	/// en: 'If either die is −, result is No-like'
+	String get unlikelyHint => 'If either die is −, result is No-like';
+
+	/// en: 'Standard 50/50 interpretation'
+	String get evenOddsHint => 'Standard 50/50 interpretation';
+
+	/// en: 'If either die is +, result is Yes-like'
+	String get likelyHint => 'If either die is +, result is Yes-like';
+
+	/// en: 'Quick Reference'
+	String get quickReference => 'Quick Reference';
+
+	/// Short answer names in the dice reference table. An asterisk marks rows with a help tooltip.
+	late final Translations$fateCheck$dialog$reference$en reference = Translations$fateCheck$dialog$reference$en.internal(_root);
+
+	late final Translations$fateCheck$dialog$tooltips$en tooltips = Translations$fateCheck$dialog$tooltips$en.internal(_root);
+
+	/// Keep the dice notation 2dF and 1d6.
+	///
+	/// en: '2dF (Primary + Secondary) + 1d6 Intensity'
+	String get diceInfo => '2dF (Primary + Secondary) + 1d6 Intensity';
 }
 
 // Path: home.clearHistory
@@ -518,6 +2673,610 @@ class Translations$home$history$en {
 	late final Translations$home$history$details$en details = Translations$home$history$details$en.internal(_root);
 }
 
+// Path: immersion.senses
+class Translations$immersion$senses$en {
+	Translations$immersion$senses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'See'
+	String get see => 'See';
+
+	/// en: 'Hear'
+	String get hear => 'Hear';
+
+	/// en: 'Smell'
+	String get smell => 'Smell';
+
+	/// en: 'Feel'
+	String get feel => 'Feel';
+}
+
+// Path: immersion.details
+class Translations$immersion$details$en {
+	Translations$immersion$details$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get see => [
+		'Broken',
+		'Colorful',
+		'Discarded',
+		'Edible',
+		'Liquid',
+		'Natural',
+		'Odd',
+		'Round',
+		'Shiny',
+		'Written',
+	];
+	List<String> get hear => [
+		'Dripping',
+		'Fire',
+		'Footsteps',
+		'Growling',
+		'Laughter',
+		'Music',
+		'Scratching',
+		'Silence',
+		'Talking',
+		'Wind',
+	];
+	List<String> get smell => [
+		'Alcohol',
+		'Blood',
+		'Smoke',
+		'Cooking',
+		'Decay',
+		'Dust',
+		'Flowers',
+		'Leather',
+		'Oil',
+		'Soil',
+	];
+	List<String> get feel => [
+		'Cold',
+		'Damp',
+		'Flexible',
+		'Furry',
+		'Rough',
+		'Sharp',
+		'Slippery',
+		'Smooth',
+		'Sticky',
+		'Warm',
+	];
+}
+
+// Path: immersion.results
+class Translations$immersion$results$en {
+	Translations$immersion$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sensory Detail'
+	String get sensoryTitle => 'Sensory Detail';
+
+	/// en: 'Emotional Atmosphere'
+	String get emotionalTitle => 'Emotional Atmosphere';
+
+	/// en: 'Full Immersion'
+	String get fullTitle => 'Full Immersion';
+
+	/// Sensory detail result, e.g. "You Hear something Dripping Behind". Values come from the tables as written.
+	///
+	/// en: 'You {sense} something {detail} {where}'
+	String sensory({required Object sense, required Object detail, required Object where}) => 'You ${sense} something ${detail} ${where}';
+
+	/// Emotional atmosphere result, e.g. "It causes Fear because it is getting closer".
+	///
+	/// en: 'It causes {emotion} because {cause}'
+	String emotional({required Object emotion, required Object cause}) => 'It causes ${emotion} because ${cause}';
+
+	/// Full immersion result. sense, detail, where and emotion are inserted in lower case.
+	///
+	/// en: 'You {sense} something {detail} {where}, and it causes {emotion} because {cause}'
+	String full({required Object sense, required Object detail, required Object where, required Object emotion, required Object cause}) => 'You ${sense} something ${detail} ${where}, and it causes ${emotion} because ${cause}';
+}
+
+// Path: immersion.display
+class Translations$immersion$display$en {
+	Translations$immersion$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Same sentence as results.sensory, with the values highlighted. Values are inserted in lower case.
+	///
+	/// en: 'You {sense} something {detail} {where}'
+	TextSpan sensory({required InlineSpan sense, required InlineSpan detail, required InlineSpan where}) => TextSpan(children: [
+		const TextSpan(text: 'You '),
+		sense,
+		const TextSpan(text: ' something '),
+		detail,
+		const TextSpan(text: ' '),
+		where,
+	]);
+
+	/// First line of the emotion card. The emotion is inserted in lower case.
+	///
+	/// en: 'It causes {emotion}'
+	TextSpan causes({required InlineSpan emotion}) => TextSpan(children: [
+		const TextSpan(text: 'It causes '),
+		emotion,
+	]);
+
+	/// Second line of the emotion card, continues "It causes fear".
+	///
+	/// en: 'because {cause}'
+	TextSpan because({required InlineSpan cause}) => TextSpan(children: [
+		const TextSpan(text: 'because '),
+		cause,
+	]);
+
+	/// The opposite emotion of the rolled one, shown next to it.
+	///
+	/// en: '(vs {emotion})'
+	String versus({required Object emotion}) => '(vs ${emotion})';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// Skew badges: emotions skewed positive/negative, location skewed closer/further.
+	///
+	/// en: 'Closer'
+	String get closer => 'Closer';
+
+	/// en: 'Further'
+	String get further => 'Further';
+}
+
+// Path: immersion.dialog
+class Translations$immersion$dialog$en {
+	Translations$immersion$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Immersion'
+	String get title => 'Immersion';
+
+	/// en: 'Be your character'
+	String get subtitle => 'Be your character';
+
+	/// en: 'See what they see, feel what they feel. Perfect when you're "stuck" — provides hints about the environment.'
+	String get intro => 'See what they see, feel what they feel. Perfect when you\'re "stuck" — provides hints about the environment.';
+
+	/// en: 'Full Immersion'
+	String get fullTitle => 'Full Immersion';
+
+	/// Uppercase badge. Keep it short.
+	///
+	/// en: 'COMPLETE'
+	String get complete => 'COMPLETE';
+
+	/// Output template shown to the player. Words in brackets are the rolled parts.
+	///
+	/// en: '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"'
+	String get fullQuote => '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"';
+
+	/// en: '5d10 + 1dF → Complete sensory experience'
+	String get fullHint => '5d10 + 1dF → Complete sensory experience';
+
+	/// en: 'Sensory Detail'
+	String get sensoryTitle => 'Sensory Detail';
+
+	/// en: 'Sense'
+	String get sense => 'Sense';
+
+	/// en: 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)'
+	String get senseValues => 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)';
+
+	/// en: 'Detail'
+	String get detail => 'Detail';
+
+	/// en: 'Based on sense (Broken, Colorful, Shiny...)'
+	String get detailValues => 'Based on sense (Broken, Colorful, Shiny...)';
+
+	/// en: 'Where'
+	String get where => 'Where';
+
+	/// en: 'Above, Behind, In The Distance, Next To You...'
+	String get whereValues => 'Above, Behind, In The Distance, Next To You...';
+
+	/// Label before the list of values a die can give. Keep the trailing space.
+	///
+	/// en: '{label} → '
+	String diceReference({required Object label}) => '${label} → ';
+
+	/// en: '3d10 → "You [sense] something [detail] [where]"'
+	String get sensoryHint => '3d10 → "You [sense] something [detail] [where]"';
+
+	/// en: 'Closer'
+	String get closer => 'Closer';
+
+	/// en: 'Near you'
+	String get nearYou => 'Near you';
+
+	/// en: 'Further'
+	String get further => 'Further';
+
+	/// en: 'Far away'
+	String get farAway => 'Far away';
+
+	/// en: 'Distant Senses Only'
+	String get distantSenses => 'Distant Senses Only';
+
+	/// en: 'd6 → See or Hear only (exploration/scouting)'
+	String get distantSensesHint => 'd6 → See or Hear only (exploration/scouting)';
+
+	/// en: 'Emotional Atmosphere'
+	String get emotionalTitle => 'Emotional Atmosphere';
+
+	/// How the Fate die picks the emotion. − and + are die faces.
+	///
+	/// en: 'polarity: (−/blank) negative, (+) positive'
+	String get polarity => 'polarity: (−/blank) negative, (+) positive';
+
+	/// en: 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...'
+	String get opposites => 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...';
+
+	/// en: 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise'
+	String get basicSix => 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise';
+
+	/// en: '2d10 + 1dF → "It causes [emotion] because [cause]"'
+	String get emotionalHint => '2d10 + 1dF → "It causes [emotion] because [cause]"';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Hopeful'
+	String get hopeful => 'Hopeful';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// en: 'Darker'
+	String get darker => 'Darker';
+
+	/// en: 'Basic Emotions Only'
+	String get basicEmotions => 'Basic Emotions Only';
+
+	/// en: 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise'
+	String get basicEmotionsHint => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise';
+
+	/// en: '"You see something discarded behind you, and it causes joy because you were warned about it"'
+	String get example => '"You see something discarded behind you, and it causes joy because you were warned about it"';
+}
+
+// Path: payThePrice.results
+class Translations$payThePrice$results$en {
+	Translations$payThePrice$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pay the Price'
+	String get consequenceTitle => 'Pay the Price';
+
+	/// en: 'Major Plot Twist'
+	String get majorTwistTitle => 'Major Plot Twist';
+}
+
+// Path: payThePrice.display
+class Translations$payThePrice$display$en {
+	Translations$payThePrice$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'PAY THE PRICE'
+	String get consequenceBadge => 'PAY THE PRICE';
+
+	/// en: 'MAJOR PLOT TWIST'
+	String get majorTwistBadge => 'MAJOR PLOT TWIST';
+}
+
+// Path: payThePrice.dialog
+class Translations$payThePrice$dialog$en {
+	Translations$payThePrice$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pay the Price'
+	String get title => 'Pay the Price';
+
+	/// en: 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.'
+	String get intro => 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.';
+
+	/// en: 'Pay The Price'
+	String get rollConsequence => 'Pay The Price';
+
+	/// en: 'Standard consequence (1d10)'
+	String get rollConsequenceHint => 'Standard consequence (1d10)';
+
+	/// en: 'Possible Outcomes:'
+	String get possibleOutcomes => 'Possible Outcomes:';
+
+	/// Short forms of the consequences table, same order. Shown as tiny chips: keep them very short.
+	List<String> get outcomeChips => [
+		'Unintended Effect',
+		'Situation Worsens',
+		'Delayed',
+		'Act Against Intentions',
+		'New Danger',
+		'Community in Danger',
+		'Separated',
+		'Value Lost',
+		'Complication',
+		'Betrayal',
+	];
+
+	/// en: 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:'
+	String get majorTwistHint => 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:';
+
+	/// en: 'Major Plot Twist'
+	String get rollMajorTwist => 'Major Plot Twist';
+
+	/// en: 'Critical failure consequence (1d10)'
+	String get rollMajorTwistHint => 'Critical failure consequence (1d10)';
+
+	/// en: 'Possible Twists:'
+	String get possibleTwists => 'Possible Twists:';
+
+	/// Short forms of the majorTwists table, same order. Shown as tiny chips: keep them very short.
+	List<String> get twistChips => [
+		'Benefits Enemy',
+		'Assumption False',
+		'Dark Secret',
+		'Enemy Allies',
+		'Common Goal',
+		'Diversion',
+		'Secret Alliance',
+		'Someone Returns',
+		'Connected',
+		'Too Late',
+	];
+}
+
+// Path: plotPoint.categories
+class Translations$plotPoint$categories$en {
+	Translations$plotPoint$categories$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Action'
+	String get action => 'Action';
+
+	/// en: 'Tension'
+	String get tension => 'Tension';
+
+	/// en: 'Mystery'
+	String get mystery => 'Mystery';
+
+	/// en: 'Social'
+	String get social => 'Social';
+
+	/// en: 'Personal'
+	String get personal => 'Personal';
+}
+
+// Path: plotPoint.events
+class Translations$plotPoint$events$en {
+	Translations$plotPoint$events$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get action => [
+		'Abduction',
+		'Barrier',
+		'Battle',
+		'Chase',
+		'Collateral',
+		'Crash',
+		'Culmination',
+		'Distraction',
+		'Harm',
+		'Intensify',
+	];
+	List<String> get tension => [
+		'Choice',
+		'Depletion',
+		'Enemy',
+		'Intimidation',
+		'Night',
+		'Public',
+		'Recurrence',
+		'Remote',
+		'Shady',
+		'Trapped',
+	];
+	List<String> get mystery => [
+		'Alternate',
+		'Behavior',
+		'Connected',
+		'Information',
+		'Intercept',
+		'Lucky',
+		'Reappearance',
+		'Revelation',
+		'Secret',
+		'Source',
+	];
+	List<String> get social => [
+		'Agreement',
+		'Gathering',
+		'Government',
+		'Inadequate',
+		'Injustice',
+		'Misbehave',
+		'Outcast',
+		'Outside',
+		'Reinforcements',
+		'Savior',
+	];
+	List<String> get personal => [
+		'Animosity',
+		'Connection',
+		'Dependent',
+		'Ethical',
+		'Flee',
+		'Friend',
+		'Help',
+		'Home',
+		'Humiliation',
+		'Offer',
+	];
+}
+
+// Path: plotPoint.results
+class Translations$plotPoint$results$en {
+	Translations$plotPoint$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interrupt / Plot Point'
+	String get title => 'Interrupt / Plot Point';
+
+	/// Category and event, e.g. "Mystery: Secret".
+	///
+	/// en: '{category}: {event}'
+	String summary({required Object category, required Object event}) => '${category}: ${event}';
+}
+
+// Path: quest.focuses
+class Translations$quest$focuses$en {
+	Translations$quest$focuses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Enemy'
+	String get enemy => 'Enemy';
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Community'
+	String get community => 'Community';
+
+	/// en: 'Person'
+	String get person => 'Person';
+
+	/// en: 'Information'
+	String get information => 'Information';
+
+	/// en: 'Location'
+	String get location => 'Location';
+
+	/// en: 'Object'
+	String get object => 'Object';
+
+	/// en: 'Ally'
+	String get ally => 'Ally';
+}
+
+// Path: quest.locations
+class Translations$quest$locations$en {
+	Translations$quest$locations$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Community'
+	String get community => 'Community';
+
+	/// en: 'Dungeon Feature'
+	String get dungeonFeature => 'Dungeon Feature';
+
+	/// en: 'Dungeon'
+	String get dungeon => 'Dungeon';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Outpost'
+	String get outpost => 'Outpost';
+
+	/// en: 'Settlement'
+	String get settlement => 'Settlement';
+
+	/// en: 'Transportation'
+	String get transportation => 'Transportation';
+
+	/// en: 'Wilderness Feature'
+	String get wildernessFeature => 'Wilderness Feature';
+}
+
+// Path: quest.results
+class Translations$quest$results$en {
+	Translations$quest$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Quest'
+	String get title => 'Quest';
+}
+
+// Path: quest.display
+class Translations$quest$display$en {
+	Translations$quest$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Quest Hook'
+	String get hook => 'Quest Hook';
+
+	/// Caption under the objective chip on the result card.
+	///
+	/// en: 'Objective'
+	String get objective => 'Objective';
+
+	/// Caption under a chip on the result card: "Objective" or the table entry an expanded word was rolled for.
+	///
+	/// en: '({caption})'
+	String chipCaption({required Object caption}) => '(${caption})';
+}
+
 // Path: results.dice
 class Translations$results$dice$en {
 	Translations$results$dice$en.internal(this._root);
@@ -545,6 +3304,110 @@ class Translations$results$dice$en {
 	///
 	/// en: 'Discarded: '
 	String get discarded => 'Discarded: ';
+}
+
+// Path: scale.results
+class Translations$scale$results$en {
+	Translations$scale$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Scale'
+	String get title => 'Scale';
+
+	/// en: 'Scaled Value'
+	String get scaledValueTitle => 'Scaled Value';
+
+	/// A value adjusted by a Scale roll, e.g. "100 → 110.0 (+10%)". {modifier} is a percentage.
+	///
+	/// en: '{base} → {scaled} ({modifier})'
+	String scaledValue({required Object base, required Object scaled, required Object modifier}) => '${base} → ${scaled} (${modifier})';
+}
+
+// Path: scale.guidance
+class Translations$scale$guidance$en {
+	Translations$scale$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The value stays as expected. No adjustment needed.'
+	String get noChange => 'The value stays as expected. No adjustment needed.';
+
+	/// en: 'The value is higher than expected. Consider why it might be more.'
+	String get increase => 'The value is higher than expected. Consider why it might be more.';
+
+	/// en: 'The value is lower than expected. Consider why it might be less.'
+	String get decrease => 'The value is lower than expected. Consider why it might be less.';
+}
+
+// Path: scale.examples
+class Translations$scale$examples$en {
+	Translations$scale$examples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get noChange => [
+		'Shop price: Fair market value',
+		'Monster HP: Standard for this type',
+		'Travel time: Normal conditions',
+	];
+	List<String> get plus10 => [
+		'Shop price: Slightly marked up, popular item',
+		'Monster HP: Well-fed, healthy specimen',
+		'Travel time: Minor detour or delay',
+	];
+	List<String> get plus25 => [
+		'Shop price: Premium quality or limited stock',
+		'Monster HP: Stronger than usual, battle-scarred',
+		'Travel time: Bad weather slowing progress',
+	];
+	List<String> get plus50 => [
+		'Shop price: Rare item, high demand',
+		'Monster HP: Alpha of the pack, veteran',
+		'Travel time: Significant obstacles',
+	];
+	List<String> get plus100 => [
+		'Shop price: Extreme scarcity or luxury goods',
+		'Monster HP: Legendary specimen, ancient',
+		'Travel time: Major complications, double the journey',
+	];
+	List<String> get minus10 => [
+		'Shop price: Small discount, friendly merchant',
+		'Monster HP: Slightly weakened',
+		'Travel time: Good weather, clear roads',
+	];
+	List<String> get minus25 => [
+		'Shop price: Sale or bulk discount',
+		'Monster HP: Wounded, not at full strength',
+		'Travel time: Favorable conditions, shortcuts',
+	];
+	List<String> get minus50 => [
+		'Shop price: Desperate seller, damaged goods',
+		'Monster HP: Badly injured, half dead',
+		'Travel time: Excellent conditions, fast travel',
+	];
+	List<String> get minus100 => [
+		'Shop price: Free! Gift or stolen goods',
+		'Monster HP: Already dying, no fight left',
+		'Travel time: Instantaneous, teleportation?',
+	];
+}
+
+// Path: scale.display
+class Translations$scale$display$en {
+	Translations$scale$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Examples:'
+	String get examples => 'Examples:';
 }
 
 // Path: sessions.selector
@@ -793,6 +3656,1001 @@ class Translations$sessions$persistenceError$en {
 	String get saveFailed => 'Session changes could not be saved. Retry before closing the app.';
 }
 
+// Path: treasure.categories
+class Translations$treasure$categories$en {
+	Translations$treasure$categories$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Trinket'
+	String get trinket => 'Trinket';
+
+	/// en: 'Treasure'
+	String get treasure => 'Treasure';
+
+	/// en: 'Document'
+	String get document => 'Document';
+
+	/// en: 'Accessory'
+	String get accessory => 'Accessory';
+
+	/// en: 'Weapon'
+	String get weapon => 'Weapon';
+
+	/// en: 'Armor'
+	String get armor => 'Armor';
+}
+
+// Path: treasure.columns
+class Translations$treasure$columns$en {
+	Translations$treasure$columns$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Category'
+	String get category => 'Category';
+
+	/// en: 'Quality'
+	String get quality => 'Quality';
+
+	/// en: 'Material'
+	String get material => 'Material';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Container'
+	String get container => 'Container';
+
+	/// en: 'Contents'
+	String get contents => 'Contents';
+
+	/// en: 'Content'
+	String get content => 'Content';
+
+	/// en: 'Subject'
+	String get subject => 'Subject';
+}
+
+// Path: treasure.tables
+class Translations$treasure$tables$en {
+	Translations$treasure$tables$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Trinket columns, d6 each, rows in roll order. Joined by descriptions.item: "{quality} {material} {type}", e.g. "Worn Silver Charm".
+	late final Translations$treasure$tables$trinket$en trinket = Translations$treasure$tables$trinket$en.internal(_root);
+
+	/// Treasure columns, d6 each. Row 1 of containers means "no container": then descriptions.treasureNoContainer is used. Otherwise joined by descriptions.treasure, e.g. "New Satchel full of Art".
+	late final Translations$treasure$tables$treasure$en treasure = Translations$treasure$tables$treasure$en.internal(_root);
+
+	/// Document columns, d6 each. Joined by descriptions.document: "{type} {content} {subject}", e.g. "Scroll Arcane History".
+	late final Translations$treasure$tables$document$en document = Translations$treasure$tables$document$en.internal(_root);
+
+	/// Accessory columns, d6 each. Joined by descriptions.item, e.g. "Simple Silver Necklace".
+	late final Translations$treasure$tables$accessory$en accessory = Translations$treasure$tables$accessory$en.internal(_root);
+
+	/// Weapon columns, d6 each. Joined by descriptions.item, e.g. "Martial Steel Bow".
+	late final Translations$treasure$tables$weapon$en weapon = Translations$treasure$tables$weapon$en.internal(_root);
+
+	/// Armor columns, d6 each. Joined by descriptions.item, e.g. "Broken Mithral Arms".
+	late final Translations$treasure$tables$armor$en armor = Translations$treasure$tables$armor$en.internal(_root);
+}
+
+// Path: treasure.descriptions
+class Translations$treasure$descriptions$en {
+	Translations$treasure$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Trinket, accessory, weapon and armor. Values come from the matching tables. Reorder if your language puts adjectives after nouns.
+	///
+	/// en: '{quality} {material} {type}'
+	String item({required Object quality, required Object material, required Object type}) => '${quality} ${material} ${type}';
+
+	/// Treasure with a container, e.g. "New Satchel full of Art".
+	///
+	/// en: '{quality} {container} full of {contents}'
+	String treasure({required Object quality, required Object container, required Object contents}) => '${quality} ${container} full of ${contents}';
+
+	/// Treasure without a container, e.g. "Dusty Gold Coins".
+	///
+	/// en: '{quality} {contents}'
+	String treasureNoContainer({required Object quality, required Object contents}) => '${quality} ${contents}';
+
+	/// Document: its type, content and subject, e.g. "Scroll Arcane History".
+	///
+	/// en: '{type} {content} {subject}'
+	String document({required Object type, required Object content, required Object subject}) => '${type} ${content} ${subject}';
+}
+
+// Path: treasure.results
+class Translations$treasure$results$en {
+	Translations$treasure$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Item Creation'
+	String get itemCreationTitle => 'Item Creation';
+
+	/// First line of an item creation result, e.g. "Accessory: Simple Silver Necklace".
+	///
+	/// en: '{category}: {item}'
+	String itemLine({required Object category, required Object item}) => '${category}: ${item}';
+
+	/// One rolled property of a created item, as a bullet line.
+	///
+	/// en: '• {property}'
+	String propertyLine({required Object property}) => '• ${property}';
+
+	/// Optional rolled color of a created item, as a bullet line.
+	///
+	/// en: '• Color: {color}'
+	String colorLine({required Object color}) => '• Color: ${color}';
+
+	/// One rolled column with its die, e.g. "Quality: Fine (4)".
+	///
+	/// en: '{label}: {value} ({roll})'
+	String rollDetail({required Object label, required Object value, required Object roll}) => '${label}: ${value} (${roll})';
+}
+
+// Path: treasure.display
+class Translations$treasure$display$en {
+	Translations$treasure$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Properties'
+	String get properties => 'Properties';
+
+	/// A rolled property with its intensity, e.g. "Major Value".
+	///
+	/// en: '{intensity} {property}'
+	String property({required Object intensity, required Object property}) => '${intensity} ${property}';
+}
+
+// Path: treasure.dialog
+class Translations$treasure$dialog$en {
+	Translations$treasure$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Treasure'
+	String get title => 'Treasure';
+
+	/// en: 'Item Creation Procedure:'
+	String get procedureTitle => 'Item Creation Procedure:';
+
+	/// Three numbered steps, one per line. Keep the dice notation.
+	///
+	/// en: '1. Roll 4d6 on Object/Treasure table 2. Roll two properties (1d10+1d6 each) 3. Optionally roll color for appearance/elemental'
+	String get procedureSteps => '1. Roll 4d6 on Object/Treasure table\n2. Roll two properties (1d10+1d6 each)\n3. Optionally roll color for appearance/elemental';
+
+	/// en: 'Include Color (appearance/elemental)'
+	String get includeColor => 'Include Color (appearance/elemental)';
+
+	/// en: 'Create Full Item'
+	String get createFullItem => 'Create Full Item';
+
+	/// What "Create Full Item" rolls. {skew} is empty, " @+" or " @-".
+	///
+	/// en: '4d6 + 2 Properties{skew}'
+	String fullItemFormula({required Object skew}) => '4d6 + 2 Properties${skew}';
+
+	/// en: '4d6 + 2 Properties + Color{skew}'
+	String fullItemFormulaWithColor({required Object skew}) => '4d6 + 2 Properties + Color${skew}';
+
+	/// en: 'Skew:'
+	String get skew => 'Skew:';
+
+	/// en: '@+ = Better, @- = Worse'
+	String get skewHint => '@+ = Better, @- = Worse';
+
+	/// en: 'None'
+	String get skewNone => 'None';
+
+	/// Skew chips. Keep the @+ and @- symbols.
+	///
+	/// en: '@- Worse'
+	String get skewWorse => '@- Worse';
+
+	/// en: '@+ Better'
+	String get skewBetter => '@+ Better';
+
+	/// en: 'Roll 4d6'
+	String get roll4d6 => 'Roll 4d6';
+
+	/// en: 'Random Treasure (4d6)'
+	String get randomTreasure => 'Random Treasure (4d6)';
+
+	/// {skew} is empty, " @+" or " @-".
+	///
+	/// en: 'Category + Properties{skew}'
+	String randomTreasureHint({required Object skew}) => 'Category + Properties${skew}';
+
+	/// en: 'By Category (3d6)'
+	String get byCategory => 'By Category (3d6)';
+
+	/// en: 'Pick a specific category and roll 3d6 for properties:'
+	String get byCategoryHint => 'Pick a specific category and roll 3d6 for properties:';
+
+	/// Column names a category card rolls, e.g. "Quality + Material + Type".
+	///
+	/// en: '{first} + {second} + {third}'
+	String categoryColumns({required Object first, required Object second, required Object third}) => '${first} + ${second} + ${third}';
+
+	/// en: 'Examples'
+	String get examples => 'Examples';
+
+	/// en: 'Basic 4d6:'
+	String get basicExamplesTitle => 'Basic 4d6:';
+
+	/// Example rolls, one per line. Keep the dice values before the colon.
+	///
+	/// en: '2,5,4,2: New satchel full of art. 6,1,5,3: Broken Mithral gloves. 4,4,1,1: Fine wooden headpiece (crown).'
+	String get basicExamples => '2,5,4,2: New satchel full of art.\n6,1,5,3: Broken Mithral gloves.\n4,4,1,1: Fine wooden headpiece (crown).';
+
+	/// en: 'Full Item Creation:'
+	String get fullExamplesTitle => 'Full Item Creation:';
+
+	/// Example of the full procedure, one step per line. Keep the dice values and the indentation.
+	///
+	/// en: '4,3,4,5 → "Accessory: Simple Silver Necklace" Property: 9,5 → Major Value Property: 5,4 → Moderate Power (A normal-looking necklace that grants power!)'
+	String get fullExamples => '4,3,4,5 → "Accessory: Simple Silver Necklace"\n  Property: 9,5 → Major Value\n  Property: 5,4 → Moderate Power\n(A normal-looking necklace that grants power!)';
+}
+
+// Path: wilderness.encounters
+class Translations$wilderness$encounters$en {
+	Translations$wilderness$encounters$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Weather'
+	String get weather => 'Weather';
+
+	/// en: 'Challenge'
+	String get challenge => 'Challenge';
+
+	/// en: 'Dungeon'
+	String get dungeon => 'Dungeon';
+
+	/// en: 'River/Road'
+	String get riverRoad => 'River/Road';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Settlement/Camp'
+	String get settlementCamp => 'Settlement/Camp';
+
+	/// en: 'Advance Plot'
+	String get advancePlot => 'Advance Plot';
+
+	/// en: 'Destination/Lost'
+	String get destinationLost => 'Destination/Lost';
+}
+
+// Path: wilderness.results
+class Translations$wilderness$results$en {
+	Translations$wilderness$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Wilderness Area'
+	String get areaTitle => 'Wilderness Area';
+
+	/// en: 'Wilderness Transition'
+	String get transitionTitle => 'Wilderness Transition';
+
+	/// en: 'Set Wilderness Position'
+	String get positionSetTitle => 'Set Wilderness Position';
+
+	/// en: 'Wilderness Encounter'
+	String get encounterTitle => 'Wilderness Encounter';
+
+	/// en: 'Weather'
+	String get weatherTitle => 'Weather';
+
+	/// en: 'Monster Level'
+	String get monsterLevelTitle => 'Monster Level';
+
+	/// {modifier} is a number, {advantage} is a dice symbol (+, - or 0). Keep the +/@ notation.
+	///
+	/// en: 'Level {level} (+{modifier}@{advantage})'
+	String monsterLevel({required Object level, required Object modifier, required Object advantage}) => 'Level ${level} (+${modifier}@${advantage})';
+
+	/// A wilderness area with its weather modifier, e.g. "Tropical Grassland (+3)".
+	///
+	/// en: '{area} (+{modifier})'
+	String areaWithModifier({required Object area, required Object modifier}) => '${area} (+${modifier})';
+}
+
+// Path: wilderness.followUp
+class Translations$wilderness$followUp$en {
+	Translations$wilderness$followUp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Physical and mental challenge with their difficulty classes. Keep "DC" unless your language has a standard abbreviation.
+	///
+	/// en: '{physical} DC{physicalDc} / {mental} DC{mentalDc}'
+	String challenge({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} DC${physicalDc} / ${mental} DC${mentalDc}';
+}
+
+// Path: wilderness.display
+class Translations$wilderness$display$en {
+	Translations$wilderness$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'POSITION SET'
+	String get positionSet => 'POSITION SET';
+
+	/// en: 'TRANSITION'
+	String get transition => 'TRANSITION';
+
+	/// en: 'INITIALIZE'
+	String get initialize => 'INITIALIZE';
+
+	/// en: 'ENCOUNTER'
+	String get encounter => 'ENCOUNTER';
+
+	/// en: 'LOST'
+	String get lost => 'LOST';
+
+	/// en: 'Now Lost!'
+	String get nowLost => 'Now Lost!';
+
+	/// en: 'Found!'
+	String get found => 'Found!';
+
+	/// en: 'Boss: {name}'
+	String boss({required Object name}) => 'Boss: ${name}';
+
+	/// Shown under old encounters saved without their follow-up roll.
+	late final Translations$wilderness$display$followUpHint$en followUpHint = Translations$wilderness$display$followUpHint$en.internal(_root);
+}
+
+// Path: wilderness.dialog
+class Translations$wilderness$dialog$en {
+	Translations$wilderness$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Wilderness'
+	String get title => 'Wilderness';
+
+	/// en: 'Reset Wilderness?'
+	String get resetTitle => 'Reset Wilderness?';
+
+	/// en: 'This will clear the current wilderness state. You will need to initialize a new starting area.'
+	String get resetMessage => 'This will clear the current wilderness state. You will need to initialize a new starting area.';
+
+	/// en: 'Reset'
+	String get reset => 'Reset';
+
+	/// en: 'Wilderness state reset'
+	String get resetDone => 'Wilderness state reset';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Initialize Random Area'
+	String get initializeRandom => 'Initialize Random Area';
+
+	/// en: 'Start in a random environment (1d10 + 1dF)'
+	String get initializeRandomHint => 'Start in a random environment (1d10 + 1dF)';
+
+	/// en: 'Hide Picker'
+	String get hidePicker => 'Hide Picker';
+
+	/// en: 'Set Known Position...'
+	String get setKnownPosition => 'Set Known Position...';
+
+	/// en: 'Start from an existing location'
+	String get setKnownPositionHint => 'Start from an existing location';
+
+	/// en: 'Transition to Next Area'
+	String get transition => 'Transition to Next Area';
+
+	/// en: 'Move to adjacent area (2dF env + 1dF type)'
+	String get transitionHint => 'Move to adjacent area (2dF env + 1dF type)';
+
+	/// en: 'Change Position...'
+	String get changePosition => 'Change Position...';
+
+	/// en: 'Set to a different location'
+	String get changePositionHint => 'Set to a different location';
+
+	/// en: 'Set Position'
+	String get setPosition => 'Set Position';
+
+	/// en: 'Encounters'
+	String get encounters => 'Encounters';
+
+	/// en: 'Dangerous'
+	String get dangerous => 'Dangerous';
+
+	/// en: 'Disadvantage'
+	String get disadvantage => 'Disadvantage';
+
+	/// en: 'Map/Guide'
+	String get mapGuide => 'Map/Guide';
+
+	/// en: 'Advantage'
+	String get advantage => 'Advantage';
+
+	/// en: 'Roll Encounter'
+	String get rollEncounter => 'Roll Encounter';
+
+	/// dice is a formula like d10 or d6@-
+	///
+	/// en: 'What happens? ({dice})'
+	String rollEncounterHint({required Object dice}) => 'What happens? (${dice})';
+
+	/// en: 'LOST - using d6 for encounters'
+	String get lostBanner => 'LOST - using d6 for encounters';
+
+	/// en: 'No longer lost - using d10'
+	String get foundDone => 'No longer lost - using d10';
+
+	/// en: 'Mark Found'
+	String get markFound => 'Mark Found';
+
+	/// en: 'LOST'
+	String get lost => 'LOST';
+
+	/// en: 'Weather'
+	String get weather => 'Weather';
+
+	/// en: 'Hazard'
+	String get hazard => 'Hazard';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Monster Level'
+	String get monsterLevel => 'Monster Level';
+
+	/// en: 'Roll Monster Level'
+	String get rollMonsterLevel => 'Roll Monster Level';
+
+	/// en: 'Based on {environment} ({formula})'
+	String rollMonsterLevelHint({required Object environment, required Object formula}) => 'Based on ${environment} (${formula})';
+
+	/// en: '1d6+modifier with advantage/disadvantage'
+	String get rollMonsterLevelDefaultHint => '1d6+modifier with advantage/disadvantage';
+}
+
+// Path: challenge.dialog.scenarios
+class Translations$challenge$dialog$scenarios$en {
+	Translations$challenge$dialog$scenarios$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Capture an elusive creature'
+	String get elusiveCreature => 'Capture an elusive creature';
+
+	/// en: 'Communicate with natives'
+	String get natives => 'Communicate with natives';
+
+	/// en: 'Display martial arts/tai chi'
+	String get martialArts => 'Display martial arts/tai chi';
+}
+
+// Path: details.guidance.texts
+class Translations$details$guidance$texts$en {
+	Translations$details$guidance$texts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$details$guidance$texts$negativeEmotion$en negativeEmotion = Translations$details$guidance$texts$negativeEmotion$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsPc$en disfavorsPc = Translations$details$guidance$texts$disfavorsPc$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsThread$en disfavorsThread = Translations$details$guidance$texts$disfavorsThread$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsNpc$en disfavorsNpc = Translations$details$guidance$texts$disfavorsNpc$en.internal(_root);
+	late final Translations$details$guidance$texts$history$en history = Translations$details$guidance$texts$history$en.internal(_root);
+	late final Translations$details$guidance$texts$property$en property = Translations$details$guidance$texts$property$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsNpc$en favorsNpc = Translations$details$guidance$texts$favorsNpc$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsThread$en favorsThread = Translations$details$guidance$texts$favorsThread$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsPc$en favorsPc = Translations$details$guidance$texts$favorsPc$en.internal(_root);
+	late final Translations$details$guidance$texts$positiveEmotion$en positiveEmotion = Translations$details$guidance$texts$positiveEmotion$en.internal(_root);
+}
+
+// Path: details.guidance.followUpRolls
+class Translations$details$guidance$followUpRolls$en {
+	Translations$details$guidance$followUpRolls$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll on your Thread list'
+	String get thread => 'Roll on your Thread list';
+
+	/// en: 'Roll on your Character list'
+	String get npc => 'Roll on your Character list';
+
+	/// en: 'Roll History (d10)'
+	String get history => 'Roll History (d10)';
+
+	/// en: 'Roll Property (d10 + d6)'
+	String get property => 'Roll Property (d10 + d6)';
+}
+
+// Path: details.guidance.skewNotes
+class Translations$details$guidance$skewNotes$en {
+	Translations$details$guidance$skewNotes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use the Immersion table's "and it causes" column for emotion ideas.'
+	String get emotion => 'Use the Immersion table\'s "and it causes" column for emotion ideas.';
+
+	/// en: 'Advantage → More recent. Disadvantage → Further in the past.'
+	String get history => 'Advantage → More recent. Disadvantage → Further in the past.';
+}
+
+// Path: dungeon.results.twoPassTitle
+class Translations$dungeon$results$twoPassTitle$en {
+	Translations$dungeon$results$twoPassTitle$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Two-Pass Map (1d10@+ until 1st doubles)'
+	String get beforeDoubles => 'Two-Pass Map (1d10@+ until 1st doubles)';
+
+	/// en: 'Two-Pass Map (1d10@- after 1st doubles)'
+	String get afterDoubles => 'Two-Pass Map (1d10@- after 1st doubles)';
+
+	/// en: 'Two-Pass Map (2nd DOUBLES - STOP!)'
+	String get stop => 'Two-Pass Map (2nd DOUBLES - STOP!)';
+}
+
+// Path: dungeon.dialog.status
+class Translations$dungeon$dialog$status$en {
+	Translations$dungeon$dialog$status$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '1d10@- (after 1st doubles)'
+	String get twoPassAfterDoubles => '1d10@- (after 1st doubles)';
+
+	/// en: '1d10@+ (until 1st doubles)'
+	String get twoPassBeforeDoubles => '1d10@+ (until 1st doubles)';
+
+	/// en: '1d10@- Entering (until doubles)'
+	String get entering => '1d10@- Entering (until doubles)';
+
+	/// en: '1d10@+ Exploring (after doubles)'
+	String get exploring => '1d10@+ Exploring (after doubles)';
+}
+
+// Path: expectationCheck.outcomes.labels
+class Translations$expectationCheck$outcomes$labels$en {
+	Translations$expectationCheck$outcomes$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expected (Intensified)'
+	String get expectedIntensified => 'Expected (Intensified)';
+
+	/// en: 'Expected'
+	String get expected => 'Expected';
+
+	/// en: 'Next Most Expected'
+	String get nextMostExpected => 'Next Most Expected';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Modified Idea'
+	String get modifiedIdea => 'Modified Idea';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'Opposite'
+	String get opposite => 'Opposite';
+
+	/// en: 'Opposite (Intensified)'
+	String get oppositeIntensified => 'Opposite (Intensified)';
+}
+
+// Path: expectationCheck.outcomes.descriptions
+class Translations$expectationCheck$outcomes$descriptions$en {
+	Translations$expectationCheck$outcomes$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your expectation is completely correct, with emphasis!'
+	String get expectedIntensified => 'Your expectation is completely correct, with emphasis!';
+
+	/// en: 'Your expectation is correct.'
+	String get expected => 'Your expectation is correct.';
+
+	/// en: 'Not your first expectation, but your second choice occurs.'
+	String get nextMostExpected => 'Not your first expectation, but your second choice occurs.';
+
+	/// en: 'Your expectation is modified in a way that HELPS your character.'
+	String get favorable => 'Your expectation is modified in a way that HELPS your character.';
+
+	/// en: 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.'
+	String get modifiedIdea => 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.';
+
+	/// en: 'Your expectation is modified in a way that HURTS your character.'
+	String get unfavorable => 'Your expectation is modified in a way that HURTS your character.';
+
+	/// en: 'The opposite of your expectation occurs.'
+	String get opposite => 'The opposite of your expectation occurs.';
+
+	/// en: 'The opposite of your expectation occurs, with emphasis!'
+	String get oppositeIntensified => 'The opposite of your expectation occurs, with emphasis!';
+}
+
+// Path: expectationCheck.outcomes.npcBehavior
+class Translations$expectationCheck$outcomes$npcBehavior$en {
+	Translations$expectationCheck$outcomes$npcBehavior$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'NPC does exactly what you expected, emphatically!'
+	String get expectedIntensified => 'NPC does exactly what you expected, emphatically!';
+
+	/// en: 'NPC does what you expected.'
+	String get expected => 'NPC does what you expected.';
+
+	/// en: 'NPC does your second-most-likely expectation.'
+	String get nextMostExpected => 'NPC does your second-most-likely expectation.';
+
+	/// en: 'NPC behavior benefits you more than expected.'
+	String get favorable => 'NPC behavior benefits you more than expected.';
+
+	/// en: 'The NPC's action is inspired by the Modifier + Idea. How does it twist their behavior?'
+	String get modifiedIdea => 'The NPC\'s action is inspired by the Modifier + Idea. How does it twist their behavior?';
+
+	/// en: 'NPC behavior is less helpful than expected.'
+	String get unfavorable => 'NPC behavior is less helpful than expected.';
+
+	/// en: 'NPC does the opposite of what you expected.'
+	String get opposite => 'NPC does the opposite of what you expected.';
+
+	/// en: 'NPC does the opposite of what you expected, emphatically!'
+	String get oppositeIntensified => 'NPC does the opposite of what you expected, emphatically!';
+}
+
+// Path: expectationCheck.outcomes.guidance
+class Translations$expectationCheck$outcomes$guidance$en {
+	Translations$expectationCheck$outcomes$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your expectation is mostly correct, but with a twist that benefits you.'
+	String get favorable => 'Your expectation is mostly correct, but with a twist that benefits you.';
+
+	/// en: 'Your expectation is mostly correct, but with a twist that creates difficulty.'
+	String get unfavorable => 'Your expectation is mostly correct, but with a twist that creates difficulty.';
+
+	/// en: 'Something unexpected. Let these words inspire how your expectation twists.'
+	String get modifiedIdea => 'Something unexpected. Let these words inspire how your expectation twists.';
+}
+
+// Path: expectationCheck.dialog.chips
+class Translations$expectationCheck$dialog$chips$en {
+	Translations$expectationCheck$dialog$chips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Expected!'
+	String get expectedIntensified => 'Expected!';
+
+	/// en: 'Expected'
+	String get expected => 'Expected';
+
+	/// en: 'Next Most'
+	String get nextMost => 'Next Most';
+
+	/// en: 'Favorable*'
+	String get favorable => 'Favorable*';
+
+	/// en: 'Unfavorable*'
+	String get unfavorable => 'Unfavorable*';
+
+	/// en: 'Mod+Idea*'
+	String get modifiedIdea => 'Mod+Idea*';
+
+	/// en: 'Opposite'
+	String get opposite => 'Opposite';
+
+	/// en: 'Opposite!'
+	String get oppositeIntensified => 'Opposite!';
+}
+
+// Path: expectationCheck.dialog.tooltips
+class Translations$expectationCheck$dialog$tooltips$en {
+	Translations$expectationCheck$dialog$tooltips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'HELPS your character's situation. Ask: What modification benefits them?'
+	String get favorable => 'HELPS your character\'s situation.\nAsk: What modification benefits them?';
+
+	/// en: 'HURTS your character's situation. Ask: What modification works against them?'
+	String get unfavorable => 'HURTS your character\'s situation.\nAsk: What modification works against them?';
+
+	/// en: 'Twist your expectation using the auto-rolled Modifier + Idea pair.'
+	String get modifiedIdea => 'Twist your expectation using the\nauto-rolled Modifier + Idea pair.';
+}
+
+// Path: fateCheck.outcomes.labels
+class Translations$fateCheck$outcomes$labels$en {
+	Translations$fateCheck$outcomes$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'No, and...'
+	String get noAnd => 'No, and...';
+
+	/// en: 'No, because...'
+	String get noBecause => 'No, because...';
+
+	/// en: 'No'
+	String get no => 'No';
+
+	/// en: 'No, but...'
+	String get noBut => 'No, but...';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Yes, but...'
+	String get yesBut => 'Yes, but...';
+
+	/// en: 'Yes'
+	String get yes => 'Yes';
+
+	/// en: 'Yes, because...'
+	String get yesBecause => 'Yes, because...';
+
+	/// en: 'Yes, and...'
+	String get yesAnd => 'Yes, and...';
+}
+
+// Path: fateCheck.outcomes.descriptions
+class Translations$fateCheck$outcomes$descriptions$en {
+	Translations$fateCheck$outcomes$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Strong No - with additional negative consequence'
+	String get noAnd => 'Strong No - with additional negative consequence';
+
+	/// en: 'No - discover WHY using the Intensity to scale the reason'
+	String get noBecause => 'No - discover WHY using the Intensity to scale the reason';
+
+	/// en: 'Plain No answer (Likely/Unlikely mode)'
+	String get no => 'Plain No answer (Likely/Unlikely mode)';
+
+	/// en: 'No - but with a silver lining'
+	String get noBut => 'No - but with a silver lining';
+
+	/// en: 'The answer is whatever outcome would HURT your character most in this situation'
+	String get unfavorable => 'The answer is whatever outcome would HURT your character most in this situation';
+
+	/// en: 'The answer is whatever outcome would HELP your character most in this situation'
+	String get favorable => 'The answer is whatever outcome would HELP your character most in this situation';
+
+	/// en: 'Yes - but with a complication'
+	String get yesBut => 'Yes - but with a complication';
+
+	/// en: 'Plain Yes answer (Likely/Unlikely mode)'
+	String get yes => 'Plain Yes answer (Likely/Unlikely mode)';
+
+	/// en: 'Yes - discover WHY using the Intensity to scale the reason'
+	String get yesBecause => 'Yes - discover WHY using the Intensity to scale the reason';
+
+	/// en: 'Strong Yes - with additional benefit'
+	String get yesAnd => 'Strong Yes - with additional benefit';
+}
+
+// Path: fateCheck.outcomes.guidance
+class Translations$fateCheck$outcomes$guidance$en {
+	Translations$fateCheck$outcomes$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Consider your character's current goal. What answer would help them succeed?'
+	String get favorable => 'Consider your character\'s current goal. What answer would help them succeed?';
+
+	/// en: 'Consider your character's current goal. What answer would create the most difficulty?'
+	String get unfavorable => 'Consider your character\'s current goal. What answer would create the most difficulty?';
+
+	/// en: 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.'
+	String get yesBecause => 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
+
+	/// en: 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.'
+	String get noBecause => 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.';
+}
+
+// Path: fateCheck.outcomes.examples
+class Translations$fateCheck$outcomes$examples$en {
+	Translations$fateCheck$outcomes$examples$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get favorable => [
+		'Looking for someone? → "No, not busy" (easy to spot them)',
+		'Trying to hide? → "Yes, busy" (easier to blend in)',
+	];
+	List<String> get unfavorable => [
+		'Looking for someone? → "Yes, busy" (hard to find them)',
+		'Trying to hide? → "No, not busy" (you stand out)',
+	];
+	List<String> get yesBecause => [
+		'Minor (1-2): "Yes, busier than usual - birthday party"',
+		'Major (5-6): "Yes, packed tight - popular band playing!"',
+	];
+	List<String> get noBecause => [
+		'Minor (1-2): "No, quieter than normal - slow afternoon"',
+		'Major (5-6): "No, completely empty - everyone fled town"',
+	];
+}
+
+// Path: fateCheck.triggers.labels
+class Translations$fateCheck$triggers$labels$en {
+	Translations$fateCheck$triggers$labels$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random Event!'
+	String get randomEvent => 'Random Event!';
+
+	/// en: 'Invalid Assumption!'
+	String get invalidAssumption => 'Invalid Assumption!';
+}
+
+// Path: fateCheck.triggers.descriptions
+class Translations$fateCheck$triggers$descriptions$en {
+	Translations$fateCheck$triggers$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Something unexpected happens. See the auto-rolled Random Event below.'
+	String get randomEvent => 'Something unexpected happens. See the auto-rolled Random Event below.';
+
+	/// en: 'Something about your question was built on a false assumption. Re-examine what you thought was true.'
+	String get invalidAssumption => 'Something about your question was built on a false assumption. Re-examine what you thought was true.';
+}
+
+// Path: fateCheck.dialog.reference
+class Translations$fateCheck$dialog$reference$en {
+	Translations$fateCheck$dialog$reference$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Yes And'
+	String get yesAnd => 'Yes And';
+
+	/// en: 'Yes Because*'
+	String get yesBecause => 'Yes Because*';
+
+	/// en: 'Yes But'
+	String get yesBut => 'Yes But';
+
+	/// en: 'Favorable*'
+	String get favorable => 'Favorable*';
+
+	/// en: 'Random Event'
+	String get randomEvent => 'Random Event';
+
+	/// en: 'Invalid*'
+	String get invalid => 'Invalid*';
+
+	/// en: 'Unfavorable*'
+	String get unfavorable => 'Unfavorable*';
+
+	/// en: 'No But'
+	String get noBut => 'No But';
+
+	/// en: 'No Because*'
+	String get noBecause => 'No Because*';
+
+	/// en: 'No And'
+	String get noAnd => 'No And';
+}
+
+// Path: fateCheck.dialog.tooltips
+class Translations$fateCheck$dialog$tooltips$en {
+	Translations$fateCheck$dialog$tooltips$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use Intensity to scale the reason WHY'
+	String get because => 'Use Intensity to scale the reason WHY';
+
+	/// en: 'Answer = what HELPS your character'
+	String get favorable => 'Answer = what HELPS your character';
+
+	/// en: 'Your question has a false assumption'
+	String get invalid => 'Your question has a false assumption';
+
+	/// en: 'Answer = what HURTS your character'
+	String get unfavorable => 'Answer = what HURTS your character';
+}
+
 // Path: home.history.details
 class Translations$home$history$details$en {
 	Translations$home$history$details$en.internal(this._root);
@@ -830,6 +4688,444 @@ class Translations$home$history$details$en {
 	String positionSet({required Object position}) => '📍 Set position: ${position}';
 }
 
+// Path: treasure.tables.trinket
+class Translations$treasure$tables$trinket$en {
+	Translations$treasure$tables$trinket$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Damaged',
+		'Worn',
+		'Simple',
+		'Exceptional',
+		'Magic',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Leather',
+		'Silver',
+		'Gold',
+		'Gem',
+	];
+	List<String> get types => [
+		'Toy/Game',
+		'Bottle',
+		'Instrument',
+		'Charm',
+		'Tool',
+		'Key',
+	];
+}
+
+// Path: treasure.tables.treasure
+class Translations$treasure$tables$treasure$en {
+	Translations$treasure$tables$treasure$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Dusty',
+		'Worn',
+		'Sturdy',
+		'Fine',
+		'New',
+		'Ornate',
+	];
+	List<String> get containers => [
+		'None',
+		'Pouch',
+		'Box',
+		'Satchel',
+		'Crate',
+		'Chest',
+	];
+	List<String> get contents => [
+		'Food',
+		'Art',
+		'Deed',
+		'Silver Coins',
+		'Gold Coins',
+		'Gems',
+	];
+}
+
+// Path: treasure.tables.document
+class Translations$treasure$tables$document$en {
+	Translations$treasure$tables$document$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get types => [
+		'Song',
+		'Picture',
+		'Letter/Note',
+		'Scroll',
+		'Journal',
+		'Book',
+	];
+	List<String> get contents => [
+		'Lewd',
+		'Common',
+		'Map',
+		'Prophecy',
+		'Arcane',
+		'Forbidden',
+	];
+	List<String> get subjects => [
+		'Religion',
+		'Art',
+		'Science',
+		'Creatures',
+		'History',
+		'Magic',
+	];
+}
+
+// Path: treasure.tables.accessory
+class Translations$treasure$tables$accessory$en {
+	Translations$treasure$tables$accessory$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Ruined',
+		'Crude',
+		'Simple',
+		'Fine',
+		'Crafted',
+		'Magic',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Leather',
+		'Silver',
+		'Gold',
+		'Gem',
+	];
+	List<String> get types => [
+		'Headpiece',
+		'Emblem',
+		'Earring',
+		'Bracelet',
+		'Necklace',
+		'Ring',
+	];
+}
+
+// Path: treasure.tables.weapon
+class Translations$treasure$tables$weapon$en {
+	Translations$treasure$tables$weapon$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Improvised',
+		'Rough',
+		'Simple',
+		'Martial',
+		'Masterwork',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Steel',
+		'Silver',
+		'Mithral',
+		'Adamantine',
+	];
+	List<String> get types => [
+		'Axe/Hammer',
+		'Halberd/Spear',
+		'Sword/Dagger',
+		'Staff/Wand',
+		'Bow',
+		'Exotic',
+	];
+}
+
+// Path: treasure.tables.armor
+class Translations$treasure$tables$armor$en {
+	Translations$treasure$tables$armor$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Crude',
+		'Rough',
+		'Simple',
+		'Martial',
+		'Masterwork',
+	];
+	List<String> get materials => [
+		'Cloth',
+		'Leather',
+		'Bone',
+		'Steel',
+		'Mithral',
+		'Adamantine',
+	];
+	List<String> get types => [
+		'Helmet',
+		'Torso',
+		'Arms',
+		'Legs',
+		'Shield',
+		'Full Suit',
+	];
+}
+
+// Path: wilderness.display.followUpHint
+class Translations$wilderness$display$followUpHint$en {
+	Translations$wilderness$display$followUpHint$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll Monster Encounter'
+	String get monster => 'Roll Monster Encounter';
+
+	/// en: 'Roll Natural Hazard'
+	String get naturalHazard => 'Roll Natural Hazard';
+
+	/// en: 'Roll Weather'
+	String get weather => 'Roll Weather';
+
+	/// en: 'Roll Challenge'
+	String get challenge => 'Roll Challenge';
+
+	/// en: 'Roll Dungeon'
+	String get dungeon => 'Roll Dungeon';
+
+	/// en: 'Roll Feature'
+	String get feature => 'Roll Feature';
+
+	/// en: 'Roll for details'
+	String get other => 'Roll for details';
+}
+
+// Path: details.guidance.texts.negativeEmotion
+class Translations$details$guidance$texts$negativeEmotion$en with DetailGuidanceText {
+	Translations$details$guidance$texts$negativeEmotion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" should evoke a negative emotion from your character.'
+	@override String get description => 'The "thing" should evoke a negative emotion from your character.';
+
+	/// en: 'What negative emotion does this evoke?'
+	@override String get prompt => 'What negative emotion does this evoke?';
+
+	@override List<String> get examples => [
+		'A sword that is jagged, rusted, and bloodstained → Disgust',
+		'A letter with a wax seal you recognize → Dread',
+		'An empty room where someone should be → Worry',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsPc
+class Translations$details$guidance$texts$disfavorsPc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsPc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Whatever this "thing" is, it works against your character.'
+	@override String get description => 'Whatever this "thing" is, it works against your character.';
+
+	/// en: 'How does this hurt or hinder you?'
+	@override String get prompt => 'How does this hurt or hinder you?';
+
+	@override List<String> get examples => [
+		'A mushroom with poisonous spores',
+		'A door that\'s locked from the other side',
+		'A witness who saw you at the scene',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsThread
+class Translations$details$guidance$texts$disfavorsThread$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that works against one of your active threads/quests.'
+	@override String get description => 'The "thing" has a detail that works against one of your active threads/quests.';
+
+	/// en: 'Which thread does this hinder? How?'
+	@override String get prompt => 'Which thread does this hinder? How?';
+
+	@override List<String> get examples => [
+		'A letter reveals the enemy has already fled',
+		'The key you needed was destroyed in the fire',
+		'Your contact has switched sides',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsNpc
+class Translations$details$guidance$texts$disfavorsNpc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsNpc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that works against an NPC on your Character list.'
+	@override String get description => 'The "thing" has a detail that works against an NPC on your Character list.';
+
+	/// en: 'Which NPC does this hurt? How?'
+	@override String get prompt => 'Which NPC does this hurt? How?';
+
+	@override List<String> get examples => [
+		'A complication that benefits your rival',
+		'News that threatens an ally\'s position',
+		'An object that reveals an NPC\'s secret',
+	];
+}
+
+// Path: details.guidance.texts.history
+class Translations$details$guidance$texts$history$en with DetailGuidanceText {
+	Translations$details$guidance$texts$history$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" connects to something from the past. Roll on the History table.'
+	@override String get description => 'The "thing" connects to something from the past. Roll on the History table.';
+
+	/// en: 'What past event does this connect to?'
+	@override String get prompt => 'What past event does this connect to?';
+
+	@override List<String> get examples => [
+		'This symbol appeared in a previous scene',
+		'You recognize this from your backstory',
+		'This relates to an earlier thread',
+	];
+}
+
+// Path: details.guidance.texts.property
+class Translations$details$guidance$texts$property$en with DetailGuidanceText {
+	Translations$details$guidance$texts$property$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has notable properties. Roll on the Property table.'
+	@override String get description => 'The "thing" has notable properties. Roll on the Property table.';
+
+	/// en: 'What properties does this have?'
+	@override String get prompt => 'What properties does this have?';
+
+	@override List<String> get examples => [
+		'Examine the object\'s Age, Durability, Value...',
+		'Determine the NPC\'s Style, Power, Rarity...',
+		'Describe the location\'s Size, Quality, Familiarity...',
+	];
+}
+
+// Path: details.guidance.texts.favorsNpc
+class Translations$details$guidance$texts$favorsNpc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsNpc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that benefits an NPC on your Character list.'
+	@override String get description => 'The "thing" has a detail that benefits an NPC on your Character list.';
+
+	/// en: 'Which NPC does this help? How?'
+	@override String get prompt => 'Which NPC does this help? How?';
+
+	@override List<String> get examples => [
+		'Information that clears an ally\'s name',
+		'Resources that strengthen a friend\'s position',
+		'A development that aids someone\'s goals',
+	];
+}
+
+// Path: details.guidance.texts.favorsThread
+class Translations$details$guidance$texts$favorsThread$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that advances one of your active threads/quests.'
+	@override String get description => 'The "thing" has a detail that advances one of your active threads/quests.';
+
+	/// en: 'Which thread does this advance? How?'
+	@override String get prompt => 'Which thread does this advance? How?';
+
+	@override List<String> get examples => [
+		'A letter with a clue for finding the enemy',
+		'A map showing the hidden entrance',
+		'Evidence that confirms your suspicions',
+	];
+}
+
+// Path: details.guidance.texts.favorsPc
+class Translations$details$guidance$texts$favorsPc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsPc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Whatever this "thing" is, it benefits your character.'
+	@override String get description => 'Whatever this "thing" is, it benefits your character.';
+
+	/// en: 'How does this help or benefit you?'
+	@override String get prompt => 'How does this help or benefit you?';
+
+	@override List<String> get examples => [
+		'A hidden passage that provides escape',
+		'A document that proves your innocence',
+		'A potion that\'s exactly what you needed',
+	];
+}
+
+// Path: details.guidance.texts.positiveEmotion
+class Translations$details$guidance$texts$positiveEmotion$en with DetailGuidanceText {
+	Translations$details$guidance$texts$positiveEmotion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" should evoke a positive emotion from your character.'
+	@override String get description => 'The "thing" should evoke a positive emotion from your character.';
+
+	/// en: 'What positive emotion does this evoke?'
+	@override String get prompt => 'What positive emotion does this evoke?';
+
+	@override List<String> get examples => [
+		'A familiar crest on a shield → Relief, recognition',
+		'A hidden compartment with supplies → Joy, hope',
+		'A note from an old friend → Warmth, nostalgia',
+	];
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -849,6 +5145,82 @@ extension on Translations {
 			'about.developer.github' => 'GitHub',
 			'about.developer.source' => 'Source',
 			'about.footer' => 'Happy adventuring!',
+			'challenge.physicalSkills.0' => 'Medicine',
+			'challenge.physicalSkills.1' => 'Survival',
+			'challenge.physicalSkills.2' => 'Animal Handling',
+			'challenge.physicalSkills.3' => 'Performance',
+			'challenge.physicalSkills.4' => 'Intimidation',
+			'challenge.physicalSkills.5' => 'Perception',
+			'challenge.physicalSkills.6' => 'Sleight of Hand',
+			'challenge.physicalSkills.7' => 'Stealth',
+			'challenge.physicalSkills.8' => 'Acrobatics',
+			'challenge.physicalSkills.9' => 'Athletics',
+			'challenge.mentalSkills.0' => 'Tool',
+			'challenge.mentalSkills.1' => 'Nature',
+			'challenge.mentalSkills.2' => 'Investigate',
+			'challenge.mentalSkills.3' => 'Persuasion',
+			'challenge.mentalSkills.4' => 'Deception',
+			'challenge.mentalSkills.5' => 'Language',
+			'challenge.mentalSkills.6' => 'Religion',
+			'challenge.mentalSkills.7' => 'Arcana',
+			'challenge.mentalSkills.8' => 'History',
+			'challenge.mentalSkills.9' => 'Insight',
+			'challenge.types.physical' => 'Physical',
+			'challenge.types.mental' => 'Mental',
+			'challenge.dcMethods.random' => 'Random',
+			'challenge.dcMethods.easy' => 'Easy',
+			'challenge.dcMethods.hard' => 'Hard',
+			'challenge.dcMethods.balanced' => 'Balanced',
+			'challenge.chances.veryUnlikely' => 'Very Unlikely',
+			'challenge.chances.unlikely' => 'Unlikely',
+			'challenge.chances.possible' => 'Possible',
+			'challenge.chances.evenOdds' => 'Even Odds',
+			'challenge.chances.likely' => 'Likely',
+			'challenge.chances.veryLikely' => 'Very Likely',
+			'challenge.chances.almostCertain' => 'Almost Certain',
+			'challenge.results.fullTitle' => 'Challenge',
+			'challenge.results.dcTitle' => 'DC',
+			'challenge.results.quickDcTitle' => 'Quick DC',
+			'challenge.results.physicalTitle' => 'Physical Challenge',
+			'challenge.results.mentalTitle' => 'Mental Challenge',
+			'challenge.results.percentTitle' => '% Chance',
+			'challenge.results.dc' => ({required Object dc}) => 'DC ${dc}',
+			'challenge.results.dcMethod' => ({required Object method, required Object dice}) => '${method} (${dice})',
+			'challenge.results.dcWithMethod' => ({required Object dc, required Object method}) => 'DC ${dc} (${method})',
+			'challenge.results.skill' => ({required Object skill, required Object dc}) => '${skill} (DC ${dc})',
+			'challenge.results.full' => ({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} (DC ${physicalDc}) OR ${mental} (DC ${mentalDc})',
+			'challenge.results.percentRange' => ({required Object min, required Object max}) => '${min}-${max}%',
+			'challenge.display.roll' => ({required Object roll}) => 'Roll: ${roll}',
+			'challenge.display.method' => ({required Object method}) => '(${method})',
+			'challenge.dialog.title' => 'Challenge',
+			'challenge.dialog.procedureTitle' => 'Challenge Procedure',
+			'challenge.dialog.procedure' => '1. Roll Physical + Mental challenge with DCs\n2. Create a situation where both make sense\n3. Choose ONE path - only need to pass one!\n4. Fail = Pay The Price (may lock out other option)',
+			'challenge.dialog.fullChallenge' => 'Full Challenge',
+			'challenge.dialog.fullChallengeHint' => 'Rolls 1 Physical + 1 Mental with separate DCs for each:',
+			'challenge.dialog.randomDcs' => 'Random DCs',
+			'challenge.dialog.randomDcsHint' => '1d10 each',
+			'challenge.dialog.easyDcs' => 'Easy DCs',
+			'challenge.dialog.easyDcsHint' => 'advantage',
+			'challenge.dialog.hardDcs' => 'Hard DCs',
+			'challenge.dialog.hardDcsHint' => 'disadvantage',
+			'challenge.dialog.dcMethods' => 'DC Methods',
+			'challenge.dialog.dcMethodsHint' => '5 ways to generate a DC:',
+			'challenge.dialog.quickDc' => 'Quick DC',
+			'challenge.dialog.randomDc' => 'Random DC',
+			'challenge.dialog.balancedDc' => 'Balanced DC',
+			'challenge.dialog.balancedDcHint' => '1d100 bell',
+			'challenge.dialog.easyDc' => 'Easy DC',
+			'challenge.dialog.hardDc' => 'Hard DC',
+			'challenge.dialog.middleDcs' => 'middle DCs',
+			'challenge.dialog.lowerDc' => 'lower DC',
+			'challenge.dialog.higherDc' => 'higher DC',
+			'challenge.dialog.individualSkills' => 'Individual Skills',
+			'challenge.dialog.skillsHint' => ({required Object first, required Object second, required Object third}) => '${first}, ${second}, ${third}...',
+			'challenge.dialog.examples' => 'Examples',
+			'challenge.dialog.example' => ({required InlineSpan physical, required InlineSpan mental, required InlineSpan scenario}) => TextSpan(children: [ physical, const TextSpan(text: ' or '), mental, const TextSpan(text: ' - '), scenario, ]), 
+			'challenge.dialog.scenarios.elusiveCreature' => 'Capture an elusive creature',
+			'challenge.dialog.scenarios.natives' => 'Communicate with natives',
+			'challenge.dialog.scenarios.martialArts' => 'Display martial arts/tai chi',
 			'common.cancel' => 'Cancel',
 			'common.close' => 'Close',
 			'common.retry' => 'Retry',
@@ -863,6 +5235,543 @@ extension on Translations {
 			'common.relativeTime.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}h ago', other: '${n}h ago', ), 
 			'common.relativeTime.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}d ago', other: '${n}d ago', ), 
 			'common.dateAtTime' => ({required Object date, required Object time}) => '${date} at ${time}',
+			'details.types.color' => 'Color',
+			'details.types.property' => 'Property',
+			'details.types.detail' => 'Detail',
+			'details.types.history' => 'History',
+			'details.colors.0.short' => 'Shade',
+			'details.colors.0.full' => 'Shade Black',
+			'details.colors.1.short' => 'Leather',
+			'details.colors.1.full' => 'Leather Brown',
+			'details.colors.2.short' => 'Highlight',
+			'details.colors.2.full' => 'Highlight Yellow',
+			'details.colors.3.short' => 'Forest',
+			'details.colors.3.full' => 'Forest Green',
+			'details.colors.4.short' => 'Cobalt',
+			'details.colors.4.full' => 'Cobalt Blue',
+			'details.colors.5.short' => 'Crimson',
+			'details.colors.5.full' => 'Crimson Red',
+			'details.colors.6.short' => 'Royal',
+			'details.colors.6.full' => 'Royal Violet',
+			'details.colors.7.short' => 'Metallic',
+			'details.colors.7.full' => 'Metallic Silver',
+			'details.colors.8.short' => 'Midas',
+			'details.colors.8.full' => 'Midas Gold',
+			'details.colors.9.short' => 'Holy',
+			'details.colors.9.full' => 'Holy White',
+			'details.properties.0' => 'Age',
+			'details.properties.1' => 'Durability',
+			'details.properties.2' => 'Familiarity',
+			'details.properties.3' => 'Power',
+			'details.properties.4' => 'Quality',
+			'details.properties.5' => 'Rarity',
+			'details.properties.6' => 'Size',
+			'details.properties.7' => 'Style',
+			'details.properties.8' => 'Value',
+			'details.properties.9' => 'Weight',
+			'details.intensities.0' => 'Minimal',
+			'details.intensities.1' => 'Minor',
+			'details.intensities.2' => 'Mundane',
+			'details.intensities.3' => 'Moderate',
+			'details.intensities.4' => 'Major',
+			'details.intensities.5' => 'Maximum',
+			'details.unknownIntensity' => 'Unknown',
+			'details.modifiers.negativeEmotion' => 'Negative Emotion',
+			'details.modifiers.disfavorsPc' => 'Disfavors PC',
+			'details.modifiers.disfavorsThread' => 'Disfavors Thread',
+			'details.modifiers.disfavorsNpc' => 'Disfavors NPC',
+			'details.modifiers.history' => 'History',
+			'details.modifiers.property' => 'Property',
+			'details.modifiers.favorsNpc' => 'Favors NPC',
+			'details.modifiers.favorsThread' => 'Favors Thread',
+			'details.modifiers.favorsPc' => 'Favors PC',
+			'details.modifiers.positiveEmotion' => 'Positive Emotion',
+			'details.histories.0' => 'Backstory',
+			'details.histories.1' => 'Past Thread',
+			'details.histories.2' => 'Previous Thread',
+			'details.histories.3' => 'Past Scene',
+			'details.histories.4' => 'Previous Scene',
+			'details.histories.5' => 'Current Thread',
+			'details.histories.6' => 'Past Action',
+			'details.histories.7' => 'Current Scene',
+			'details.histories.8' => 'Previous Action',
+			'details.histories.9' => 'Current Action',
+			'details.guidance.texts.negativeEmotion.description' => 'The "thing" should evoke a negative emotion from your character.',
+			'details.guidance.texts.negativeEmotion.prompt' => 'What negative emotion does this evoke?',
+			'details.guidance.texts.negativeEmotion.examples.0' => 'A sword that is jagged, rusted, and bloodstained → Disgust',
+			'details.guidance.texts.negativeEmotion.examples.1' => 'A letter with a wax seal you recognize → Dread',
+			'details.guidance.texts.negativeEmotion.examples.2' => 'An empty room where someone should be → Worry',
+			'details.guidance.texts.disfavorsPc.description' => 'Whatever this "thing" is, it works against your character.',
+			'details.guidance.texts.disfavorsPc.prompt' => 'How does this hurt or hinder you?',
+			'details.guidance.texts.disfavorsPc.examples.0' => 'A mushroom with poisonous spores',
+			'details.guidance.texts.disfavorsPc.examples.1' => 'A door that\'s locked from the other side',
+			'details.guidance.texts.disfavorsPc.examples.2' => 'A witness who saw you at the scene',
+			'details.guidance.texts.disfavorsThread.description' => 'The "thing" has a detail that works against one of your active threads/quests.',
+			'details.guidance.texts.disfavorsThread.prompt' => 'Which thread does this hinder? How?',
+			'details.guidance.texts.disfavorsThread.examples.0' => 'A letter reveals the enemy has already fled',
+			'details.guidance.texts.disfavorsThread.examples.1' => 'The key you needed was destroyed in the fire',
+			'details.guidance.texts.disfavorsThread.examples.2' => 'Your contact has switched sides',
+			'details.guidance.texts.disfavorsNpc.description' => 'The "thing" has a detail that works against an NPC on your Character list.',
+			'details.guidance.texts.disfavorsNpc.prompt' => 'Which NPC does this hurt? How?',
+			'details.guidance.texts.disfavorsNpc.examples.0' => 'A complication that benefits your rival',
+			'details.guidance.texts.disfavorsNpc.examples.1' => 'News that threatens an ally\'s position',
+			'details.guidance.texts.disfavorsNpc.examples.2' => 'An object that reveals an NPC\'s secret',
+			'details.guidance.texts.history.description' => 'The "thing" connects to something from the past. Roll on the History table.',
+			'details.guidance.texts.history.prompt' => 'What past event does this connect to?',
+			'details.guidance.texts.history.examples.0' => 'This symbol appeared in a previous scene',
+			'details.guidance.texts.history.examples.1' => 'You recognize this from your backstory',
+			'details.guidance.texts.history.examples.2' => 'This relates to an earlier thread',
+			'details.guidance.texts.property.description' => 'The "thing" has notable properties. Roll on the Property table.',
+			'details.guidance.texts.property.prompt' => 'What properties does this have?',
+			'details.guidance.texts.property.examples.0' => 'Examine the object\'s Age, Durability, Value...',
+			'details.guidance.texts.property.examples.1' => 'Determine the NPC\'s Style, Power, Rarity...',
+			'details.guidance.texts.property.examples.2' => 'Describe the location\'s Size, Quality, Familiarity...',
+			'details.guidance.texts.favorsNpc.description' => 'The "thing" has a detail that benefits an NPC on your Character list.',
+			'details.guidance.texts.favorsNpc.prompt' => 'Which NPC does this help? How?',
+			'details.guidance.texts.favorsNpc.examples.0' => 'Information that clears an ally\'s name',
+			'details.guidance.texts.favorsNpc.examples.1' => 'Resources that strengthen a friend\'s position',
+			'details.guidance.texts.favorsNpc.examples.2' => 'A development that aids someone\'s goals',
+			'details.guidance.texts.favorsThread.description' => 'The "thing" has a detail that advances one of your active threads/quests.',
+			'details.guidance.texts.favorsThread.prompt' => 'Which thread does this advance? How?',
+			'details.guidance.texts.favorsThread.examples.0' => 'A letter with a clue for finding the enemy',
+			'details.guidance.texts.favorsThread.examples.1' => 'A map showing the hidden entrance',
+			'details.guidance.texts.favorsThread.examples.2' => 'Evidence that confirms your suspicions',
+			'details.guidance.texts.favorsPc.description' => 'Whatever this "thing" is, it benefits your character.',
+			'details.guidance.texts.favorsPc.prompt' => 'How does this help or benefit you?',
+			'details.guidance.texts.favorsPc.examples.0' => 'A hidden passage that provides escape',
+			'details.guidance.texts.favorsPc.examples.1' => 'A document that proves your innocence',
+			'details.guidance.texts.favorsPc.examples.2' => 'A potion that\'s exactly what you needed',
+			'details.guidance.texts.positiveEmotion.description' => 'The "thing" should evoke a positive emotion from your character.',
+			'details.guidance.texts.positiveEmotion.prompt' => 'What positive emotion does this evoke?',
+			'details.guidance.texts.positiveEmotion.examples.0' => 'A familiar crest on a shield → Relief, recognition',
+			'details.guidance.texts.positiveEmotion.examples.1' => 'A hidden compartment with supplies → Joy, hope',
+			'details.guidance.texts.positiveEmotion.examples.2' => 'A note from an old friend → Warmth, nostalgia',
+			'details.guidance.followUpRolls.thread' => 'Roll on your Thread list',
+			'details.guidance.followUpRolls.npc' => 'Roll on your Character list',
+			'details.guidance.followUpRolls.history' => 'Roll History (d10)',
+			'details.guidance.followUpRolls.property' => 'Roll Property (d10 + d6)',
+			'details.guidance.skewNotes.emotion' => 'Use the Immersion table\'s "and it causes" column for emotion ideas.',
+			'details.guidance.skewNotes.history' => 'Advantage → More recent. Disadvantage → Further in the past.',
+			'details.results.propertiesTitle' => 'Properties',
+			'details.results.property' => ({required Object property, required Object intensity}) => '${property} (${intensity})',
+			'details.results.properties' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'details.results.withEmoji' => ({required Object emoji, required Object text}) => '${emoji} ${text}',
+			'details.results.followUp' => ({required Object detail, required Object followUp}) => '${detail} → ${followUp}',
+			'details.dialog.title' => 'Details',
+			'details.dialog.subtitle' => 'Front Page',
+			'details.dialog.intro' => 'Add flavor to NPCs, items, settlements, or interpret oracle results.',
+			'details.dialog.colorTitle' => 'Color',
+			'details.dialog.colorDescription' => 'Eye/hair color, armor accents, banners, dragon species...',
+			'details.dialog.rollColor' => 'Roll Color',
+			'details.dialog.propertyTitle' => 'Property',
+			'details.dialog.essential' => 'ESSENTIAL',
+			'details.dialog.propertyQuote' => '"If you only take one table from this whole thing, take this one."',
+			'details.dialog.property' => 'Property',
+			'details.dialog.propertyExamples' => 'Age • Size • Value • Style • Power • Quality...',
+			'details.dialog.intensity' => 'Intensity',
+			'details.dialog.intensityScale' => 'Minimal → Minor → Mundane → Major → Max',
+			'details.dialog.twoProperties' => 'Property ×2',
+			'details.dialog.recommended' => 'Recommended',
+			'details.dialog.oneProperty' => '×1',
+			'details.dialog.single' => 'Single',
+			'details.dialog.detailTitle' => 'Detail',
+			'details.dialog.detailDescription' => 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.',
+			'details.dialog.rollDetail' => 'Roll Detail',
+			'details.dialog.rollDetailHint' => 'Emotion / Favors / Disfavors (PC, Thread, NPC)',
+			'details.dialog.positive' => 'Positive',
+			'details.dialog.favorable' => 'Favorable',
+			'details.dialog.negative' => 'Negative',
+			'details.dialog.unfavorable' => 'Unfavorable',
+			'details.dialog.historyTitle' => 'History',
+			'details.dialog.historyDescription' => 'Tie elements to the past: backstory, past scenes, previous actions, or threads.',
+			'details.dialog.rollHistory' => 'Roll History',
+			'details.dialog.rollHistoryHint' => 'Backstory → Past Thread → Current Action...',
+			'details.dialog.recent' => 'Recent',
+			'details.dialog.present' => 'Present',
+			'details.dialog.distant' => 'Distant',
+			'details.dialog.past' => 'Past',
+			'dungeon.areaTypes.passage' => 'Passage',
+			'dungeon.areaTypes.smallChamber3Doors' => 'Small Chamber: 3 Doors',
+			'dungeon.areaTypes.largeChamber3Doors' => 'Large Chamber: 3 Doors',
+			'dungeon.areaTypes.smallChamber2Doors' => 'Small Chamber: 2 Doors',
+			'dungeon.areaTypes.smallChamber1Door' => 'Small Chamber: 1 Door',
+			'dungeon.areaTypes.lockedDoor' => 'Locked Door',
+			'dungeon.areaTypes.knownExpected' => 'Known / Expected',
+			'dungeon.areaTypes.exitStairs' => 'Exit / Stairs',
+			'dungeon.areaTypes.connection' => 'Connection to Previous Area',
+			'dungeon.passages.0' => 'Dead End',
+			'dungeon.passages.1' => 'Narrow Crawlspace',
+			'dungeon.passages.2' => 'Bridge',
+			'dungeon.passages.3' => 'Long',
+			'dungeon.passages.4' => 'Wide',
+			'dungeon.passages.5' => 'Expected',
+			'dungeon.passages.6' => 'Right Angle Turn',
+			'dungeon.passages.7' => 'Side Passage',
+			'dungeon.passages.8' => '3-Way Intersection',
+			'dungeon.passages.9' => '4-Way Intersection',
+			'dungeon.conditions.0' => 'Partially Collapsed',
+			'dungeon.conditions.1' => 'Holes in Floor',
+			'dungeon.conditions.2' => 'Flooded',
+			'dungeon.conditions.3' => 'Ashes / Burned',
+			'dungeon.conditions.4' => 'Damaged',
+			'dungeon.conditions.5' => 'Expected',
+			'dungeon.conditions.6' => 'Stripped Bare',
+			'dungeon.conditions.7' => 'Used as Campsite',
+			'dungeon.conditions.8' => 'Converted to Other Use',
+			'dungeon.conditions.9' => 'Pristine',
+			'dungeon.names.types.0' => 'Catacombs',
+			'dungeon.names.types.1' => 'Cavern',
+			'dungeon.names.types.2' => 'Crypt',
+			'dungeon.names.types.3' => 'Fortress',
+			'dungeon.names.types.4' => 'Hideout',
+			'dungeon.names.types.5' => 'Lair',
+			'dungeon.names.types.6' => 'Mine',
+			'dungeon.names.types.7' => 'Ruins',
+			'dungeon.names.types.8' => 'Sanctuary',
+			'dungeon.names.types.9' => 'Temple',
+			'dungeon.names.descriptions.0' => 'Bloodstained',
+			'dungeon.names.descriptions.1' => 'Chaotic',
+			'dungeon.names.descriptions.2' => 'Endless',
+			'dungeon.names.descriptions.3' => 'Fallen',
+			'dungeon.names.descriptions.4' => 'Forbidden',
+			'dungeon.names.descriptions.5' => 'Forgotten',
+			'dungeon.names.descriptions.6' => 'Shattered',
+			'dungeon.names.descriptions.7' => 'Shrouded',
+			'dungeon.names.descriptions.8' => 'Silent',
+			'dungeon.names.descriptions.9' => 'Unknown',
+			'dungeon.names.subjects.0' => 'Blades',
+			'dungeon.names.subjects.1' => 'Blight',
+			'dungeon.names.subjects.2' => 'Darkness',
+			'dungeon.names.subjects.3' => 'Fury',
+			'dungeon.names.subjects.4' => 'Lies',
+			'dungeon.names.subjects.5' => 'Madness',
+			'dungeon.names.subjects.6' => 'Mist',
+			'dungeon.names.subjects.7' => 'Prophecy',
+			'dungeon.names.subjects.8' => 'Runes',
+			'dungeon.names.subjects.9' => 'Terror',
+			'dungeon.names.full' => ({required Object type, required Object description, required Object subject}) => '${type} of the ${description} ${subject}',
+			'dungeon.encounters.monster' => 'Monster',
+			'dungeon.encounters.naturalHazard' => 'Natural Hazard',
+			'dungeon.encounters.challenge' => 'Challenge',
+			'dungeon.encounters.immersion' => 'Immersion',
+			'dungeon.encounters.safety' => 'Safety',
+			'dungeon.encounters.known' => 'Known',
+			'dungeon.encounters.trap' => 'Trap',
+			'dungeon.encounters.feature' => 'Feature',
+			'dungeon.encounters.key' => 'Key',
+			'dungeon.encounters.treasure' => 'Treasure',
+			'dungeon.monster.descriptors.0' => 'Agile',
+			'dungeon.monster.descriptors.1' => 'Beast',
+			'dungeon.monster.descriptors.2' => 'Clothed',
+			'dungeon.monster.descriptors.3' => 'Composite',
+			'dungeon.monster.descriptors.4' => 'Decayed',
+			'dungeon.monster.descriptors.5' => 'Elemental',
+			'dungeon.monster.descriptors.6' => 'Inscribed',
+			'dungeon.monster.descriptors.7' => 'Intimidating',
+			'dungeon.monster.descriptors.8' => 'Levitating',
+			'dungeon.monster.descriptors.9' => 'Nightmarish',
+			'dungeon.monster.abilities.0' => 'Climb',
+			'dungeon.monster.abilities.1' => 'Detect',
+			'dungeon.monster.abilities.2' => 'Drain',
+			'dungeon.monster.abilities.3' => 'Entangle',
+			'dungeon.monster.abilities.4' => 'Illusion',
+			'dungeon.monster.abilities.5' => 'Immune',
+			'dungeon.monster.abilities.6' => 'Magic',
+			'dungeon.monster.abilities.7' => 'Paralyze',
+			'dungeon.monster.abilities.8' => 'Pierce',
+			'dungeon.monster.abilities.9' => 'Ranged',
+			'dungeon.monster.full' => ({required Object descriptor, required Object ability}) => '${descriptor} creature with ${ability}',
+			'dungeon.trap.actions.0' => 'Ambush',
+			'dungeon.trap.actions.1' => 'Collapse',
+			'dungeon.trap.actions.2' => 'Divert',
+			'dungeon.trap.actions.3' => 'Imitate',
+			'dungeon.trap.actions.4' => 'Lure',
+			'dungeon.trap.actions.5' => 'Obscure',
+			'dungeon.trap.actions.6' => 'Summon',
+			'dungeon.trap.actions.7' => 'Surprise',
+			'dungeon.trap.actions.8' => 'Surround',
+			'dungeon.trap.actions.9' => 'Trigger',
+			'dungeon.trap.subjects.0' => 'Alarm',
+			'dungeon.trap.subjects.1' => 'Barrier',
+			'dungeon.trap.subjects.2' => 'Decay',
+			'dungeon.trap.subjects.3' => 'Denizen',
+			'dungeon.trap.subjects.4' => 'Fall',
+			'dungeon.trap.subjects.5' => 'Fire',
+			'dungeon.trap.subjects.6' => 'Light',
+			'dungeon.trap.subjects.7' => 'Path',
+			'dungeon.trap.subjects.8' => 'Poison',
+			'dungeon.trap.subjects.9' => 'Projectile',
+			'dungeon.trap.full' => ({required Object action, required Object subject}) => '${action} trap with ${subject}',
+			'dungeon.features.0' => 'Library',
+			'dungeon.features.1' => 'Mural',
+			'dungeon.features.2' => 'Mushrooms',
+			'dungeon.features.3' => 'Prison',
+			'dungeon.features.4' => 'Runes',
+			'dungeon.features.5' => 'Shrine',
+			'dungeon.features.6' => 'Storage',
+			'dungeon.features.7' => 'Vault',
+			'dungeon.features.8' => 'Well',
+			'dungeon.features.9' => 'Workshop',
+			'dungeon.detailKinds.passage' => 'Passage',
+			'dungeon.detailKinds.condition' => 'Condition',
+			'dungeon.detailKinds.encounter' => 'Encounter',
+			'dungeon.detailKinds.feature' => 'Feature',
+			'dungeon.detailKinds.naturalHazard' => 'Natural Hazard',
+			'dungeon.phases.entering' => 'Entering',
+			'dungeon.phases.exploring' => 'Exploring',
+			'dungeon.trapOutcomes.avoid' => 'AVOID',
+			'dungeon.trapOutcomes.locate' => 'LOCATE',
+			'dungeon.trapOutcomes.trigger' => 'TRIGGER',
+			'dungeon.trapOutcomeDescriptions.avoid' => 'You find the trap and completely bypass it. No issues.',
+			'dungeon.trapOutcomeDescriptions.locate' => 'You find the trap but must disarm or bypass it.',
+			'dungeon.trapOutcomeDescriptions.trigger' => 'You trigger the trap and suffer the consequences.',
+			'dungeon.results.nameTitle' => 'Dungeon Name',
+			'dungeon.results.phaseWithDice' => ({required Object phase, required Object dice}) => '${phase} (${dice})',
+			'dungeon.results.areaTitle' => ({required Object phase}) => 'Dungeon Area (${phase})',
+			'dungeon.results.fullAreaTitle' => 'Dungeon Area',
+			'dungeon.results.detailTitle' => ({required Object kind}) => 'Dungeon ${kind}',
+			'dungeon.results.detailWithDice' => ({required Object kind, required Object dice}) => '${kind} (${dice})',
+			'dungeon.results.monsterTitle' => 'Dungeon Monster',
+			'dungeon.results.trapTitle' => 'Dungeon Trap',
+			'dungeon.results.encounterTitle' => 'Dungeon Encounter',
+			'dungeon.results.trapProcedureTitle' => 'Trap Procedure',
+			'dungeon.results.twoPassTitle.beforeDoubles' => 'Two-Pass Map (1d10@+ until 1st doubles)',
+			'dungeon.results.twoPassTitle.afterDoubles' => 'Two-Pass Map (1d10@- after 1st doubles)',
+			'dungeon.results.twoPassTitle.stop' => 'Two-Pass Map (2nd DOUBLES - STOP!)',
+			'dungeon.results.withPassage' => ({required Object area, required Object passage}) => '${area}: ${passage}',
+			'dungeon.results.doublesSwitch' => ({required Object text}) => '${text} (DOUBLES! Switch to Exploring)',
+			'dungeon.results.doubles' => ({required Object text}) => '${text} (DOUBLES!)',
+			'dungeon.results.withCondition' => ({required Object area, required Object condition}) => '${area} (${condition})',
+			'dungeon.results.via' => ({required Object text, required Object passage}) => '${text} via ${passage}',
+			'dungeon.results.secondDoubles' => ({required Object text, required Object deadEnd}) => '${text} [2nd DOUBLES - All unrevealed paths become ${deadEnd}]',
+			'dungeon.results.firstDoubles' => ({required Object text}) => '${text} [DOUBLES - Switch to @- for remaining areas]',
+			'dungeon.results.withDetail' => ({required Object encounter, required Object detail}) => '${encounter}: ${detail}',
+			'dungeon.results.perceptionDc' => ({required Object dc}) => 'Perception DC ${dc}',
+			'dungeon.results.perceptionDcEasy' => ({required Object dc}) => 'Perception DC ${dc} (Easy)',
+			'dungeon.results.perceptionDcHard' => ({required Object dc}) => 'Perception DC ${dc} (Hard)',
+			'dungeon.results.searching' => ({required Object pass, required Object fail}) => 'Searching (10 min, @+): Pass=${pass}, Fail=${fail}',
+			'dungeon.results.passive' => ({required Object pass, required Object fail}) => 'Passive Perception: Pass=${pass}, Fail=${fail}',
+			'dungeon.display.encounter' => ({required Object type}) => 'Encounter: ${type}',
+			'dungeon.display.monster' => ({required Object monster}) => 'Monster: ${monster}',
+			'dungeon.display.trap' => ({required Object trap}) => 'Trap: ${trap}',
+			'dungeon.display.doubles' => '🎲 DOUBLES!',
+			'dungeon.display.passage' => ({required Object passage}) => 'Passage: ${passage}',
+			'dungeon.display.condition' => ({required Object condition}) => 'Condition: ${condition}',
+			'dungeon.display.secretTreasure' => '⚡ Secret/Treasure!',
+			'dungeon.display.dc' => ({required Object dc}) => 'DC ${dc}',
+			'dungeon.dialog.title' => 'Dungeon Generator',
+			'dungeon.dialog.resetTooltip' => 'Reset dungeon map',
+			'dungeon.dialog.status.twoPassAfterDoubles' => '1d10@- (after 1st doubles)',
+			'dungeon.dialog.status.twoPassBeforeDoubles' => '1d10@+ (until 1st doubles)',
+			'dungeon.dialog.status.entering' => '1d10@- Entering (until doubles)',
+			'dungeon.dialog.status.exploring' => '1d10@+ Exploring (after doubles)',
+			'dungeon.dialog.firstDoubles' => '1st',
+			'dungeon.dialog.secondDoubles' => '2nd',
+			'dungeon.dialog.nameSection' => 'Dungeon Name',
+			'dungeon.dialog.generateName' => 'Generate Name (3d10)',
+			'dungeon.dialog.generateNameHint' => '[Dungeon] of the [Description] [Subject]',
+			'dungeon.dialog.mapSection' => 'Map Generation',
+			'dungeon.dialog.onePass' => 'One-Pass',
+			'dungeon.dialog.twoPass' => 'Two-Pass',
+			'dungeon.dialog.twoPassInfo' => 'Two-Pass: Pre-generate map, then explore\n• Start 1d10@+ → 1st doubles → 1d10@-\n• 2nd doubles → STOP (remaining = dead ends)\n• Roll encounters during exploration phase',
+			'dungeon.dialog.onePassInfo' => 'One-Pass: Explore as you generate\n• Start 1d10@- → doubles → switch to 1d10@+\n• Roll encounters as you enter each room\n• Mimics "Skyrim" style: long way in, shortcut out',
+			'dungeon.dialog.nextArea' => 'Next Area',
+			'dungeon.dialog.layoutOnly' => ({required Object dice}) => 'Layout only (${dice})',
+			'dungeon.dialog.areaAndPassage' => 'Area + Passage if applicable',
+			'dungeon.dialog.secondDoublesStop' => ({required Object deadEnd}) => '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → ${deadEnd}',
+			'dungeon.dialog.firstDoublesSwitch' => '🎲 1st DOUBLES! Switching to @- for remaining areas',
+			'dungeon.dialog.doublesExploring' => '🎲 DOUBLES! Switched to Exploring phase (@+)',
+			'dungeon.dialog.fullArea' => 'Full Area + Condition',
+			'dungeon.dialog.fullAreaTwoPassHint' => 'Area + Condition (no encounters)',
+			'dungeon.dialog.fullAreaHint' => 'Area + Condition + Passage',
+			'dungeon.dialog.passage' => 'Passage',
+			'dungeon.dialog.passageHint' => ({required Object dice}) => 'Manual passage roll (${dice})',
+			'dungeon.dialog.condition' => 'Condition',
+			'dungeon.dialog.conditionHint' => ({required Object dice}) => 'Room state (${dice})',
+			'dungeon.dialog.passageSettings' => 'Passage/Condition Settings',
+			'dungeon.dialog.passageSettingsHint' => 'd6 = Linear/Unoccupied  •  d10 = Branching/Occupied\n@- = Smaller/Worse  •  @+ = Larger/Better',
+			'dungeon.dialog.encounterSection' => 'Dungeon Encounter',
+			'dungeon.dialog.encounterHeading' => '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T',
+			'dungeon.dialog.encounterSettingsHint' => 'd6 = Lingering 10+ min in unsafe area\nd10 = Entering area first time\n@+ = Better Encounters, @- = Worse',
+			'dungeon.dialog.linger' => 'd6 Linger',
+			'dungeon.dialog.entry' => 'd10 Entry',
+			'dungeon.dialog.encounterType' => 'Encounter Type',
+			'dungeon.dialog.encounterTypeHint' => ({required Object dice}) => 'What do you find? (${dice})',
+			'dungeon.dialog.fullEncounter' => 'Full Encounter',
+			'dungeon.dialog.fullEncounterHint' => 'Type + Monster/Trap/Feature if applicable',
+			'dungeon.dialog.detailsSection' => 'Encounter Details',
+			'dungeon.dialog.monster' => 'Monster (2d10)',
+			'dungeon.dialog.monsterHint' => 'Descriptor + Ability',
+			'dungeon.dialog.trap' => 'Trap (2d10)',
+			'dungeon.dialog.trapHint' => 'Action + Subject',
+			'dungeon.dialog.trapSearching' => 'Trap Procedure (Searching)',
+			'dungeon.dialog.trapSearchingHint' => 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate',
+			'dungeon.dialog.trapPassive' => 'Trap Procedure (Passive)',
+			'dungeon.dialog.trapPassiveHint' => 'Trap + DC (Passive): Pass=Locate, Fail=Trigger',
+			'dungeon.dialog.feature' => 'Feature (1d10)',
+			'dungeon.dialog.featureHint' => 'Library, Mural, Mushrooms, Prison...',
+			'dungeon.dialog.trapProcedure' => 'Trap Procedure',
+			'dungeon.dialog.trapProcedureSteps' => '1. BEFORE encounter: decide to search (10 min) or not\n2. If searching: Active Perception @+ vs DC\n   • Pass = AVOID (completely bypass)\n   • Fail = LOCATE (must disarm/bypass)\n3. If NOT searching: Passive Perception vs DC\n   • Pass = LOCATE (must disarm/bypass)\n   • Fail = TRIGGER (suffer consequences)\n\nNote: Lingering >10 min in non-Safety room = roll\nanother encounter (d6). Only 1 action per room is "free".',
+			'dungeon.dialog.encounterReference' => 'Encounter Reference',
+			'dungeon.dialog.encounterReferenceTable' => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure',
+			'expectationCheck.outcomes.labels.expectedIntensified' => 'Expected (Intensified)',
+			'expectationCheck.outcomes.labels.expected' => 'Expected',
+			'expectationCheck.outcomes.labels.nextMostExpected' => 'Next Most Expected',
+			'expectationCheck.outcomes.labels.favorable' => 'Favorable',
+			'expectationCheck.outcomes.labels.modifiedIdea' => 'Modified Idea',
+			'expectationCheck.outcomes.labels.unfavorable' => 'Unfavorable',
+			'expectationCheck.outcomes.labels.opposite' => 'Opposite',
+			'expectationCheck.outcomes.labels.oppositeIntensified' => 'Opposite (Intensified)',
+			'expectationCheck.outcomes.descriptions.expectedIntensified' => 'Your expectation is completely correct, with emphasis!',
+			'expectationCheck.outcomes.descriptions.expected' => 'Your expectation is correct.',
+			'expectationCheck.outcomes.descriptions.nextMostExpected' => 'Not your first expectation, but your second choice occurs.',
+			'expectationCheck.outcomes.descriptions.favorable' => 'Your expectation is modified in a way that HELPS your character.',
+			'expectationCheck.outcomes.descriptions.modifiedIdea' => 'Your expectation is altered by the Modifier + Idea below. Use them to twist what you expected.',
+			'expectationCheck.outcomes.descriptions.unfavorable' => 'Your expectation is modified in a way that HURTS your character.',
+			'expectationCheck.outcomes.descriptions.opposite' => 'The opposite of your expectation occurs.',
+			'expectationCheck.outcomes.descriptions.oppositeIntensified' => 'The opposite of your expectation occurs, with emphasis!',
+			'expectationCheck.outcomes.npcBehavior.expectedIntensified' => 'NPC does exactly what you expected, emphatically!',
+			'expectationCheck.outcomes.npcBehavior.expected' => 'NPC does what you expected.',
+			'expectationCheck.outcomes.npcBehavior.nextMostExpected' => 'NPC does your second-most-likely expectation.',
+			'expectationCheck.outcomes.npcBehavior.favorable' => 'NPC behavior benefits you more than expected.',
+			'expectationCheck.outcomes.npcBehavior.modifiedIdea' => 'The NPC\'s action is inspired by the Modifier + Idea. How does it twist their behavior?',
+			'expectationCheck.outcomes.npcBehavior.unfavorable' => 'NPC behavior is less helpful than expected.',
+			'expectationCheck.outcomes.npcBehavior.opposite' => 'NPC does the opposite of what you expected.',
+			'expectationCheck.outcomes.npcBehavior.oppositeIntensified' => 'NPC does the opposite of what you expected, emphatically!',
+			'expectationCheck.outcomes.guidance.favorable' => 'Your expectation is mostly correct, but with a twist that benefits you.',
+			'expectationCheck.outcomes.guidance.unfavorable' => 'Your expectation is mostly correct, but with a twist that creates difficulty.',
+			'expectationCheck.outcomes.guidance.modifiedIdea' => 'Something unexpected. Let these words inspire how your expectation twists.',
+			'expectationCheck.outcomes.modifiedIdeaPrompts.0' => 'What new element does this add to the situation?',
+			'expectationCheck.outcomes.modifiedIdeaPrompts.1' => 'How does this change what you expected to happen?',
+			'expectationCheck.results.title' => 'Expectation Check',
+			'expectationCheck.results.withMeaning' => ({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}',
+			'expectationCheck.display.twistedForYou' => 'Expectation twisted in your favor',
+			_ => null,
+		} ?? switch (path) {
+			'expectationCheck.display.twistedAgainstYou' => 'Expectation twisted against you',
+			'expectationCheck.display.twistHeader' => 'Use this to twist your expectation:',
+			'expectationCheck.display.modifier' => 'Modifier',
+			'expectationCheck.display.idea' => 'Idea',
+			'expectationCheck.display.askYourself' => 'Ask yourself:',
+			'expectationCheck.dialog.title' => 'Expectation Check',
+			'expectationCheck.dialog.intro' => 'Instead of asking "Is X true?", you assume X is true and test whether your expectation holds.',
+			'expectationCheck.dialog.storyEvents' => 'Story Events',
+			'expectationCheck.dialog.storyEventsExample' => '"The tavern is busy..."',
+			'expectationCheck.dialog.npcBehavior' => 'NPC Behavior',
+			'expectationCheck.dialog.npcBehaviorExample' => '"Guard will let me pass..."',
+			'expectationCheck.dialog.outcomes' => '2dF Outcomes',
+			'expectationCheck.dialog.chips.expectedIntensified' => 'Expected!',
+			'expectationCheck.dialog.chips.expected' => 'Expected',
+			'expectationCheck.dialog.chips.nextMost' => 'Next Most',
+			'expectationCheck.dialog.chips.favorable' => 'Favorable*',
+			'expectationCheck.dialog.chips.unfavorable' => 'Unfavorable*',
+			'expectationCheck.dialog.chips.modifiedIdea' => 'Mod+Idea*',
+			'expectationCheck.dialog.chips.opposite' => 'Opposite',
+			'expectationCheck.dialog.chips.oppositeIntensified' => 'Opposite!',
+			'expectationCheck.dialog.tooltips.favorable' => 'HELPS your character\'s situation.\nAsk: What modification benefits them?',
+			'expectationCheck.dialog.tooltips.unfavorable' => 'HURTS your character\'s situation.\nAsk: What modification works against them?',
+			'expectationCheck.dialog.tooltips.modifiedIdea' => 'Twist your expectation using the\nauto-rolled Modifier + Idea pair.',
+			'expectationCheck.dialog.roll' => 'Roll 2dF',
+			'expectationCheck.dialog.rollHint' => 'Test your expectation',
+			'expectationCheck.dialog.tip' => 'Tip: Think of your most-likely AND next-most-likely outcomes before rolling!',
+			'fateCheck.likelihoods.unlikely' => 'Unlikely',
+			'fateCheck.likelihoods.evenOdds' => 'Even Odds',
+			'fateCheck.likelihoods.likely' => 'Likely',
+			'fateCheck.outcomes.labels.noAnd' => 'No, and...',
+			'fateCheck.outcomes.labels.noBecause' => 'No, because...',
+			'fateCheck.outcomes.labels.no' => 'No',
+			'fateCheck.outcomes.labels.noBut' => 'No, but...',
+			'fateCheck.outcomes.labels.unfavorable' => 'Unfavorable',
+			'fateCheck.outcomes.labels.favorable' => 'Favorable',
+			'fateCheck.outcomes.labels.yesBut' => 'Yes, but...',
+			'fateCheck.outcomes.labels.yes' => 'Yes',
+			'fateCheck.outcomes.labels.yesBecause' => 'Yes, because...',
+			'fateCheck.outcomes.labels.yesAnd' => 'Yes, and...',
+			'fateCheck.outcomes.descriptions.noAnd' => 'Strong No - with additional negative consequence',
+			'fateCheck.outcomes.descriptions.noBecause' => 'No - discover WHY using the Intensity to scale the reason',
+			'fateCheck.outcomes.descriptions.no' => 'Plain No answer (Likely/Unlikely mode)',
+			'fateCheck.outcomes.descriptions.noBut' => 'No - but with a silver lining',
+			'fateCheck.outcomes.descriptions.unfavorable' => 'The answer is whatever outcome would HURT your character most in this situation',
+			'fateCheck.outcomes.descriptions.favorable' => 'The answer is whatever outcome would HELP your character most in this situation',
+			'fateCheck.outcomes.descriptions.yesBut' => 'Yes - but with a complication',
+			'fateCheck.outcomes.descriptions.yes' => 'Plain Yes answer (Likely/Unlikely mode)',
+			'fateCheck.outcomes.descriptions.yesBecause' => 'Yes - discover WHY using the Intensity to scale the reason',
+			'fateCheck.outcomes.descriptions.yesAnd' => 'Strong Yes - with additional benefit',
+			'fateCheck.outcomes.guidance.favorable' => 'Consider your character\'s current goal. What answer would help them succeed?',
+			'fateCheck.outcomes.guidance.unfavorable' => 'Consider your character\'s current goal. What answer would create the most difficulty?',
+			'fateCheck.outcomes.guidance.yesBecause' => 'Yes! Now use the Intensity to craft a reason WHY. Higher = more significant reason.',
+			'fateCheck.outcomes.guidance.noBecause' => 'No. Now use the Intensity to craft a reason WHY. Higher = more significant reason.',
+			'fateCheck.outcomes.examples.favorable.0' => 'Looking for someone? → "No, not busy" (easy to spot them)',
+			'fateCheck.outcomes.examples.favorable.1' => 'Trying to hide? → "Yes, busy" (easier to blend in)',
+			'fateCheck.outcomes.examples.unfavorable.0' => 'Looking for someone? → "Yes, busy" (hard to find them)',
+			'fateCheck.outcomes.examples.unfavorable.1' => 'Trying to hide? → "No, not busy" (you stand out)',
+			'fateCheck.outcomes.examples.yesBecause.0' => 'Minor (1-2): "Yes, busier than usual - birthday party"',
+			'fateCheck.outcomes.examples.yesBecause.1' => 'Major (5-6): "Yes, packed tight - popular band playing!"',
+			'fateCheck.outcomes.examples.noBecause.0' => 'Minor (1-2): "No, quieter than normal - slow afternoon"',
+			'fateCheck.outcomes.examples.noBecause.1' => 'Major (5-6): "No, completely empty - everyone fled town"',
+			'fateCheck.triggers.labels.randomEvent' => 'Random Event!',
+			'fateCheck.triggers.labels.invalidAssumption' => 'Invalid Assumption!',
+			'fateCheck.triggers.descriptions.randomEvent' => 'Something unexpected happens. See the auto-rolled Random Event below.',
+			'fateCheck.triggers.descriptions.invalidAssumption' => 'Something about your question was built on a false assumption. Re-examine what you thought was true.',
+			'fateCheck.triggers.invalidAssumptionGuidance' => 'What did you assume to be true in your question? That assumption is wrong - discover why.',
+			'fateCheck.triggers.invalidAssumptionExamples.0' => '"Is the tavern busy?" → The tavern is closed',
+			'fateCheck.triggers.invalidAssumptionExamples.1' => '"Is the mushroom poisonous?" → It\'s not a mushroom at all',
+			'fateCheck.intensities.0' => 'Minimal',
+			'fateCheck.intensities.1' => 'Minor',
+			'fateCheck.intensities.2' => 'Mundane',
+			'fateCheck.intensities.3' => 'Moderate',
+			'fateCheck.intensities.4' => 'Major',
+			'fateCheck.intensities.5' => 'Maximum',
+			'fateCheck.intensityUnknown' => 'Unknown',
+			'fateCheck.becauseExamples.0' => 'Minimal: The reason is barely relevant, a trivial detail or weak justification.',
+			'fateCheck.becauseExamples.1' => 'Minor: The reason is small, a slight influence or minor factor.',
+			'fateCheck.becauseExamples.2' => 'Mundane: The reason is ordinary, a typical or expected cause.',
+			'fateCheck.becauseExamples.3' => 'Moderate: The reason is significant, a clear and meaningful cause.',
+			'fateCheck.becauseExamples.4' => 'Major: The reason is dramatic, a strong and impactful justification.',
+			'fateCheck.becauseExamples.5' => 'Maximum: The reason is overwhelming, a total or game-changing cause.',
+			'fateCheck.becausePrompts.0' => 'Because... it barely matters. (e.g. a passing comment, a weak wind, a minor distraction)',
+			'fateCheck.becausePrompts.1' => 'Because... something small tipped the scales. (e.g. a subtle clue, a minor obstacle)',
+			'fateCheck.becausePrompts.2' => 'Because... it was the expected outcome. (e.g. routine, average, what you thought would happen)',
+			'fateCheck.becausePrompts.3' => 'Because... a clear reason stands out. (e.g. a strong clue, a direct cause, a meaningful event)',
+			'fateCheck.becausePrompts.4' => 'Because... something dramatic happened. (e.g. a major twist, a powerful force, a big reveal)',
+			'fateCheck.becausePrompts.5' => 'Because... the reason is overwhelming. (e.g. fate intervenes, a total reversal, a game-changer)',
+			'fateCheck.results.title' => ({required Object likelihood}) => 'Fate Check (${likelihood})',
+			'fateCheck.results.join' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'fateCheck.display.helpsCharacter' => 'What helps your character?',
+			'fateCheck.display.hurtsCharacter' => 'What hurts your character?',
+			'fateCheck.display.examples' => 'Examples:',
+			'fateCheck.display.wrongAssumption' => 'What assumption was wrong?',
+			'fateCheck.display.why' => ({required Object intensity, required Object value}) => 'Why? Intensity: ${intensity} (${value})',
+			'fateCheck.display.scaleMin' => 'Minor',
+			'fateCheck.display.scaleMax' => 'Major',
+			'fateCheck.display.intensity' => ({required Object intensity}) => 'Intensity: ${intensity}',
+			'fateCheck.display.focus' => ({required Object focus}) => 'Focus: ${focus}',
+			'fateCheck.display.event' => ({required Object modifier, required Object idea}) => '${modifier} ${idea}',
+			'fateCheck.fateRoll.positive' => ({required Object total}) => 'Positive (+${total})',
+			'fateCheck.fateRoll.negative' => ({required Object total}) => 'Negative (${total})',
+			'fateCheck.fateRoll.neutral' => 'Neutral (0)',
+			'fateCheck.dialog.title' => 'Fate Check',
+			'fateCheck.dialog.intro' => 'Ask a Yes/No question about the world. The dice will answer with intensity and nuance.',
+			'fateCheck.dialog.howLikely' => 'How likely is it?',
+			'fateCheck.dialog.unlikelyHint' => 'If either die is −, result is No-like',
+			'fateCheck.dialog.evenOddsHint' => 'Standard 50/50 interpretation',
+			'fateCheck.dialog.likelyHint' => 'If either die is +, result is Yes-like',
+			'fateCheck.dialog.quickReference' => 'Quick Reference',
+			'fateCheck.dialog.reference.yesAnd' => 'Yes And',
+			'fateCheck.dialog.reference.yesBecause' => 'Yes Because*',
+			'fateCheck.dialog.reference.yesBut' => 'Yes But',
+			'fateCheck.dialog.reference.favorable' => 'Favorable*',
+			'fateCheck.dialog.reference.randomEvent' => 'Random Event',
+			'fateCheck.dialog.reference.invalid' => 'Invalid*',
+			'fateCheck.dialog.reference.unfavorable' => 'Unfavorable*',
+			'fateCheck.dialog.reference.noBut' => 'No But',
+			'fateCheck.dialog.reference.noBecause' => 'No Because*',
+			'fateCheck.dialog.reference.noAnd' => 'No And',
+			'fateCheck.dialog.tooltips.because' => 'Use Intensity to scale the reason WHY',
+			'fateCheck.dialog.tooltips.favorable' => 'Answer = what HELPS your character',
+			'fateCheck.dialog.tooltips.invalid' => 'Your question has a false assumption',
+			'fateCheck.dialog.tooltips.unfavorable' => 'Answer = what HURTS your character',
+			'fateCheck.dialog.diceInfo' => '2dF (Primary + Secondary) + 1d6 Intensity',
 			'home.appTitle' => 'JuiceRoll',
 			'home.brandShort' => 'Juice',
 			'home.aboutButton' => 'About Juice Roll',
@@ -924,11 +5833,345 @@ extension on Translations {
 			'home.history.details.rolledAt' => ({required Object time}) => 'Rolled at ${time}',
 			'home.history.details.setPosition' => 'Set as Current Position',
 			'home.history.details.positionSet' => ({required Object position}) => '📍 Set position: ${position}',
+			'immersion.senses.see' => 'See',
+			'immersion.senses.hear' => 'Hear',
+			'immersion.senses.smell' => 'Smell',
+			'immersion.senses.feel' => 'Feel',
+			'immersion.details.see.0' => 'Broken',
+			'immersion.details.see.1' => 'Colorful',
+			'immersion.details.see.2' => 'Discarded',
+			'immersion.details.see.3' => 'Edible',
+			'immersion.details.see.4' => 'Liquid',
+			'immersion.details.see.5' => 'Natural',
+			'immersion.details.see.6' => 'Odd',
+			'immersion.details.see.7' => 'Round',
+			'immersion.details.see.8' => 'Shiny',
+			'immersion.details.see.9' => 'Written',
+			'immersion.details.hear.0' => 'Dripping',
+			'immersion.details.hear.1' => 'Fire',
+			'immersion.details.hear.2' => 'Footsteps',
+			'immersion.details.hear.3' => 'Growling',
+			'immersion.details.hear.4' => 'Laughter',
+			'immersion.details.hear.5' => 'Music',
+			'immersion.details.hear.6' => 'Scratching',
+			'immersion.details.hear.7' => 'Silence',
+			'immersion.details.hear.8' => 'Talking',
+			'immersion.details.hear.9' => 'Wind',
+			'immersion.details.smell.0' => 'Alcohol',
+			'immersion.details.smell.1' => 'Blood',
+			'immersion.details.smell.2' => 'Smoke',
+			'immersion.details.smell.3' => 'Cooking',
+			'immersion.details.smell.4' => 'Decay',
+			'immersion.details.smell.5' => 'Dust',
+			'immersion.details.smell.6' => 'Flowers',
+			'immersion.details.smell.7' => 'Leather',
+			'immersion.details.smell.8' => 'Oil',
+			'immersion.details.smell.9' => 'Soil',
+			'immersion.details.feel.0' => 'Cold',
+			'immersion.details.feel.1' => 'Damp',
+			'immersion.details.feel.2' => 'Flexible',
+			'immersion.details.feel.3' => 'Furry',
+			'immersion.details.feel.4' => 'Rough',
+			'immersion.details.feel.5' => 'Sharp',
+			'immersion.details.feel.6' => 'Slippery',
+			'immersion.details.feel.7' => 'Smooth',
+			'immersion.details.feel.8' => 'Sticky',
+			'immersion.details.feel.9' => 'Warm',
+			'immersion.where.0' => 'Above',
+			'immersion.where.1' => 'Behind',
+			'immersion.where.2' => 'In Front',
+			'immersion.where.3' => 'In The Air',
+			'immersion.where.4' => 'In The Distance',
+			'immersion.where.5' => 'In The Next Room',
+			'immersion.where.6' => 'In The Shadows',
+			'immersion.where.7' => 'Next To You',
+			'immersion.where.8' => 'On The Ground',
+			'immersion.where.9' => 'Under',
+			'immersion.negativeEmotions.0' => 'Despair',
+			'immersion.negativeEmotions.1' => 'Panic',
+			'immersion.negativeEmotions.2' => 'Fear',
+			'immersion.negativeEmotions.3' => 'Disgust',
+			'immersion.negativeEmotions.4' => 'Anger',
+			'immersion.negativeEmotions.5' => 'Sadness',
+			'immersion.negativeEmotions.6' => 'Arrogance',
+			'immersion.negativeEmotions.7' => 'Confusion',
+			'immersion.negativeEmotions.8' => 'Apathy',
+			'immersion.negativeEmotions.9' => 'Deja Vu',
+			'immersion.positiveEmotions.0' => 'Hope',
+			'immersion.positiveEmotions.1' => 'Relief',
+			'immersion.positiveEmotions.2' => 'Courage',
+			'immersion.positiveEmotions.3' => 'Desire',
+			'immersion.positiveEmotions.4' => 'Calm',
+			'immersion.positiveEmotions.5' => 'Joy',
+			'immersion.positiveEmotions.6' => 'Selflessness',
+			'immersion.positiveEmotions.7' => 'Clarity',
+			'immersion.positiveEmotions.8' => 'Nostalgia',
+			'immersion.positiveEmotions.9' => 'Awe',
+			'immersion.causes.0' => 'help is on the way',
+			'immersion.causes.1' => 'it is getting closer',
+			'immersion.causes.2' => 'it may be valuable',
+			'immersion.causes.3' => 'of a childhood event',
+			'immersion.causes.4' => 'of a recent memory',
+			'immersion.causes.5' => 'the source is unknown',
+			'immersion.causes.6' => 'then it is suddenly gone',
+			'immersion.causes.7' => 'you recognize it',
+			'immersion.causes.8' => 'you were warned about it',
+			'immersion.causes.9' => 'you weren\'t expecting it',
+			'immersion.results.sensoryTitle' => 'Sensory Detail',
+			'immersion.results.emotionalTitle' => 'Emotional Atmosphere',
+			'immersion.results.fullTitle' => 'Full Immersion',
+			'immersion.results.sensory' => ({required Object sense, required Object detail, required Object where}) => 'You ${sense} something ${detail} ${where}',
+			'immersion.results.emotional' => ({required Object emotion, required Object cause}) => 'It causes ${emotion} because ${cause}',
+			'immersion.results.full' => ({required Object sense, required Object detail, required Object where, required Object emotion, required Object cause}) => 'You ${sense} something ${detail} ${where}, and it causes ${emotion} because ${cause}',
+			'immersion.display.sensory' => ({required InlineSpan sense, required InlineSpan detail, required InlineSpan where}) => TextSpan(children: [ const TextSpan(text: 'You '), sense, const TextSpan(text: ' something '), detail, const TextSpan(text: ' '), where, ]), 
+			'immersion.display.causes' => ({required InlineSpan emotion}) => TextSpan(children: [ const TextSpan(text: 'It causes '), emotion, ]), 
+			'immersion.display.because' => ({required InlineSpan cause}) => TextSpan(children: [ const TextSpan(text: 'because '), cause, ]), 
+			'immersion.display.versus' => ({required Object emotion}) => '(vs ${emotion})',
+			'immersion.display.positive' => 'Positive',
+			'immersion.display.negative' => 'Negative',
+			'immersion.display.closer' => 'Closer',
+			'immersion.display.further' => 'Further',
+			'immersion.dialog.title' => 'Immersion',
+			'immersion.dialog.subtitle' => 'Be your character',
+			'immersion.dialog.intro' => 'See what they see, feel what they feel. Perfect when you\'re "stuck" — provides hints about the environment.',
+			'immersion.dialog.fullTitle' => 'Full Immersion',
+			'immersion.dialog.complete' => 'COMPLETE',
+			'immersion.dialog.fullQuote' => '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"',
+			'immersion.dialog.fullHint' => '5d10 + 1dF → Complete sensory experience',
+			'immersion.dialog.sensoryTitle' => 'Sensory Detail',
+			'immersion.dialog.sense' => 'Sense',
+			'immersion.dialog.senseValues' => 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)',
+			'immersion.dialog.detail' => 'Detail',
+			'immersion.dialog.detailValues' => 'Based on sense (Broken, Colorful, Shiny...)',
+			'immersion.dialog.where' => 'Where',
+			'immersion.dialog.whereValues' => 'Above, Behind, In The Distance, Next To You...',
+			'immersion.dialog.diceReference' => ({required Object label}) => '${label} → ',
+			'immersion.dialog.sensoryHint' => '3d10 → "You [sense] something [detail] [where]"',
+			'immersion.dialog.closer' => 'Closer',
+			'immersion.dialog.nearYou' => 'Near you',
+			'immersion.dialog.further' => 'Further',
+			'immersion.dialog.farAway' => 'Far away',
+			'immersion.dialog.distantSenses' => 'Distant Senses Only',
+			'immersion.dialog.distantSensesHint' => 'd6 → See or Hear only (exploration/scouting)',
+			'immersion.dialog.emotionalTitle' => 'Emotional Atmosphere',
+			'immersion.dialog.polarity' => 'polarity: (−/blank) negative, (+) positive',
+			'immersion.dialog.opposites' => 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...',
+			'immersion.dialog.basicSix' => 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise',
+			'immersion.dialog.emotionalHint' => '2d10 + 1dF → "It causes [emotion] because [cause]"',
+			'immersion.dialog.positive' => 'Positive',
+			'immersion.dialog.hopeful' => 'Hopeful',
+			'immersion.dialog.negative' => 'Negative',
+			'immersion.dialog.darker' => 'Darker',
+			'immersion.dialog.basicEmotions' => 'Basic Emotions Only',
+			'immersion.dialog.basicEmotionsHint' => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
+			'immersion.dialog.example' => '"You see something discarded behind you, and it causes joy because you were warned about it"',
+			'payThePrice.consequences.0' => 'Action has Unintended Effect',
+			'payThePrice.consequences.1' => 'Current Situation Worsens',
+			'payThePrice.consequences.2' => 'Delayed / Disadvantaged',
+			'payThePrice.consequences.3' => 'Forced to Act Against Intentions',
+			'payThePrice.consequences.4' => 'New Danger / Foe Revealed',
+			'payThePrice.consequences.5' => 'Person / Community Exposed to Danger',
+			'payThePrice.consequences.6' => 'Separated from Person / Thing',
+			'payThePrice.consequences.7' => 'Something of Value Lost / Destroyed',
+			'payThePrice.consequences.8' => 'Surprise Complication',
+			'payThePrice.consequences.9' => 'Trusted Person Betrays You',
+			'payThePrice.majorTwists.0' => 'Actions Benefit Enemy',
+			'payThePrice.majorTwists.1' => 'Assumption Is False',
+			'payThePrice.majorTwists.2' => 'Dark Secret Revealed',
+			'payThePrice.majorTwists.3' => 'Enemy Gains New Allies',
+			'payThePrice.majorTwists.4' => 'Enemy Shares a Common Goal',
+			'payThePrice.majorTwists.5' => 'It was all a Diversion',
+			'payThePrice.majorTwists.6' => 'Secret Alliance Revealed',
+			'payThePrice.majorTwists.7' => 'Someone Returns Unexpectedly',
+			'payThePrice.majorTwists.8' => 'Unrelated Situations Connected',
+			'payThePrice.majorTwists.9' => 'You are too late',
+			'payThePrice.results.consequenceTitle' => 'Pay the Price',
+			'payThePrice.results.majorTwistTitle' => 'Major Plot Twist',
+			'payThePrice.display.consequenceBadge' => 'PAY THE PRICE',
+			'payThePrice.display.majorTwistBadge' => 'MAJOR PLOT TWIST',
+			'payThePrice.dialog.title' => 'Pay the Price',
+			'payThePrice.dialog.intro' => 'So you failed a challenge. Time to Pay The Price! Use this to determine the effect of your failure.',
+			'payThePrice.dialog.rollConsequence' => 'Pay The Price',
+			'payThePrice.dialog.rollConsequenceHint' => 'Standard consequence (1d10)',
+			'payThePrice.dialog.possibleOutcomes' => 'Possible Outcomes:',
+			'payThePrice.dialog.outcomeChips.0' => 'Unintended Effect',
+			'payThePrice.dialog.outcomeChips.1' => 'Situation Worsens',
+			'payThePrice.dialog.outcomeChips.2' => 'Delayed',
+			'payThePrice.dialog.outcomeChips.3' => 'Act Against Intentions',
+			'payThePrice.dialog.outcomeChips.4' => 'New Danger',
+			'payThePrice.dialog.outcomeChips.5' => 'Community in Danger',
+			'payThePrice.dialog.outcomeChips.6' => 'Separated',
+			'payThePrice.dialog.outcomeChips.7' => 'Value Lost',
+			'payThePrice.dialog.outcomeChips.8' => 'Complication',
+			'payThePrice.dialog.outcomeChips.9' => 'Betrayal',
+			'payThePrice.dialog.majorTwistHint' => 'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:',
+			'payThePrice.dialog.rollMajorTwist' => 'Major Plot Twist',
+			'payThePrice.dialog.rollMajorTwistHint' => 'Critical failure consequence (1d10)',
+			'payThePrice.dialog.possibleTwists' => 'Possible Twists:',
+			'payThePrice.dialog.twistChips.0' => 'Benefits Enemy',
+			'payThePrice.dialog.twistChips.1' => 'Assumption False',
+			'payThePrice.dialog.twistChips.2' => 'Dark Secret',
+			'payThePrice.dialog.twistChips.3' => 'Enemy Allies',
+			'payThePrice.dialog.twistChips.4' => 'Common Goal',
+			'payThePrice.dialog.twistChips.5' => 'Diversion',
+			'payThePrice.dialog.twistChips.6' => 'Secret Alliance',
+			'payThePrice.dialog.twistChips.7' => 'Someone Returns',
+			'payThePrice.dialog.twistChips.8' => 'Connected',
+			'payThePrice.dialog.twistChips.9' => 'Too Late',
+			'plotPoint.categories.action' => 'Action',
+			'plotPoint.categories.tension' => 'Tension',
+			'plotPoint.categories.mystery' => 'Mystery',
+			'plotPoint.categories.social' => 'Social',
+			'plotPoint.categories.personal' => 'Personal',
+			'plotPoint.events.action.0' => 'Abduction',
+			'plotPoint.events.action.1' => 'Barrier',
+			'plotPoint.events.action.2' => 'Battle',
+			'plotPoint.events.action.3' => 'Chase',
+			'plotPoint.events.action.4' => 'Collateral',
+			'plotPoint.events.action.5' => 'Crash',
+			'plotPoint.events.action.6' => 'Culmination',
+			'plotPoint.events.action.7' => 'Distraction',
+			'plotPoint.events.action.8' => 'Harm',
+			'plotPoint.events.action.9' => 'Intensify',
+			'plotPoint.events.tension.0' => 'Choice',
+			'plotPoint.events.tension.1' => 'Depletion',
+			'plotPoint.events.tension.2' => 'Enemy',
+			'plotPoint.events.tension.3' => 'Intimidation',
+			'plotPoint.events.tension.4' => 'Night',
+			'plotPoint.events.tension.5' => 'Public',
+			'plotPoint.events.tension.6' => 'Recurrence',
+			'plotPoint.events.tension.7' => 'Remote',
+			'plotPoint.events.tension.8' => 'Shady',
+			'plotPoint.events.tension.9' => 'Trapped',
+			'plotPoint.events.mystery.0' => 'Alternate',
+			'plotPoint.events.mystery.1' => 'Behavior',
+			'plotPoint.events.mystery.2' => 'Connected',
+			'plotPoint.events.mystery.3' => 'Information',
+			'plotPoint.events.mystery.4' => 'Intercept',
+			'plotPoint.events.mystery.5' => 'Lucky',
+			'plotPoint.events.mystery.6' => 'Reappearance',
+			'plotPoint.events.mystery.7' => 'Revelation',
+			'plotPoint.events.mystery.8' => 'Secret',
+			'plotPoint.events.mystery.9' => 'Source',
+			'plotPoint.events.social.0' => 'Agreement',
+			'plotPoint.events.social.1' => 'Gathering',
+			'plotPoint.events.social.2' => 'Government',
+			'plotPoint.events.social.3' => 'Inadequate',
+			'plotPoint.events.social.4' => 'Injustice',
+			'plotPoint.events.social.5' => 'Misbehave',
+			'plotPoint.events.social.6' => 'Outcast',
+			'plotPoint.events.social.7' => 'Outside',
+			'plotPoint.events.social.8' => 'Reinforcements',
+			'plotPoint.events.social.9' => 'Savior',
+			'plotPoint.events.personal.0' => 'Animosity',
+			'plotPoint.events.personal.1' => 'Connection',
+			'plotPoint.events.personal.2' => 'Dependent',
+			'plotPoint.events.personal.3' => 'Ethical',
+			'plotPoint.events.personal.4' => 'Flee',
+			'plotPoint.events.personal.5' => 'Friend',
+			'plotPoint.events.personal.6' => 'Help',
+			'plotPoint.events.personal.7' => 'Home',
+			'plotPoint.events.personal.8' => 'Humiliation',
+			'plotPoint.events.personal.9' => 'Offer',
+			'plotPoint.results.title' => 'Interrupt / Plot Point',
+			'plotPoint.results.summary' => ({required Object category, required Object event}) => '${category}: ${event}',
+			'quest.objectives.0' => 'Attain',
+			'quest.objectives.1' => 'Create',
+			'quest.objectives.2' => 'Deliver',
+			'quest.objectives.3' => 'Destroy',
+			'quest.objectives.4' => 'Fetch',
+			'quest.objectives.5' => 'Infiltrate',
+			'quest.objectives.6' => 'Investigate',
+			'quest.objectives.7' => 'Negotiate',
+			'quest.objectives.8' => 'Protect',
+			'quest.objectives.9' => 'Survive',
+			'quest.descriptions.0' => 'Abandoned',
+			'quest.descriptions.1' => 'Cold',
+			'quest.descriptions.2' => 'Colorful',
+			'quest.descriptions.3' => 'Connected',
+			'quest.descriptions.4' => 'Dark',
+			'quest.descriptions.5' => 'Friendly',
+			'quest.descriptions.6' => 'Hidden',
+			'quest.descriptions.7' => 'Mystical',
+			'quest.descriptions.8' => 'Remote',
+			'quest.descriptions.9' => 'Wounded',
+			'quest.focuses.enemy' => 'Enemy',
+			'quest.focuses.monster' => 'Monster',
+			'quest.focuses.event' => 'Event',
+			'quest.focuses.environment' => 'Environment',
+			'quest.focuses.community' => 'Community',
+			'quest.focuses.person' => 'Person',
+			'quest.focuses.information' => 'Information',
+			'quest.focuses.location' => 'Location',
+			'quest.focuses.object' => 'Object',
+			'quest.focuses.ally' => 'Ally',
+			'quest.prepositions.0' => 'Around',
+			'quest.prepositions.1' => 'Behind',
+			'quest.prepositions.2' => 'In Front Of',
+			'quest.prepositions.3' => 'Near',
+			'quest.prepositions.4' => 'On Top Of',
+			'quest.prepositions.5' => 'At',
+			'quest.prepositions.6' => 'From',
+			'quest.prepositions.7' => 'Inside Of',
+			'quest.prepositions.8' => 'Outside Of',
+			'quest.prepositions.9' => 'Under',
+			'quest.locations.community' => 'Community',
+			'quest.locations.dungeonFeature' => 'Dungeon Feature',
+			'quest.locations.dungeon' => 'Dungeon',
+			'quest.locations.environment' => 'Environment',
+			'quest.locations.event' => 'Event',
+			'quest.locations.naturalHazard' => 'Natural Hazard',
+			'quest.locations.outpost' => 'Outpost',
+			'quest.locations.settlement' => 'Settlement',
+			'quest.locations.transportation' => 'Transportation',
+			'quest.locations.wildernessFeature' => 'Wilderness Feature',
+			'quest.sentence' => ({required Object objective, required Object description, required Object focus, required Object preposition, required Object location}) => '${objective} the ${description} ${focus} ${preposition} the ${location}',
+			'quest.expanded' => ({required Object value, required Object entry}) => '${value} (${entry})',
+			'quest.results.title' => 'Quest',
+			'quest.display.hook' => 'Quest Hook',
+			'quest.display.objective' => 'Objective',
+			'quest.display.chipCaption' => ({required Object caption}) => '(${caption})',
 			'results.dice.advantage' => 'ADV',
 			'results.dice.disadvantage' => 'DIS',
 			'results.dice.skew' => ({required Object skew}) => 'SKEW ${skew}',
 			'results.dice.discarded' => 'Discarded: ',
 			'results.rollTag' => ({required Object label, required Object roll}) => '${label}: ${roll}',
+			'scale.results.title' => 'Scale',
+			'scale.results.scaledValueTitle' => 'Scaled Value',
+			'scale.results.scaledValue' => ({required Object base, required Object scaled, required Object modifier}) => '${base} → ${scaled} (${modifier})',
+			'scale.guidance.noChange' => 'The value stays as expected. No adjustment needed.',
+			'scale.guidance.increase' => 'The value is higher than expected. Consider why it might be more.',
+			'scale.guidance.decrease' => 'The value is lower than expected. Consider why it might be less.',
+			'scale.examples.noChange.0' => 'Shop price: Fair market value',
+			'scale.examples.noChange.1' => 'Monster HP: Standard for this type',
+			'scale.examples.noChange.2' => 'Travel time: Normal conditions',
+			'scale.examples.plus10.0' => 'Shop price: Slightly marked up, popular item',
+			'scale.examples.plus10.1' => 'Monster HP: Well-fed, healthy specimen',
+			'scale.examples.plus10.2' => 'Travel time: Minor detour or delay',
+			'scale.examples.plus25.0' => 'Shop price: Premium quality or limited stock',
+			'scale.examples.plus25.1' => 'Monster HP: Stronger than usual, battle-scarred',
+			'scale.examples.plus25.2' => 'Travel time: Bad weather slowing progress',
+			'scale.examples.plus50.0' => 'Shop price: Rare item, high demand',
+			'scale.examples.plus50.1' => 'Monster HP: Alpha of the pack, veteran',
+			'scale.examples.plus50.2' => 'Travel time: Significant obstacles',
+			'scale.examples.plus100.0' => 'Shop price: Extreme scarcity or luxury goods',
+			'scale.examples.plus100.1' => 'Monster HP: Legendary specimen, ancient',
+			'scale.examples.plus100.2' => 'Travel time: Major complications, double the journey',
+			'scale.examples.minus10.0' => 'Shop price: Small discount, friendly merchant',
+			'scale.examples.minus10.1' => 'Monster HP: Slightly weakened',
+			'scale.examples.minus10.2' => 'Travel time: Good weather, clear roads',
+			_ => null,
+		} ?? switch (path) {
+			'scale.examples.minus25.0' => 'Shop price: Sale or bulk discount',
+			'scale.examples.minus25.1' => 'Monster HP: Wounded, not at full strength',
+			'scale.examples.minus25.2' => 'Travel time: Favorable conditions, shortcuts',
+			'scale.examples.minus50.0' => 'Shop price: Desperate seller, damaged goods',
+			'scale.examples.minus50.1' => 'Monster HP: Badly injured, half dead',
+			'scale.examples.minus50.2' => 'Travel time: Excellent conditions, fast travel',
+			'scale.examples.minus100.0' => 'Shop price: Free! Gift or stolen goods',
+			'scale.examples.minus100.1' => 'Monster HP: Already dying, no fight left',
+			'scale.examples.minus100.2' => 'Travel time: Instantaneous, teleportation?',
+			'scale.display.examples' => 'Examples:',
 			'sessions.selector.title' => 'Sessions',
 			'sessions.selector.importButton' => 'Import',
 			'sessions.selector.backupOptions' => 'Session backup options',
@@ -990,6 +6233,283 @@ extension on Translations {
 			'sessions.persistenceError.backupImportFailed' => 'The session backup could not be imported.',
 			'sessions.persistenceError.detailsLoadFailed' => 'The session could not be loaded.',
 			'sessions.persistenceError.saveFailed' => 'Session changes could not be saved. Retry before closing the app.',
+			'treasure.categories.trinket' => 'Trinket',
+			'treasure.categories.treasure' => 'Treasure',
+			'treasure.categories.document' => 'Document',
+			'treasure.categories.accessory' => 'Accessory',
+			'treasure.categories.weapon' => 'Weapon',
+			'treasure.categories.armor' => 'Armor',
+			'treasure.columns.category' => 'Category',
+			'treasure.columns.quality' => 'Quality',
+			'treasure.columns.material' => 'Material',
+			'treasure.columns.type' => 'Type',
+			'treasure.columns.container' => 'Container',
+			'treasure.columns.contents' => 'Contents',
+			'treasure.columns.content' => 'Content',
+			'treasure.columns.subject' => 'Subject',
+			'treasure.tables.trinket.qualities.0' => 'Broken',
+			'treasure.tables.trinket.qualities.1' => 'Damaged',
+			'treasure.tables.trinket.qualities.2' => 'Worn',
+			'treasure.tables.trinket.qualities.3' => 'Simple',
+			'treasure.tables.trinket.qualities.4' => 'Exceptional',
+			'treasure.tables.trinket.qualities.5' => 'Magic',
+			'treasure.tables.trinket.materials.0' => 'Wood',
+			'treasure.tables.trinket.materials.1' => 'Bone',
+			'treasure.tables.trinket.materials.2' => 'Leather',
+			'treasure.tables.trinket.materials.3' => 'Silver',
+			'treasure.tables.trinket.materials.4' => 'Gold',
+			'treasure.tables.trinket.materials.5' => 'Gem',
+			'treasure.tables.trinket.types.0' => 'Toy/Game',
+			'treasure.tables.trinket.types.1' => 'Bottle',
+			'treasure.tables.trinket.types.2' => 'Instrument',
+			'treasure.tables.trinket.types.3' => 'Charm',
+			'treasure.tables.trinket.types.4' => 'Tool',
+			'treasure.tables.trinket.types.5' => 'Key',
+			'treasure.tables.treasure.qualities.0' => 'Dusty',
+			'treasure.tables.treasure.qualities.1' => 'Worn',
+			'treasure.tables.treasure.qualities.2' => 'Sturdy',
+			'treasure.tables.treasure.qualities.3' => 'Fine',
+			'treasure.tables.treasure.qualities.4' => 'New',
+			'treasure.tables.treasure.qualities.5' => 'Ornate',
+			'treasure.tables.treasure.containers.0' => 'None',
+			'treasure.tables.treasure.containers.1' => 'Pouch',
+			'treasure.tables.treasure.containers.2' => 'Box',
+			'treasure.tables.treasure.containers.3' => 'Satchel',
+			'treasure.tables.treasure.containers.4' => 'Crate',
+			'treasure.tables.treasure.containers.5' => 'Chest',
+			'treasure.tables.treasure.contents.0' => 'Food',
+			'treasure.tables.treasure.contents.1' => 'Art',
+			'treasure.tables.treasure.contents.2' => 'Deed',
+			'treasure.tables.treasure.contents.3' => 'Silver Coins',
+			'treasure.tables.treasure.contents.4' => 'Gold Coins',
+			'treasure.tables.treasure.contents.5' => 'Gems',
+			'treasure.tables.document.types.0' => 'Song',
+			'treasure.tables.document.types.1' => 'Picture',
+			'treasure.tables.document.types.2' => 'Letter/Note',
+			'treasure.tables.document.types.3' => 'Scroll',
+			'treasure.tables.document.types.4' => 'Journal',
+			'treasure.tables.document.types.5' => 'Book',
+			'treasure.tables.document.contents.0' => 'Lewd',
+			'treasure.tables.document.contents.1' => 'Common',
+			'treasure.tables.document.contents.2' => 'Map',
+			'treasure.tables.document.contents.3' => 'Prophecy',
+			'treasure.tables.document.contents.4' => 'Arcane',
+			'treasure.tables.document.contents.5' => 'Forbidden',
+			'treasure.tables.document.subjects.0' => 'Religion',
+			'treasure.tables.document.subjects.1' => 'Art',
+			'treasure.tables.document.subjects.2' => 'Science',
+			'treasure.tables.document.subjects.3' => 'Creatures',
+			'treasure.tables.document.subjects.4' => 'History',
+			'treasure.tables.document.subjects.5' => 'Magic',
+			'treasure.tables.accessory.qualities.0' => 'Ruined',
+			'treasure.tables.accessory.qualities.1' => 'Crude',
+			'treasure.tables.accessory.qualities.2' => 'Simple',
+			'treasure.tables.accessory.qualities.3' => 'Fine',
+			'treasure.tables.accessory.qualities.4' => 'Crafted',
+			'treasure.tables.accessory.qualities.5' => 'Magic',
+			'treasure.tables.accessory.materials.0' => 'Wood',
+			'treasure.tables.accessory.materials.1' => 'Bone',
+			'treasure.tables.accessory.materials.2' => 'Leather',
+			'treasure.tables.accessory.materials.3' => 'Silver',
+			'treasure.tables.accessory.materials.4' => 'Gold',
+			'treasure.tables.accessory.materials.5' => 'Gem',
+			'treasure.tables.accessory.types.0' => 'Headpiece',
+			'treasure.tables.accessory.types.1' => 'Emblem',
+			'treasure.tables.accessory.types.2' => 'Earring',
+			'treasure.tables.accessory.types.3' => 'Bracelet',
+			'treasure.tables.accessory.types.4' => 'Necklace',
+			'treasure.tables.accessory.types.5' => 'Ring',
+			'treasure.tables.weapon.qualities.0' => 'Broken',
+			'treasure.tables.weapon.qualities.1' => 'Improvised',
+			'treasure.tables.weapon.qualities.2' => 'Rough',
+			'treasure.tables.weapon.qualities.3' => 'Simple',
+			'treasure.tables.weapon.qualities.4' => 'Martial',
+			'treasure.tables.weapon.qualities.5' => 'Masterwork',
+			'treasure.tables.weapon.materials.0' => 'Wood',
+			'treasure.tables.weapon.materials.1' => 'Bone',
+			'treasure.tables.weapon.materials.2' => 'Steel',
+			'treasure.tables.weapon.materials.3' => 'Silver',
+			'treasure.tables.weapon.materials.4' => 'Mithral',
+			'treasure.tables.weapon.materials.5' => 'Adamantine',
+			'treasure.tables.weapon.types.0' => 'Axe/Hammer',
+			'treasure.tables.weapon.types.1' => 'Halberd/Spear',
+			'treasure.tables.weapon.types.2' => 'Sword/Dagger',
+			'treasure.tables.weapon.types.3' => 'Staff/Wand',
+			'treasure.tables.weapon.types.4' => 'Bow',
+			'treasure.tables.weapon.types.5' => 'Exotic',
+			'treasure.tables.armor.qualities.0' => 'Broken',
+			'treasure.tables.armor.qualities.1' => 'Crude',
+			'treasure.tables.armor.qualities.2' => 'Rough',
+			'treasure.tables.armor.qualities.3' => 'Simple',
+			'treasure.tables.armor.qualities.4' => 'Martial',
+			'treasure.tables.armor.qualities.5' => 'Masterwork',
+			'treasure.tables.armor.materials.0' => 'Cloth',
+			'treasure.tables.armor.materials.1' => 'Leather',
+			'treasure.tables.armor.materials.2' => 'Bone',
+			'treasure.tables.armor.materials.3' => 'Steel',
+			'treasure.tables.armor.materials.4' => 'Mithral',
+			'treasure.tables.armor.materials.5' => 'Adamantine',
+			'treasure.tables.armor.types.0' => 'Helmet',
+			'treasure.tables.armor.types.1' => 'Torso',
+			'treasure.tables.armor.types.2' => 'Arms',
+			'treasure.tables.armor.types.3' => 'Legs',
+			'treasure.tables.armor.types.4' => 'Shield',
+			'treasure.tables.armor.types.5' => 'Full Suit',
+			'treasure.descriptions.item' => ({required Object quality, required Object material, required Object type}) => '${quality} ${material} ${type}',
+			'treasure.descriptions.treasure' => ({required Object quality, required Object container, required Object contents}) => '${quality} ${container} full of ${contents}',
+			'treasure.descriptions.treasureNoContainer' => ({required Object quality, required Object contents}) => '${quality} ${contents}',
+			'treasure.descriptions.document' => ({required Object type, required Object content, required Object subject}) => '${type} ${content} ${subject}',
+			'treasure.results.itemCreationTitle' => 'Item Creation',
+			'treasure.results.itemLine' => ({required Object category, required Object item}) => '${category}: ${item}',
+			'treasure.results.propertyLine' => ({required Object property}) => '• ${property}',
+			'treasure.results.colorLine' => ({required Object color}) => '• Color: ${color}',
+			'treasure.results.rollDetail' => ({required Object label, required Object value, required Object roll}) => '${label}: ${value} (${roll})',
+			'treasure.display.properties' => 'Properties',
+			'treasure.display.property' => ({required Object intensity, required Object property}) => '${intensity} ${property}',
+			'treasure.dialog.title' => 'Treasure',
+			'treasure.dialog.procedureTitle' => 'Item Creation Procedure:',
+			'treasure.dialog.procedureSteps' => '1. Roll 4d6 on Object/Treasure table\n2. Roll two properties (1d10+1d6 each)\n3. Optionally roll color for appearance/elemental',
+			'treasure.dialog.includeColor' => 'Include Color (appearance/elemental)',
+			'treasure.dialog.createFullItem' => 'Create Full Item',
+			'treasure.dialog.fullItemFormula' => ({required Object skew}) => '4d6 + 2 Properties${skew}',
+			'treasure.dialog.fullItemFormulaWithColor' => ({required Object skew}) => '4d6 + 2 Properties + Color${skew}',
+			'treasure.dialog.skew' => 'Skew:',
+			'treasure.dialog.skewHint' => '@+ = Better, @- = Worse',
+			'treasure.dialog.skewNone' => 'None',
+			'treasure.dialog.skewWorse' => '@- Worse',
+			'treasure.dialog.skewBetter' => '@+ Better',
+			'treasure.dialog.roll4d6' => 'Roll 4d6',
+			'treasure.dialog.randomTreasure' => 'Random Treasure (4d6)',
+			'treasure.dialog.randomTreasureHint' => ({required Object skew}) => 'Category + Properties${skew}',
+			'treasure.dialog.byCategory' => 'By Category (3d6)',
+			'treasure.dialog.byCategoryHint' => 'Pick a specific category and roll 3d6 for properties:',
+			'treasure.dialog.categoryColumns' => ({required Object first, required Object second, required Object third}) => '${first} + ${second} + ${third}',
+			'treasure.dialog.examples' => 'Examples',
+			'treasure.dialog.basicExamplesTitle' => 'Basic 4d6:',
+			'treasure.dialog.basicExamples' => '2,5,4,2: New satchel full of art.\n6,1,5,3: Broken Mithral gloves.\n4,4,1,1: Fine wooden headpiece (crown).',
+			'treasure.dialog.fullExamplesTitle' => 'Full Item Creation:',
+			'treasure.dialog.fullExamples' => '4,3,4,5 → "Accessory: Simple Silver Necklace"\n  Property: 9,5 → Major Value\n  Property: 5,4 → Moderate Power\n(A normal-looking necklace that grants power!)',
+			'wilderness.environments.0' => 'Arctic',
+			'wilderness.environments.1' => 'Mountains',
+			'wilderness.environments.2' => 'Cavern',
+			'wilderness.environments.3' => 'Hills',
+			'wilderness.environments.4' => 'Grassland',
+			'wilderness.environments.5' => 'Forest',
+			'wilderness.environments.6' => 'Swamp',
+			'wilderness.environments.7' => 'Water',
+			'wilderness.environments.8' => 'Coast',
+			'wilderness.environments.9' => 'Desert',
+			'wilderness.types.0' => 'Snowy',
+			'wilderness.types.1' => 'Rocky',
+			'wilderness.types.2' => 'Expansive',
+			'wilderness.types.3' => 'Windy',
+			'wilderness.types.4' => 'Scrub',
+			'wilderness.types.5' => 'Tropical',
+			'wilderness.types.6' => 'Dark',
+			'wilderness.types.7' => 'Exotic',
+			'wilderness.types.8' => 'Sandy',
+			'wilderness.types.9' => 'Arid',
+			'wilderness.encounters.naturalHazard' => 'Natural Hazard',
+			'wilderness.encounters.monster' => 'Monster',
+			'wilderness.encounters.weather' => 'Weather',
+			'wilderness.encounters.challenge' => 'Challenge',
+			'wilderness.encounters.dungeon' => 'Dungeon',
+			'wilderness.encounters.riverRoad' => 'River/Road',
+			'wilderness.encounters.feature' => 'Feature',
+			'wilderness.encounters.settlementCamp' => 'Settlement/Camp',
+			'wilderness.encounters.advancePlot' => 'Advance Plot',
+			'wilderness.encounters.destinationLost' => 'Destination/Lost',
+			'wilderness.settlementCampRich' => ({required InlineSpanBuilder italic}) => TextSpan(children: [ italic('Settlement'), const TextSpan(text: '/Camp'), ]), 
+			'wilderness.weather.0' => 'Blizzard',
+			'wilderness.weather.1' => 'Snow Flurries',
+			'wilderness.weather.2' => 'Freezing Cold',
+			'wilderness.weather.3' => 'Thunder Storm',
+			'wilderness.weather.4' => 'Heavy Rain',
+			'wilderness.weather.5' => 'Light Rain',
+			'wilderness.weather.6' => 'Heavy Clouds',
+			'wilderness.weather.7' => 'High Winds',
+			'wilderness.weather.8' => 'Clear Skies',
+			'wilderness.weather.9' => 'Scorching Heat',
+			'wilderness.naturalHazards.0' => 'Creature Tracks',
+			'wilderness.naturalHazards.1' => 'Dust Storm',
+			'wilderness.naturalHazards.2' => 'Flood',
+			'wilderness.naturalHazards.3' => 'Fog',
+			'wilderness.naturalHazards.4' => 'Rockslide',
+			'wilderness.naturalHazards.5' => 'Unstable Ground',
+			'wilderness.naturalHazards.6' => 'Crevice',
+			'wilderness.naturalHazards.7' => 'Escarpment',
+			'wilderness.naturalHazards.8' => 'River Crossing',
+			'wilderness.naturalHazards.9' => 'Thick Plants',
+			'wilderness.features.0' => 'Bones',
+			'wilderness.features.1' => 'Cairn',
+			'wilderness.features.2' => 'Chasm',
+			'wilderness.features.3' => 'Circle',
+			'wilderness.features.4' => 'Spring',
+			'wilderness.features.5' => 'Grave',
+			'wilderness.features.6' => 'Monument',
+			'wilderness.features.7' => 'Tower',
+			'wilderness.features.8' => 'Tree',
+			'wilderness.features.9' => 'Well',
+			'wilderness.area' => ({required Object type, required Object environment}) => '${type} ${environment}',
+			'wilderness.results.areaTitle' => 'Wilderness Area',
+			'wilderness.results.transitionTitle' => 'Wilderness Transition',
+			'wilderness.results.positionSetTitle' => 'Set Wilderness Position',
+			'wilderness.results.encounterTitle' => 'Wilderness Encounter',
+			'wilderness.results.weatherTitle' => 'Weather',
+			'wilderness.results.monsterLevelTitle' => 'Monster Level',
+			'wilderness.results.monsterLevel' => ({required Object level, required Object modifier, required Object advantage}) => 'Level ${level} (+${modifier}@${advantage})',
+			'wilderness.results.areaWithModifier' => ({required Object area, required Object modifier}) => '${area} (+${modifier})',
+			'wilderness.followUp.challenge' => ({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} DC${physicalDc} / ${mental} DC${mentalDc}',
+			'wilderness.display.positionSet' => 'POSITION SET',
+			'wilderness.display.transition' => 'TRANSITION',
+			'wilderness.display.initialize' => 'INITIALIZE',
+			'wilderness.display.encounter' => 'ENCOUNTER',
+			'wilderness.display.lost' => 'LOST',
+			'wilderness.display.nowLost' => 'Now Lost!',
+			'wilderness.display.found' => 'Found!',
+			'wilderness.display.boss' => ({required Object name}) => 'Boss: ${name}',
+			'wilderness.display.followUpHint.monster' => 'Roll Monster Encounter',
+			'wilderness.display.followUpHint.naturalHazard' => 'Roll Natural Hazard',
+			'wilderness.display.followUpHint.weather' => 'Roll Weather',
+			'wilderness.display.followUpHint.challenge' => 'Roll Challenge',
+			'wilderness.display.followUpHint.dungeon' => 'Roll Dungeon',
+			'wilderness.display.followUpHint.feature' => 'Roll Feature',
+			'wilderness.display.followUpHint.other' => 'Roll for details',
+			'wilderness.dialog.title' => 'Wilderness',
+			'wilderness.dialog.resetTitle' => 'Reset Wilderness?',
+			'wilderness.dialog.resetMessage' => 'This will clear the current wilderness state. You will need to initialize a new starting area.',
+			'wilderness.dialog.reset' => 'Reset',
+			'wilderness.dialog.resetDone' => 'Wilderness state reset',
+			'wilderness.dialog.environment' => 'Environment',
+			'wilderness.dialog.type' => 'Type',
+			'wilderness.dialog.initializeRandom' => 'Initialize Random Area',
+			'wilderness.dialog.initializeRandomHint' => 'Start in a random environment (1d10 + 1dF)',
+			'wilderness.dialog.hidePicker' => 'Hide Picker',
+			'wilderness.dialog.setKnownPosition' => 'Set Known Position...',
+			'wilderness.dialog.setKnownPositionHint' => 'Start from an existing location',
+			'wilderness.dialog.transition' => 'Transition to Next Area',
+			'wilderness.dialog.transitionHint' => 'Move to adjacent area (2dF env + 1dF type)',
+			'wilderness.dialog.changePosition' => 'Change Position...',
+			'wilderness.dialog.changePositionHint' => 'Set to a different location',
+			'wilderness.dialog.setPosition' => 'Set Position',
+			'wilderness.dialog.encounters' => 'Encounters',
+			'wilderness.dialog.dangerous' => 'Dangerous',
+			'wilderness.dialog.disadvantage' => 'Disadvantage',
+			'wilderness.dialog.mapGuide' => 'Map/Guide',
+			'wilderness.dialog.advantage' => 'Advantage',
+			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
+			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
+			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
+			'wilderness.dialog.foundDone' => 'No longer lost - using d10',
+			'wilderness.dialog.markFound' => 'Mark Found',
+			'wilderness.dialog.lost' => 'LOST',
+			'wilderness.dialog.weather' => 'Weather',
+			'wilderness.dialog.hazard' => 'Hazard',
+			'wilderness.dialog.feature' => 'Feature',
+			'wilderness.dialog.monsterLevel' => 'Monster Level',
+			'wilderness.dialog.rollMonsterLevel' => 'Roll Monster Level',
+			'wilderness.dialog.rollMonsterLevelHint' => ({required Object environment, required Object formula}) => 'Based on ${environment} (${formula})',
+			'wilderness.dialog.rollMonsterLevelDefaultHint' => '1d6+modifier with advantage/disadvantage',
 			_ => null,
 		};
 	}

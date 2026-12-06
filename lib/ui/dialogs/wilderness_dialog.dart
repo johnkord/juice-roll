@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/challenge.dart';
 import '../../presets/dungeon_generator.dart';
@@ -47,10 +47,11 @@ class _WildernessDialogState extends State<WildernessDialog> {
   Widget build(BuildContext context) {
     final state = widget.wildernessState;
     final isInitialized = state != null;
+    final l = context.t.wilderness.dialog;
 
     return SimpleOracleDialog(
-      title: 'Wilderness',
-      closeButtonText: 'Close',
+      title: l.title,
+      closeButtonText: context.t.common.close,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -67,13 +68,12 @@ class _WildernessDialogState extends State<WildernessDialog> {
                     showDialog(
                       context: context,
                       builder: (ctx) => AlertDialog(
-                        title: const Text('Reset Wilderness?'),
-                        content: const Text(
-                            'This will clear the current wilderness state. You will need to initialize a new starting area.'),
+                        title: Text(l.resetTitle),
+                        content: Text(l.resetMessage),
                         actions: [
                           TextButton(
                             onPressed: () => Navigator.pop(ctx),
-                            child: const Text('Cancel'),
+                            child: Text(context.t.common.cancel),
                           ),
                           TextButton(
                             onPressed: () {
@@ -81,11 +81,10 @@ class _WildernessDialogState extends State<WildernessDialog> {
                               Navigator.pop(ctx);
                               Navigator.pop(context);
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(
-                                    content: Text('Wilderness state reset')),
+                                SnackBar(content: Text(l.resetDone)),
                               );
                             },
-                            child: const Text('Reset'),
+                            child: Text(l.reset),
                           ),
                         ],
                       ),
@@ -114,7 +113,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
           // ========== Environment Section ==========
           SectionHeader(
             icon: Icons.terrain,
-            title: 'Environment',
+            title: l.environment,
             color: JuiceTheme.categoryExplore,
             iconSize: 14,
           ),
@@ -122,8 +121,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
 
           if (!isInitialized) ...[
             _WildernessActionButton(
-              title: 'Initialize Random Area',
-              subtitle: 'Start in a random environment (1d10 + 1dF)',
+              title: l.initializeRandom,
+              subtitle: l.initializeRandomHint,
               icon: Icons.shuffle,
               color: JuiceTheme.categoryExplore,
               onTap: () {
@@ -135,10 +134,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
             ),
             const SizedBox(height: 6),
             _WildernessActionButton(
-              title: _showEnvironmentPicker
-                  ? 'Hide Picker'
-                  : 'Set Known Position...',
-              subtitle: 'Start from an existing location',
+              title: _showEnvironmentPicker ? l.hidePicker : l.setKnownPosition,
+              subtitle: l.setKnownPositionHint,
               icon: _showEnvironmentPicker
                   ? Icons.expand_less
                   : Icons.expand_more,
@@ -148,8 +145,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
             ),
           ] else ...[
             _WildernessActionButton(
-              title: 'Transition to Next Area',
-              subtitle: 'Move to adjacent area (2dF env + 1dF type)',
+              title: l.transition,
+              subtitle: l.transitionHint,
               icon: Icons.arrow_forward,
               color: JuiceTheme.categoryExplore,
               onTap: () {
@@ -161,9 +158,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
             ),
             const SizedBox(height: 6),
             _WildernessActionButton(
-              title:
-                  _showEnvironmentPicker ? 'Hide Picker' : 'Change Position...',
-              subtitle: 'Set to a different location',
+              title: _showEnvironmentPicker ? l.hidePicker : l.changePosition,
+              subtitle: l.changePositionHint,
               icon: _showEnvironmentPicker
                   ? Icons.expand_less
                   : Icons.expand_more,
@@ -196,7 +192,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
           // ========== Encounters Section ==========
           SectionHeader(
             icon: Icons.explore,
-            title: 'Encounters',
+            title: l.encounters,
             color: JuiceTheme.categoryExplore,
             iconSize: 14,
           ),
@@ -206,8 +202,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
           Row(
             children: [
               _WildernessModifierChip(
-                label: 'Dangerous',
-                subtitle: 'Disadvantage',
+                label: l.dangerous,
+                subtitle: l.disadvantage,
                 isSelected: _hasDangerousTerrain,
                 color: JuiceTheme.danger,
                 onTap: () => setState(
@@ -215,8 +211,8 @@ class _WildernessDialogState extends State<WildernessDialog> {
               ),
               const SizedBox(width: 8),
               _WildernessModifierChip(
-                label: 'Map/Guide',
-                subtitle: 'Advantage',
+                label: l.mapGuide,
+                subtitle: l.advantage,
                 isSelected: _hasMapOrGuide,
                 color: JuiceTheme.success,
                 onTap: () => setState(() => _hasMapOrGuide = !_hasMapOrGuide),
@@ -226,10 +222,12 @@ class _WildernessDialogState extends State<WildernessDialog> {
           const SizedBox(height: 8),
 
           _WildernessActionButton(
-            title: 'Roll Encounter',
-            subtitle: isInitialized
-                ? 'What happens? (d${state.isLost ? 6 : 10}${_getSkewLabel()})'
-                : 'What happens? (d10)',
+            title: l.rollEncounter,
+            subtitle: l.rollEncounterHint(
+              dice: isInitialized
+                  ? 'd${state.isLost ? 6 : 10}${_getSkewLabel()}'
+                  : 'd10',
+            ),
             icon: Icons.casino,
             color: JuiceTheme.gold,
             onTap: () {
@@ -252,7 +250,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
                   Icon(Icons.warning_amber, size: 14, color: JuiceTheme.danger),
                   const SizedBox(width: 6),
                   Text(
-                    'LOST - using d6 for encounters',
+                    l.lostBanner,
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.bold,
@@ -265,8 +263,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
                       widget.onStateChange(state.copyWith(isLost: false));
                       Navigator.pop(context);
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                            content: Text('No longer lost - using d10')),
+                        SnackBar(content: Text(l.foundDone)),
                       );
                     },
                     style: TextButton.styleFrom(
@@ -276,7 +273,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
-                      'Mark Found',
+                      l.markFound,
                       style: TextStyle(fontSize: 10, color: JuiceTheme.success),
                     ),
                   ),
@@ -291,7 +288,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
             children: [
               Expanded(
                 child: _WildernessCompactButton(
-                  title: 'Weather',
+                  title: l.weather,
                   icon: Icons.cloud,
                   color: JuiceTheme.info,
                   onTap: () {
@@ -309,7 +306,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _WildernessCompactButton(
-                  title: 'Hazard',
+                  title: l.hazard,
                   icon: Icons.warning,
                   color: JuiceTheme.rust,
                   onTap: () {
@@ -321,7 +318,7 @@ class _WildernessDialogState extends State<WildernessDialog> {
               const SizedBox(width: 6),
               Expanded(
                 child: _WildernessCompactButton(
-                  title: 'Feature',
+                  title: l.feature,
                   icon: Icons.place,
                   color: JuiceTheme.mystic,
                   onTap: () {
@@ -337,17 +334,20 @@ class _WildernessDialogState extends State<WildernessDialog> {
           // ========== Monster Level Section ==========
           SectionHeader(
             icon: Icons.pets,
-            title: 'Monster Level',
+            title: l.monsterLevel,
             color: JuiceTheme.categoryExplore,
             iconSize: 14,
           ),
           const SizedBox(height: 6),
 
           _WildernessActionButton(
-            title: 'Roll Monster Level',
+            title: l.rollMonsterLevel,
             subtitle: isInitialized
-                ? 'Based on ${state.environment} (${_getMonsterFormula(state.environmentRow)})'
-                : '1d6+modifier with advantage/disadvantage',
+                ? l.rollMonsterLevelHint(
+                    environment: state.environmentName(context.t),
+                    formula: _getMonsterFormula(state.environmentRow),
+                  )
+                : l.rollMonsterLevelDefaultHint,
             icon: Icons.catching_pokemon,
             color: JuiceTheme.danger,
             onTap: () {
@@ -395,70 +395,44 @@ class _WildernessDialogState extends State<WildernessDialog> {
 
     // If follow-up is required, roll it and embed the result
     if (encounterResult.requiresFollowUp) {
-      final encounter = encounterResult.encounter;
       final environmentRow = currentState?.environmentRow ?? 5;
       final typeRow = currentState?.typeRow ?? 5;
 
-      if (encounter == 'Natural Hazard') {
-        final hazard = widget.wilderness.rollNaturalHazard();
+      final (int, RollResult)? followUp = switch (encounterResult.encounter) {
+        WildernessEncounter.naturalHazard => () {
+            final hazard = widget.wilderness.rollNaturalHazard();
+            return (hazard.roll, hazard);
+          }(),
+        WildernessEncounter.monster => () {
+            final monster =
+                MonsterEncounter.generateFullEncounter(environmentRow);
+            return (monster.row + 1, monster);
+          }(),
+        WildernessEncounter.weather => () {
+            final weather = widget.wilderness.rollWeather(
+              environmentRow: environmentRow,
+              typeRow: typeRow,
+            );
+            return (weather.weatherRow, weather);
+          }(),
+        WildernessEncounter.challenge => () {
+            final challenge = widget.challenge.rollFullChallenge();
+            return (challenge.physicalRoll, challenge);
+          }(),
+        WildernessEncounter.dungeon => () {
+            final dungeon = widget.dungeonGenerator.generateName();
+            return (dungeon.typeRoll, dungeon);
+          }(),
+        WildernessEncounter.feature => () {
+            final feature = widget.wilderness.rollFeature();
+            return (feature.roll, feature);
+          }(),
+        _ => null,
+      };
+      if (followUp != null) {
         encounterResult = encounterResult.withFollowUp(
-          followUpRoll: hazard.roll,
-          followUpResult: hazard.result,
-        );
-      } else if (encounter == 'Monster') {
-        final monster = MonsterEncounter.generateFullEncounter(environmentRow);
-        encounterResult = encounterResult.withFollowUp(
-          followUpRoll: monster.row + 1,
-          followUpResult: monster.encounterSummary,
-          followUpData: {
-            'difficulty': monster.difficulty.name,
-            'hasBoss': monster.hasBoss,
-            'bossMonster': monster.bossMonster,
-            'environmentFormula': monster.environmentFormula,
-          },
-        );
-      } else if (encounter == 'Weather') {
-        final weather = widget.wilderness.rollWeather(
-          environmentRow: environmentRow,
-          typeRow: typeRow,
-        );
-        encounterResult = encounterResult.withFollowUp(
-          followUpRoll: weather.weatherRow,
-          followUpResult: weather.weather,
-          followUpData: {
-            'baseRoll': weather.baseRoll,
-            'formula': weather.formula,
-          },
-        );
-      } else if (encounter == 'Challenge') {
-        final challenge = widget.challenge.rollFullChallenge();
-        encounterResult = encounterResult.withFollowUp(
-          followUpRoll: challenge.physicalRoll,
-          followUpResult:
-              '${challenge.physicalSkill} DC${challenge.physicalDc} / ${challenge.mentalSkill} DC${challenge.mentalDc}',
-          followUpData: {
-            'physicalSkill': challenge.physicalSkill,
-            'physicalDc': challenge.physicalDc,
-            'mentalSkill': challenge.mentalSkill,
-            'mentalDc': challenge.mentalDc,
-          },
-        );
-      } else if (encounter == 'Dungeon') {
-        final dungeon = widget.dungeonGenerator.generateName();
-        encounterResult = encounterResult.withFollowUp(
-          followUpRoll: dungeon.typeRoll,
-          followUpResult: dungeon.name,
-          followUpData: {
-            'type': dungeon.dungeonType,
-            'description': dungeon.descriptionWord,
-            'subject': dungeon.subject,
-          },
-        );
-      } else if (encounter == 'Feature') {
-        final feature = widget.wilderness.rollFeature();
-        encounterResult = encounterResult.withFollowUp(
-          followUpRoll: feature.roll,
-          followUpResult: feature.result,
+          followUpRoll: followUp.$1,
+          followUp: followUp.$2,
         );
       }
     }
@@ -509,7 +483,7 @@ class _WildernessStateCard extends StatelessWidget {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  state.fullDescription,
+                  state.fullDescription(context.t),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
@@ -525,7 +499,7 @@ class _WildernessStateCard extends StatelessWidget {
             children: [
               _StateInfoChip(
                 icon: Icons.cloud,
-                label: 'Weather',
+                label: context.t.wilderness.dialog.weather,
                 value: '1d6@${state.environmentSkew}+${state.typeModifier}',
               ),
               const SizedBox(width: 8),
@@ -544,7 +518,7 @@ class _WildernessStateCard extends StatelessWidget {
                       Icon(Icons.warning, size: 10, color: JuiceTheme.danger),
                       const SizedBox(width: 3),
                       Text(
-                        'LOST',
+                        context.t.wilderness.dialog.lost,
                         style: TextStyle(
                           fontSize: 9,
                           fontWeight: FontWeight.bold,
@@ -809,7 +783,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
           DropdownButtonFormField<int>(
             value: selectedEnvironment,
             decoration: InputDecoration(
-              labelText: 'Environment',
+              labelText: context.t.wilderness.dialog.environment,
               labelStyle: TextStyle(color: JuiceTheme.parchmentDark),
               isDense: true,
               contentPadding:
@@ -828,7 +802,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
             style: TextStyle(color: JuiceTheme.parchment, fontSize: 12),
             selectedItemBuilder: (context) {
               return List.generate(10, (i) {
-                final env = Wilderness.environments[i];
+                final env = context.t.wilderness.environments[i];
                 return Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -839,11 +813,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
               });
             },
             items: List.generate(10, (i) {
-              final env = Wilderness.environments[i];
-              // Parse the environment string to separate name and formula
-              final match = RegExp(r'(.+?)\s*(\([^)]+\))').firstMatch(env);
-              final name = match?.group(1) ?? env;
-              final formula = match?.group(2) ?? '';
+              final name = context.t.wilderness.environments[i];
               return DropdownMenuItem(
                 value: i + 1,
                 child: Row(
@@ -864,24 +834,6 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
                             fontWeight: FontWeight.w500),
                       ),
                     ),
-                    if (formula.isNotEmpty)
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 6, vertical: 2),
-                        decoration: BoxDecoration(
-                          color: JuiceTheme.gold15,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          formula,
-                          style: TextStyle(
-                            fontSize: 11,
-                            color: JuiceTheme.gold,
-                            fontFamily: JuiceTheme.fontFamilyMono,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ),
                   ],
                 ),
               );
@@ -893,7 +845,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
           DropdownButtonFormField<int>(
             value: selectedType,
             decoration: InputDecoration(
-              labelText: 'Type',
+              labelText: context.t.wilderness.dialog.type,
               labelStyle: TextStyle(color: JuiceTheme.parchmentDark),
               isDense: true,
               contentPadding:
@@ -912,7 +864,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
             style: TextStyle(color: JuiceTheme.parchment, fontSize: 12),
             selectedItemBuilder: (context) {
               return List.generate(10, (i) {
-                final type = Wilderness.types[i]['name'] as String;
+                final type = context.t.wilderness.types[i];
                 return Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
@@ -923,7 +875,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
               });
             },
             items: List.generate(10, (i) {
-              final type = Wilderness.types[i]['name'] as String;
+              final type = context.t.wilderness.types[i];
               return DropdownMenuItem(
                 value: i + 1,
                 child: Row(
@@ -967,7 +919,11 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    '${Wilderness.types[selectedType - 1]['name']} ${Wilderness.environments[selectedEnvironment - 1]}',
+                    context.t.wilderness.area(
+                      type: context.t.wilderness.types[selectedType - 1],
+                      environment: context
+                          .t.wilderness.environments[selectedEnvironment - 1],
+                    ),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -985,7 +941,7 @@ class _WildernessEnvironmentPicker extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onConfirm,
               icon: const Icon(Icons.check, size: 16),
-              label: const Text('Set Position'),
+              label: Text(context.t.wilderness.dialog.setPosition),
               style: ElevatedButton.styleFrom(
                 backgroundColor: JuiceTheme.categoryExplore,
                 foregroundColor: JuiceTheme.background,
