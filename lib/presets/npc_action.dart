@@ -5,7 +5,6 @@ export '../models/results/npc_action_result.dart';
 
 import '../models/results/npc_action_result.dart';
 import 'details.dart';
-import 'dungeon_generator.dart';
 import 'name_generator.dart';
 import 'next_scene.dart';
 import 'random_event.dart';
@@ -119,7 +118,7 @@ class NpcAction {
   }
 
   /// Expand an italic Focus entry by rolling on the table it names.
-  /// Returns null if no expansion is needed.
+  /// Entries that need none return the focus alone.
   ///
   /// Italic Focus entries that need expansion:
   /// - Monster → Monster Descriptors table
@@ -128,23 +127,21 @@ class NpcAction {
   /// - Person → Person table
   /// - Location → Settlement Name
   /// - Object → Object table
-  ({NpcFocusExpansion kind, int roll, String? text})? _expandFocus(
-      FocusResult focus) {
-    final kind = NpcFocusExpansion.fromFocusRow(focus.roll);
-    if (kind == null) return null;
+  NpcMotiveFollowUp _expandFocus(FocusResult focus) {
+    final sceneFocus = focus.sceneFocus;
+    final kind =
+        sceneFocus == null ? null : NpcFocusExpansion.fromFocus(sceneFocus);
+    if (kind == null) return NpcMotiveFollowUp(focus: focus);
 
     final subRoll = _rollEngine.rollDie(10);
-    final subIndex = subRoll == 10 ? 9 : subRoll - 1;
-    final text = switch (kind) {
-      NpcFocusExpansion.monster => DungeonGenerator.monsterDescriptors[subIndex],
-      NpcFocusExpansion.event => RandomEvent.eventWords[subIndex],
-      // The result renders it from the localized Wilderness table.
-      NpcFocusExpansion.environment => null,
-      NpcFocusExpansion.person => RandomEvent.personWords[subIndex],
-      NpcFocusExpansion.location => _settlementLazy.generateName().name,
-      NpcFocusExpansion.object => RandomEvent.objectWords[subIndex],
-    };
-    return (kind: kind, roll: subRoll, text: text);
+    final isLocation = kind == NpcFocusExpansion.location;
+    return NpcMotiveFollowUp(
+      focus: focus,
+      expansion: kind,
+      expansionRoll: subRoll,
+      expansionWord: isLocation ? null : TableWord(subRoll),
+      locationName: isLocation ? _settlementLazy.generateName() : null,
+    );
   }
 
   /// Roll the follow-up of a motive.
@@ -156,14 +153,7 @@ class NpcAction {
       case NpcMotive.history:
         return NpcMotiveFollowUp(history: _details.rollHistory());
       case NpcMotive.focus:
-        final focusResult = _nextScene.rollFocus();
-        final expansion = _expandFocus(focusResult);
-        return NpcMotiveFollowUp(
-          focus: focusResult,
-          expansion: expansion?.kind,
-          expansionRoll: expansion?.roll,
-          expanded: expansion?.text,
-        );
+        return _expandFocus(_nextScene.rollFocus());
       case NpcMotive.family:
       case NpcMotive.experience:
       case NpcMotive.flaws:

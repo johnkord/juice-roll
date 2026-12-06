@@ -82,12 +82,6 @@ class DiscoverMeaningResult extends RollResult {
     );
   }
 
-  // English until Expectation Check is localized: it shows and saves these.
-  String get adjective => adjectiveText(AppLocale.en.translations);
-  String get noun => nounText(AppLocale.en.translations);
-  String get phrase => meaningText(AppLocale.en.translations);
-  String get meaning => meaningText(AppLocale.en.translations);
-
   @override
   String toString() =>
       'Meaning: adjective ${adjectiveWord.row}, noun ${nounWord.row}';

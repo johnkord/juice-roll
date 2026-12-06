@@ -104,6 +104,23 @@ void main() {
       }
     });
 
+    test('dungeon and settlement names are stored as results', () {
+      var found = 0;
+      for (var seed = 0; seed < 500; seed++) {
+        final quest = Quest(RollEngine(SeededRandom(seed))).generate();
+        if (quest.focusName == null && quest.locationName == null) continue;
+        found++;
+        final restored =
+            RollResultFactory.fromJson(quest.toJson()) as QuestResult;
+
+        expect(restored.focusName?.summary(en), quest.focusName?.summary(en));
+        expect(restored.locationName?.summary(en),
+            quest.locationName?.summary(en));
+        expect(restored.summary(en), quest.summary(en));
+      }
+      expect(found, greaterThan(0));
+    });
+
     test('older app versions still find English text in metadata', () {
       final quest = Quest(RollEngine(SeededRandom(0))).generate();
       final json = quest.toJson();

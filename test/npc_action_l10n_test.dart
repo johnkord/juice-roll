@@ -4,6 +4,8 @@ import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'package:juice_roll/presets/details.dart';
+import 'package:juice_roll/presets/next_scene.dart';
+import 'package:juice_roll/presets/random_event.dart' show TableWord;
 import 'package:juice_roll/presets/npc_action.dart';
 import 'package:juice_roll/presets/settlement.dart';
 import 'test_utils.dart';
@@ -171,7 +173,7 @@ void main() {
       expect(result.personalityDisplay(en), 'Confident, yet Reserved');
       expect(result.needName(en), 'Security');
       expect(result.motiveDisplay(en), 'Flaws');
-      expect(result.color.result, 'Ash Grey');
+      expect(result.color.text(en), 'Ash Grey');
     });
 
     test('dual personality keeps its text', () {
@@ -280,6 +282,28 @@ void main() {
       }
     });
 
+    test('a Location focus keeps its settlement name as rows', () {
+      final name = SettlementNameResult(prefixRoll: 2, suffixRoll: 5);
+      final original = MotiveWithFollowUpResult(
+        roll: NpcMotive.focus.index + 1,
+        followUp: NpcMotiveFollowUp(
+          focus: FocusResult(
+              roll: SceneFocus.location.index + 1,
+              focusWord: TableWord(SceneFocus.location.index + 1)),
+          expansion: NpcFocusExpansion.location,
+          expansionRoll: 4,
+          locationName: name,
+        ),
+      );
+      final restored = _roundTrip(original) as MotiveWithFollowUpResult;
+
+      expect(restored.followUp.locationName?.diceResults, name.diceResults);
+      expect(restored.followUp.expandedText(en), name.settlementName(en));
+      expect(restored.summary(en), original.summary(en));
+      expect(original.summary(en),
+          'Focus → Location → ${name.settlementName(en)}');
+    });
+
     test('older app versions still find English text in metadata', () {
       final npc = NpcAction(RollEngine(SeededRandom(42)));
       final profile = npc.generateSimpleProfile();
@@ -289,14 +313,6 @@ void main() {
       expect(meta['need'], en.npcAction.needs[profile.needRoll - 1]);
       expect(meta['motive'], profile.motiveKind.label(en));
       expect(profile.toJson()['interpretation'], profile.summary(en));
-    });
-
-    test('settlement still reads English profile text', () {
-      final npc = Settlement(RollEngine(SeededRandom(42))).generateSimpleNpc();
-
-      expect(npc.profile.personality, npc.profile.personalityName(en));
-      expect(npc.profile.need, npc.profile.needName(en));
-      expect(npc.profile.motive, npc.profile.motiveName(en));
     });
   });
 

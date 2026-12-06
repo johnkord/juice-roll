@@ -406,7 +406,7 @@ Widget buildSimpleNpcDisplay(
                 color: JuiceTheme.categoryCharacter)),
       ),
       const SizedBox(height: 6),
-      Text(result.name.name,
+      Text(result.name.nameText(t),
           style: theme.textTheme.titleMedium
               ?.copyWith(fontWeight: FontWeight.bold)),
       const SizedBox(height: 4),
@@ -517,13 +517,13 @@ Widget buildItemCreationDisplay(
             const SizedBox(height: 6),
             Text(
                 t.treasure.display.property(
-                    intensity: result.property1.intensityDescription,
-                    property: result.property1.property),
+                    intensity: result.property1.intensityName(t),
+                    property: result.property1.propertyName(t)),
                 style: theme.textTheme.bodySmall),
             Text(
                 t.treasure.display.property(
-                    intensity: result.property2.intensityDescription,
-                    property: result.property2.property),
+                    intensity: result.property2.intensityName(t),
+                    property: result.property2.propertyName(t)),
                 style: theme.textTheme.bodySmall),
           ],
         ),
@@ -540,7 +540,7 @@ Widget buildItemCreationDisplay(
             children: [
               Icon(Icons.palette, size: 14, color: JuiceTheme.juiceOrange),
               const SizedBox(width: 6),
-              Text(result.color!.result,
+              Text(result.color!.text(t),
                   style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,

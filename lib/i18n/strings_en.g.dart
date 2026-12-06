@@ -1470,6 +1470,12 @@ class Translations$sessions$en {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// Name of the session created on first launch. Stored once; the user can rename it.
+	///
+	/// en: 'Default Session'
+	String get defaultName => 'Default Session';
+
 	late final Translations$sessions$selector$en selector = Translations$sessions$selector$en.internal(_root);
 	late final Translations$sessions$delete$en delete = Translations$sessions$delete$en.internal(_root);
 	late final Translations$sessions$details$en details = Translations$sessions$details$en.internal(_root);
@@ -11620,6 +11626,7 @@ extension on Translations {
 			'scale.examples.minus100.1' => 'Monster HP: Already dying, no fight left',
 			'scale.examples.minus100.2' => 'Travel time: Instantaneous, teleportation?',
 			'scale.display.examples' => 'Examples:',
+			'sessions.defaultName' => 'Default Session',
 			'sessions.selector.title' => 'Sessions',
 			'sessions.selector.importButton' => 'Import',
 			'sessions.selector.backupOptions' => 'Session backup options',
@@ -12090,9 +12097,9 @@ extension on Translations {
 			'wilderness.dialog.advantage' => 'Advantage',
 			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
-			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
 			_ => null,
 		} ?? switch (path) {
+			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
 			'wilderness.dialog.foundDone' => 'No longer lost - using d10',
 			'wilderness.dialog.markFound' => 'Mark Found',
 			'wilderness.dialog.lost' => 'LOST',

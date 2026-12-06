@@ -247,12 +247,16 @@ class FateCheckResult extends RollResult {
             if (randomEventResult != null) ...{
               'randomEventResult': randomEventResult.toJson(),
               'randomEvent': {
-                'focus': randomEventResult.focus,
+                'focus': randomEventResult.eventFocus
+                    .label(AppLocale.en.translations),
                 'focusRoll': randomEventResult.focusRoll,
-                'modifier': randomEventResult.modifier,
+                'modifier':
+                    randomEventResult.modifierText(AppLocale.en.translations),
                 'modifierRoll': randomEventResult.modifierRoll,
-                'idea': randomEventResult.idea,
+                'idea': randomEventResult.ideaText(AppLocale.en.translations),
                 'ideaRoll': randomEventResult.ideaRoll,
+                'ideaCategory':
+                    randomEventResult.category.label(AppLocale.en.translations),
               },
             },
           },
@@ -276,13 +280,14 @@ class FateCheckResult extends RollResult {
       randomEvent = RandomEventResult.fromJson(eventJson);
     } else if (meta['randomEvent'] != null) {
       final re = requireMap(meta['randomEvent'], 'randomEvent');
-      randomEvent = RandomEventResult(
+      randomEvent = RandomEventResult.fromEnglish(
         focus: re['focus'] as String,
         focusRoll: re['focusRoll'] as int? ?? 0,
         modifier: re['modifier'] as String,
         modifierRoll: re['modifierRoll'] as int? ?? 0,
         idea: re['idea'] as String,
         ideaRoll: re['ideaRoll'] as int? ?? 0,
+        ideaCategory: re['ideaCategory'] as String?,
       );
     }
 
@@ -363,7 +368,7 @@ class FateCheckResult extends RollResult {
       buffer.write(' + ${specialTrigger!.label(en)}');
     }
     if (randomEventResult != null) {
-      buffer.write('\n  Random Event: ${randomEventResult!.focus}: ${randomEventResult!.modifier} ${randomEventResult!.idea}');
+      buffer.write('\n  Random Event: ${randomEventResult!.summary(en)}');
     }
     return buffer.toString();
   }

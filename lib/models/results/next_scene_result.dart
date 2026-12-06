@@ -115,9 +115,6 @@ class FocusResult extends RollResult {
     return row == null ? null : SceneFocus.fromRoll(row);
   }
 
-  // English until NPC Action is localized: it expands the focus by name.
-  String get focus => focusText(AppLocale.en.translations);
-
   factory FocusResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final roll = meta['roll'] as int? ?? (json['diceResults'] as List).first as int;
@@ -181,7 +178,8 @@ class NextSceneWithFollowUpResult extends RollResult {
             if (legacyFollowUpText != null)
               'legacyFollowUp': legacyFollowUpText,
             // English text is kept for older app versions reading this data.
-            if (focusResult != null) 'focus': focusResult.focus,
+            if (focusResult != null)
+              'focus': focusResult.focusText(AppLocale.en.translations),
             if (ideaResult != null)
               'idea': ideaResult.phrase(AppLocale.en.translations),
             if (plotPointResult != null)
@@ -299,7 +297,7 @@ class NextSceneWithFollowUpResult extends RollResult {
       buffer.writeln('  Idea: $ideaResult');
     }
     if (plotPointResult != null) {
-      buffer.write('  Plot Point: ${plotPointResult!.category} - ${plotPointResult!.event}');
+      buffer.write('  Plot Point: ${plotPointResult!.summary(AppLocale.en.translations)}');
     }
     return buffer.toString();
   }

@@ -153,7 +153,8 @@ void main() {
 
         expect(restored.focusResult?.focusWord.row, result.focusResult?.focusWord.row);
         expect(restored.ideaResult?.phrase(en), result.ideaResult?.phrase(en));
-        expect(restored.plotPointResult?.event, result.plotPointResult?.event);
+        expect(restored.plotPointResult?.eventLabel(en),
+            result.plotPointResult?.eventLabel(en));
         expect(restored.summary(en), result.summary(en));
         expect(restored.diceResults, result.diceResults);
       }

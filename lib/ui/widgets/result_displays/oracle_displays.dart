@@ -197,7 +197,7 @@ Widget buildFateCheckDisplay(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                l.focus(focus: result.randomEventResult!.focus),
+                l.focus(focus: result.randomEventResult!.eventFocus.label(t)),
                 style: TextStyle(
                   color: JuiceTheme.gold,
                   fontWeight: FontWeight.bold,
@@ -207,8 +207,8 @@ Widget buildFateCheckDisplay(
               const SizedBox(height: 2),
               Text(
                 l.event(
-                  modifier: result.randomEventResult!.modifier,
-                  idea: result.randomEventResult!.idea,
+                  modifier: result.randomEventResult!.modifierText(t),
+                  idea: result.randomEventResult!.ideaText(t),
                 ),
                 style: TextStyle(
                   color: JuiceTheme.parchment,
@@ -753,7 +753,7 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
                     ),
                   ),
                   Text(
-                    meaningResult.adjective,
+                    meaningResult.adjectiveText(t),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       fontStyle: FontStyle.italic,
@@ -774,7 +774,7 @@ Widget _buildModifiedIdeaGuidanceWidget(ExpectationOutcome outcome,
                     ),
                   ),
                   Text(
-                    meaningResult.noun,
+                    meaningResult.nounText(t),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                       color: JuiceTheme.gold,
@@ -1343,7 +1343,7 @@ Widget buildNextSceneWithFollowUpDisplay(
             ),
             const SizedBox(width: 4),
             Chip(
-              label: Text(result.plotPointResult!.category),
+              label: Text(result.plotPointResult!.categoryLabel(t)),
               backgroundColor: JuiceTheme.mystic.withValues(alpha: 0.2),
               side: BorderSide(color: JuiceTheme.mystic),
               padding: EdgeInsets.zero,
@@ -1352,7 +1352,7 @@ Widget buildNextSceneWithFollowUpDisplay(
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                result.plotPointResult!.event,
+                result.plotPointResult!.eventLabel(t),
                 style: theme.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

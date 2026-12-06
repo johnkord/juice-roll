@@ -129,7 +129,7 @@ void main() {
 
     test('Fate Check events restore from English text', () {
       // Fate Check saves the event without its idea category.
-      final result = RandomEventResult(
+      final result = RandomEventResult.fromEnglish(
         focus: 'Remote Event',
         focusRoll: 10,
         modifier: 'Mundane',
@@ -140,9 +140,9 @@ void main() {
 
       expect(result.eventFocus, EventFocus.remoteEvent);
       expect(result.category, IdeaCategory.person);
-      expect(result.focus, 'Remote Event');
-      expect(result.modifier, 'Mundane');
-      expect(result.idea, 'Priest');
+      expect(result.eventFocus.label(en), 'Remote Event');
+      expect(result.modifierText(en), 'Mundane');
+      expect(result.ideaText(en), 'Priest');
     });
   });
 

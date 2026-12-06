@@ -199,7 +199,7 @@ class ExpectationCheckResult extends RollResult {
     buffer.writeln('  Dice: [$fateSymbols]');
     buffer.write('  Result: ${outcome.label(AppLocale.en.translations)}');
     if (meaningResult != null) {
-      buffer.write('\n  Modifier + Idea: ${meaningResult!.meaning}');
+      buffer.write('\n  Modifier + Idea: ${meaningResult!.meaningText(AppLocale.en.translations)}');
     }
     return buffer.toString();
   }

@@ -57,7 +57,7 @@ void main() {
       expect(result.summary(en), result.interpretation);
       expect(result.encounterSummary,
           '1 Hobgoblin Captain (Boss)\n2 Worg (2× CR)\n3 Bugbear (½ CR)');
-      expect(result.bossMonster, 'Hobgoblin Captain');
+      expect(result.bossName(en), 'Hobgoblin Captain');
     });
 
     test('full encounter without monsters', () {
@@ -74,7 +74,7 @@ void main() {
 
       expect(result.interpretation, 'No monsters');
       expect(result.encounterSummary, 'No monsters appeared');
-      expect(result.bossMonster, isNull);
+      expect(result.bossName(en), isNull);
     });
 
     test('single encounter', () {
@@ -221,7 +221,7 @@ void main() {
       final restored = _roundTrip(encounter) as WildernessEncounterResult;
 
       expect(restored.followUp, isA<FullMonsterEncounterResult>());
-      expect(restored.bossMonster, 'Hobgoblin Captain');
+      expect(restored.bossName(en), 'Hobgoblin Captain');
       expect(restored.followUpText(en), _fullEncounter().encounterSummary);
     });
   });

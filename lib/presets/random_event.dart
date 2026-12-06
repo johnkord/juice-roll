@@ -1,6 +1,5 @@
 import '../core/roll_engine.dart';
 import '../data/random_event_data.dart';
-import '../i18n/strings.g.dart';
 
 // Re-export result classes for backward compatibility
 export '../models/results/random_event_result.dart';
@@ -12,36 +11,6 @@ import '../models/results/random_event_result.dart';
 /// Uses 3d10: Event Focus + Modifier + Idea.
 class RandomEvent {
   final RollEngine _rollEngine;
-
-  // ========== Static Accessors ==========
-  // English text. Quest, NPC Action and other generators that are not
-  // localized yet read these.
-
-  /// Event focus types - d10 (from random-event-challenge.md)
-  static List<String> get eventFocusTypes => [
-        for (final focus in EventFocus.values)
-          focus.label(AppLocale.en.translations),
-      ];
-
-  /// Modifier words - d10 (from random-tables.md)
-  static List<String> get modifierWords =>
-      AppLocale.en.translations.randomEvent.modifiers;
-
-  /// Idea words (1-3) - d10
-  static List<String> get ideaWords =>
-      AppLocale.en.translations.randomEvent.ideas;
-
-  /// Event words (4-6) - d10
-  static List<String> get eventWords =>
-      AppLocale.en.translations.randomEvent.events;
-
-  /// Person words (7-8) - d10
-  static List<String> get personWords =>
-      AppLocale.en.translations.randomEvent.people;
-
-  /// Object words (9-0) - d10
-  static List<String> get objectWords =>
-      AppLocale.en.translations.randomEvent.objects;
 
   RandomEvent([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();

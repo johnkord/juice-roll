@@ -1,5 +1,4 @@
 import '../core/roll_engine.dart';
-import '../i18n/strings.g.dart';
 
 // Re-export result classes for backward compatibility
 export '../models/results/next_scene_result.dart';
@@ -17,10 +16,6 @@ import 'random_event.dart';
 class NextScene {
   final RollEngine _rollEngine;
   final InterruptPlotPoint _plotPoint;
-
-  /// Focus table - d10 (from quest.md Focus column), English text for
-  /// generators that are not localized yet.
-  static List<String> get focuses => AppLocale.en.translations.nextScene.focuses;
 
   NextScene([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine(),

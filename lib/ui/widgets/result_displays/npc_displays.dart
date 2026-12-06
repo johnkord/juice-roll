@@ -298,7 +298,7 @@ Widget _buildNpcProfileDisplay(
           ],
           Expanded(
             child: Text(
-              result.color.result,
+              result.color.text(t),
               style: theme.textTheme.bodyMedium,
             ),
           ),
@@ -309,11 +309,11 @@ Widget _buildNpcProfileDisplay(
         d.properties,
         d.propertyList(
           first: t.npcAction.results.property(
-              intensity: result.property1.intensityDescription,
-              property: result.property1.property),
+              intensity: result.property1.intensityName(t),
+              property: result.property1.propertyName(t)),
           second: t.npcAction.results.property(
-              intensity: result.property2.intensityDescription,
-              property: result.property2.property),
+              intensity: result.property2.intensityName(t),
+              property: result.property2.propertyName(t)),
         ),
         theme,
         t,
@@ -424,7 +424,7 @@ Widget _buildComplexNpcDisplay(
             Icon(Icons.badge, size: 14, color: charColor),
             const SizedBox(width: 6),
             Text(
-              result.name!.name,
+              result.name!.nameText(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: JuiceTheme.fontFamilySerif,
@@ -459,7 +459,7 @@ Widget _buildComplexNpcDisplay(
           ],
           Expanded(
             child: Text(
-              result.color.result,
+              result.color.text(t),
               style: theme.textTheme.bodyMedium,
             ),
           ),
@@ -470,11 +470,11 @@ Widget _buildComplexNpcDisplay(
         d.properties,
         d.propertyList(
           first: t.npcAction.results.property(
-              intensity: result.property1.intensityDescription,
-              property: result.property1.property),
+              intensity: result.property1.intensityName(t),
+              property: result.property1.propertyName(t)),
           second: t.npcAction.results.property(
-              intensity: result.property2.intensityDescription,
-              property: result.property2.property),
+              intensity: result.property2.intensityName(t),
+              property: result.property2.propertyName(t)),
         ),
         theme,
         t,

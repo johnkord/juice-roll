@@ -89,7 +89,7 @@ void main() {
       expect(result.title(en), 'Wilderness Encounter');
       expect(result.summary(en), 'Monster');
       expect(result.followUpText(en), '3 Goblins');
-      expect(result.bossMonster, 'Ogre');
+      expect(result.bossName(en), 'Ogre');
     });
 
     test('encounter "Settlement/Camp" is read by its label', () {

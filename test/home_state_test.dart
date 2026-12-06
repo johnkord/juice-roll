@@ -441,7 +441,8 @@ class _ControlledSessionService extends SessionService {
   Future<void> init() async {}
 
   @override
-  Future<Session> loadActiveSession() async => _copy(storedSession);
+  Future<Session> loadActiveSession({String? defaultName}) async =>
+      _copy(storedSession);
 
   @override
   Future<List<Session>> getSessions() async => [
