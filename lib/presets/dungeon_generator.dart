@@ -1,6 +1,6 @@
+import '../i18n/strings.g.dart';
 import '../core/roll_engine.dart';
 import '../data/dungeon_data.dart' as data;
-import 'wilderness.dart';
 
 // Re-export result classes for backward compatibility
 export '../models/results/dungeon_result.dart';
@@ -375,7 +375,7 @@ class DungeonGenerator {
   DungeonDetailResult rollNaturalHazard({bool isLingering = false}) {
     final dieSize = isLingering ? 6 : 10;
     final roll = _rollEngine.rollDie(dieSize);
-    final hazard = Wilderness.naturalHazards[roll - 1];
+    final hazard = AppLocale.en.translations.wilderness.naturalHazards[roll - 1];
 
     return DungeonDetailResult(
       detailType: 'Natural Hazard',

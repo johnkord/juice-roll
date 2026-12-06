@@ -1,3 +1,4 @@
+import '../i18n/strings.g.dart';
 import '../core/roll_engine.dart';
 import '../data/quest_data.dart' as data;
 import 'details.dart';
@@ -108,7 +109,7 @@ class Quest {
         break;
       case 'Environment':
         // Use wilderness environments
-        expanded = Wilderness.environments[subIndex];
+        expanded = AppLocale.en.translations.wilderness.environments[subIndex];
         break;
       case 'Person':
         // Use person words from random event
@@ -148,7 +149,7 @@ class Quest {
         return [subRoll, name.name];
       case 'Environment':
         // Use wilderness environments
-        expanded = Wilderness.environments[subIndex];
+        expanded = AppLocale.en.translations.wilderness.environments[subIndex];
         break;
       case 'Event':
         // Use event words from random event
@@ -156,7 +157,7 @@ class Quest {
         break;
       case 'Natural Hazard':
         // Use wilderness natural hazards
-        expanded = Wilderness.naturalHazards[subIndex];
+        expanded = AppLocale.en.translations.wilderness.naturalHazards[subIndex];
         break;
       case 'Settlement':
         // Generate a settlement name
@@ -164,7 +165,7 @@ class Quest {
         return [subRoll, name.name];
       case 'Wilderness Feature':
         // Use wilderness features
-        expanded = Wilderness.features[subIndex];
+        expanded = AppLocale.en.translations.wilderness.features[subIndex];
         break;
       default:
         return null;

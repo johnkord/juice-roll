@@ -44,7 +44,7 @@ class ResultDisplayBuilder {
   /// Build the display widget for any result type.
   Widget buildDisplay(RollResult result) {
     // PRIMARY: Use registry pattern for all specific result types
-    final registryWidget = ResultDisplayRegistry.build(result, theme);
+    final registryWidget = ResultDisplayRegistry.build(result, theme, t);
     if (registryWidget != null) {
       return registryWidget;
     }
@@ -306,11 +306,11 @@ class ResultDisplayBuilder {
             color: JuiceTheme.gold,
           ),
         ),
-        if (result.interpretation != null) ...[
+        if (result.summary(t) case final summary?) ...[
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              result.interpretation!,
+              summary,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: JuiceTheme.parchment,
               ),

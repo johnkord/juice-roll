@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 
 /// Function type for building a display widget from a result.
 typedef DisplayBuilder<T extends RollResult> = Widget Function(T result, ThemeData theme);
+
+/// Display builder that renders text in the current language.
+typedef LocalizedDisplayBuilder<T extends RollResult> = Widget Function(
+    T result, ThemeData theme, Translations t);
 
 /// Registry for result type display builders.
 /// 
@@ -20,7 +25,7 @@ typedef DisplayBuilder<T extends RollResult> = Widget Function(T result, ThemeDa
 /// 
 /// Build display:
 /// ```dart
-/// final widget = ResultDisplayRegistry.build(result, theme);
+/// final widget = ResultDisplayRegistry.build(result, theme, t);
 /// ```
 /// 
 /// ## Architecture
@@ -31,7 +36,7 @@ typedef DisplayBuilder<T extends RollResult> = Widget Function(T result, ThemeDa
 /// 
 /// Both registries should be initialized at app startup.
 class ResultDisplayRegistry {
-  static final Map<Type, DisplayBuilder<RollResult>> _builders = {};
+  static final Map<Type, LocalizedDisplayBuilder<RollResult>> _builders = {};
   
   static bool _initialized = false;
   
@@ -52,7 +57,13 @@ class ResultDisplayRegistry {
   /// );
   /// ```
   static void register<T extends RollResult>(DisplayBuilder<T> builder) {
-    _builders[T] = (result, theme) => builder(result as T, theme);
+    _builders[T] = (result, theme, t) => builder(result as T, theme);
+  }
+
+  /// Register a display builder that reads translations.
+  static void registerLocalized<T extends RollResult>(
+      LocalizedDisplayBuilder<T> builder) {
+    _builders[T] = (result, theme, t) => builder(result as T, theme, t);
   }
   
   /// Check if a type has a registered display builder.
@@ -62,9 +73,9 @@ class ResultDisplayRegistry {
   /// 
   /// Returns null if no builder is registered for the type,
   /// allowing callers to fall back to a default display.
-  static Widget? build(RollResult result, ThemeData theme) {
+  static Widget? build(RollResult result, ThemeData theme, Translations t) {
     final builder = _builders[result.runtimeType];
-    return builder?.call(result, theme);
+    return builder?.call(result, theme, t);
   }
   
   /// Get all registered types (for debugging/testing).

@@ -46,6 +46,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
+	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
 }
 
 // Path: about
@@ -194,6 +195,106 @@ class Translations$sessions$en {
 	late final Translations$sessions$details$en details = Translations$sessions$details$en.internal(_root);
 	late final Translations$sessions$settings$en settings = Translations$sessions$settings$en.internal(_root);
 	late final Translations$sessions$persistenceError$en persistenceError = Translations$sessions$persistenceError$en.internal(_root);
+}
+
+// Path: wilderness
+class Translations$wilderness$en {
+	Translations$wilderness$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Wilderness table, environment column, rows 1-10 in roll order. Stays in this order.
+	List<String> get environments => [
+		'Arctic',
+		'Mountains',
+		'Cavern',
+		'Hills',
+		'Grassland',
+		'Forest',
+		'Swamp',
+		'Water',
+		'Coast',
+		'Desert',
+	];
+
+	/// Wilderness table, type column, rows 1-10. Shown before an environment: "{type} {environment}", e.g. "Tropical Grassland".
+	List<String> get types => [
+		'Snowy',
+		'Rocky',
+		'Expansive',
+		'Windy',
+		'Scrub',
+		'Tropical',
+		'Dark',
+		'Exotic',
+		'Sandy',
+		'Arid',
+	];
+
+	/// Wilderness encounter table, d10.
+	late final Translations$wilderness$encounters$en encounters = Translations$wilderness$encounters$en.internal(_root);
+
+	/// Same as encounters.settlementCamp. The part inside italic(...) is shown in italics: the reference table italicizes only that word.
+	///
+	/// en: '{italic(Settlement)}/Camp'
+	TextSpan settlementCampRich({required InlineSpanBuilder italic}) => TextSpan(children: [
+		italic('Settlement'),
+		const TextSpan(text: '/Camp'),
+	]);
+
+	/// Wilderness weather table, rows 1-10 from coldest to hottest.
+	List<String> get weather => [
+		'Blizzard',
+		'Snow Flurries',
+		'Freezing Cold',
+		'Thunder Storm',
+		'Heavy Rain',
+		'Light Rain',
+		'Heavy Clouds',
+		'High Winds',
+		'Clear Skies',
+		'Scorching Heat',
+	];
+
+	/// Wilderness natural hazard table, d10.
+	List<String> get naturalHazards => [
+		'Creature Tracks',
+		'Dust Storm',
+		'Flood',
+		'Fog',
+		'Rockslide',
+		'Unstable Ground',
+		'Crevice',
+		'Escarpment',
+		'River Crossing',
+		'Thick Plants',
+	];
+
+	/// Wilderness feature table, d10.
+	List<String> get features => [
+		'Bones',
+		'Cairn',
+		'Chasm',
+		'Circle',
+		'Spring',
+		'Grave',
+		'Monument',
+		'Tower',
+		'Tree',
+		'Well',
+	];
+
+	/// A wilderness area, e.g. "Tropical Grassland". Reorder if your language puts adjectives after nouns.
+	///
+	/// en: '{type} {environment}'
+	String area({required Object type, required Object environment}) => '${type} ${environment}';
+
+	late final Translations$wilderness$results$en results = Translations$wilderness$results$en.internal(_root);
+	late final Translations$wilderness$followUp$en followUp = Translations$wilderness$followUp$en.internal(_root);
+	late final Translations$wilderness$display$en display = Translations$wilderness$display$en.internal(_root);
+	late final Translations$wilderness$dialog$en dialog = Translations$wilderness$dialog$en.internal(_root);
 }
 
 // Path: about.whatIsJuice
@@ -793,6 +894,250 @@ class Translations$sessions$persistenceError$en {
 	String get saveFailed => 'Session changes could not be saved. Retry before closing the app.';
 }
 
+// Path: wilderness.encounters
+class Translations$wilderness$encounters$en {
+	Translations$wilderness$encounters$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Weather'
+	String get weather => 'Weather';
+
+	/// en: 'Challenge'
+	String get challenge => 'Challenge';
+
+	/// en: 'Dungeon'
+	String get dungeon => 'Dungeon';
+
+	/// en: 'River/Road'
+	String get riverRoad => 'River/Road';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Settlement/Camp'
+	String get settlementCamp => 'Settlement/Camp';
+
+	/// en: 'Advance Plot'
+	String get advancePlot => 'Advance Plot';
+
+	/// en: 'Destination/Lost'
+	String get destinationLost => 'Destination/Lost';
+}
+
+// Path: wilderness.results
+class Translations$wilderness$results$en {
+	Translations$wilderness$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Wilderness Area'
+	String get areaTitle => 'Wilderness Area';
+
+	/// en: 'Wilderness Transition'
+	String get transitionTitle => 'Wilderness Transition';
+
+	/// en: 'Set Wilderness Position'
+	String get positionSetTitle => 'Set Wilderness Position';
+
+	/// en: 'Wilderness Encounter'
+	String get encounterTitle => 'Wilderness Encounter';
+
+	/// en: 'Weather'
+	String get weatherTitle => 'Weather';
+
+	/// en: 'Monster Level'
+	String get monsterLevelTitle => 'Monster Level';
+
+	/// {modifier} is a number, {advantage} is a dice symbol (+, - or 0). Keep the +/@ notation.
+	///
+	/// en: 'Level {level} (+{modifier}@{advantage})'
+	String monsterLevel({required Object level, required Object modifier, required Object advantage}) => 'Level ${level} (+${modifier}@${advantage})';
+
+	/// A wilderness area with its weather modifier, e.g. "Tropical Grassland (+3)".
+	///
+	/// en: '{area} (+{modifier})'
+	String areaWithModifier({required Object area, required Object modifier}) => '${area} (+${modifier})';
+}
+
+// Path: wilderness.followUp
+class Translations$wilderness$followUp$en {
+	Translations$wilderness$followUp$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Physical and mental challenge with their difficulty classes. Keep "DC" unless your language has a standard abbreviation.
+	///
+	/// en: '{physical} DC{physicalDc} / {mental} DC{mentalDc}'
+	String challenge({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} DC${physicalDc} / ${mental} DC${mentalDc}';
+}
+
+// Path: wilderness.display
+class Translations$wilderness$display$en {
+	Translations$wilderness$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Uppercase badges on result cards. Keep them short.
+	///
+	/// en: 'POSITION SET'
+	String get positionSet => 'POSITION SET';
+
+	/// en: 'TRANSITION'
+	String get transition => 'TRANSITION';
+
+	/// en: 'INITIALIZE'
+	String get initialize => 'INITIALIZE';
+
+	/// en: 'ENCOUNTER'
+	String get encounter => 'ENCOUNTER';
+
+	/// en: 'LOST'
+	String get lost => 'LOST';
+
+	/// en: 'Now Lost!'
+	String get nowLost => 'Now Lost!';
+
+	/// en: 'Found!'
+	String get found => 'Found!';
+
+	/// en: 'Boss: {name}'
+	String boss({required Object name}) => 'Boss: ${name}';
+
+	/// Shown under old encounters saved without their follow-up roll.
+	late final Translations$wilderness$display$followUpHint$en followUpHint = Translations$wilderness$display$followUpHint$en.internal(_root);
+}
+
+// Path: wilderness.dialog
+class Translations$wilderness$dialog$en {
+	Translations$wilderness$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Wilderness'
+	String get title => 'Wilderness';
+
+	/// en: 'Reset Wilderness?'
+	String get resetTitle => 'Reset Wilderness?';
+
+	/// en: 'This will clear the current wilderness state. You will need to initialize a new starting area.'
+	String get resetMessage => 'This will clear the current wilderness state. You will need to initialize a new starting area.';
+
+	/// en: 'Reset'
+	String get reset => 'Reset';
+
+	/// en: 'Wilderness state reset'
+	String get resetDone => 'Wilderness state reset';
+
+	/// en: 'Environment'
+	String get environment => 'Environment';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Initialize Random Area'
+	String get initializeRandom => 'Initialize Random Area';
+
+	/// en: 'Start in a random environment (1d10 + 1dF)'
+	String get initializeRandomHint => 'Start in a random environment (1d10 + 1dF)';
+
+	/// en: 'Hide Picker'
+	String get hidePicker => 'Hide Picker';
+
+	/// en: 'Set Known Position...'
+	String get setKnownPosition => 'Set Known Position...';
+
+	/// en: 'Start from an existing location'
+	String get setKnownPositionHint => 'Start from an existing location';
+
+	/// en: 'Transition to Next Area'
+	String get transition => 'Transition to Next Area';
+
+	/// en: 'Move to adjacent area (2dF env + 1dF type)'
+	String get transitionHint => 'Move to adjacent area (2dF env + 1dF type)';
+
+	/// en: 'Change Position...'
+	String get changePosition => 'Change Position...';
+
+	/// en: 'Set to a different location'
+	String get changePositionHint => 'Set to a different location';
+
+	/// en: 'Set Position'
+	String get setPosition => 'Set Position';
+
+	/// en: 'Encounters'
+	String get encounters => 'Encounters';
+
+	/// en: 'Dangerous'
+	String get dangerous => 'Dangerous';
+
+	/// en: 'Disadvantage'
+	String get disadvantage => 'Disadvantage';
+
+	/// en: 'Map/Guide'
+	String get mapGuide => 'Map/Guide';
+
+	/// en: 'Advantage'
+	String get advantage => 'Advantage';
+
+	/// en: 'Roll Encounter'
+	String get rollEncounter => 'Roll Encounter';
+
+	/// dice is a formula like d10 or d6@-
+	///
+	/// en: 'What happens? ({dice})'
+	String rollEncounterHint({required Object dice}) => 'What happens? (${dice})';
+
+	/// en: 'LOST - using d6 for encounters'
+	String get lostBanner => 'LOST - using d6 for encounters';
+
+	/// en: 'No longer lost - using d10'
+	String get foundDone => 'No longer lost - using d10';
+
+	/// en: 'Mark Found'
+	String get markFound => 'Mark Found';
+
+	/// en: 'LOST'
+	String get lost => 'LOST';
+
+	/// en: 'Weather'
+	String get weather => 'Weather';
+
+	/// en: 'Hazard'
+	String get hazard => 'Hazard';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Monster Level'
+	String get monsterLevel => 'Monster Level';
+
+	/// en: 'Roll Monster Level'
+	String get rollMonsterLevel => 'Roll Monster Level';
+
+	/// en: 'Based on {environment} ({formula})'
+	String rollMonsterLevelHint({required Object environment, required Object formula}) => 'Based on ${environment} (${formula})';
+
+	/// en: '1d6+modifier with advantage/disadvantage'
+	String get rollMonsterLevelDefaultHint => '1d6+modifier with advantage/disadvantage';
+}
+
 // Path: home.history.details
 class Translations$home$history$details$en {
 	Translations$home$history$details$en.internal(this._root);
@@ -828,6 +1173,36 @@ class Translations$home$history$details$en {
 	///
 	/// en: '📍 Set position: {position}'
 	String positionSet({required Object position}) => '📍 Set position: ${position}';
+}
+
+// Path: wilderness.display.followUpHint
+class Translations$wilderness$display$followUpHint$en {
+	Translations$wilderness$display$followUpHint$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll Monster Encounter'
+	String get monster => 'Roll Monster Encounter';
+
+	/// en: 'Roll Natural Hazard'
+	String get naturalHazard => 'Roll Natural Hazard';
+
+	/// en: 'Roll Weather'
+	String get weather => 'Roll Weather';
+
+	/// en: 'Roll Challenge'
+	String get challenge => 'Roll Challenge';
+
+	/// en: 'Roll Dungeon'
+	String get dungeon => 'Roll Dungeon';
+
+	/// en: 'Roll Feature'
+	String get feature => 'Roll Feature';
+
+	/// en: 'Roll for details'
+	String get other => 'Roll for details';
 }
 
 /// The flat map containing all translations for locale <en>.
@@ -990,6 +1365,127 @@ extension on Translations {
 			'sessions.persistenceError.backupImportFailed' => 'The session backup could not be imported.',
 			'sessions.persistenceError.detailsLoadFailed' => 'The session could not be loaded.',
 			'sessions.persistenceError.saveFailed' => 'Session changes could not be saved. Retry before closing the app.',
+			'wilderness.environments.0' => 'Arctic',
+			'wilderness.environments.1' => 'Mountains',
+			'wilderness.environments.2' => 'Cavern',
+			'wilderness.environments.3' => 'Hills',
+			'wilderness.environments.4' => 'Grassland',
+			'wilderness.environments.5' => 'Forest',
+			'wilderness.environments.6' => 'Swamp',
+			'wilderness.environments.7' => 'Water',
+			'wilderness.environments.8' => 'Coast',
+			'wilderness.environments.9' => 'Desert',
+			'wilderness.types.0' => 'Snowy',
+			'wilderness.types.1' => 'Rocky',
+			'wilderness.types.2' => 'Expansive',
+			'wilderness.types.3' => 'Windy',
+			'wilderness.types.4' => 'Scrub',
+			'wilderness.types.5' => 'Tropical',
+			'wilderness.types.6' => 'Dark',
+			'wilderness.types.7' => 'Exotic',
+			'wilderness.types.8' => 'Sandy',
+			'wilderness.types.9' => 'Arid',
+			'wilderness.encounters.naturalHazard' => 'Natural Hazard',
+			'wilderness.encounters.monster' => 'Monster',
+			'wilderness.encounters.weather' => 'Weather',
+			'wilderness.encounters.challenge' => 'Challenge',
+			'wilderness.encounters.dungeon' => 'Dungeon',
+			'wilderness.encounters.riverRoad' => 'River/Road',
+			'wilderness.encounters.feature' => 'Feature',
+			'wilderness.encounters.settlementCamp' => 'Settlement/Camp',
+			'wilderness.encounters.advancePlot' => 'Advance Plot',
+			'wilderness.encounters.destinationLost' => 'Destination/Lost',
+			'wilderness.settlementCampRich' => ({required InlineSpanBuilder italic}) => TextSpan(children: [ italic('Settlement'), const TextSpan(text: '/Camp'), ]), 
+			'wilderness.weather.0' => 'Blizzard',
+			'wilderness.weather.1' => 'Snow Flurries',
+			'wilderness.weather.2' => 'Freezing Cold',
+			'wilderness.weather.3' => 'Thunder Storm',
+			'wilderness.weather.4' => 'Heavy Rain',
+			'wilderness.weather.5' => 'Light Rain',
+			'wilderness.weather.6' => 'Heavy Clouds',
+			'wilderness.weather.7' => 'High Winds',
+			'wilderness.weather.8' => 'Clear Skies',
+			'wilderness.weather.9' => 'Scorching Heat',
+			'wilderness.naturalHazards.0' => 'Creature Tracks',
+			'wilderness.naturalHazards.1' => 'Dust Storm',
+			'wilderness.naturalHazards.2' => 'Flood',
+			'wilderness.naturalHazards.3' => 'Fog',
+			'wilderness.naturalHazards.4' => 'Rockslide',
+			'wilderness.naturalHazards.5' => 'Unstable Ground',
+			'wilderness.naturalHazards.6' => 'Crevice',
+			'wilderness.naturalHazards.7' => 'Escarpment',
+			'wilderness.naturalHazards.8' => 'River Crossing',
+			'wilderness.naturalHazards.9' => 'Thick Plants',
+			'wilderness.features.0' => 'Bones',
+			'wilderness.features.1' => 'Cairn',
+			'wilderness.features.2' => 'Chasm',
+			'wilderness.features.3' => 'Circle',
+			'wilderness.features.4' => 'Spring',
+			'wilderness.features.5' => 'Grave',
+			'wilderness.features.6' => 'Monument',
+			'wilderness.features.7' => 'Tower',
+			'wilderness.features.8' => 'Tree',
+			'wilderness.features.9' => 'Well',
+			'wilderness.area' => ({required Object type, required Object environment}) => '${type} ${environment}',
+			'wilderness.results.areaTitle' => 'Wilderness Area',
+			'wilderness.results.transitionTitle' => 'Wilderness Transition',
+			'wilderness.results.positionSetTitle' => 'Set Wilderness Position',
+			'wilderness.results.encounterTitle' => 'Wilderness Encounter',
+			'wilderness.results.weatherTitle' => 'Weather',
+			'wilderness.results.monsterLevelTitle' => 'Monster Level',
+			'wilderness.results.monsterLevel' => ({required Object level, required Object modifier, required Object advantage}) => 'Level ${level} (+${modifier}@${advantage})',
+			'wilderness.results.areaWithModifier' => ({required Object area, required Object modifier}) => '${area} (+${modifier})',
+			'wilderness.followUp.challenge' => ({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} DC${physicalDc} / ${mental} DC${mentalDc}',
+			'wilderness.display.positionSet' => 'POSITION SET',
+			'wilderness.display.transition' => 'TRANSITION',
+			'wilderness.display.initialize' => 'INITIALIZE',
+			'wilderness.display.encounter' => 'ENCOUNTER',
+			'wilderness.display.lost' => 'LOST',
+			'wilderness.display.nowLost' => 'Now Lost!',
+			'wilderness.display.found' => 'Found!',
+			'wilderness.display.boss' => ({required Object name}) => 'Boss: ${name}',
+			'wilderness.display.followUpHint.monster' => 'Roll Monster Encounter',
+			'wilderness.display.followUpHint.naturalHazard' => 'Roll Natural Hazard',
+			'wilderness.display.followUpHint.weather' => 'Roll Weather',
+			'wilderness.display.followUpHint.challenge' => 'Roll Challenge',
+			'wilderness.display.followUpHint.dungeon' => 'Roll Dungeon',
+			'wilderness.display.followUpHint.feature' => 'Roll Feature',
+			'wilderness.display.followUpHint.other' => 'Roll for details',
+			'wilderness.dialog.title' => 'Wilderness',
+			'wilderness.dialog.resetTitle' => 'Reset Wilderness?',
+			'wilderness.dialog.resetMessage' => 'This will clear the current wilderness state. You will need to initialize a new starting area.',
+			'wilderness.dialog.reset' => 'Reset',
+			'wilderness.dialog.resetDone' => 'Wilderness state reset',
+			'wilderness.dialog.environment' => 'Environment',
+			'wilderness.dialog.type' => 'Type',
+			'wilderness.dialog.initializeRandom' => 'Initialize Random Area',
+			'wilderness.dialog.initializeRandomHint' => 'Start in a random environment (1d10 + 1dF)',
+			'wilderness.dialog.hidePicker' => 'Hide Picker',
+			'wilderness.dialog.setKnownPosition' => 'Set Known Position...',
+			'wilderness.dialog.setKnownPositionHint' => 'Start from an existing location',
+			'wilderness.dialog.transition' => 'Transition to Next Area',
+			'wilderness.dialog.transitionHint' => 'Move to adjacent area (2dF env + 1dF type)',
+			'wilderness.dialog.changePosition' => 'Change Position...',
+			'wilderness.dialog.changePositionHint' => 'Set to a different location',
+			'wilderness.dialog.setPosition' => 'Set Position',
+			'wilderness.dialog.encounters' => 'Encounters',
+			'wilderness.dialog.dangerous' => 'Dangerous',
+			'wilderness.dialog.disadvantage' => 'Disadvantage',
+			'wilderness.dialog.mapGuide' => 'Map/Guide',
+			'wilderness.dialog.advantage' => 'Advantage',
+			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
+			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
+			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
+			'wilderness.dialog.foundDone' => 'No longer lost - using d10',
+			'wilderness.dialog.markFound' => 'Mark Found',
+			'wilderness.dialog.lost' => 'LOST',
+			'wilderness.dialog.weather' => 'Weather',
+			'wilderness.dialog.hazard' => 'Hazard',
+			'wilderness.dialog.feature' => 'Feature',
+			'wilderness.dialog.monsterLevel' => 'Monster Level',
+			'wilderness.dialog.rollMonsterLevel' => 'Roll Monster Level',
+			'wilderness.dialog.rollMonsterLevelHint' => ({required Object environment, required Object formula}) => 'Based on ${environment} (${formula})',
+			'wilderness.dialog.rollMonsterLevelDefaultHint' => '1d6+modifier with advantage/disadvantage',
 			_ => null,
 		};
 	}
