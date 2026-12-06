@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/immersion.dart';
 import '../../presets/details.dart' show SkewType;
@@ -23,9 +24,10 @@ class ImmersionDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.immersion.dialog;
     return OracleDialog(
-      title: 'Immersion',
-      subtitle: 'Be your character',
+      title: l.title,
+      subtitle: l.subtitle,
       icon: Icons.self_improvement,
       accentColor: JuiceTheme.juiceOrange,
       secondaryColor: JuiceTheme.mystic20,
@@ -34,9 +36,8 @@ class ImmersionDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Introduction
-          const OracleDialogIntro(
-            text:
-                'See what they see, feel what they feel. Perfect when you\'re "stuck" — provides hints about the environment.',
+          OracleDialogIntro(
+            text: l.intro,
             icon: Icons.psychology,
           ),
           const SizedBox(height: 14),
@@ -46,17 +47,17 @@ class ImmersionDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.auto_awesome,
-            title: 'Full Immersion',
+            title: l.fullTitle,
             color: _fullImmersionColor,
             isHighlighted: true,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Complete badge
-                const Row(
+                Row(
                   children: [
                     OracleDialogBadge(
-                      label: 'COMPLETE',
+                      label: l.complete,
                       icon: Icons.star,
                       color: JuiceTheme.gold,
                     ),
@@ -65,15 +66,14 @@ class ImmersionDialog extends StatelessWidget {
                 const SizedBox(height: 8),
                 // Output format quote
                 OracleDialogQuote(
-                  text:
-                      '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"',
+                  text: l.fullQuote,
                   borderColor: _fullImmersionColor.withOpacity(0.6),
                 ),
                 const SizedBox(height: 10),
                 // Roll button
                 OracleRollButton(
-                  label: 'Full Immersion',
-                  subtitle: '5d10 + 1dF → Complete sensory experience',
+                  label: l.fullTitle,
+                  subtitle: l.fullHint,
                   icon: Icons.auto_awesome,
                   color: _fullImmersionColor,
                   isPrimary: true,
@@ -92,7 +92,7 @@ class ImmersionDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.visibility,
-            title: 'Sensory Detail',
+            title: l.sensoryTitle,
             color: _sensoryColor,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -107,30 +107,24 @@ class ImmersionDialog extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _buildDiceReference(
-                          'd10',
-                          'Sense',
-                          'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)',
+                      _buildDiceReference('d10',
+                          l.diceReference(label: l.sense), l.senseValues,
                           _sensoryColor),
                       const SizedBox(height: 3),
-                      _buildDiceReference(
-                          'd10',
-                          'Detail',
-                          'Based on sense (Broken, Colorful, Shiny...)',
+                      _buildDiceReference('d10',
+                          l.diceReference(label: l.detail), l.detailValues,
                           _sensoryColor),
                       const SizedBox(height: 3),
-                      _buildDiceReference(
-                          'd10',
-                          'Where',
-                          'Above, Behind, In The Distance, Next To You...',
+                      _buildDiceReference('d10',
+                          l.diceReference(label: l.where), l.whereValues,
                           _sensoryColor),
                     ],
                   ),
                 ),
                 const SizedBox(height: 10),
                 OracleRollButton(
-                  label: 'Sensory Detail',
-                  subtitle: '3d10 → "You [sense] something [detail] [where]"',
+                  label: l.sensoryTitle,
+                  subtitle: l.sensoryHint,
                   icon: Icons.visibility,
                   color: _sensoryColor,
                   onTap: () {
@@ -143,8 +137,8 @@ class ImmersionDialog extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Closer',
-                        subtitle: 'Near you',
+                        label: l.closer,
+                        subtitle: l.nearYou,
                         icon: Icons.near_me,
                         color: JuiceTheme.success,
                         onTap: () {
@@ -157,8 +151,8 @@ class ImmersionDialog extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Further',
-                        subtitle: 'Far away',
+                        label: l.further,
+                        subtitle: l.farAway,
                         icon: Icons.explore,
                         color: JuiceTheme.info,
                         onTap: () {
@@ -172,8 +166,8 @@ class ImmersionDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 OracleRollButton(
-                  label: 'Distant Senses Only',
-                  subtitle: 'd6 → See or Hear only (exploration/scouting)',
+                  label: l.distantSenses,
+                  subtitle: l.distantSensesHint,
                   icon: Icons.remove_red_eye_outlined,
                   color: _sensoryColor.withOpacity(0.7),
                   onTap: () {
@@ -191,7 +185,7 @@ class ImmersionDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.mood,
-            title: 'Emotional Atmosphere',
+            title: l.emotionalTitle,
             color: _emotionalColor,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,7 +205,7 @@ class ImmersionDialog extends StatelessWidget {
                           _buildSmallDieBadge('1dF', _emotionalColor),
                           const SizedBox(width: 6),
                           Text(
-                            'polarity: (−/blank) negative, (+) positive',
+                            l.polarity,
                             style: TextStyle(
                                 fontSize: 9, color: JuiceTheme.parchmentDark),
                           ),
@@ -219,13 +213,13 @@ class ImmersionDialog extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...',
+                        l.opposites,
                         style: TextStyle(
                             fontSize: 9, color: JuiceTheme.parchmentDark),
                       ),
                       const SizedBox(height: 2),
-                      const Text(
-                        'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise',
+                      Text(
+                        l.basicSix,
                         style: TextStyle(
                             fontSize: 9,
                             fontStyle: FontStyle.italic,
@@ -236,9 +230,8 @@ class ImmersionDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 10),
                 OracleRollButton(
-                  label: 'Emotional Atmosphere',
-                  subtitle:
-                      '2d10 + 1dF → "It causes [emotion] because [cause]"',
+                  label: l.emotionalTitle,
+                  subtitle: l.emotionalHint,
                   icon: Icons.mood,
                   color: _emotionalColor,
                   onTap: () {
@@ -251,8 +244,8 @@ class ImmersionDialog extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Positive',
-                        subtitle: 'Hopeful',
+                        label: l.positive,
+                        subtitle: l.hopeful,
                         icon: Icons.sentiment_satisfied_alt,
                         color: JuiceTheme.success,
                         onTap: () {
@@ -265,8 +258,8 @@ class ImmersionDialog extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Negative',
-                        subtitle: 'Darker',
+                        label: l.negative,
+                        subtitle: l.darker,
                         icon: Icons.sentiment_dissatisfied,
                         color: JuiceTheme.danger,
                         onTap: () {
@@ -280,8 +273,8 @@ class ImmersionDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 OracleRollButton(
-                  label: 'Basic Emotions Only',
-                  subtitle: 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
+                  label: l.basicEmotions,
+                  subtitle: l.basicEmotionsHint,
                   icon: Icons.emoji_emotions_outlined,
                   color: _emotionalColor.withOpacity(0.7),
                   onTap: () {
@@ -296,9 +289,8 @@ class ImmersionDialog extends StatelessWidget {
           const SizedBox(height: 12),
 
           // Example
-          const OracleDialogExample(
-            text:
-                '"You see something discarded behind you, and it causes joy because you were warned about it"',
+          OracleDialogExample(
+            text: l.example,
           ),
         ],
       ),
@@ -313,7 +305,7 @@ class ImmersionDialog extends StatelessWidget {
         _buildSmallDieBadge(die, color),
         const SizedBox(width: 6),
         Text(
-          '$label → ',
+          label,
           style: const TextStyle(fontSize: 9, fontWeight: FontWeight.w500),
         ),
         Expanded(

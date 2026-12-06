@@ -10,23 +10,25 @@ library;
 import 'package:flutter/material.dart';
 
 import '../../../data/detail_guidance_data.dart';
+import '../../../i18n/strings.g.dart';
 import '../../../presets/details.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
 
 /// Register all Details display builders with the registry.
 void registerDetailsDisplays() {
-  ResultDisplayRegistry.register<PropertyResult>(_buildPropertyResultDisplay);
-  ResultDisplayRegistry.register<DualPropertyResult>(_buildDualPropertyResultDisplay);
-  ResultDisplayRegistry.register<DetailResult>(_buildDetailResultDisplay);
-  ResultDisplayRegistry.register<DetailWithFollowUpResult>(_buildDetailWithFollowUpDisplay);
+  ResultDisplayRegistry.registerLocalized<PropertyResult>(_buildPropertyResultDisplay);
+  ResultDisplayRegistry.registerLocalized<DualPropertyResult>(_buildDualPropertyResultDisplay);
+  ResultDisplayRegistry.registerLocalized<DetailResult>(_buildDetailResultDisplay);
+  ResultDisplayRegistry.registerLocalized<DetailWithFollowUpResult>(_buildDetailWithFollowUpDisplay);
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
 // DUAL PROPERTY DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildDualPropertyResultDisplay(DualPropertyResult result, ThemeData theme) {
+Widget _buildDualPropertyResultDisplay(
+    DualPropertyResult result, ThemeData theme, Translations t) {
   const propertyColor = JuiceTheme.gold;
   
   return Column(
@@ -50,9 +52,9 @@ Widget _buildDualPropertyResultDisplay(DualPropertyResult result, ThemeData them
         spacing: 8,
         runSpacing: 6,
         children: [
-          _buildPropertyChip(result.property1, propertyColor),
+          _buildPropertyChip(result.property1, propertyColor, t),
           Icon(Icons.add, size: 14, color: JuiceTheme.parchmentDark),
-          _buildPropertyChip(result.property2, propertyColor),
+          _buildPropertyChip(result.property2, propertyColor, t),
         ],
       ),
     ],
@@ -63,7 +65,8 @@ Widget _buildDualPropertyResultDisplay(DualPropertyResult result, ThemeData them
 // PROPERTY DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildPropertyResultDisplay(PropertyResult result, ThemeData theme) {
+Widget _buildPropertyResultDisplay(
+    PropertyResult result, ThemeData theme, Translations t) {
   const propertyColor = JuiceTheme.gold;
   
   return Column(
@@ -171,7 +174,7 @@ Widget _buildPropertyResultDisplay(PropertyResult result, ThemeData theme) {
             Icon(Icons.tune, size: 16, color: propertyColor),
             const SizedBox(width: 8),
             Text(
-              result.property,
+              result.propertyName(t),
               style: theme.textTheme.titleMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 fontFamily: JuiceTheme.fontFamilySerif,
@@ -186,7 +189,7 @@ Widget _buildPropertyResultDisplay(PropertyResult result, ThemeData theme) {
                 borderRadius: BorderRadius.circular(4),
               ),
               child: Text(
-                result.intensityDescription,
+                result.intensityName(t),
                 style: theme.textTheme.bodySmall?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: propertyColor,
@@ -204,9 +207,11 @@ Widget _buildPropertyResultDisplay(PropertyResult result, ThemeData theme) {
 // DETAIL WITH FOLLOW-UP DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildDetailWithFollowUpDisplay(DetailWithFollowUpResult result, ThemeData theme) {
+Widget _buildDetailWithFollowUpDisplay(
+    DetailWithFollowUpResult result, ThemeData theme, Translations t) {
   // Get guidance for the detail modifier result
-  final guidance = result.detailResult.guidance;
+  final guidance = result.detailResult.guidance(t);
+  final followUpText = result.followUpText(t);
   
   // Determine accent color based on guidance
   final Color accentColor;
@@ -281,7 +286,7 @@ Widget _buildDetailWithFollowUpDisplay(DetailWithFollowUpResult result, ThemeDat
           Icon(icon, size: 16, color: accentColor),
           const SizedBox(width: 8),
           Text(
-            result.detailResult.result,
+            result.detailResult.text(t),
             style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.bold,
               fontFamily: JuiceTheme.fontFamilySerif,
@@ -292,7 +297,7 @@ Widget _buildDetailWithFollowUpDisplay(DetailWithFollowUpResult result, ThemeDat
       ),
     ),
     // Show follow-up result (History or Property sub-roll)
-    if (result.hasFollowUp && result.followUpText != null) ...[
+    if (followUpText != null) ...[
       const SizedBox(height: 6),
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -307,7 +312,7 @@ Widget _buildDetailWithFollowUpDisplay(DetailWithFollowUpResult result, ThemeDat
             Icon(Icons.subdirectory_arrow_right, size: 14, color: JuiceTheme.gold),
             const SizedBox(width: 4),
             Text(
-              result.followUpText!,
+              followUpText,
               style: theme.textTheme.bodySmall?.copyWith(
                 fontWeight: FontWeight.w600,
                 color: JuiceTheme.gold,
@@ -329,12 +334,13 @@ Widget _buildDetailWithFollowUpDisplay(DetailWithFollowUpResult result, ThemeDat
 // DETAIL RESULT DISPLAY
 // ═══════════════════════════════════════════════════════════════════════════
 
-Widget _buildDetailResultDisplay(DetailResult result, ThemeData theme) {
+Widget _buildDetailResultDisplay(
+    DetailResult result, ThemeData theme, Translations t) {
   // Different styling based on detail type
   final isColor = result.detailType == DetailType.color;
   final isHistory = result.detailType == DetailType.history;
   final isDetailModifier = result.detailType == DetailType.detail;
-  final guidance = result.guidance;
+  final guidance = result.guidance(t);
   
   // Theme colors based on type and guidance
   final Color accentColor;
@@ -401,7 +407,7 @@ Widget _buildDetailResultDisplay(DetailResult result, ThemeData theme) {
       const SizedBox(height: 8),
       // Result display - special treatment for Color
       if (isColor) ...[
-        _buildColorResultDisplay(result, theme),
+        _buildColorResultDisplay(result, theme, t),
       ] else ...[
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
@@ -421,7 +427,7 @@ Widget _buildDetailResultDisplay(DetailResult result, ThemeData theme) {
               Icon(icon, size: 16, color: accentColor),
               const SizedBox(width: 8),
               Text(
-                result.result,
+                result.text(t),
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontFamily: JuiceTheme.fontFamilySerif,
@@ -540,22 +546,26 @@ Widget _buildDetailModifierGuidance(
   );
 }
 
-Widget _buildColorResultDisplay(DetailResult result, ThemeData theme) {
-  // Map color names to actual colors for display
-  final colorMap = {
-    'Shade Black': Colors.black87,
-    'Leather Brown': const Color(0xFF8B4513),
-    'Highlight Yellow': Colors.yellow.shade600,
-    'Forest Green': const Color(0xFF228B22),
-    'Cobalt Blue': const Color(0xFF0047AB),
-    'Crimson Red': const Color(0xFFDC143C),
-    'Royal Violet': const Color(0xFF7851A9),
-    'Metallic Silver': Colors.grey.shade400,
-    'Midas Gold': const Color(0xFFFFD700),
-    'Holy White': Colors.white70,
-  };
-  
-  final displayColor = colorMap[result.result] ?? JuiceTheme.parchment;
+Widget _buildColorResultDisplay(
+    DetailResult result, ThemeData theme, Translations t) {
+  // Swatch colors by color table row.
+  final swatches = [
+    Colors.black87, // Shade Black
+    const Color(0xFF8B4513), // Leather Brown
+    Colors.yellow.shade600, // Highlight Yellow
+    const Color(0xFF228B22), // Forest Green
+    const Color(0xFF0047AB), // Cobalt Blue
+    const Color(0xFFDC143C), // Crimson Red
+    const Color(0xFF7851A9), // Royal Violet
+    Colors.grey.shade400, // Metallic Silver
+    const Color(0xFFFFD700), // Midas Gold
+    Colors.white70, // Holy White
+  ];
+
+  final row = result.row;
+  final displayColor = row != null && row >= 1 && row <= swatches.length
+      ? swatches[row - 1]
+      : JuiceTheme.parchment;
   final isDark = displayColor.computeLuminance() < 0.5;
   
   return Container(
@@ -591,7 +601,7 @@ Widget _buildColorResultDisplay(DetailResult result, ThemeData theme) {
         const SizedBox(width: 12),
         // Color name
         Text(
-          result.result,
+          result.text(t),
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
             fontFamily: JuiceTheme.fontFamilySerif,
@@ -690,7 +700,7 @@ Widget _buildPropertyDicePair(int d10Value, int d6Value) {
   );
 }
 
-Widget _buildPropertyChip(PropertyResult property, Color color) {
+Widget _buildPropertyChip(PropertyResult property, Color color, Translations t) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     decoration: BoxDecoration(
@@ -709,7 +719,7 @@ Widget _buildPropertyChip(PropertyResult property, Color color) {
         Icon(Icons.tune, size: 12, color: color),
         const SizedBox(width: 4),
         Text(
-          property.property,
+          property.propertyName(t),
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontFamily: JuiceTheme.fontFamilySerif,
@@ -725,7 +735,7 @@ Widget _buildPropertyChip(PropertyResult property, Color color) {
             borderRadius: BorderRadius.circular(3),
           ),
           child: Text(
-            property.intensityDescription,
+            property.intensityName(t),
             style: TextStyle(
               fontWeight: FontWeight.w600,
               color: color,

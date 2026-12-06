@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/details.dart';
 import '../theme/juice_theme.dart';
@@ -23,9 +24,10 @@ class DetailsDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.t.details.dialog;
     return OracleDialog(
-      title: 'Details',
-      subtitle: 'Front Page',
+      title: l.title,
+      subtitle: l.subtitle,
       icon: Icons.auto_fix_high,
       accentColor: JuiceTheme.gold,
       secondaryColor: JuiceTheme.juiceOrange20,
@@ -34,9 +36,8 @@ class DetailsDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Introduction
-          const OracleDialogIntro(
-            text:
-                'Add flavor to NPCs, items, settlements, or interpret oracle results.',
+          OracleDialogIntro(
+            text: l.intro,
             icon: Icons.lightbulb_outline,
           ),
           const SizedBox(height: 14),
@@ -46,10 +47,9 @@ class DetailsDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.palette,
-            title: 'Color',
+            title: l.colorTitle,
             color: _colorSectionColor,
-            description:
-                'Eye/hair color, armor accents, banners, dragon species...',
+            description: l.colorDescription,
             child: Column(
               children: [
                 // Color swatches preview
@@ -78,7 +78,7 @@ class DetailsDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 OracleRollButton(
-                  label: 'Roll Color',
+                  label: l.rollColor,
                   subtitle: 'd10',
                   icon: Icons.colorize,
                   color: _colorSectionColor,
@@ -97,7 +97,7 @@ class DetailsDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.tune,
-            title: 'Property',
+            title: l.propertyTitle,
             color: _propertySectionColor,
             isHighlighted: true,
             child: Column(
@@ -106,8 +106,8 @@ class DetailsDialog extends StatelessWidget {
                 // Essential badge row
                 Row(
                   children: [
-                    const OracleDialogBadge(
-                      label: 'ESSENTIAL',
+                    OracleDialogBadge(
+                      label: l.essential,
                       icon: Icons.star,
                       color: JuiceTheme.gold,
                     ),
@@ -115,9 +115,8 @@ class DetailsDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 // Quote
-                const OracleDialogQuote(
-                  text:
-                      '"If you only take one table from this whole thing, take this one."',
+                OracleDialogQuote(
+                  text: l.propertyQuote,
                   borderColor: JuiceTheme.gold,
                 ),
                 const SizedBox(height: 10),
@@ -153,16 +152,16 @@ class DetailsDialog extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Text(
-                                  'Property',
+                                Text(
+                                  l.property,
                                   style: TextStyle(
                                       fontSize: 9, fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 3),
-                            const Text(
-                              'Age • Size • Value • Style • Power • Quality...',
+                            Text(
+                              l.propertyExamples,
                               style: TextStyle(
                                   fontSize: 9, color: JuiceTheme.parchmentDark),
                             ),
@@ -200,16 +199,16 @@ class DetailsDialog extends StatelessWidget {
                                   ),
                                 ),
                                 const SizedBox(width: 4),
-                                const Text(
-                                  'Intensity',
+                                Text(
+                                  l.intensity,
                                   style: TextStyle(
                                       fontSize: 9, fontWeight: FontWeight.w500),
                                 ),
                               ],
                             ),
                             const SizedBox(height: 3),
-                            const Text(
-                              'Minimal → Minor → Mundane → Major → Max',
+                            Text(
+                              l.intensityScale,
                               style: TextStyle(
                                   fontSize: 9, color: JuiceTheme.parchmentDark),
                             ),
@@ -226,8 +225,8 @@ class DetailsDialog extends StatelessWidget {
                     Expanded(
                       flex: 3,
                       child: OracleRollButton(
-                        label: 'Property ×2',
-                        subtitle: 'Recommended',
+                        label: l.twoProperties,
+                        subtitle: l.recommended,
                         icon: Icons.content_copy,
                         color: _propertySectionColor,
                         isPrimary: true,
@@ -241,8 +240,8 @@ class DetailsDialog extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: OracleRollButton(
-                        label: '×1',
-                        subtitle: 'Single',
+                        label: l.oneProperty,
+                        subtitle: l.single,
                         icon: Icons.looks_one,
                         color: _propertySectionColor,
                         onTap: () {
@@ -263,15 +262,14 @@ class DetailsDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.help_outline,
-            title: 'Detail',
+            title: l.detailTitle,
             color: _detailSectionColor,
-            description:
-                'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.',
+            description: l.detailDescription,
             child: Column(
               children: [
                 OracleRollButton(
-                  label: 'Roll Detail',
-                  subtitle: 'Emotion / Favors / Disfavors (PC, Thread, NPC)',
+                  label: l.rollDetail,
+                  subtitle: l.rollDetailHint,
                   icon: Icons.casino,
                   color: _detailSectionColor,
                   onTap: () {
@@ -284,8 +282,8 @@ class DetailsDialog extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Positive',
-                        subtitle: 'Favorable',
+                        label: l.positive,
+                        subtitle: l.favorable,
                         icon: Icons.thumb_up_outlined,
                         color: JuiceTheme.success,
                         onTap: () {
@@ -298,8 +296,8 @@ class DetailsDialog extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Negative',
-                        subtitle: 'Unfavorable',
+                        label: l.negative,
+                        subtitle: l.unfavorable,
                         icon: Icons.thumb_down_outlined,
                         color: JuiceTheme.danger,
                         onTap: () {
@@ -321,15 +319,14 @@ class DetailsDialog extends StatelessWidget {
           // ═══════════════════════════════════════════════════════════════
           OracleDialogSection(
             icon: Icons.history,
-            title: 'History',
+            title: l.historyTitle,
             color: _historySectionColor,
-            description:
-                'Tie elements to the past: backstory, past scenes, previous actions, or threads.',
+            description: l.historyDescription,
             child: Column(
               children: [
                 OracleRollButton(
-                  label: 'Roll History',
-                  subtitle: 'Backstory → Past Thread → Current Action...',
+                  label: l.rollHistory,
+                  subtitle: l.rollHistoryHint,
                   icon: Icons.auto_stories,
                   color: _historySectionColor,
                   onTap: () {
@@ -342,8 +339,8 @@ class DetailsDialog extends StatelessWidget {
                   children: [
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Recent',
-                        subtitle: 'Present',
+                        label: l.recent,
+                        subtitle: l.present,
                         icon: Icons.update,
                         color: JuiceTheme.info,
                         onTap: () {
@@ -355,8 +352,8 @@ class DetailsDialog extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: OracleSkewButton(
-                        label: 'Distant',
-                        subtitle: 'Past',
+                        label: l.distant,
+                        subtitle: l.past,
                         icon: Icons.hourglass_empty,
                         color: JuiceTheme.sepia,
                         onTap: () {

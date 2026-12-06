@@ -241,9 +241,9 @@ class ItemCreationResult extends RollResult {
     final r = t.treasure.results;
     return [
       r.itemLine(category: baseItem.title(t), item: baseItem.summary(t)),
-      r.propertyLine(property: '${property1.summary(t)}'),
-      r.propertyLine(property: '${property2.summary(t)}'),
-      if (color != null) r.colorLine(color: '${color.summary(t)}'),
+      r.propertyLine(property: property1.summary(t)),
+      r.propertyLine(property: property2.summary(t)),
+      if (color != null) r.colorLine(color: color.summary(t)),
     ].join('\n').trim();
   }
 

@@ -1,24 +1,16 @@
 /// Static table data for Details generator.
 /// Extracted from details.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/details.i18n.json.
+/// This file keeps the emoji and English getters under the old names.
+///
 /// Reference: details.md tables
 library;
 
-/// Colors - d10
-const List<String> colors = [
-  'Shade Black',       // 1
-  'Leather Brown',     // 2
-  'Highlight Yellow',  // 3
-  'Forest Green',      // 4
-  'Cobalt Blue',       // 5
-  'Crimson Red',       // 6
-  'Royal Violet',      // 7
-  'Metallic Silver',   // 8
-  'Midas Gold',        // 9
-  'Holy White',        // 0/10
-];
+import '../i18n/strings.g.dart';
+import 'detail_guidance_data.dart';
 
-/// Color emoji (for display)
+/// Color emoji (for display), by color row.
 const List<String> colorEmoji = [
   '⬛', // Black
   '🟫', // Brown
@@ -32,44 +24,16 @@ const List<String> colorEmoji = [
   '⬜', // White
 ];
 
-/// Properties - d10
-const List<String> properties = [
-  'Age',        // 1
-  'Durability', // 2
-  'Familiarity',// 3
-  'Power',      // 4
-  'Quality',    // 5
-  'Rarity',     // 6
-  'Size',       // 7
-  'Style',      // 8
-  'Value',      // 9
-  'Weight',     // 0/10
-];
+// English until the quest generator is localized: it reads `Details.colors`.
+List<String> get colors =>
+    [for (final c in AppLocale.en.translations.details.colors) c.full];
 
-/// Detail modifiers - d10
-const List<String> detailModifiers = [
-  'Negative Emotion',  // 1
-  'Disfavors PC',      // 2
-  'Disfavors Thread',  // 3
-  'Disfavors NPC',     // 4
-  'History',           // 5 (italic - roll on history)
-  'Property',          // 6 (italic - roll on property)
-  'Favors NPC',        // 7
-  'Favors Thread',     // 8
-  'Favors PC',         // 9
-  'Positive Emotion',  // 0/10
-];
+// English tables below keep the old public names. Nothing outside the
+// Details slice reads them today.
+List<String> get properties => AppLocale.en.translations.details.properties;
 
-/// History context - d10
-const List<String> histories = [
-  'Backstory',        // 1
-  'Past Thread',      // 2
-  'Previous Thread',  // 3
-  'Past Scene',       // 4
-  'Previous Scene',   // 5
-  'Current Thread',   // 6
-  'Past Action',      // 7
-  'Current Scene',    // 8
-  'Previous Action',  // 9
-  'Current Action',   // 0/10
-];
+List<String> get detailModifiers => [
+      for (final m in DetailModifier.values) m.label(AppLocale.en.translations)
+    ];
+
+List<String> get histories => AppLocale.en.translations.details.histories;

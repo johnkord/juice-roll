@@ -44,10 +44,12 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$challenge$en challenge = Translations$challenge$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$details$en details = Translations$details$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
 	late final Translations$fateCheck$en fateCheck = Translations$fateCheck$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
+	late final Translations$immersion$en immersion = Translations$immersion$en.internal(_root);
 	late final Translations$payThePrice$en payThePrice = Translations$payThePrice$en.internal(_root);
 	late final Translations$plotPoint$en plotPoint = Translations$plotPoint$en.internal(_root);
 	late final Translations$quest$en quest = Translations$quest$en.internal(_root);
@@ -177,6 +179,82 @@ class Translations$common$en {
 	///
 	/// en: '{date} at {time}'
 	String dateAtTime({required Object date, required Object time}) => '${date} at ${time}';
+}
+
+// Path: details
+class Translations$details$en {
+	Translations$details$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Names of the Details tables. Shown as result titles in the history.
+	late final Translations$details$types$en types = Translations$details$types$en.internal(_root);
+
+	/// Details table, color column, d10 rows 1-10 in roll order (a 0 on the die is row 10). full is shown alone, e.g. "Crimson Red". short is the first word, used in names like "The Crimson Hourglass" (settlement establishments).
+	List<DetailColor> get colors => [
+		Translations$details$colors$0$en.internal(_root),
+		Translations$details$colors$1$en.internal(_root),
+		Translations$details$colors$2$en.internal(_root),
+		Translations$details$colors$3$en.internal(_root),
+		Translations$details$colors$4$en.internal(_root),
+		Translations$details$colors$5$en.internal(_root),
+		Translations$details$colors$6$en.internal(_root),
+		Translations$details$colors$7$en.internal(_root),
+		Translations$details$colors$8$en.internal(_root),
+		Translations$details$colors$9$en.internal(_root),
+	];
+
+	/// Details table, property column, d10 rows 1-10. Shown with an intensity: "{property} ({intensity})", e.g. "Age (Major)".
+	List<String> get properties => [
+		'Age',
+		'Durability',
+		'Familiarity',
+		'Power',
+		'Quality',
+		'Rarity',
+		'Size',
+		'Style',
+		'Value',
+		'Weight',
+	];
+
+	/// Property intensity, d6 rows 1-6 from weakest to strongest. Shown after a property: "Age (Major)".
+	List<String> get intensities => [
+		'Minimal',
+		'Minor',
+		'Mundane',
+		'Moderate',
+		'Major',
+		'Maximum',
+	];
+
+	/// Shown for an intensity that is not on the d6 table (damaged saved data).
+	///
+	/// en: 'Unknown'
+	String get unknownIntensity => 'Unknown';
+
+	/// Details table, detail column, d10 rows 1-10. PC = player character, NPC = non-player character, Thread = an open plot line or quest.
+	late final Translations$details$modifiers$en modifiers = Translations$details$modifiers$en.internal(_root);
+
+	/// Details table, history column, d10 rows 1-10 from the distant past to the present moment.
+	List<String> get histories => [
+		'Backstory',
+		'Past Thread',
+		'Previous Thread',
+		'Past Scene',
+		'Previous Scene',
+		'Current Thread',
+		'Past Action',
+		'Current Scene',
+		'Previous Action',
+		'Current Action',
+	];
+
+	late final Translations$details$guidance$en guidance = Translations$details$guidance$en.internal(_root);
+	late final Translations$details$results$en results = Translations$details$results$en.internal(_root);
+	late final Translations$details$dialog$en dialog = Translations$details$dialog$en.internal(_root);
 }
 
 // Path: dungeon
@@ -370,6 +448,81 @@ class Translations$home$en {
 
 	late final Translations$home$buttons$en buttons = Translations$home$buttons$en.internal(_root);
 	late final Translations$home$history$en history = Translations$home$history$en.internal(_root);
+}
+
+// Path: immersion
+class Translations$immersion$en {
+	Translations$immersion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Immersion table, sense column (d10: 1-3 see, 4-6 hear, 7-8 smell, 9-0 feel). Used as a verb in "You {sense} something {detail} {where}".
+	late final Translations$immersion$senses$en senses = Translations$immersion$senses$en.internal(_root);
+
+	/// Immersion table, detail column for each sense, d10 rows 1-10. Goes after "something": "You hear something dripping".
+	late final Translations$immersion$details$en details = Translations$immersion$details$en.internal(_root);
+
+	/// Immersion table, where column, d10 rows 1-10 from closest to furthest. Ends the sentence "You see something shiny {where}".
+	List<String> get where => [
+		'Above',
+		'Behind',
+		'In Front',
+		'In The Air',
+		'In The Distance',
+		'In The Next Room',
+		'In The Shadows',
+		'Next To You',
+		'On The Ground',
+		'Under',
+	];
+
+	/// Immersion table, negative emotions, d10 rows 1-10. Row N is the opposite of positiveEmotions row N. Rows 1-6 are the basic emotions (d6). Used in "It causes {emotion} because {cause}".
+	List<String> get negativeEmotions => [
+		'Despair',
+		'Panic',
+		'Fear',
+		'Disgust',
+		'Anger',
+		'Sadness',
+		'Arrogance',
+		'Confusion',
+		'Apathy',
+		'Deja Vu',
+	];
+
+	/// Immersion table, positive emotions, d10 rows 1-10. Row N is the opposite of negativeEmotions row N.
+	List<String> get positiveEmotions => [
+		'Hope',
+		'Relief',
+		'Courage',
+		'Desire',
+		'Calm',
+		'Joy',
+		'Selflessness',
+		'Clarity',
+		'Nostalgia',
+		'Awe',
+	];
+
+	/// Immersion table, cause column, d10 rows 1-10. Lower case: each finishes the sentence "... because {cause}".
+	List<String> get causes => [
+		'help is on the way',
+		'it is getting closer',
+		'it may be valuable',
+		'of a childhood event',
+		'of a recent memory',
+		'the source is unknown',
+		'then it is suddenly gone',
+		'you recognize it',
+		'you were warned about it',
+		'you weren\'t expecting it',
+	];
+
+	late final Translations$immersion$results$en results = Translations$immersion$results$en.internal(_root);
+	late final Translations$immersion$display$en display = Translations$immersion$display$en.internal(_root);
+	late final Translations$immersion$dialog$en dialog = Translations$immersion$dialog$en.internal(_root);
 }
 
 // Path: payThePrice
@@ -1012,6 +1165,379 @@ class Translations$common$relativeTime$en {
 		one: '${n}d ago',
 		other: '${n}d ago',
 	);
+}
+
+// Path: details.types
+class Translations$details$types$en {
+	Translations$details$types$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Color'
+	String get color => 'Color';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Detail'
+	String get detail => 'Detail';
+
+	/// en: 'History'
+	String get history => 'History';
+}
+
+// Path: details.colors.0
+class Translations$details$colors$0$en with DetailColor {
+	Translations$details$colors$0$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Shade'
+	@override String get short => 'Shade';
+
+	/// en: 'Shade Black'
+	@override String get full => 'Shade Black';
+}
+
+// Path: details.colors.1
+class Translations$details$colors$1$en with DetailColor {
+	Translations$details$colors$1$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Leather'
+	@override String get short => 'Leather';
+
+	/// en: 'Leather Brown'
+	@override String get full => 'Leather Brown';
+}
+
+// Path: details.colors.2
+class Translations$details$colors$2$en with DetailColor {
+	Translations$details$colors$2$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Highlight'
+	@override String get short => 'Highlight';
+
+	/// en: 'Highlight Yellow'
+	@override String get full => 'Highlight Yellow';
+}
+
+// Path: details.colors.3
+class Translations$details$colors$3$en with DetailColor {
+	Translations$details$colors$3$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Forest'
+	@override String get short => 'Forest';
+
+	/// en: 'Forest Green'
+	@override String get full => 'Forest Green';
+}
+
+// Path: details.colors.4
+class Translations$details$colors$4$en with DetailColor {
+	Translations$details$colors$4$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Cobalt'
+	@override String get short => 'Cobalt';
+
+	/// en: 'Cobalt Blue'
+	@override String get full => 'Cobalt Blue';
+}
+
+// Path: details.colors.5
+class Translations$details$colors$5$en with DetailColor {
+	Translations$details$colors$5$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Crimson'
+	@override String get short => 'Crimson';
+
+	/// en: 'Crimson Red'
+	@override String get full => 'Crimson Red';
+}
+
+// Path: details.colors.6
+class Translations$details$colors$6$en with DetailColor {
+	Translations$details$colors$6$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Royal'
+	@override String get short => 'Royal';
+
+	/// en: 'Royal Violet'
+	@override String get full => 'Royal Violet';
+}
+
+// Path: details.colors.7
+class Translations$details$colors$7$en with DetailColor {
+	Translations$details$colors$7$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Metallic'
+	@override String get short => 'Metallic';
+
+	/// en: 'Metallic Silver'
+	@override String get full => 'Metallic Silver';
+}
+
+// Path: details.colors.8
+class Translations$details$colors$8$en with DetailColor {
+	Translations$details$colors$8$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Midas'
+	@override String get short => 'Midas';
+
+	/// en: 'Midas Gold'
+	@override String get full => 'Midas Gold';
+}
+
+// Path: details.colors.9
+class Translations$details$colors$9$en with DetailColor {
+	Translations$details$colors$9$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Holy'
+	@override String get short => 'Holy';
+
+	/// en: 'Holy White'
+	@override String get full => 'Holy White';
+}
+
+// Path: details.modifiers
+class Translations$details$modifiers$en {
+	Translations$details$modifiers$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Negative Emotion'
+	String get negativeEmotion => 'Negative Emotion';
+
+	/// en: 'Disfavors PC'
+	String get disfavorsPc => 'Disfavors PC';
+
+	/// en: 'Disfavors Thread'
+	String get disfavorsThread => 'Disfavors Thread';
+
+	/// en: 'Disfavors NPC'
+	String get disfavorsNpc => 'Disfavors NPC';
+
+	/// en: 'History'
+	String get history => 'History';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Favors NPC'
+	String get favorsNpc => 'Favors NPC';
+
+	/// en: 'Favors Thread'
+	String get favorsThread => 'Favors Thread';
+
+	/// en: 'Favors PC'
+	String get favorsPc => 'Favors PC';
+
+	/// en: 'Positive Emotion'
+	String get positiveEmotion => 'Positive Emotion';
+}
+
+// Path: details.guidance
+class Translations$details$guidance$en {
+	Translations$details$guidance$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// How to read each detail result, from the Juice Oracle instructions. prompt is shown under the result; description and examples explain it.
+	late final Translations$details$guidance$texts$en texts = Translations$details$guidance$texts$en.internal(_root);
+
+	/// Hint under a detail result: what to roll next. Thread list and Character list are the player's own lists.
+	late final Translations$details$guidance$followUpRolls$en followUpRolls = Translations$details$guidance$followUpRolls$en.internal(_root);
+
+	late final Translations$details$guidance$skewNotes$en skewNotes = Translations$details$guidance$skewNotes$en.internal(_root);
+}
+
+// Path: details.results
+class Translations$details$results$en {
+	Translations$details$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Properties'
+	String get propertiesTitle => 'Properties';
+
+	/// A property with its intensity, e.g. "Age (Major)".
+	///
+	/// en: '{property} ({intensity})'
+	String property({required Object property, required Object intensity}) => '${property} (${intensity})';
+
+	/// Two rolled properties, e.g. "Age (Major) + Weight (Minor)".
+	///
+	/// en: '{first} + {second}'
+	String properties({required Object first, required Object second}) => '${first} + ${second}';
+
+	/// A color with its emoji swatch, e.g. "🟥 Crimson Red".
+	///
+	/// en: '{emoji} {text}'
+	String withEmoji({required Object emoji, required Object text}) => '${emoji} ${text}';
+
+	/// A detail result and the follow-up roll it asked for, e.g. "History → Past Scene".
+	///
+	/// en: '{detail} → {followUp}'
+	String followUp({required Object detail, required Object followUp}) => '${detail} → ${followUp}';
+}
+
+// Path: details.dialog
+class Translations$details$dialog$en {
+	Translations$details$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Details'
+	String get title => 'Details';
+
+	/// Where the tables are in the Juice Oracle booklet.
+	///
+	/// en: 'Front Page'
+	String get subtitle => 'Front Page';
+
+	/// en: 'Add flavor to NPCs, items, settlements, or interpret oracle results.'
+	String get intro => 'Add flavor to NPCs, items, settlements, or interpret oracle results.';
+
+	/// en: 'Color'
+	String get colorTitle => 'Color';
+
+	/// en: 'Eye/hair color, armor accents, banners, dragon species...'
+	String get colorDescription => 'Eye/hair color, armor accents, banners, dragon species...';
+
+	/// en: 'Roll Color'
+	String get rollColor => 'Roll Color';
+
+	/// en: 'Property'
+	String get propertyTitle => 'Property';
+
+	/// Uppercase badge. Keep it short.
+	///
+	/// en: 'ESSENTIAL'
+	String get essential => 'ESSENTIAL';
+
+	/// Quote from the Juice Oracle author.
+	///
+	/// en: '"If you only take one table from this whole thing, take this one."'
+	String get propertyQuote => '"If you only take one table from this whole thing, take this one."';
+
+	/// en: 'Property'
+	String get property => 'Property';
+
+	/// en: 'Age • Size • Value • Style • Power • Quality...'
+	String get propertyExamples => 'Age • Size • Value • Style • Power • Quality...';
+
+	/// en: 'Intensity'
+	String get intensity => 'Intensity';
+
+	/// en: 'Minimal → Minor → Mundane → Major → Max'
+	String get intensityScale => 'Minimal → Minor → Mundane → Major → Max';
+
+	/// en: 'Property ×2'
+	String get twoProperties => 'Property ×2';
+
+	/// en: 'Recommended'
+	String get recommended => 'Recommended';
+
+	/// en: '×1'
+	String get oneProperty => '×1';
+
+	/// en: 'Single'
+	String get single => 'Single';
+
+	/// en: 'Detail'
+	String get detailTitle => 'Detail';
+
+	/// en: 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.'
+	String get detailDescription => 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.';
+
+	/// en: 'Roll Detail'
+	String get rollDetail => 'Roll Detail';
+
+	/// en: 'Emotion / Favors / Disfavors (PC, Thread, NPC)'
+	String get rollDetailHint => 'Emotion / Favors / Disfavors (PC, Thread, NPC)';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Favorable'
+	String get favorable => 'Favorable';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// en: 'Unfavorable'
+	String get unfavorable => 'Unfavorable';
+
+	/// en: 'History'
+	String get historyTitle => 'History';
+
+	/// en: 'Tie elements to the past: backstory, past scenes, previous actions, or threads.'
+	String get historyDescription => 'Tie elements to the past: backstory, past scenes, previous actions, or threads.';
+
+	/// en: 'Roll History'
+	String get rollHistory => 'Roll History';
+
+	/// en: 'Backstory → Past Thread → Current Action...'
+	String get rollHistoryHint => 'Backstory → Past Thread → Current Action...';
+
+	/// en: 'Recent'
+	String get recent => 'Recent';
+
+	/// en: 'Present'
+	String get present => 'Present';
+
+	/// en: 'Distant'
+	String get distant => 'Distant';
+
+	/// en: 'Past'
+	String get past => 'Past';
 }
 
 // Path: dungeon.areaTypes
@@ -2145,6 +2671,292 @@ class Translations$home$history$en {
 	);
 
 	late final Translations$home$history$details$en details = Translations$home$history$details$en.internal(_root);
+}
+
+// Path: immersion.senses
+class Translations$immersion$senses$en {
+	Translations$immersion$senses$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'See'
+	String get see => 'See';
+
+	/// en: 'Hear'
+	String get hear => 'Hear';
+
+	/// en: 'Smell'
+	String get smell => 'Smell';
+
+	/// en: 'Feel'
+	String get feel => 'Feel';
+}
+
+// Path: immersion.details
+class Translations$immersion$details$en {
+	Translations$immersion$details$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get see => [
+		'Broken',
+		'Colorful',
+		'Discarded',
+		'Edible',
+		'Liquid',
+		'Natural',
+		'Odd',
+		'Round',
+		'Shiny',
+		'Written',
+	];
+	List<String> get hear => [
+		'Dripping',
+		'Fire',
+		'Footsteps',
+		'Growling',
+		'Laughter',
+		'Music',
+		'Scratching',
+		'Silence',
+		'Talking',
+		'Wind',
+	];
+	List<String> get smell => [
+		'Alcohol',
+		'Blood',
+		'Smoke',
+		'Cooking',
+		'Decay',
+		'Dust',
+		'Flowers',
+		'Leather',
+		'Oil',
+		'Soil',
+	];
+	List<String> get feel => [
+		'Cold',
+		'Damp',
+		'Flexible',
+		'Furry',
+		'Rough',
+		'Sharp',
+		'Slippery',
+		'Smooth',
+		'Sticky',
+		'Warm',
+	];
+}
+
+// Path: immersion.results
+class Translations$immersion$results$en {
+	Translations$immersion$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Sensory Detail'
+	String get sensoryTitle => 'Sensory Detail';
+
+	/// en: 'Emotional Atmosphere'
+	String get emotionalTitle => 'Emotional Atmosphere';
+
+	/// en: 'Full Immersion'
+	String get fullTitle => 'Full Immersion';
+
+	/// Sensory detail result, e.g. "You Hear something Dripping Behind". Values come from the tables as written.
+	///
+	/// en: 'You {sense} something {detail} {where}'
+	String sensory({required Object sense, required Object detail, required Object where}) => 'You ${sense} something ${detail} ${where}';
+
+	/// Emotional atmosphere result, e.g. "It causes Fear because it is getting closer".
+	///
+	/// en: 'It causes {emotion} because {cause}'
+	String emotional({required Object emotion, required Object cause}) => 'It causes ${emotion} because ${cause}';
+
+	/// Full immersion result. sense, detail, where and emotion are inserted in lower case.
+	///
+	/// en: 'You {sense} something {detail} {where}, and it causes {emotion} because {cause}'
+	String full({required Object sense, required Object detail, required Object where, required Object emotion, required Object cause}) => 'You ${sense} something ${detail} ${where}, and it causes ${emotion} because ${cause}';
+}
+
+// Path: immersion.display
+class Translations$immersion$display$en {
+	Translations$immersion$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Same sentence as results.sensory, with the values highlighted. Values are inserted in lower case.
+	///
+	/// en: 'You {sense} something {detail} {where}'
+	TextSpan sensory({required InlineSpan sense, required InlineSpan detail, required InlineSpan where}) => TextSpan(children: [
+		const TextSpan(text: 'You '),
+		sense,
+		const TextSpan(text: ' something '),
+		detail,
+		const TextSpan(text: ' '),
+		where,
+	]);
+
+	/// First line of the emotion card. The emotion is inserted in lower case.
+	///
+	/// en: 'It causes {emotion}'
+	TextSpan causes({required InlineSpan emotion}) => TextSpan(children: [
+		const TextSpan(text: 'It causes '),
+		emotion,
+	]);
+
+	/// Second line of the emotion card, continues "It causes fear".
+	///
+	/// en: 'because {cause}'
+	TextSpan because({required InlineSpan cause}) => TextSpan(children: [
+		const TextSpan(text: 'because '),
+		cause,
+	]);
+
+	/// The opposite emotion of the rolled one, shown next to it.
+	///
+	/// en: '(vs {emotion})'
+	String versus({required Object emotion}) => '(vs ${emotion})';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// Skew badges: emotions skewed positive/negative, location skewed closer/further.
+	///
+	/// en: 'Closer'
+	String get closer => 'Closer';
+
+	/// en: 'Further'
+	String get further => 'Further';
+}
+
+// Path: immersion.dialog
+class Translations$immersion$dialog$en {
+	Translations$immersion$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Immersion'
+	String get title => 'Immersion';
+
+	/// en: 'Be your character'
+	String get subtitle => 'Be your character';
+
+	/// en: 'See what they see, feel what they feel. Perfect when you're "stuck" — provides hints about the environment.'
+	String get intro => 'See what they see, feel what they feel. Perfect when you\'re "stuck" — provides hints about the environment.';
+
+	/// en: 'Full Immersion'
+	String get fullTitle => 'Full Immersion';
+
+	/// Uppercase badge. Keep it short.
+	///
+	/// en: 'COMPLETE'
+	String get complete => 'COMPLETE';
+
+	/// Output template shown to the player. Words in brackets are the rolled parts.
+	///
+	/// en: '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"'
+	String get fullQuote => '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"';
+
+	/// en: '5d10 + 1dF → Complete sensory experience'
+	String get fullHint => '5d10 + 1dF → Complete sensory experience';
+
+	/// en: 'Sensory Detail'
+	String get sensoryTitle => 'Sensory Detail';
+
+	/// en: 'Sense'
+	String get sense => 'Sense';
+
+	/// en: 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)'
+	String get senseValues => 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)';
+
+	/// en: 'Detail'
+	String get detail => 'Detail';
+
+	/// en: 'Based on sense (Broken, Colorful, Shiny...)'
+	String get detailValues => 'Based on sense (Broken, Colorful, Shiny...)';
+
+	/// en: 'Where'
+	String get where => 'Where';
+
+	/// en: 'Above, Behind, In The Distance, Next To You...'
+	String get whereValues => 'Above, Behind, In The Distance, Next To You...';
+
+	/// Label before the list of values a die can give. Keep the trailing space.
+	///
+	/// en: '{label} → '
+	String diceReference({required Object label}) => '${label} → ';
+
+	/// en: '3d10 → "You [sense] something [detail] [where]"'
+	String get sensoryHint => '3d10 → "You [sense] something [detail] [where]"';
+
+	/// en: 'Closer'
+	String get closer => 'Closer';
+
+	/// en: 'Near you'
+	String get nearYou => 'Near you';
+
+	/// en: 'Further'
+	String get further => 'Further';
+
+	/// en: 'Far away'
+	String get farAway => 'Far away';
+
+	/// en: 'Distant Senses Only'
+	String get distantSenses => 'Distant Senses Only';
+
+	/// en: 'd6 → See or Hear only (exploration/scouting)'
+	String get distantSensesHint => 'd6 → See or Hear only (exploration/scouting)';
+
+	/// en: 'Emotional Atmosphere'
+	String get emotionalTitle => 'Emotional Atmosphere';
+
+	/// How the Fate die picks the emotion. − and + are die faces.
+	///
+	/// en: 'polarity: (−/blank) negative, (+) positive'
+	String get polarity => 'polarity: (−/blank) negative, (+) positive';
+
+	/// en: 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...'
+	String get opposites => 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...';
+
+	/// en: 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise'
+	String get basicSix => 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise';
+
+	/// en: '2d10 + 1dF → "It causes [emotion] because [cause]"'
+	String get emotionalHint => '2d10 + 1dF → "It causes [emotion] because [cause]"';
+
+	/// en: 'Positive'
+	String get positive => 'Positive';
+
+	/// en: 'Hopeful'
+	String get hopeful => 'Hopeful';
+
+	/// en: 'Negative'
+	String get negative => 'Negative';
+
+	/// en: 'Darker'
+	String get darker => 'Darker';
+
+	/// en: 'Basic Emotions Only'
+	String get basicEmotions => 'Basic Emotions Only';
+
+	/// en: 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise'
+	String get basicEmotionsHint => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise';
+
+	/// en: '"You see something discarded behind you, and it causes joy because you were warned about it"'
+	String get example => '"You see something discarded behind you, and it causes joy because you were warned about it"';
 }
 
 // Path: payThePrice.results
@@ -3363,6 +4175,61 @@ class Translations$challenge$dialog$scenarios$en {
 	String get martialArts => 'Display martial arts/tai chi';
 }
 
+// Path: details.guidance.texts
+class Translations$details$guidance$texts$en {
+	Translations$details$guidance$texts$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final Translations$details$guidance$texts$negativeEmotion$en negativeEmotion = Translations$details$guidance$texts$negativeEmotion$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsPc$en disfavorsPc = Translations$details$guidance$texts$disfavorsPc$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsThread$en disfavorsThread = Translations$details$guidance$texts$disfavorsThread$en.internal(_root);
+	late final Translations$details$guidance$texts$disfavorsNpc$en disfavorsNpc = Translations$details$guidance$texts$disfavorsNpc$en.internal(_root);
+	late final Translations$details$guidance$texts$history$en history = Translations$details$guidance$texts$history$en.internal(_root);
+	late final Translations$details$guidance$texts$property$en property = Translations$details$guidance$texts$property$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsNpc$en favorsNpc = Translations$details$guidance$texts$favorsNpc$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsThread$en favorsThread = Translations$details$guidance$texts$favorsThread$en.internal(_root);
+	late final Translations$details$guidance$texts$favorsPc$en favorsPc = Translations$details$guidance$texts$favorsPc$en.internal(_root);
+	late final Translations$details$guidance$texts$positiveEmotion$en positiveEmotion = Translations$details$guidance$texts$positiveEmotion$en.internal(_root);
+}
+
+// Path: details.guidance.followUpRolls
+class Translations$details$guidance$followUpRolls$en {
+	Translations$details$guidance$followUpRolls$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Roll on your Thread list'
+	String get thread => 'Roll on your Thread list';
+
+	/// en: 'Roll on your Character list'
+	String get npc => 'Roll on your Character list';
+
+	/// en: 'Roll History (d10)'
+	String get history => 'Roll History (d10)';
+
+	/// en: 'Roll Property (d10 + d6)'
+	String get property => 'Roll Property (d10 + d6)';
+}
+
+// Path: details.guidance.skewNotes
+class Translations$details$guidance$skewNotes$en {
+	Translations$details$guidance$skewNotes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use the Immersion table's "and it causes" column for emotion ideas.'
+	String get emotion => 'Use the Immersion table\'s "and it causes" column for emotion ideas.';
+
+	/// en: 'Advantage → More recent. Disadvantage → Further in the past.'
+	String get history => 'Advantage → More recent. Disadvantage → Further in the past.';
+}
+
 // Path: dungeon.results.twoPassTitle
 class Translations$dungeon$results$twoPassTitle$en {
 	Translations$dungeon$results$twoPassTitle$en.internal(this._root);
@@ -4049,6 +4916,216 @@ class Translations$wilderness$display$followUpHint$en {
 	String get other => 'Roll for details';
 }
 
+// Path: details.guidance.texts.negativeEmotion
+class Translations$details$guidance$texts$negativeEmotion$en with DetailGuidanceText {
+	Translations$details$guidance$texts$negativeEmotion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" should evoke a negative emotion from your character.'
+	@override String get description => 'The "thing" should evoke a negative emotion from your character.';
+
+	/// en: 'What negative emotion does this evoke?'
+	@override String get prompt => 'What negative emotion does this evoke?';
+
+	@override List<String> get examples => [
+		'A sword that is jagged, rusted, and bloodstained → Disgust',
+		'A letter with a wax seal you recognize → Dread',
+		'An empty room where someone should be → Worry',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsPc
+class Translations$details$guidance$texts$disfavorsPc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsPc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Whatever this "thing" is, it works against your character.'
+	@override String get description => 'Whatever this "thing" is, it works against your character.';
+
+	/// en: 'How does this hurt or hinder you?'
+	@override String get prompt => 'How does this hurt or hinder you?';
+
+	@override List<String> get examples => [
+		'A mushroom with poisonous spores',
+		'A door that\'s locked from the other side',
+		'A witness who saw you at the scene',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsThread
+class Translations$details$guidance$texts$disfavorsThread$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that works against one of your active threads/quests.'
+	@override String get description => 'The "thing" has a detail that works against one of your active threads/quests.';
+
+	/// en: 'Which thread does this hinder? How?'
+	@override String get prompt => 'Which thread does this hinder? How?';
+
+	@override List<String> get examples => [
+		'A letter reveals the enemy has already fled',
+		'The key you needed was destroyed in the fire',
+		'Your contact has switched sides',
+	];
+}
+
+// Path: details.guidance.texts.disfavorsNpc
+class Translations$details$guidance$texts$disfavorsNpc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$disfavorsNpc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that works against an NPC on your Character list.'
+	@override String get description => 'The "thing" has a detail that works against an NPC on your Character list.';
+
+	/// en: 'Which NPC does this hurt? How?'
+	@override String get prompt => 'Which NPC does this hurt? How?';
+
+	@override List<String> get examples => [
+		'A complication that benefits your rival',
+		'News that threatens an ally\'s position',
+		'An object that reveals an NPC\'s secret',
+	];
+}
+
+// Path: details.guidance.texts.history
+class Translations$details$guidance$texts$history$en with DetailGuidanceText {
+	Translations$details$guidance$texts$history$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" connects to something from the past. Roll on the History table.'
+	@override String get description => 'The "thing" connects to something from the past. Roll on the History table.';
+
+	/// en: 'What past event does this connect to?'
+	@override String get prompt => 'What past event does this connect to?';
+
+	@override List<String> get examples => [
+		'This symbol appeared in a previous scene',
+		'You recognize this from your backstory',
+		'This relates to an earlier thread',
+	];
+}
+
+// Path: details.guidance.texts.property
+class Translations$details$guidance$texts$property$en with DetailGuidanceText {
+	Translations$details$guidance$texts$property$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has notable properties. Roll on the Property table.'
+	@override String get description => 'The "thing" has notable properties. Roll on the Property table.';
+
+	/// en: 'What properties does this have?'
+	@override String get prompt => 'What properties does this have?';
+
+	@override List<String> get examples => [
+		'Examine the object\'s Age, Durability, Value...',
+		'Determine the NPC\'s Style, Power, Rarity...',
+		'Describe the location\'s Size, Quality, Familiarity...',
+	];
+}
+
+// Path: details.guidance.texts.favorsNpc
+class Translations$details$guidance$texts$favorsNpc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsNpc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that benefits an NPC on your Character list.'
+	@override String get description => 'The "thing" has a detail that benefits an NPC on your Character list.';
+
+	/// en: 'Which NPC does this help? How?'
+	@override String get prompt => 'Which NPC does this help? How?';
+
+	@override List<String> get examples => [
+		'Information that clears an ally\'s name',
+		'Resources that strengthen a friend\'s position',
+		'A development that aids someone\'s goals',
+	];
+}
+
+// Path: details.guidance.texts.favorsThread
+class Translations$details$guidance$texts$favorsThread$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsThread$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" has a detail that advances one of your active threads/quests.'
+	@override String get description => 'The "thing" has a detail that advances one of your active threads/quests.';
+
+	/// en: 'Which thread does this advance? How?'
+	@override String get prompt => 'Which thread does this advance? How?';
+
+	@override List<String> get examples => [
+		'A letter with a clue for finding the enemy',
+		'A map showing the hidden entrance',
+		'Evidence that confirms your suspicions',
+	];
+}
+
+// Path: details.guidance.texts.favorsPc
+class Translations$details$guidance$texts$favorsPc$en with DetailGuidanceText {
+	Translations$details$guidance$texts$favorsPc$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Whatever this "thing" is, it benefits your character.'
+	@override String get description => 'Whatever this "thing" is, it benefits your character.';
+
+	/// en: 'How does this help or benefit you?'
+	@override String get prompt => 'How does this help or benefit you?';
+
+	@override List<String> get examples => [
+		'A hidden passage that provides escape',
+		'A document that proves your innocence',
+		'A potion that\'s exactly what you needed',
+	];
+}
+
+// Path: details.guidance.texts.positiveEmotion
+class Translations$details$guidance$texts$positiveEmotion$en with DetailGuidanceText {
+	Translations$details$guidance$texts$positiveEmotion$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'The "thing" should evoke a positive emotion from your character.'
+	@override String get description => 'The "thing" should evoke a positive emotion from your character.';
+
+	/// en: 'What positive emotion does this evoke?'
+	@override String get prompt => 'What positive emotion does this evoke?';
+
+	@override List<String> get examples => [
+		'A familiar crest on a shield → Relief, recognition',
+		'A hidden compartment with supplies → Joy, hope',
+		'A note from an old friend → Warmth, nostalgia',
+	];
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -4158,6 +5235,161 @@ extension on Translations {
 			'common.relativeTime.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}h ago', other: '${n}h ago', ), 
 			'common.relativeTime.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}d ago', other: '${n}d ago', ), 
 			'common.dateAtTime' => ({required Object date, required Object time}) => '${date} at ${time}',
+			'details.types.color' => 'Color',
+			'details.types.property' => 'Property',
+			'details.types.detail' => 'Detail',
+			'details.types.history' => 'History',
+			'details.colors.0.short' => 'Shade',
+			'details.colors.0.full' => 'Shade Black',
+			'details.colors.1.short' => 'Leather',
+			'details.colors.1.full' => 'Leather Brown',
+			'details.colors.2.short' => 'Highlight',
+			'details.colors.2.full' => 'Highlight Yellow',
+			'details.colors.3.short' => 'Forest',
+			'details.colors.3.full' => 'Forest Green',
+			'details.colors.4.short' => 'Cobalt',
+			'details.colors.4.full' => 'Cobalt Blue',
+			'details.colors.5.short' => 'Crimson',
+			'details.colors.5.full' => 'Crimson Red',
+			'details.colors.6.short' => 'Royal',
+			'details.colors.6.full' => 'Royal Violet',
+			'details.colors.7.short' => 'Metallic',
+			'details.colors.7.full' => 'Metallic Silver',
+			'details.colors.8.short' => 'Midas',
+			'details.colors.8.full' => 'Midas Gold',
+			'details.colors.9.short' => 'Holy',
+			'details.colors.9.full' => 'Holy White',
+			'details.properties.0' => 'Age',
+			'details.properties.1' => 'Durability',
+			'details.properties.2' => 'Familiarity',
+			'details.properties.3' => 'Power',
+			'details.properties.4' => 'Quality',
+			'details.properties.5' => 'Rarity',
+			'details.properties.6' => 'Size',
+			'details.properties.7' => 'Style',
+			'details.properties.8' => 'Value',
+			'details.properties.9' => 'Weight',
+			'details.intensities.0' => 'Minimal',
+			'details.intensities.1' => 'Minor',
+			'details.intensities.2' => 'Mundane',
+			'details.intensities.3' => 'Moderate',
+			'details.intensities.4' => 'Major',
+			'details.intensities.5' => 'Maximum',
+			'details.unknownIntensity' => 'Unknown',
+			'details.modifiers.negativeEmotion' => 'Negative Emotion',
+			'details.modifiers.disfavorsPc' => 'Disfavors PC',
+			'details.modifiers.disfavorsThread' => 'Disfavors Thread',
+			'details.modifiers.disfavorsNpc' => 'Disfavors NPC',
+			'details.modifiers.history' => 'History',
+			'details.modifiers.property' => 'Property',
+			'details.modifiers.favorsNpc' => 'Favors NPC',
+			'details.modifiers.favorsThread' => 'Favors Thread',
+			'details.modifiers.favorsPc' => 'Favors PC',
+			'details.modifiers.positiveEmotion' => 'Positive Emotion',
+			'details.histories.0' => 'Backstory',
+			'details.histories.1' => 'Past Thread',
+			'details.histories.2' => 'Previous Thread',
+			'details.histories.3' => 'Past Scene',
+			'details.histories.4' => 'Previous Scene',
+			'details.histories.5' => 'Current Thread',
+			'details.histories.6' => 'Past Action',
+			'details.histories.7' => 'Current Scene',
+			'details.histories.8' => 'Previous Action',
+			'details.histories.9' => 'Current Action',
+			'details.guidance.texts.negativeEmotion.description' => 'The "thing" should evoke a negative emotion from your character.',
+			'details.guidance.texts.negativeEmotion.prompt' => 'What negative emotion does this evoke?',
+			'details.guidance.texts.negativeEmotion.examples.0' => 'A sword that is jagged, rusted, and bloodstained → Disgust',
+			'details.guidance.texts.negativeEmotion.examples.1' => 'A letter with a wax seal you recognize → Dread',
+			'details.guidance.texts.negativeEmotion.examples.2' => 'An empty room where someone should be → Worry',
+			'details.guidance.texts.disfavorsPc.description' => 'Whatever this "thing" is, it works against your character.',
+			'details.guidance.texts.disfavorsPc.prompt' => 'How does this hurt or hinder you?',
+			'details.guidance.texts.disfavorsPc.examples.0' => 'A mushroom with poisonous spores',
+			'details.guidance.texts.disfavorsPc.examples.1' => 'A door that\'s locked from the other side',
+			'details.guidance.texts.disfavorsPc.examples.2' => 'A witness who saw you at the scene',
+			'details.guidance.texts.disfavorsThread.description' => 'The "thing" has a detail that works against one of your active threads/quests.',
+			'details.guidance.texts.disfavorsThread.prompt' => 'Which thread does this hinder? How?',
+			'details.guidance.texts.disfavorsThread.examples.0' => 'A letter reveals the enemy has already fled',
+			'details.guidance.texts.disfavorsThread.examples.1' => 'The key you needed was destroyed in the fire',
+			'details.guidance.texts.disfavorsThread.examples.2' => 'Your contact has switched sides',
+			'details.guidance.texts.disfavorsNpc.description' => 'The "thing" has a detail that works against an NPC on your Character list.',
+			'details.guidance.texts.disfavorsNpc.prompt' => 'Which NPC does this hurt? How?',
+			'details.guidance.texts.disfavorsNpc.examples.0' => 'A complication that benefits your rival',
+			'details.guidance.texts.disfavorsNpc.examples.1' => 'News that threatens an ally\'s position',
+			'details.guidance.texts.disfavorsNpc.examples.2' => 'An object that reveals an NPC\'s secret',
+			'details.guidance.texts.history.description' => 'The "thing" connects to something from the past. Roll on the History table.',
+			'details.guidance.texts.history.prompt' => 'What past event does this connect to?',
+			'details.guidance.texts.history.examples.0' => 'This symbol appeared in a previous scene',
+			'details.guidance.texts.history.examples.1' => 'You recognize this from your backstory',
+			'details.guidance.texts.history.examples.2' => 'This relates to an earlier thread',
+			'details.guidance.texts.property.description' => 'The "thing" has notable properties. Roll on the Property table.',
+			'details.guidance.texts.property.prompt' => 'What properties does this have?',
+			'details.guidance.texts.property.examples.0' => 'Examine the object\'s Age, Durability, Value...',
+			'details.guidance.texts.property.examples.1' => 'Determine the NPC\'s Style, Power, Rarity...',
+			'details.guidance.texts.property.examples.2' => 'Describe the location\'s Size, Quality, Familiarity...',
+			'details.guidance.texts.favorsNpc.description' => 'The "thing" has a detail that benefits an NPC on your Character list.',
+			'details.guidance.texts.favorsNpc.prompt' => 'Which NPC does this help? How?',
+			'details.guidance.texts.favorsNpc.examples.0' => 'Information that clears an ally\'s name',
+			'details.guidance.texts.favorsNpc.examples.1' => 'Resources that strengthen a friend\'s position',
+			'details.guidance.texts.favorsNpc.examples.2' => 'A development that aids someone\'s goals',
+			'details.guidance.texts.favorsThread.description' => 'The "thing" has a detail that advances one of your active threads/quests.',
+			'details.guidance.texts.favorsThread.prompt' => 'Which thread does this advance? How?',
+			'details.guidance.texts.favorsThread.examples.0' => 'A letter with a clue for finding the enemy',
+			'details.guidance.texts.favorsThread.examples.1' => 'A map showing the hidden entrance',
+			'details.guidance.texts.favorsThread.examples.2' => 'Evidence that confirms your suspicions',
+			'details.guidance.texts.favorsPc.description' => 'Whatever this "thing" is, it benefits your character.',
+			'details.guidance.texts.favorsPc.prompt' => 'How does this help or benefit you?',
+			'details.guidance.texts.favorsPc.examples.0' => 'A hidden passage that provides escape',
+			'details.guidance.texts.favorsPc.examples.1' => 'A document that proves your innocence',
+			'details.guidance.texts.favorsPc.examples.2' => 'A potion that\'s exactly what you needed',
+			'details.guidance.texts.positiveEmotion.description' => 'The "thing" should evoke a positive emotion from your character.',
+			'details.guidance.texts.positiveEmotion.prompt' => 'What positive emotion does this evoke?',
+			'details.guidance.texts.positiveEmotion.examples.0' => 'A familiar crest on a shield → Relief, recognition',
+			'details.guidance.texts.positiveEmotion.examples.1' => 'A hidden compartment with supplies → Joy, hope',
+			'details.guidance.texts.positiveEmotion.examples.2' => 'A note from an old friend → Warmth, nostalgia',
+			'details.guidance.followUpRolls.thread' => 'Roll on your Thread list',
+			'details.guidance.followUpRolls.npc' => 'Roll on your Character list',
+			'details.guidance.followUpRolls.history' => 'Roll History (d10)',
+			'details.guidance.followUpRolls.property' => 'Roll Property (d10 + d6)',
+			'details.guidance.skewNotes.emotion' => 'Use the Immersion table\'s "and it causes" column for emotion ideas.',
+			'details.guidance.skewNotes.history' => 'Advantage → More recent. Disadvantage → Further in the past.',
+			'details.results.propertiesTitle' => 'Properties',
+			'details.results.property' => ({required Object property, required Object intensity}) => '${property} (${intensity})',
+			'details.results.properties' => ({required Object first, required Object second}) => '${first} + ${second}',
+			'details.results.withEmoji' => ({required Object emoji, required Object text}) => '${emoji} ${text}',
+			'details.results.followUp' => ({required Object detail, required Object followUp}) => '${detail} → ${followUp}',
+			'details.dialog.title' => 'Details',
+			'details.dialog.subtitle' => 'Front Page',
+			'details.dialog.intro' => 'Add flavor to NPCs, items, settlements, or interpret oracle results.',
+			'details.dialog.colorTitle' => 'Color',
+			'details.dialog.colorDescription' => 'Eye/hair color, armor accents, banners, dragon species...',
+			'details.dialog.rollColor' => 'Roll Color',
+			'details.dialog.propertyTitle' => 'Property',
+			'details.dialog.essential' => 'ESSENTIAL',
+			'details.dialog.propertyQuote' => '"If you only take one table from this whole thing, take this one."',
+			'details.dialog.property' => 'Property',
+			'details.dialog.propertyExamples' => 'Age • Size • Value • Style • Power • Quality...',
+			'details.dialog.intensity' => 'Intensity',
+			'details.dialog.intensityScale' => 'Minimal → Minor → Mundane → Major → Max',
+			'details.dialog.twoProperties' => 'Property ×2',
+			'details.dialog.recommended' => 'Recommended',
+			'details.dialog.oneProperty' => '×1',
+			'details.dialog.single' => 'Single',
+			'details.dialog.detailTitle' => 'Detail',
+			'details.dialog.detailDescription' => 'Oracle threw a curveball? Ground meaning to a thread, character, or emotion.',
+			'details.dialog.rollDetail' => 'Roll Detail',
+			'details.dialog.rollDetailHint' => 'Emotion / Favors / Disfavors (PC, Thread, NPC)',
+			'details.dialog.positive' => 'Positive',
+			'details.dialog.favorable' => 'Favorable',
+			'details.dialog.negative' => 'Negative',
+			'details.dialog.unfavorable' => 'Unfavorable',
+			'details.dialog.historyTitle' => 'History',
+			'details.dialog.historyDescription' => 'Tie elements to the past: backstory, past scenes, previous actions, or threads.',
+			'details.dialog.rollHistory' => 'Roll History',
+			'details.dialog.rollHistoryHint' => 'Backstory → Past Thread → Current Action...',
+			'details.dialog.recent' => 'Recent',
+			'details.dialog.present' => 'Present',
+			'details.dialog.distant' => 'Distant',
+			'details.dialog.past' => 'Past',
 			'dungeon.areaTypes.passage' => 'Passage',
 			'dungeon.areaTypes.smallChamber3Doors' => 'Small Chamber: 3 Doors',
 			'dungeon.areaTypes.largeChamber3Doors' => 'Large Chamber: 3 Doors',
@@ -4414,6 +5646,8 @@ extension on Translations {
 			'expectationCheck.results.title' => 'Expectation Check',
 			'expectationCheck.results.withMeaning' => ({required Object outcome, required Object meaning}) => '${outcome}: ${meaning}',
 			'expectationCheck.display.twistedForYou' => 'Expectation twisted in your favor',
+			_ => null,
+		} ?? switch (path) {
 			'expectationCheck.display.twistedAgainstYou' => 'Expectation twisted against you',
 			'expectationCheck.display.twistHeader' => 'Use this to twist your expectation:',
 			'expectationCheck.display.modifier' => 'Modifier',
@@ -4569,8 +5803,6 @@ extension on Translations {
 			'home.buttons.scene' => 'Scene',
 			'home.buttons.expect' => 'Expect',
 			'home.buttons.scale' => 'Scale',
-			_ => null,
-		} ?? switch (path) {
 			'home.buttons.interrupt' => 'Interrupt',
 			'home.buttons.meaning' => 'Meaning',
 			'home.buttons.name' => 'Name',
@@ -4601,6 +5833,138 @@ extension on Translations {
 			'home.history.details.rolledAt' => ({required Object time}) => 'Rolled at ${time}',
 			'home.history.details.setPosition' => 'Set as Current Position',
 			'home.history.details.positionSet' => ({required Object position}) => '📍 Set position: ${position}',
+			'immersion.senses.see' => 'See',
+			'immersion.senses.hear' => 'Hear',
+			'immersion.senses.smell' => 'Smell',
+			'immersion.senses.feel' => 'Feel',
+			'immersion.details.see.0' => 'Broken',
+			'immersion.details.see.1' => 'Colorful',
+			'immersion.details.see.2' => 'Discarded',
+			'immersion.details.see.3' => 'Edible',
+			'immersion.details.see.4' => 'Liquid',
+			'immersion.details.see.5' => 'Natural',
+			'immersion.details.see.6' => 'Odd',
+			'immersion.details.see.7' => 'Round',
+			'immersion.details.see.8' => 'Shiny',
+			'immersion.details.see.9' => 'Written',
+			'immersion.details.hear.0' => 'Dripping',
+			'immersion.details.hear.1' => 'Fire',
+			'immersion.details.hear.2' => 'Footsteps',
+			'immersion.details.hear.3' => 'Growling',
+			'immersion.details.hear.4' => 'Laughter',
+			'immersion.details.hear.5' => 'Music',
+			'immersion.details.hear.6' => 'Scratching',
+			'immersion.details.hear.7' => 'Silence',
+			'immersion.details.hear.8' => 'Talking',
+			'immersion.details.hear.9' => 'Wind',
+			'immersion.details.smell.0' => 'Alcohol',
+			'immersion.details.smell.1' => 'Blood',
+			'immersion.details.smell.2' => 'Smoke',
+			'immersion.details.smell.3' => 'Cooking',
+			'immersion.details.smell.4' => 'Decay',
+			'immersion.details.smell.5' => 'Dust',
+			'immersion.details.smell.6' => 'Flowers',
+			'immersion.details.smell.7' => 'Leather',
+			'immersion.details.smell.8' => 'Oil',
+			'immersion.details.smell.9' => 'Soil',
+			'immersion.details.feel.0' => 'Cold',
+			'immersion.details.feel.1' => 'Damp',
+			'immersion.details.feel.2' => 'Flexible',
+			'immersion.details.feel.3' => 'Furry',
+			'immersion.details.feel.4' => 'Rough',
+			'immersion.details.feel.5' => 'Sharp',
+			'immersion.details.feel.6' => 'Slippery',
+			'immersion.details.feel.7' => 'Smooth',
+			'immersion.details.feel.8' => 'Sticky',
+			'immersion.details.feel.9' => 'Warm',
+			'immersion.where.0' => 'Above',
+			'immersion.where.1' => 'Behind',
+			'immersion.where.2' => 'In Front',
+			'immersion.where.3' => 'In The Air',
+			'immersion.where.4' => 'In The Distance',
+			'immersion.where.5' => 'In The Next Room',
+			'immersion.where.6' => 'In The Shadows',
+			'immersion.where.7' => 'Next To You',
+			'immersion.where.8' => 'On The Ground',
+			'immersion.where.9' => 'Under',
+			'immersion.negativeEmotions.0' => 'Despair',
+			'immersion.negativeEmotions.1' => 'Panic',
+			'immersion.negativeEmotions.2' => 'Fear',
+			'immersion.negativeEmotions.3' => 'Disgust',
+			'immersion.negativeEmotions.4' => 'Anger',
+			'immersion.negativeEmotions.5' => 'Sadness',
+			'immersion.negativeEmotions.6' => 'Arrogance',
+			'immersion.negativeEmotions.7' => 'Confusion',
+			'immersion.negativeEmotions.8' => 'Apathy',
+			'immersion.negativeEmotions.9' => 'Deja Vu',
+			'immersion.positiveEmotions.0' => 'Hope',
+			'immersion.positiveEmotions.1' => 'Relief',
+			'immersion.positiveEmotions.2' => 'Courage',
+			'immersion.positiveEmotions.3' => 'Desire',
+			'immersion.positiveEmotions.4' => 'Calm',
+			'immersion.positiveEmotions.5' => 'Joy',
+			'immersion.positiveEmotions.6' => 'Selflessness',
+			'immersion.positiveEmotions.7' => 'Clarity',
+			'immersion.positiveEmotions.8' => 'Nostalgia',
+			'immersion.positiveEmotions.9' => 'Awe',
+			'immersion.causes.0' => 'help is on the way',
+			'immersion.causes.1' => 'it is getting closer',
+			'immersion.causes.2' => 'it may be valuable',
+			'immersion.causes.3' => 'of a childhood event',
+			'immersion.causes.4' => 'of a recent memory',
+			'immersion.causes.5' => 'the source is unknown',
+			'immersion.causes.6' => 'then it is suddenly gone',
+			'immersion.causes.7' => 'you recognize it',
+			'immersion.causes.8' => 'you were warned about it',
+			'immersion.causes.9' => 'you weren\'t expecting it',
+			'immersion.results.sensoryTitle' => 'Sensory Detail',
+			'immersion.results.emotionalTitle' => 'Emotional Atmosphere',
+			'immersion.results.fullTitle' => 'Full Immersion',
+			'immersion.results.sensory' => ({required Object sense, required Object detail, required Object where}) => 'You ${sense} something ${detail} ${where}',
+			'immersion.results.emotional' => ({required Object emotion, required Object cause}) => 'It causes ${emotion} because ${cause}',
+			'immersion.results.full' => ({required Object sense, required Object detail, required Object where, required Object emotion, required Object cause}) => 'You ${sense} something ${detail} ${where}, and it causes ${emotion} because ${cause}',
+			'immersion.display.sensory' => ({required InlineSpan sense, required InlineSpan detail, required InlineSpan where}) => TextSpan(children: [ const TextSpan(text: 'You '), sense, const TextSpan(text: ' something '), detail, const TextSpan(text: ' '), where, ]), 
+			'immersion.display.causes' => ({required InlineSpan emotion}) => TextSpan(children: [ const TextSpan(text: 'It causes '), emotion, ]), 
+			'immersion.display.because' => ({required InlineSpan cause}) => TextSpan(children: [ const TextSpan(text: 'because '), cause, ]), 
+			'immersion.display.versus' => ({required Object emotion}) => '(vs ${emotion})',
+			'immersion.display.positive' => 'Positive',
+			'immersion.display.negative' => 'Negative',
+			'immersion.display.closer' => 'Closer',
+			'immersion.display.further' => 'Further',
+			'immersion.dialog.title' => 'Immersion',
+			'immersion.dialog.subtitle' => 'Be your character',
+			'immersion.dialog.intro' => 'See what they see, feel what they feel. Perfect when you\'re "stuck" — provides hints about the environment.',
+			'immersion.dialog.fullTitle' => 'Full Immersion',
+			'immersion.dialog.complete' => 'COMPLETE',
+			'immersion.dialog.fullQuote' => '"You [sense] something [detail] [where], and it causes [emotion] because [cause]"',
+			'immersion.dialog.fullHint' => '5d10 + 1dF → Complete sensory experience',
+			'immersion.dialog.sensoryTitle' => 'Sensory Detail',
+			'immersion.dialog.sense' => 'Sense',
+			'immersion.dialog.senseValues' => 'See (1-3), Hear (4-6), Smell (7-8), Feel (9-0)',
+			'immersion.dialog.detail' => 'Detail',
+			'immersion.dialog.detailValues' => 'Based on sense (Broken, Colorful, Shiny...)',
+			'immersion.dialog.where' => 'Where',
+			'immersion.dialog.whereValues' => 'Above, Behind, In The Distance, Next To You...',
+			'immersion.dialog.diceReference' => ({required Object label}) => '${label} → ',
+			'immersion.dialog.sensoryHint' => '3d10 → "You [sense] something [detail] [where]"',
+			'immersion.dialog.closer' => 'Closer',
+			'immersion.dialog.nearYou' => 'Near you',
+			'immersion.dialog.further' => 'Further',
+			'immersion.dialog.farAway' => 'Far away',
+			'immersion.dialog.distantSenses' => 'Distant Senses Only',
+			'immersion.dialog.distantSensesHint' => 'd6 → See or Hear only (exploration/scouting)',
+			'immersion.dialog.emotionalTitle' => 'Emotional Atmosphere',
+			'immersion.dialog.polarity' => 'polarity: (−/blank) negative, (+) positive',
+			'immersion.dialog.opposites' => 'Emotions paired as opposites: Despair↔Hope, Fear↔Courage, Anger↔Calm...',
+			'immersion.dialog.basicSix' => 'Basic 6: Joy, Sadness, Fear, Anger, Disgust, Surprise',
+			'immersion.dialog.emotionalHint' => '2d10 + 1dF → "It causes [emotion] because [cause]"',
+			'immersion.dialog.positive' => 'Positive',
+			'immersion.dialog.hopeful' => 'Hopeful',
+			'immersion.dialog.negative' => 'Negative',
+			'immersion.dialog.darker' => 'Darker',
+			'immersion.dialog.basicEmotions' => 'Basic Emotions Only',
+			'immersion.dialog.basicEmotionsHint' => 'd6 → Joy, Sadness, Fear, Anger, Disgust, Surprise',
+			'immersion.dialog.example' => '"You see something discarded behind you, and it causes joy because you were warned about it"',
 			'payThePrice.consequences.0' => 'Action has Unintended Effect',
 			'payThePrice.consequences.1' => 'Current Situation Worsens',
 			'payThePrice.consequences.2' => 'Delayed / Disadvantaged',
@@ -4796,6 +6160,8 @@ extension on Translations {
 			'scale.examples.minus10.0' => 'Shop price: Small discount, friendly merchant',
 			'scale.examples.minus10.1' => 'Monster HP: Slightly weakened',
 			'scale.examples.minus10.2' => 'Travel time: Good weather, clear roads',
+			_ => null,
+		} ?? switch (path) {
 			'scale.examples.minus25.0' => 'Shop price: Sale or bulk discount',
 			'scale.examples.minus25.1' => 'Monster HP: Wounded, not at full strength',
 			'scale.examples.minus25.2' => 'Travel time: Favorable conditions, shortcuts',
@@ -5083,8 +6449,6 @@ extension on Translations {
 			'wilderness.features.6' => 'Monument',
 			'wilderness.features.7' => 'Tower',
 			'wilderness.features.8' => 'Tree',
-			_ => null,
-		} ?? switch (path) {
 			'wilderness.features.9' => 'Well',
 			'wilderness.area' => ({required Object type, required Object environment}) => '${type} ${environment}',
 			'wilderness.results.areaTitle' => 'Wilderness Area',
