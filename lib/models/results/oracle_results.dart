@@ -22,11 +22,11 @@ export '../../presets/expectation_check.dart'
 
 export '../../presets/random_event.dart' 
     show RandomEventResult, RandomEventFocusResult, IdeaResult, 
-         SingleTableResult, IdeaCategory;
+         SingleTableResult, IdeaCategory, EventFocus, RandomTable, TableWord;
 
 export '../../presets/next_scene.dart' 
     show NextSceneResult, NextSceneWithFollowUpResult, FocusResult,
-         SceneType, SceneTypeDisplay;
+         SceneType, SceneFocus;
 
 export '../../presets/discover_meaning.dart' 
     show DiscoverMeaningResult;

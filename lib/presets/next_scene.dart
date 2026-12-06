@@ -1,5 +1,5 @@
 import '../core/roll_engine.dart';
-import '../data/next_scene_data.dart' as data;
+import '../i18n/strings.g.dart';
 
 // Re-export result classes for backward compatibility
 export '../models/results/next_scene_result.dart';
@@ -18,9 +18,9 @@ class NextScene {
   final RollEngine _rollEngine;
   final InterruptPlotPoint _plotPoint;
 
-  /// Focus table - d10 (from quest.md Focus column)
-  /// Entries in italics reference other tables but we keep them simple here.
-  static List<String> get focuses => data.focuses;
+  /// Focus table - d10 (from quest.md Focus column), English text for
+  /// generators that are not localized yet.
+  static List<String> get focuses => AppLocale.en.translations.nextScene.focuses;
 
   NextScene([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine(),
@@ -83,14 +83,8 @@ class NextScene {
 
   /// Roll on the Focus table (1d10).
   FocusResult rollFocus() {
-    final roll = _rollEngine.rollDie(10);
-    final index = roll == 10 ? 9 : roll - 1;
-    final focus = focuses[index];
-    
-    return FocusResult(
-      roll: roll,
-      focus: focus,
-    );
+    final roll = _rollEngine.rollDie(SceneFocus.values.length);
+    return FocusResult(roll: roll, focusWord: TableWord(roll));
   }
 
   /// Interpret the Fate dice for Next Scene.
