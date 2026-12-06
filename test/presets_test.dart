@@ -626,7 +626,7 @@ void main() {
       final payThePrice = PayThePrice(RollEngine(SeededRandom(42)));
       final result = payThePrice.rollConsequence();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.outcome(t).isNotEmpty, isTrue);
       expect(result.isMajorTwist, isFalse);
     });
 
@@ -634,16 +634,16 @@ void main() {
       final payThePrice = PayThePrice(RollEngine(SeededRandom(42)));
       final result = payThePrice.rollMajorTwist();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.outcome(t).isNotEmpty, isTrue);
       expect(result.isMajorTwist, isTrue);
     });
 
     test('consequences list is not empty', () {
-      expect(PayThePrice.consequences.isNotEmpty, isTrue);
+      expect(t.payThePrice.consequences.isNotEmpty, isTrue);
     });
 
     test('majorTwists list is not empty', () {
-      expect(PayThePrice.majorTwists.isNotEmpty, isTrue);
+      expect(t.payThePrice.majorTwists.isNotEmpty, isTrue);
     });
   });
 
@@ -655,8 +655,8 @@ void main() {
       // At minimum 5 rolls (objective, description, focus, preposition, location)
       // Plus optional sub-rolls for italicized entries
       expect(result.diceResults.length, greaterThanOrEqualTo(5));
-      expect(result.questSentence.isNotEmpty, isTrue);
-      expect(result.questSentence, contains(' '));
+      expect(result.questSentence(t).isNotEmpty, isTrue);
+      expect(result.questSentence(t), contains(' '));
     });
 
     test('expands italicized focus entries', () {
@@ -667,10 +667,10 @@ void main() {
         
         // If focus is one that needs expansion, verify it was expanded
         final italicFocuses = {'Monster', 'Event', 'Environment', 'Person', 'Location', 'Object'};
-        if (italicFocuses.contains(result.focus)) {
-          expect(result.focusExpanded, isNotNull, reason: 'Focus "${result.focus}" should be expanded');
+        if (italicFocuses.contains(result.focus.label(t))) {
+          expect(result.focusExpanded(t), isNotNull, reason: 'Focus "${result.focus.label(t)}" should be expanded');
           expect(result.focusSubRoll, isNotNull);
-          expect(result.focusDisplay, contains('('));
+          expect(result.focusDisplay(t), contains('('));
         }
       }
     });
@@ -686,10 +686,10 @@ void main() {
           'Dungeon Feature', 'Dungeon', 'Environment', 'Event',
           'Natural Hazard', 'Settlement', 'Wilderness Feature'
         };
-        if (italicLocations.contains(result.location)) {
-          expect(result.locationExpanded, isNotNull, reason: 'Location "${result.location}" should be expanded');
+        if (italicLocations.contains(result.location.label(t))) {
+          expect(result.locationExpanded(t), isNotNull, reason: 'Location "${result.location.label(t)}" should be expanded');
           expect(result.locationSubRoll, isNotNull);
-          expect(result.locationDisplay, contains('('));
+          expect(result.locationDisplay(t), contains('('));
         }
       }
     });
@@ -700,12 +700,14 @@ void main() {
       final interrupt = InterruptPlotPoint(RollEngine(SeededRandom(42)));
       final result = interrupt.generate();
 
-      expect(result.category.isNotEmpty, isTrue);
-      expect(result.event.isNotEmpty, isTrue);
+      expect(result.categoryLabel(t).isNotEmpty, isTrue);
+      expect(result.eventLabel(t).isNotEmpty, isTrue);
     });
 
     test('categories and events are properly structured', () {
-      expect(InterruptPlotPoint.categories.length, equals(10));
+      for (final category in InterruptCategory.values) {
+        expect(category.events(t).length, equals(10));
+      }
     });
   });
 

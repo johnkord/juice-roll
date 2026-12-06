@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../i18n/strings.g.dart';
 import '../../models/roll_result.dart';
 import '../../presets/pay_the_price.dart';
 import '../shared/oracle_dialog.dart';
@@ -18,24 +19,24 @@ class PayThePriceDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final d = context.t.payThePrice.dialog;
     return SimpleOracleDialog(
-      title: 'Pay the Price',
+      title: d.title,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // Intro explanation
-          const OracleDialogIntro(
-            text: 'So you failed a challenge. Time to Pay The Price! '
-                'Use this to determine the effect of your failure.',
+          OracleDialogIntro(
+            text: d.intro,
             icon: Icons.warning_amber,
           ),
           const SizedBox(height: 14),
 
           // Pay The Price button - primary action
           OracleRollButton(
-            label: 'Pay The Price',
-            subtitle: 'Standard consequence (1d10)',
+            label: d.rollConsequence,
+            subtitle: d.rollConsequenceHint,
             icon: Icons.casino,
             color: JuiceTheme.rust,
             isPrimary: true,
@@ -57,7 +58,7 @@ class PayThePriceDialog extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Possible Outcomes:',
+                  d.possibleOutcomes,
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.bold,
@@ -68,17 +69,8 @@ class PayThePriceDialog extends StatelessWidget {
                 Wrap(
                   spacing: 4,
                   runSpacing: 4,
-                  children: const [
-                    _PriceOutcomeChip('Unintended Effect'),
-                    _PriceOutcomeChip('Situation Worsens'),
-                    _PriceOutcomeChip('Delayed'),
-                    _PriceOutcomeChip('Act Against Intentions'),
-                    _PriceOutcomeChip('New Danger'),
-                    _PriceOutcomeChip('Community in Danger'),
-                    _PriceOutcomeChip('Separated'),
-                    _PriceOutcomeChip('Value Lost'),
-                    _PriceOutcomeChip('Complication'),
-                    _PriceOutcomeChip('Betrayal'),
+                  children: [
+                    for (final label in d.outcomeChips) _PriceOutcomeChip(label),
                   ],
                 ),
               ],
@@ -100,7 +92,7 @@ class PayThePriceDialog extends StatelessWidget {
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
-                    'For "Miss with a Match" or Critical Fail, use the Major Plot Twist:',
+                    d.majorTwistHint,
                     style: TextStyle(
                       fontSize: 10,
                       fontStyle: FontStyle.italic,
@@ -115,8 +107,8 @@ class PayThePriceDialog extends StatelessWidget {
 
           // Major Plot Twist button
           OracleRollButton(
-            label: 'Major Plot Twist',
-            subtitle: 'Critical failure consequence (1d10)',
+            label: d.rollMajorTwist,
+            subtitle: d.rollMajorTwistHint,
             icon: Icons.bolt,
             color: JuiceTheme.danger,
             onTap: () {
@@ -137,7 +129,7 @@ class PayThePriceDialog extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Possible Twists:',
+                  d.possibleTwists,
                   style: TextStyle(
                     fontSize: 9,
                     fontWeight: FontWeight.bold,
@@ -148,17 +140,8 @@ class PayThePriceDialog extends StatelessWidget {
                 Wrap(
                   spacing: 4,
                   runSpacing: 4,
-                  children: const [
-                    _PriceTwistChip('Benefits Enemy'),
-                    _PriceTwistChip('Assumption False'),
-                    _PriceTwistChip('Dark Secret'),
-                    _PriceTwistChip('Enemy Allies'),
-                    _PriceTwistChip('Common Goal'),
-                    _PriceTwistChip('Diversion'),
-                    _PriceTwistChip('Secret Alliance'),
-                    _PriceTwistChip('Someone Returns'),
-                    _PriceTwistChip('Connected'),
-                    _PriceTwistChip('Too Late'),
+                  children: [
+                    for (final label in d.twistChips) _PriceTwistChip(label),
                   ],
                 ),
               ],

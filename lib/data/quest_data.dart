@@ -1,89 +1,106 @@
 /// Static table data for Quest generator.
 /// Extracted from quest.dart to separate data from logic.
-/// 
+///
+/// Display text lives in lib/i18n/<locale>/quest.i18n.json.
+/// This file keeps only which rows roll on another table.
+///
 /// Reference: quest.md tables
 library;
 
-/// Objectives - d10
-const List<String> objectives = [
-  'Attain',     // 1
-  'Create',     // 2
-  'Deliver',    // 3
-  'Destroy',    // 4
-  'Fetch',      // 5
-  'Infiltrate', // 6
-  'Investigate',// 7
-  'Negotiate',  // 8
-  'Protect',    // 9
-  'Survive',    // 0/10
-];
+import '../i18n/strings.g.dart';
 
-/// Descriptions - d10 (row 3 Colorful is italicized - references Color table)
-const List<String> descriptions = [
-  'Abandoned',  // 1
-  'Cold',       // 2
-  'Colorful',   // 3 (italic - roll Color table)
-  'Connected',  // 4
-  'Dark',       // 5
-  'Friendly',   // 6
-  'Hidden',     // 7
-  'Mystical',   // 8
-  'Remote',     // 9
-  'Wounded',    // 0/10
-];
+/// Tables an italic quest entry rolls on.
+enum QuestExpansion {
+  color,
+  monsterDescriptor,
+  event,
+  environment,
+  person,
+  settlementName,
+  object,
+  dungeonFeature,
+  dungeonName,
+  naturalHazard,
+  wildernessFeature,
+}
 
-/// Focus - d10 (italicized entries reference other tables)
-const List<String> focuses = [
-  'Enemy',       // 1
-  'Monster',     // 2 (italic - roll Monster Descriptors)
-  'Event',       // 3 (italic - roll Event)
-  'Environment', // 4 (italic - roll Environment)
-  'Community',   // 5
-  'Person',      // 6 (italic - roll Person)
-  'Information', // 7
-  'Location',    // 8 (italic - roll Settlement Name)
-  'Object',      // 9 (italic - roll Object)
-  'Ally',        // 0/10
-];
+/// Description row 3 (Colorful) is italic: it rolls on the color table.
+const int questColorfulRow = 3;
 
-/// Prepositions - d10
-const List<String> prepositions = [
-  'Around',      // 1
-  'Behind',      // 2
-  'In Front Of', // 3
-  'Near',        // 4
-  'On Top Of',   // 5
-  'At',          // 6
-  'From',        // 7
-  'Inside Of',   // 8
-  'Outside Of',  // 9
-  'Under',       // 0/10
-];
+/// Expansion of a description row, or null when the row is plain.
+QuestExpansion? questDescriptionExpansion(int row) =>
+    row == questColorfulRow ? QuestExpansion.color : null;
 
-/// Locations - d10 (italicized entries reference other tables)
-const List<String> locations = [
-  'Community',         // 1
-  'Dungeon Feature',   // 2 (italic - roll Dungeon Feature)
-  'Dungeon',           // 3 (italic - roll Dungeon Name)
-  'Environment',       // 4 (italic - roll Environment)
-  'Event',             // 5 (italic - roll Event)
-  'Natural Hazard',    // 6 (italic - roll Natural Hazard)
-  'Outpost',           // 7
-  'Settlement',        // 8 (italic - roll Settlement Name)
-  'Transportation',    // 9
-  'Wilderness Feature',// 0/10 (italic - roll Wilderness Feature)
-];
+/// Focus column (d10), in roll order.
+enum QuestFocus {
+  enemy,
+  monster(QuestExpansion.monsterDescriptor),
+  event(QuestExpansion.event),
+  environment(QuestExpansion.environment),
+  community,
+  person(QuestExpansion.person),
+  information,
+  location(QuestExpansion.settlementName),
+  object(QuestExpansion.object),
+  ally;
 
-/// Description entries that require sub-rolls (italic in the original table)
-const Set<String> italicDescriptions = {'Colorful'};
+  const QuestFocus([this.expansion]);
 
-/// Focus entries that require sub-rolls (italic in the original table)
-const Set<String> italicFocuses = {
-  'Monster', 'Event', 'Environment', 'Person', 'Location', 'Object'
-};
+  /// Table an italic entry rolls on, or null for plain entries.
+  final QuestExpansion? expansion;
 
-/// Location entries that require sub-rolls (italic in the original table)
-const Set<String> italicLocations = {
-  'Dungeon Feature', 'Dungeon', 'Environment', 'Event', 
-  'Natural Hazard', 'Settlement', 'Wilderness Feature'
-};
+  static QuestFocus fromRoll(int roll) => values[roll - 1];
+
+  String label(Translations t) {
+    final f = t.quest.focuses;
+    return switch (this) {
+      enemy => f.enemy,
+      monster => f.monster,
+      event => f.event,
+      environment => f.environment,
+      community => f.community,
+      person => f.person,
+      information => f.information,
+      location => f.location,
+      object => f.object,
+      ally => f.ally,
+    };
+  }
+}
+
+/// Location column (d10), in roll order.
+enum QuestLocation {
+  community,
+  dungeonFeature(QuestExpansion.dungeonFeature),
+  dungeon(QuestExpansion.dungeonName),
+  environment(QuestExpansion.environment),
+  event(QuestExpansion.event),
+  naturalHazard(QuestExpansion.naturalHazard),
+  outpost,
+  settlement(QuestExpansion.settlementName),
+  transportation,
+  wildernessFeature(QuestExpansion.wildernessFeature);
+
+  const QuestLocation([this.expansion]);
+
+  /// Table an italic entry rolls on, or null for plain entries.
+  final QuestExpansion? expansion;
+
+  static QuestLocation fromRoll(int roll) => values[roll - 1];
+
+  String label(Translations t) {
+    final l = t.quest.locations;
+    return switch (this) {
+      community => l.community,
+      dungeonFeature => l.dungeonFeature,
+      dungeon => l.dungeon,
+      environment => l.environment,
+      event => l.event,
+      naturalHazard => l.naturalHazard,
+      outpost => l.outpost,
+      settlement => l.settlement,
+      transportation => l.transportation,
+      wildernessFeature => l.wildernessFeature,
+    };
+  }
+}
