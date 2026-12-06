@@ -165,6 +165,12 @@ Flutter's generated worker.
 - Playwright also verifies clean offline reload, every precached URL, legacy
   worker takeover, and byte-for-byte preservation of Juice Roll session data.
 
+Workbox still requests `glob` 11 for its precache scan. The
+[npm override](../package.json) redirects that request to a patched 14.x
+release. When Workbox accepts a patched version itself, remove the override
+and run `npm run build:web` and `npm run test:pwa` to check the offline file
+set and worker migration.
+
 Legacy Flutter Cache Storage entries may remain after upgrade. They are
 harmless, do not affect worker ownership or sessions, and can be reclaimed by
 the browser. Automatic deletion was intentionally omitted after synthetic

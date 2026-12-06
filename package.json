@@ -16,6 +16,8 @@
     "workbox-build": "7.4.1"
   },
   "overrides": {
-    "glob": "14.0.6"
+    "workbox-build": {
+      "glob@^11": "^14.0.8"
+    }
   }
 }
