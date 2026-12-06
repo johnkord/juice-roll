@@ -165,12 +165,14 @@ class _FateCheckDialogState extends State<FateCheckDialog> {
               children: [
                 Icon(Icons.casino, size: 14, color: JuiceTheme.parchmentDark),
                 const SizedBox(width: 4),
-                Text(
-                  l.diceInfo,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontStyle: FontStyle.italic,
-                    color: JuiceTheme.parchmentDark,
+                Expanded(
+                  child: Text(
+                    l.diceInfo,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontStyle: FontStyle.italic,
+                      color: JuiceTheme.parchmentDark,
+                    ),
                   ),
                 ),
               ],

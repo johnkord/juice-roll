@@ -540,8 +540,8 @@ class _RandomIndividualTable extends StatelessWidget {
           ),
           child: Row(
             children: [
-              SizedBox(
-                width: 60,
+              ConstrainedBox(
+                constraints: const BoxConstraints(minWidth: 60),
                 child: Text(
                   label,
                   style: TextStyle(
@@ -551,6 +551,7 @@ class _RandomIndividualTable extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(width: 6),
               Expanded(
                 child: Text(
                   examples,
