@@ -42,6 +42,13 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
     final tables = t.randomEvent.tables;
     final modifiers = t.randomEvent.modifiers;
     final ideas = t.randomEvent.ideas;
+    final labelWidth = _RandomIndividualTable.measureLabelWidth(context, [
+      tables.modifier,
+      tables.idea,
+      tables.event,
+      tables.person,
+      tables.object,
+    ]);
     return SimpleOracleDialog(
       title: l.title,
       closeButtonText: t.common.close,
@@ -89,6 +96,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           const SizedBox(height: 6),
           _RandomIndividualTable(
             label: tables.modifier,
+            labelWidth: labelWidth,
             examples:
                 _examples(t, RandomTable.modifier, [1, 2, 3, 4, 5, 9, 10]),
             color: JuiceTheme.rust,
@@ -100,6 +108,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           const SizedBox(height: 4),
           _RandomIndividualTable(
             label: tables.idea,
+            labelWidth: labelWidth,
             examples: _examples(t, RandomTable.idea, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.mystic,
             onTap: () {
@@ -110,6 +119,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           const SizedBox(height: 4),
           _RandomIndividualTable(
             label: tables.event,
+            labelWidth: labelWidth,
             examples: _examples(t, RandomTable.event, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.danger,
             onTap: () {
@@ -120,6 +130,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           const SizedBox(height: 4),
           _RandomIndividualTable(
             label: tables.person,
+            labelWidth: labelWidth,
             examples: _examples(t, RandomTable.person, [1, 2, 3, 4, 5, 6]),
             color: JuiceTheme.info,
             onTap: () {
@@ -130,6 +141,7 @@ class _RandomTablesDialogState extends State<RandomTablesDialog> {
           const SizedBox(height: 4),
           _RandomIndividualTable(
             label: tables.object,
+            labelWidth: labelWidth,
             examples:
                 _examples(t, RandomTable.object, [1, 2, 3, 4, 5, 6, 8, 10]),
             color: JuiceTheme.success,
@@ -513,16 +525,41 @@ class _RandomPrimaryOption extends StatelessWidget {
 /// Individual table row option.
 class _RandomIndividualTable extends StatelessWidget {
   final String label;
+  final double labelWidth;
   final String examples;
   final Color color;
   final VoidCallback onTap;
 
   const _RandomIndividualTable({
     required this.label,
+    required this.labelWidth,
     required this.examples,
     required this.color,
     required this.onTap,
   });
+
+  static const _labelStyle = TextStyle(fontWeight: FontWeight.w600, fontSize: 11);
+
+  /// One width for all rows so the examples line up. 60 fits every English
+  /// label; longer translations widen all rows together.
+  static double measureLabelWidth(BuildContext context, List<String> labels) {
+    final style =
+        Theme.of(context).textTheme.bodyMedium?.merge(_labelStyle) ?? _labelStyle;
+    final scaler = MediaQuery.textScalerOf(context);
+    var widest = 0.0;
+    for (final label in labels) {
+      final painter = TextPainter(
+        text: TextSpan(text: label, style: style),
+        textDirection: Directionality.of(context),
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      if (painter.width > widest) widest = painter.width;
+      painter.dispose();
+    }
+    const gap = 6.0;
+    return widest + gap > 60 ? widest + gap : 60;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -541,14 +578,10 @@ class _RandomIndividualTable extends StatelessWidget {
           child: Row(
             children: [
               SizedBox(
-                width: 60,
+                width: labelWidth,
                 child: Text(
                   label,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    fontSize: 11,
-                    color: color,
-                  ),
+                  style: _labelStyle.copyWith(color: color),
                 ),
               ),
               Expanded(
