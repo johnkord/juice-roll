@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "cancel": "Cancel",
+  "close": "Close",
+  "retry": "Retry",
+  "clear": "Clear",
+  "create": "Create",
+  "switchTo": "Switch",
+  "@switchTo": "Snackbar action: switch to the session that was just imported",
+  "languageName": "English",
+  "@languageName": "This language's own name, written in this language. Shown in the language picker.",
+  "language": "Language",
+  "systemLanguage": "System default",
+  "@systemLanguage": "Language picker option: follow the device language"
+}

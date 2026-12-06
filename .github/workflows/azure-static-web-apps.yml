@@ -37,6 +37,11 @@ jobs:
       - name: Install Flutter dependencies
         run: flutter pub get
 
+      - name: Check generated translations are up to date
+        run: |
+          dart run slang
+          git diff --exit-code -- lib/i18n
+
       - name: Analyze Dart code
         run: flutter analyze
 

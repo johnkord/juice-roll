@@ -1,5 +1,8 @@
 import 'dart:math';
 
+import 'package:flutter/widgets.dart';
+import 'package:juice_roll/i18n/strings.g.dart';
+
 /// A seeded random for reproducible tests.
 class SeededRandom implements Random {
   int _seed;
@@ -18,3 +21,6 @@ class SeededRandom implements Random {
   @override
   bool nextBool() => nextInt(2) == 1;
 }
+
+/// Wraps a test app so widgets can read translations via `context.t`.
+Widget withTranslations(Widget app) => TranslationProvider(child: app);

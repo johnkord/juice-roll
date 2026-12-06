@@ -3,6 +3,7 @@ import 'dart:ui' show SemanticsAction;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'test_utils.dart';
 import 'package:juice_roll/ui/widgets/roll_button.dart';
 
 void main() {
@@ -11,7 +12,7 @@ void main() {
     var activationCount = 0;
 
     await tester.pumpWidget(
-      MaterialApp(
+      withTranslations(MaterialApp(
         home: Scaffold(
           body: Center(
             child: SizedBox.square(
@@ -25,7 +26,7 @@ void main() {
             ),
           ),
         ),
-      ),
+      )),
     );
 
     final semantics = tester.getSemantics(find.byType(RollButton));
