@@ -22,15 +22,9 @@ class MonsterEncounter {
   /// + prefix = half CR, - prefix = double CR
   static List<List<String>> get monsterTable => data.monsterTable;
 
-  /// Full monster names for display
-  static Map<String, String> get monsterFullNames => data.monsterFullNames;
-
   /// Environment-based monster formulas from the wilderness table
   /// Format: {'modifier': int, 'advantage': String} where advantage is '+', '-', or '0'
   static List<Map<String, dynamic>> get environmentFormulas => data.environmentFormulas;
-
-  /// Environment names for display
-  static List<String> get environmentNames => data.environmentNames;
 
   /// Roll for monster tracks (1d6-1@ with disadvantage)
   /// Returns the tracks found and a modifier for the encounter
@@ -52,13 +46,9 @@ class MonsterEncounter {
       allDice.addAll([rowRoll.sum1, rowRoll.sum2]);
     }
 
-    final tracksCode = monsterTable[actualRow][0];  // Column 0 is tracks
-    final tracksName = monsterFullNames[tracksCode] ?? tracksCode;
-
     return MonsterTracksResult(
       diceResults: allDice,
       row: actualRow,
-      tracks: tracksName,
       modifier: modifier,
     );
   }
@@ -106,9 +96,7 @@ class MonsterEncounter {
     }
 
     // Get monster from table
-    final columnIndex = _difficultyToColumn(difficulty);
-    final monsterCode = monsterTable[row][columnIndex];
-    final monsterName = monsterFullNames[monsterCode] ?? monsterCode;
+    final monsterCode = monsterTable[row][difficulty.column];
 
     // Determine if deadly (has - prefix = 2× CR, or boss)
     final isDeadly = monsterCode.startsWith('-') || difficulty == MonsterDifficulty.boss;
@@ -117,7 +105,6 @@ class MonsterEncounter {
       diceResults: allDice,
       row: row,
       difficulty: difficulty,
-      monster: monsterName,
       isDeadly: isDeadly,
       difficultyRoll: difficultyRollValue,
       wasDoubles: wasDoubles,
@@ -127,16 +114,13 @@ class MonsterEncounter {
   /// Roll for a specific row with specified difficulty
   static MonsterEncounterResult getMonster(int row, MonsterDifficulty difficulty) {
     final clampedRow = row.clamp(0, 11);
-    final columnIndex = _difficultyToColumn(difficulty);
-    final monsterCode = monsterTable[clampedRow][columnIndex];
-    final monsterName = monsterFullNames[monsterCode] ?? monsterCode;
+    final monsterCode = monsterTable[clampedRow][difficulty.column];
     final isDeadly = monsterCode.startsWith('-') || difficulty == MonsterDifficulty.boss;
 
     return MonsterEncounterResult(
       diceResults: [],
       row: clampedRow,
       difficulty: difficulty,
-      monster: monsterName,
       isDeadly: isDeadly,
     );
   }
@@ -162,53 +146,21 @@ class MonsterEncounter {
       actualDifficulty = MonsterDifficulty.hard;
     }
 
-    final columnIndex = _difficultyToColumn(actualDifficulty);
-    final monsterCode = monsterTable[row][columnIndex];
-    final monsterName = monsterFullNames[monsterCode] ?? monsterCode;
+    final monsterCode = monsterTable[row][actualDifficulty.column];
     final isDeadly = monsterCode.startsWith('-');
 
     return MonsterEncounterResult(
       diceResults: [diffRoll],
       row: row,
       difficulty: actualDifficulty,
-      monster: monsterName,
       isDeadly: isDeadly,
       difficultyRoll: diffRoll,
     );
   }
 
-  /// Convert difficulty enum to table column index
-  static int _difficultyToColumn(MonsterDifficulty difficulty) {
-    switch (difficulty) {
-      case MonsterDifficulty.easy:
-        return 1;
-      case MonsterDifficulty.medium:
-        return 2;
-      case MonsterDifficulty.hard:
-        return 3;
-      case MonsterDifficulty.boss:
-        return 4;
-    }
-  }
-
-  /// Get display name for difficulty
-  static String difficultyName(MonsterDifficulty difficulty) {
-    switch (difficulty) {
-      case MonsterDifficulty.easy:
-        return 'Easy (1-4)';
-      case MonsterDifficulty.medium:
-        return 'Medium (5-8)';
-      case MonsterDifficulty.hard:
-        return 'Hard (9-0)';
-      case MonsterDifficulty.boss:
-        return 'Boss (Doubles)';
-    }
-  }
-
-  /// Deadly encounter formula explanation
+  /// Deadly encounter formula. The explanation is
+  /// `t.monster.dialog.deadlyExplanation`.
   static const String deadlyFormula = '💀: ∑CR>∑Lvl/(Lvl>4?2:4), Any CR>Lvl';
-  static const String deadlyExplanation = 
-    'Deadly if: Total CR > Total Level ÷ (2 if level > 4, else 4), or any single CR > Level';
 
   /// Get the formula string for an environment
   static String getEnvironmentFormula(int environmentRow) {
@@ -341,33 +293,17 @@ class MonsterEncounter {
     
     // Step 3: Determine which monsters are in this encounter
     // Include all columns up to and including the difficulty column
-    final maxColumn = _difficultyToColumn(difficulty);
+    final maxColumn = difficulty.column;
     final hasBoss = wasDoubles;
-    String? bossMonster;
-    
-    if (hasBoss) {
-      final bossCode = monsterTable[row][4]; // Boss column
-      bossMonster = monsterFullNames[bossCode] ?? bossCode;
-    }
     
     // Roll counts for each monster type (columns 1-3 based on difficulty)
     final monsters = <MonsterCount>[];
     for (int col = 1; col <= maxColumn.clamp(1, 3); col++) {
-      final monsterCode = monsterTable[row][col];
-      final monsterName = monsterFullNames[monsterCode] ?? monsterCode;
-      
-      // Get skew symbol from the monster code
-      String skewSymbol = '';
-      if (monsterCode.startsWith('+ ')) {
-        skewSymbol = '+';
-      } else if (monsterCode.startsWith('- ')) {
-        skewSymbol = '-';
-      }
-      
+      final skewSymbol = data.monsterSkew(row, col);
       final count = rollMonsterCount(skewSymbol);
       monsters.add(MonsterCount(
-        code: monsterCode,
-        name: monsterName,
+        row: row,
+        column: col,
         count: count,
         skewSymbol: skewSymbol,
       ));
@@ -378,7 +314,6 @@ class MonsterEncounter {
       row: row,
       difficulty: difficulty,
       hasBoss: hasBoss,
-      bossMonster: bossMonster,
       monsters: monsters,
       environmentRow: environmentRow,
       environmentFormula: getEnvironmentFormula(environmentRow),
