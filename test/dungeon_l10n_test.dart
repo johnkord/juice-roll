@@ -50,7 +50,7 @@ void main() {
 
       expect(result.title(en), 'Dungeon Name');
       expect(result.summary(en), 'Ruins of the Shattered Lies');
-      expect(result.name, 'Ruins of the Shattered Lies');
+      expect(result.displayName(en), 'Ruins of the Shattered Lies');
     });
 
     test('skewed detail roll finds its row by text', () {

@@ -201,9 +201,6 @@ class FullMonsterEncounterResult extends RollResult {
   /// Boss monster name, or null when there is no boss.
   String? bossName(Translations t) => _bossName(t, row, hasBoss);
 
-  /// Boss monster name in English, or null when there is no boss.
-  String? get bossMonster => bossName(AppLocale.en.translations);
-
   /// Multi-line summary of the encounter: one monster per line.
   String summaryText(Translations t) {
     final r = t.monster.results;

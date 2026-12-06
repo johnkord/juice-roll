@@ -9,6 +9,7 @@
 library;
 
 import '../i18n/strings.g.dart';
+import 'next_scene_data.dart';
 
 /// Rows in every NPC table. A d10 roll is the row; d6 rolls reach rows 1-6.
 const int npcTableRowCount = 10;
@@ -80,15 +81,30 @@ enum NpcFocusExpansion {
   location,
   object;
 
-  /// Expansion for a row of the Focus table, or null when the row needs none.
-  static NpcFocusExpansion? fromFocusRow(int row) => switch (row) {
-        2 => monster,
-        3 => event,
-        4 => environment,
-        6 => person,
-        8 => location,
-        9 => object,
-        _ => null,
+  /// Expansion for a Focus table entry, or null when the entry needs none.
+  static NpcFocusExpansion? fromFocus(SceneFocus focus) => switch (focus) {
+        SceneFocus.monster => monster,
+        SceneFocus.event => event,
+        SceneFocus.environment => environment,
+        SceneFocus.person => person,
+        SceneFocus.location => location,
+        SceneFocus.object => object,
+        SceneFocus.enemy ||
+        SceneFocus.community ||
+        SceneFocus.information ||
+        SceneFocus.ally =>
+          null,
+      };
+
+  /// Table of words this expansion rolls on (d10), or null for [location],
+  /// which rolls a settlement name.
+  List<String>? table(Translations t) => switch (this) {
+        monster => t.dungeon.monster.descriptors,
+        event => t.randomEvent.events,
+        environment => t.wilderness.environments,
+        person => t.randomEvent.people,
+        location => null,
+        object => t.randomEvent.objects,
       };
 
   static NpcFocusExpansion? parse(String? name) {

@@ -4,6 +4,8 @@ import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'package:juice_roll/presets/details.dart';
+import 'package:juice_roll/presets/next_scene.dart';
+import 'package:juice_roll/presets/random_event.dart' show TableWord;
 import 'package:juice_roll/presets/npc_action.dart';
 import 'package:juice_roll/presets/settlement.dart';
 import 'test_utils.dart';
@@ -146,32 +148,38 @@ void main() {
     });
 
     test('full profile keeps its text', () {
+      // Written by the app before localization.
       final result = RollResultFactory.fromJson(_v1(
         'NpcProfileResult',
         description: 'NPC Full Profile',
-        dice: [9, 5, 4, 3, 2, 1, 1, 3, 4],
-        total: 21,
-        interpretation: 'Confident, yet Reserved / Security / Flaws',
+        dice: [1, 8, 9, 10, 7, 9, 3, 6, 2, 3],
+        total: 28,
+        interpretation: 'Cautious, yet Compassionate / Recognition / '
+            'Focus → Information\n🟨 Midas Gold\n'
+            'Maximum Familiarity + Mundane Durability',
         metadata: {
-          'primaryPersonality': 'Confident',
-          'primaryPersonalityRoll': 9,
-          'secondaryPersonality': 'Reserved',
-          'secondaryPersonalityRoll': 5,
-          'need': 'Security',
-          'needRoll': 4,
-          'motive': 'Flaws',
-          'motiveRoll': 4,
-          'color': 'Ash Grey',
-          'property1': 'Minimally Age',
-          'property2': 'Moderately Size',
+          'primaryPersonality': 'Cautious',
+          'primaryPersonalityRoll': 1,
+          'secondaryPersonality': 'Compassionate',
+          'secondaryPersonalityRoll': 8,
+          'need': 'Recognition',
+          'needRoll': 9,
+          'motive': 'Focus',
+          'motiveRoll': 10,
+          'needSkew': 'none',
+          'needAllRolls': [9],
+          'focus': 'Information',
+          'color': 'Midas Gold',
+          'property1': 'Maximum Familiarity',
+          'property2': 'Mundane Durability',
         },
       )) as NpcProfileResult;
 
       expect(result.title(en), 'NPC Full Profile');
-      expect(result.personalityDisplay(en), 'Confident, yet Reserved');
-      expect(result.needName(en), 'Security');
-      expect(result.motiveDisplay(en), 'Flaws');
-      expect(result.color.result, 'Ash Grey');
+      expect(result.summary(en), result.interpretation);
+      expect(result.summary(en),
+          'Cautious, yet Compassionate / Recognition / Focus → Information\n'
+          '🟨 Midas Gold\nMaximum Familiarity + Mundane Durability');
     });
 
     test('dual personality keeps its text', () {
@@ -280,6 +288,28 @@ void main() {
       }
     });
 
+    test('a Location focus keeps its settlement name as rows', () {
+      final name = SettlementNameResult(prefixRoll: 2, suffixRoll: 5);
+      final original = MotiveWithFollowUpResult(
+        roll: NpcMotive.focus.index + 1,
+        followUp: NpcMotiveFollowUp(
+          focus: FocusResult(
+              roll: SceneFocus.location.index + 1,
+              focusWord: TableWord(SceneFocus.location.index + 1)),
+          expansion: NpcFocusExpansion.location,
+          expansionRoll: 4,
+          locationName: name,
+        ),
+      );
+      final restored = _roundTrip(original) as MotiveWithFollowUpResult;
+
+      expect(restored.followUp.locationName?.diceResults, name.diceResults);
+      expect(restored.followUp.expandedText(en), name.settlementName(en));
+      expect(restored.summary(en), original.summary(en));
+      expect(original.summary(en),
+          'Focus → Location → ${name.settlementName(en)}');
+    });
+
     test('older app versions still find English text in metadata', () {
       final npc = NpcAction(RollEngine(SeededRandom(42)));
       final profile = npc.generateSimpleProfile();
@@ -289,14 +319,6 @@ void main() {
       expect(meta['need'], en.npcAction.needs[profile.needRoll - 1]);
       expect(meta['motive'], profile.motiveKind.label(en));
       expect(profile.toJson()['interpretation'], profile.summary(en));
-    });
-
-    test('settlement still reads English profile text', () {
-      final npc = Settlement(RollEngine(SeededRandom(42))).generateSimpleNpc();
-
-      expect(npc.profile.personality, npc.profile.personalityName(en));
-      expect(npc.profile.need, npc.profile.needName(en));
-      expect(npc.profile.motive, npc.profile.motiveName(en));
     });
   });
 

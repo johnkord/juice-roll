@@ -142,8 +142,8 @@ Widget _buildSettlementPropertiesDisplay(
         children: [
           Chip(
             label: Text(t.settlement.display.property(
-                intensity: result.property1.intensityDescription,
-                property: result.property1.property)),
+                intensity: result.property1.intensityName(t),
+                property: result.property1.propertyName(t))),
             backgroundColor: Colors.teal.withOpacity(0.2),
             side: const BorderSide(color: Colors.teal),
             padding: EdgeInsets.zero,
@@ -152,8 +152,8 @@ Widget _buildSettlementPropertiesDisplay(
           const Text('+'),
           Chip(
             label: Text(t.settlement.display.property(
-                intensity: result.property2.intensityDescription,
-                property: result.property2.property)),
+                intensity: result.property2.intensityName(t),
+                property: result.property2.propertyName(t))),
             backgroundColor: Colors.teal.withOpacity(0.2),
             side: const BorderSide(color: Colors.teal),
             padding: EdgeInsets.zero,

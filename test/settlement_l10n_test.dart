@@ -319,6 +319,22 @@ void main() {
   });
 
   group('Saved results', () {
+    test('establishment name stores its color and object rows', () {
+      final original =
+          Settlement(RollEngine(SeededRandom(3))).generateEstablishmentName();
+      final json = original.toJson();
+      final meta = json['metadata'] as Map;
+      final restored = _roundTrip(original) as EstablishmentNameResult;
+
+      expect(restored.colorRow, original.colorRow);
+      expect(restored.objectWord.row, original.objectWord.row);
+      expect(restored.summary(en), original.summary(en));
+      expect(meta['colorRow'], original.colorRow);
+      expect(meta['objectRow'], original.objectWord.row);
+      expect(meta['shortColor'], original.shortColorText(en));
+      expect(meta['name'], original.establishmentName(en));
+    });
+
     test('rolled results render the same English as before', () {
       for (var seed = 0; seed < 30; seed++) {
         final settlement = Settlement(RollEngine(SeededRandom(seed)));
@@ -328,7 +344,7 @@ void main() {
 
         expect(
             village.summary(en),
-            'Village of ${village.name.name}\n'
+            'Village of ${village.name.settlementName(en)}\n'
             'Establishments: ${estList.join(', ')}\n'
             'News: ${village.news.resultText(en)}');
         expect(village.interpretation, village.summary(en));

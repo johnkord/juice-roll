@@ -64,9 +64,9 @@ class RandomEventResult extends RollResult {
 
   /// Builds a result from English table text.
   ///
-  /// Fate Check saves its random event as English text and restores it
-  /// through this constructor. English until Fate Check is localized.
-  factory RandomEventResult({
+  /// Fate Check sessions saved before the event was embedded as a result
+  /// keep only its English text and restore through this constructor.
+  factory RandomEventResult.fromEnglish({
     required int focusRoll,
     required String focus,
     required int modifierRoll,
@@ -77,7 +77,8 @@ class RandomEventResult extends RollResult {
     DateTime? timestamp,
   }) {
     final en = AppLocale.en.translations;
-    // Fate Check doesn't save the category: find the table holding the word.
+    // Older Fate Check sessions don't save the category: find the table
+    // holding the word.
     final category = IdeaCategory.parse(legacyLabel: ideaCategory) ??
         IdeaCategory.values.firstWhere(
           (c) => c.words(en).contains(idea),
@@ -158,11 +159,6 @@ class RandomEventResult extends RollResult {
 
   /// Modifier + Idea pair, e.g. "Strange Resource".
   String phrase(Translations t) => _phrase(t, modifierText(t), ideaText(t));
-
-  // English until Fate Check is localized: it shows and saves these.
-  String get focus => eventFocus.label(AppLocale.en.translations);
-  String get modifier => modifierText(AppLocale.en.translations);
-  String get idea => ideaText(AppLocale.en.translations);
 
   factory RandomEventResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
@@ -385,10 +381,6 @@ class SingleTableResult extends RollResult {
   String summary(Translations t) => resultText(t);
 
   String resultText(Translations t) => word.text(table.words(t));
-
-  // English until Settlement is localized: it builds establishment names
-  // from the rolled object.
-  String get result => resultText(AppLocale.en.translations);
 
   factory SingleTableResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;

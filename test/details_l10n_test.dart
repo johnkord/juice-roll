@@ -198,17 +198,13 @@ void main() {
       );
 
       expect(color.row, 5);
-      expect(color.result, 'Cobalt Blue');
-      expect(property.property, 'Unknown');
-      expect(property.intensityDescription, 'Minimal');
+      expect(color.text(en), 'Cobalt Blue');
+      expect(property.propertyName(en), 'Unknown');
+      expect(property.intensityName(en), 'Minimal');
     });
 
-    test('read the English tables', () {
-      expect(Details.colors.first, 'Shade Black');
-      expect(Details.properties.last, 'Weight');
-      expect(Details.detailModifiers[4], 'History');
-      expect(Details.histories.last, 'Current Action');
-      expect(Details.colorEmoji.length, Details.colors.length);
+    test('every color has an emoji', () {
+      expect(Details.colorEmoji.length, en.details.colors.length);
     });
   });
 

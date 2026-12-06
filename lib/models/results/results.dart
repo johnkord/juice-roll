@@ -5,12 +5,6 @@
 // import 'package:juice_roll/models/results/results.dart';
 // ```
 
-// Lightweight value objects for embedded data
-export 'value_objects.dart';
-
-// Generic table lookup result
-export 'table_lookup_result.dart';
-
 // =============================================================================
 // EXTRACTED STANDALONE RESULT CLASSES (Wave 1)
 // =============================================================================

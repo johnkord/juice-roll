@@ -31,8 +31,8 @@ void main() {
       expect(result.categoryKind, InterruptCategory.mystery);
       expect(result.title(en), 'Interrupt / Plot Point');
       expect(result.summary(en), 'Mystery: Secret');
-      expect(result.category, 'Mystery');
-      expect(result.event, 'Secret');
+      expect(result.categoryLabel(en), 'Mystery');
+      expect(result.eventLabel(en), 'Secret');
     });
   });
 
@@ -44,8 +44,8 @@ void main() {
           RollResultFactory.fromJson(json) as InterruptPlotPointResult;
 
       expect(restored.summary(en), original.summary(en));
-      expect((json['metadata'] as Map)['category'], original.category);
-      expect((json['metadata'] as Map)['event'], original.event);
+      expect((json['metadata'] as Map)['category'], original.categoryLabel(en));
+      expect((json['metadata'] as Map)['event'], original.eventLabel(en));
     });
   });
 

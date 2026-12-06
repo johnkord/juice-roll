@@ -258,13 +258,15 @@ class HomeStateNotifier extends ChangeNotifier {
   Immersion get immersion => presets.immersion;
   AbstractIcons get abstractIcons => presets.abstractIcons;
 
-  /// Initialize by loading the active session
-  Future<void> init() async {
+  /// Initialize by loading the active session. [defaultSessionName] names
+  /// the session created on first launch.
+  Future<void> init({String? defaultSessionName}) async {
     _updateState(_state.copyWith(isLoading: true));
 
     try {
       await _sessionService.init();
-      final session = await _sessionService.loadActiveSession();
+      final session = await _sessionService.loadActiveSession(
+          defaultName: defaultSessionName);
       final sessions = await _sessionService.getSessions();
 
       // Load history from session

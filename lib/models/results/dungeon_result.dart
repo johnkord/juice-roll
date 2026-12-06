@@ -98,9 +98,6 @@ class DungeonNameResult extends RollResult {
   String displayName(Translations t) =>
       _nameFor(t, typeRoll, descriptionRoll, subjectRoll);
 
-  // English until Quest is localized.
-  String get name => displayName(_en);
-
   factory DungeonNameResult.fromJson(Map<String, dynamic> json) {
     final diceResults = (json['diceResults'] as List).cast<int>();
     return DungeonNameResult(

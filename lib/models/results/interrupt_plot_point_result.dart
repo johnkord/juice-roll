@@ -58,12 +58,6 @@ class InterruptPlotPointResult extends RollResult {
   String categoryLabel(Translations t) => categoryKind.label(t);
   String eventLabel(Translations t) => _event(t, categoryRoll, eventRoll);
 
-  // English until Next Scene is localized.
-  String get category => categoryLabel(AppLocale.en.translations);
-
-  // English until Next Scene is localized.
-  String get event => eventLabel(AppLocale.en.translations);
-
   factory InterruptPlotPointResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();

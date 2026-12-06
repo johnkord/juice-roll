@@ -298,10 +298,10 @@ class WildernessEncounterResult extends RollResult {
       _followUpText(t, followUp, legacyFollowUpText);
 
   /// Boss monster of a monster follow-up, or null.
-  String? get bossMonster {
+  String? bossName(Translations t) {
     final child = followUp;
     if (child is FullMonsterEncounterResult) {
-      return child.hasBoss ? child.bossMonster : null;
+      return child.bossName(t);
     }
     final legacy = legacyFollowUpData;
     if (legacy != null && legacy['hasBoss'] == true) {
@@ -319,11 +319,11 @@ class WildernessEncounterResult extends RollResult {
       null => legacyText,
       WildernessDetailResult() => followUp.resultName(t),
       WildernessWeatherResult() => followUp.weatherName(t),
-      FullMonsterEncounterResult() => followUp.encounterSummary,
+      FullMonsterEncounterResult() => followUp.summaryText(t),
       FullChallengeResult() => t.wilderness.followUp.challenge(
-          physical: followUp.physicalSkill,
+          physical: followUp.physicalSkillName(t),
           physicalDc: followUp.physicalDc,
-          mental: followUp.mentalSkill,
+          mental: followUp.mentalSkillName(t),
           mentalDc: followUp.mentalDc,
         ),
       _ => followUp.summary(t),
@@ -337,7 +337,7 @@ class WildernessEncounterResult extends RollResult {
     if (followUp is FullMonsterEncounterResult) {
       return {
         'hasBoss': followUp.hasBoss,
-        'bossMonster': followUp.bossMonster,
+        'bossMonster': followUp.bossName(AppLocale.en.translations),
       };
     }
     return legacyData;

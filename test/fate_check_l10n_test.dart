@@ -70,7 +70,7 @@ void main() {
       expect(result.summary(en),
           'Yes + Random Event! + Advance Time: Ancient Weapon');
       expect(result.intensityDescription(en), 'Moderate');
-      expect(result.randomEventResult?.focus, 'Advance Time');
+      expect(result.randomEventResult?.eventFocus.label(en), 'Advance Time');
     });
 
     test('fate check with an unknown likelihood falls back to Even Odds', () {
@@ -193,7 +193,8 @@ void main() {
 
       final restored = _roundTrip(original) as ExpectationCheckResult;
 
-      expect(restored.meaningResult?.meaning, original.meaningResult!.meaning);
+      expect(restored.meaningResult?.meaningText(en),
+          original.meaningResult!.meaningText(en));
       expect(restored.summary(en), original.summary(en));
       expect(restored.diceResults, original.diceResults);
     });

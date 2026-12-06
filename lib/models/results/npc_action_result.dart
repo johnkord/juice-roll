@@ -1,3 +1,4 @@
+import '../../data/details_data.dart';
 import '../../data/npc_action_data.dart';
 import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
@@ -5,6 +6,8 @@ import 'details_result.dart';
 import 'json_utils.dart';
 import 'name_result.dart';
 import 'next_scene_result.dart';
+import 'random_event_result.dart';
+import 'settlement_result.dart';
 
 export '../../data/npc_action_data.dart' show NpcMotive, NpcFocusExpansion;
 
@@ -28,8 +31,8 @@ String _personalityDisplay(Translations t, int primaryRow, int? secondaryRow) {
 
 String _propertyText(Translations t, PropertyResult property) =>
     t.npcAction.results.property(
-      intensity: property.intensityDescription,
-      property: property.property,
+      intensity: property.intensityName(t),
+      property: property.propertyName(t),
     );
 
 String _propertiesText(Translations t, PropertyResult first, PropertyResult second) =>
@@ -38,7 +41,8 @@ String _propertiesText(Translations t, PropertyResult first, PropertyResult seco
       second: _propertyText(t, second),
     );
 
-String _colorText(DetailResult color) => '${color.emoji ?? ''} ${color.result}';
+String _colorText(Translations t, DetailResult color) =>
+    '${color.emoji ?? ''} ${color.text(t)}';
 
 String _profileTitle(Translations t, String title, NeedSkew? needSkew) {
   if (needSkew == null || needSkew == NeedSkew.none) return title;
@@ -139,32 +143,38 @@ extension NpcColumnDisplay on NpcColumn {
 
 /// What an NPC motive of History or Focus rolled next.
 ///
-/// History and Focus come from other generators' tables and keep their own
-/// text. A Focus entry in italics rolls once more ([expansion]).
+/// A Focus entry in italics rolls once more ([expansion]): a word from
+/// another generator's table, or a settlement name for Location.
 class NpcMotiveFollowUp {
   final DetailResult? history;
   final FocusResult? focus;
   final NpcFocusExpansion? expansion;
 
-  /// Die value of the expansion roll; the row for table expansions.
+  /// Die value of the expansion roll.
   final int? expansionRoll;
 
-  /// Expansion text from another generator's table, e.g. "Noble" for Person.
-  final String? expanded;
+  /// Word rolled on the [expansion] table, e.g. "Noble" for Person.
+  final TableWord? expansionWord;
 
-  /// History and Focus text from sessions saved before follow-ups were
-  /// stored as results. Shown as-is.
+  /// Settlement name rolled for a Location focus.
+  final SettlementNameResult? locationName;
+
+  /// Text from sessions saved before follow-ups were stored as results or
+  /// rows. Shown as-is.
   final String? legacyHistory;
   final String? legacyFocus;
+  final String? legacyExpanded;
 
   const NpcMotiveFollowUp({
     this.history,
     this.focus,
     this.expansion,
     this.expansionRoll,
-    this.expanded,
+    this.expansionWord,
+    this.locationName,
     this.legacyHistory,
     this.legacyFocus,
+    this.legacyExpanded,
   });
 
   bool get hasHistory => history != null || legacyHistory != null;
@@ -177,20 +187,19 @@ class NpcMotiveFollowUp {
         if (expansionRoll case final roll?) roll,
       ];
 
-  /// Expansion text in the current language where its table is localized.
+  /// Expansion text, e.g. "Noble"; null without an expansion.
   String? expandedText(Translations t) {
-    final roll = expansionRoll;
-    if (expansion == NpcFocusExpansion.environment && roll != null) {
-      return t.wilderness.environments[roll - 1];
-    }
-    return expanded;
+    final table = expansion?.table(t);
+    final word = expansionWord;
+    if (table != null && word != null) return word.text(table);
+    return locationName?.settlementName(t) ?? legacyExpanded;
   }
 
   /// "Backstory", "Person" or "Person → Noble"; null without a follow-up.
   String? text(Translations t) {
-    final historyText = history?.result ?? legacyHistory;
+    final historyText = history?.text(t) ?? legacyHistory;
     if (historyText != null) return historyText;
-    final focusText = focus?.focus ?? legacyFocus;
+    final focusText = focus?.focusText(t) ?? legacyFocus;
     if (focusText == null) return null;
     final expandedText = this.expandedText(t);
     if (expandedText == null) return focusText;
@@ -209,9 +218,11 @@ class NpcMotiveFollowUp {
     return {
       if (history != null) 'historyJson': history!.toJson(),
       if (focus != null) 'focusJson': focus!.toJson(),
+      if (expansionWord?.row case final row?) 'focusExpansionRow': row,
+      if (locationName != null) 'focusLocationNameJson': locationName!.toJson(),
       // English text is kept for older app versions reading this data.
-      if (history?.result ?? legacyHistory case final text?) 'history': text,
-      if (focus?.focus ?? legacyFocus case final text?) 'focus': text,
+      if (history?.text(en) ?? legacyHistory case final text?) 'history': text,
+      if (focus?.focusText(en) ?? legacyFocus case final text?) 'focus': text,
       if (expansion != null) 'focusExpansionId': expansion!.name,
       if (expansionRoll != null) 'focusExpansionRoll': expansionRoll,
       if (expandedText(en) case final text?) 'focusExpanded': text,
@@ -221,17 +232,41 @@ class NpcMotiveFollowUp {
   factory NpcMotiveFollowUp.fromMetadata(Map<String, dynamic> meta) {
     final historyJson = safeMap(meta['historyJson']);
     final focusJson = safeMap(meta['focusJson']);
+    final locationJson = safeMap(meta['focusLocationNameJson']);
     final history = historyJson == null ? null : DetailResult.fromJson(historyJson);
     final focus = focusJson == null ? null : FocusResult.fromJson(focusJson);
+    final sceneFocus = focus?.sceneFocus;
+    final expansion =
+        NpcFocusExpansion.parse(meta['focusExpansionId'] as String?) ??
+            (sceneFocus == null ? null : NpcFocusExpansion.fromFocus(sceneFocus));
+    final expansionRoll = meta['focusExpansionRoll'] as int?;
+    final englishTable = expansion?.table(AppLocale.en.translations);
+    final hasWord = meta['focusExpansionRow'] != null ||
+        meta['focusExpanded'] != null ||
+        expansionRoll != null;
+    // Older sessions saved the English word, which wins over the roll.
+    final expansionWord = englishTable == null || !hasWord
+        ? null
+        : TableWord.read(meta,
+            rowKey: 'focusExpansionRow',
+            textKey: 'focusExpanded',
+            english: englishTable,
+            roll: expansionRoll);
+    final locationName = locationJson == null
+        ? null
+        : SettlementNameResult.fromJson(locationJson);
     return NpcMotiveFollowUp(
       history: history,
       focus: focus,
-      expansion: NpcFocusExpansion.parse(meta['focusExpansionId'] as String?) ??
-          (focus == null ? null : NpcFocusExpansion.fromFocusRow(focus.roll)),
-      expansionRoll: meta['focusExpansionRoll'] as int?,
-      expanded: meta['focusExpanded'] as String?,
+      expansion: expansion,
+      expansionRoll: expansionRoll,
+      expansionWord: expansionWord,
+      locationName: locationName,
       legacyHistory: history == null ? meta['history'] as String? : null,
       legacyFocus: focus == null ? meta['focus'] as String? : null,
+      legacyExpanded: expansionWord == null && locationName == null
+          ? meta['focusExpanded'] as String?
+          : null,
     );
   }
 }
@@ -543,11 +578,6 @@ class SimpleNpcProfileResult extends RollResult {
   String needName(Translations t) => _need(t, needRoll);
   String motiveName(Translations t) => motiveKind.label(t);
 
-  // English until Settlement is localized.
-  String get personality => personalityName(AppLocale.en.translations);
-  String get need => needName(AppLocale.en.translations);
-  String get motive => motiveName(AppLocale.en.translations);
-
   DetailResult? get historyResult => followUp.history;
   FocusResult? get focusResult => followUp.focus;
   int? get focusExpansionRoll => followUp.expansionRoll;
@@ -628,7 +658,7 @@ class NpcProfileResult extends RollResult {
             'secondaryPersonality': _personality(AppLocale.en.translations, secondaryPersonalityRoll),
             'need': _need(AppLocale.en.translations, needRoll),
             'motive': NpcMotive.fromRoll(motiveRoll).label(AppLocale.en.translations),
-            'color': color.result,
+            'color': color.text(AppLocale.en.translations),
             'property1': _propertyText(AppLocale.en.translations, property1),
             'property2': _propertyText(AppLocale.en.translations, property2),
           },
@@ -650,7 +680,7 @@ class NpcProfileResult extends RollResult {
       need: _need(t, needRoll),
       motive: followUp.motiveText(t, NpcMotive.fromRoll(motiveRoll)),
     );
-    return '$profile\n${_colorText(color)}\n${_propertiesText(t, prop1, prop2)}';
+    return '$profile\n${_colorText(t, color)}\n${_propertiesText(t, prop1, prop2)}';
   }
 
   @override
@@ -691,22 +721,54 @@ class NpcProfileResult extends RollResult {
           : null,
       needAllRolls: (meta['needAllRolls'] as List?)?.cast<int>(),
       followUp: NpcMotiveFollowUp.fromMetadata(meta),
-      // Sessions saved before color and properties were stored as results
-      // keep only the color text.
       color: colorJson != null
           ? DetailResult.fromJson(colorJson)
-          : DetailResult(
-              detailType: DetailType.color,
-              roll: 0,
-              result: meta['color'] as String? ?? 'Unknown',
-            ),
+          : _legacyColor(diceResults, meta['color'] as String?),
       property1: prop1Json != null
           ? PropertyResult.fromJson(prop1Json)
-          : PropertyResult(propertyRoll: 0, intensityRoll: 1, property: 'Unknown'),
+          : _legacyProperty(diceResults, 1),
       property2: prop2Json != null
           ? PropertyResult.fromJson(prop2Json)
-          : PropertyResult(propertyRoll: 0, intensityRoll: 1, property: 'Unknown'),
+          : _legacyProperty(diceResults, 3),
       timestamp: DateTime.parse(json['timestamp'] as String),
+    );
+  }
+
+  // Sessions saved before color and properties were stored as results end
+  // diceResults with the color roll, then property and intensity rolls for
+  // each property. Rolls equal table rows.
+  static List<int>? _legacyTail(List<int> diceResults) {
+    if (diceResults.length < 9) return null;
+    final tail = diceResults.sublist(diceResults.length - 5);
+    final valid = tail[0] >= 1 && tail[0] <= 10 &&
+        tail[1] >= 1 && tail[1] <= 10 && tail[2] >= 1 && tail[2] <= 6 &&
+        tail[3] >= 1 && tail[3] <= 10 && tail[4] >= 1 && tail[4] <= 6;
+    return valid ? tail : null;
+  }
+
+  static DetailResult _legacyColor(List<int> diceResults, String? text) {
+    final tail = _legacyTail(diceResults);
+    if (tail == null) {
+      return DetailResult(
+          detailType: DetailType.color, roll: 0, result: text ?? 'Unknown');
+    }
+    return DetailResult(
+      detailType: DetailType.color,
+      roll: tail[0],
+      row: tail[0],
+      emoji: colorEmoji[tail[0] - 1],
+    );
+  }
+
+  static PropertyResult _legacyProperty(List<int> diceResults, int offset) {
+    final tail = _legacyTail(diceResults);
+    if (tail == null) {
+      return PropertyResult(propertyRoll: 0, intensityRoll: 1, property: 'Unknown');
+    }
+    return PropertyResult(
+      propertyRoll: tail[offset],
+      row: tail[offset],
+      intensityRoll: tail[offset + 1],
     );
   }
 
@@ -880,8 +942,8 @@ class ComplexNpcResult extends RollResult {
       need: _need(t, needRoll),
       motive: followUp.motiveText(t, NpcMotive.fromRoll(motiveRoll)),
     );
-    if (name != null) profile = r.namedProfile(name: name.name, profile: profile);
-    return '$profile\n${_colorText(color)}\n${_propertiesText(t, prop1, prop2)}';
+    if (name != null) profile = r.namedProfile(name: name.nameText(t), profile: profile);
+    return '$profile\n${_colorText(t, color)}\n${_propertiesText(t, prop1, prop2)}';
   }
 
   @override

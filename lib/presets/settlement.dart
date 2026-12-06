@@ -55,20 +55,13 @@ class Settlement {
   EstablishmentNameResult generateEstablishmentName() {
     final colorResult = _details.rollColor();
     final objectResult = _randomEvent.rollObject();
-    
-    // Extract just the color name (without the full description)
-    // e.g., "Crimson Red" -> "Crimson", "Cobalt Blue" -> "Cobalt"
-    // Parses English until Details is localized and stores a short color.
-    final colorParts = colorResult.result.split(' ');
-    final shortColor = colorParts.isNotEmpty ? colorParts[0] : colorResult.result;
-    
+
     return EstablishmentNameResult(
       colorRoll: colorResult.roll,
-      color: colorResult.result,
-      shortColor: shortColor,
+      colorRow: colorResult.row,
       colorEmoji: colorResult.emoji ?? '',
       objectRoll: objectResult.roll,
-      object: objectResult.result,
+      objectWord: objectResult.word,
     );
   }
 

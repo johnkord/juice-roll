@@ -96,9 +96,9 @@ void main() {
           if (result.specialTrigger == SpecialTrigger.randomEvent) {
             expect(result.hasRandomEvent, isTrue);
             expect(result.randomEventResult, isNotNull);
-            expect(result.randomEventResult!.focus.isNotEmpty, isTrue);
-            expect(result.randomEventResult!.modifier.isNotEmpty, isTrue);
-            expect(result.randomEventResult!.idea.isNotEmpty, isTrue);
+            expect(result.randomEventResult!.eventFocus.label(t).isNotEmpty, isTrue);
+            expect(result.randomEventResult!.modifierText(t).isNotEmpty, isTrue);
+            expect(result.randomEventResult!.ideaText(t).isNotEmpty, isTrue);
           }
           foundDoubleBlanks = true;
         }
@@ -182,9 +182,9 @@ void main() {
           expect(result.outcome, equals(ExpectationOutcome.modifiedIdea));
           expect(result.hasMeaning, isTrue);
           expect(result.meaningResult, isNotNull);
-          expect(result.meaningResult!.adjective.isNotEmpty, isTrue);
-          expect(result.meaningResult!.noun.isNotEmpty, isTrue);
-          expect(result.meaningResult!.meaning.isNotEmpty, isTrue);
+          expect(result.meaningResult!.adjectiveText(t).isNotEmpty, isTrue);
+          expect(result.meaningResult!.nounText(t).isNotEmpty, isTrue);
+          expect(result.meaningResult!.meaningText(t).isNotEmpty, isTrue);
           foundDoubleBlanks = true;
         }
       }
@@ -280,12 +280,12 @@ void main() {
     });
 
     test('modifierWords list is not empty', () {
-      expect(RandomEvent.modifierWords.isNotEmpty, isTrue);
-      expect(RandomEvent.modifierWords.length, equals(10));
+      expect(t.randomEvent.modifiers.isNotEmpty, isTrue);
+      expect(t.randomEvent.modifiers.length, equals(10));
     });
 
     test('eventFocusTypes list has 10 entries', () {
-      expect(RandomEvent.eventFocusTypes.length, equals(10));
+      expect(EventFocus.values.length, equals(10));
     });
 
     test('rollModifier returns valid modifier', () {
@@ -294,7 +294,7 @@ void main() {
 
       expect(result.title(t), equals('Modifier'));
       expect(result.resultText(t).isNotEmpty, isTrue);
-      expect(RandomEvent.modifierWords, contains(result.resultText(t)));
+      expect(t.randomEvent.modifiers, contains(result.resultText(t)));
     });
 
     test('rollIdea returns valid idea', () {
@@ -303,7 +303,7 @@ void main() {
 
       expect(result.title(t), equals('Idea'));
       expect(result.resultText(t).isNotEmpty, isTrue);
-      expect(RandomEvent.ideaWords, contains(result.resultText(t)));
+      expect(t.randomEvent.ideas, contains(result.resultText(t)));
     });
 
     test('rollEvent returns valid event', () {
@@ -312,7 +312,7 @@ void main() {
 
       expect(result.title(t), equals('Event'));
       expect(result.resultText(t).isNotEmpty, isTrue);
-      expect(RandomEvent.eventWords, contains(result.resultText(t)));
+      expect(t.randomEvent.events, contains(result.resultText(t)));
     });
 
     test('rollPerson returns valid person', () {
@@ -321,7 +321,7 @@ void main() {
 
       expect(result.title(t), equals('Person'));
       expect(result.resultText(t).isNotEmpty, isTrue);
-      expect(RandomEvent.personWords, contains(result.resultText(t)));
+      expect(t.randomEvent.people, contains(result.resultText(t)));
     });
 
     test('rollObject returns valid object', () {
@@ -330,7 +330,7 @@ void main() {
 
       expect(result.title(t), equals('Object'));
       expect(result.resultText(t).isNotEmpty, isTrue);
-      expect(RandomEvent.objectWords, contains(result.resultText(t)));
+      expect(t.randomEvent.objects, contains(result.resultText(t)));
     });
 
     test('rollModifierPlusIdea returns Modifier + Idea pair', () {
@@ -340,15 +340,15 @@ void main() {
       expect(result.modifierText(t).isNotEmpty, isTrue);
       expect(result.ideaText(t).isNotEmpty, isTrue);
       expect(result.category.label(t), equals('Idea'));
-      expect(RandomEvent.modifierWords, contains(result.modifierText(t)));
-      expect(RandomEvent.ideaWords, contains(result.ideaText(t)));
+      expect(t.randomEvent.modifiers, contains(result.modifierText(t)));
+      expect(t.randomEvent.ideas, contains(result.ideaText(t)));
     });
 
     test('all individual tables have 10 entries', () {
-      expect(RandomEvent.ideaWords.length, equals(10));
-      expect(RandomEvent.eventWords.length, equals(10));
-      expect(RandomEvent.personWords.length, equals(10));
-      expect(RandomEvent.objectWords.length, equals(10));
+      expect(t.randomEvent.ideas.length, equals(10));
+      expect(t.randomEvent.events.length, equals(10));
+      expect(t.randomEvent.people.length, equals(10));
+      expect(t.randomEvent.objects.length, equals(10));
     });
   });
 
@@ -364,8 +364,8 @@ void main() {
     });
 
     test('adjectives and nouns lists have 20 entries each', () {
-      expect(DiscoverMeaning.adjectives.length, equals(20));
-      expect(DiscoverMeaning.nouns.length, equals(20));
+      expect(t.meaning.adjectives.length, equals(20));
+      expect(t.meaning.nouns.length, equals(20));
     });
   });
 
@@ -384,11 +384,11 @@ void main() {
       expect(result.motive.label(t).isNotEmpty, isTrue);
       
       // Color
-      expect(result.color.result.isNotEmpty, isTrue);
+      expect(result.color.text(t).isNotEmpty, isTrue);
       
       // Properties
-      expect(result.property1.property.isNotEmpty, isTrue);
-      expect(result.property2.property.isNotEmpty, isTrue);
+      expect(result.property1.propertyName(t).isNotEmpty, isTrue);
+      expect(result.property2.propertyName(t).isNotEmpty, isTrue);
       expect(result.propertiesDisplay(t).isNotEmpty, isTrue);
     });
 
@@ -447,12 +447,12 @@ void main() {
       expect(result.motive.label(t).isNotEmpty, isTrue);
 
       // Should have color
-      expect(result.color.result.isNotEmpty, isTrue);
+      expect(result.color.text(t).isNotEmpty, isTrue);
 
       // Should have two properties with intensity
-      expect(result.property1.property.isNotEmpty, isTrue);
+      expect(result.property1.propertyName(t).isNotEmpty, isTrue);
       expect(result.property1.intensityRoll, inInclusiveRange(1, 6));
-      expect(result.property2.property.isNotEmpty, isTrue);
+      expect(result.property2.propertyName(t).isNotEmpty, isTrue);
       expect(result.property2.intensityRoll, inInclusiveRange(1, 6));
 
       // Check display texts
@@ -507,7 +507,7 @@ void main() {
           expect(result.hasFollowUp, isTrue);
           expect(result.historyResult, isNotNull);
           expect(result.focusResult, isNull);
-          expect(result.followUpText(t), equals(result.historyResult!.result));
+          expect(result.followUpText(t), equals(result.historyResult!.text(t)));
           // Should have 2 dice results (motive roll + history roll)
           expect(result.diceResults.length, equals(2));
           return; // Test passed
@@ -528,7 +528,7 @@ void main() {
           expect(result.focusResult, isNotNull);
           expect(result.historyResult, isNull);
           // followUpText includes expansion if focus is italic (Monster, Event, etc.)
-          expect(result.followUpText(t), contains(result.focusResult!.focus));
+          expect(result.followUpText(t), contains(result.focusResult!.focusText(t)));
           // Should have at least 2 dice results (motive roll + focus roll, possibly more if expanded)
           expect(result.diceResults.length, greaterThanOrEqualTo(2));
           return; // Test passed
@@ -591,9 +591,9 @@ void main() {
       expect(restored.needAllRolls, equals(original.needAllRolls));
       expect(restored.motiveRoll, equals(original.motiveRoll));
       expect(restored.motive, equals(original.motive));
-      expect(restored.color.result, equals(original.color.result));
-      expect(restored.property1.property, equals(original.property1.property));
-      expect(restored.property2.property, equals(original.property2.property));
+      expect(restored.color.text(t), equals(original.color.text(t)));
+      expect(restored.property1.propertyName(t), equals(original.property1.propertyName(t)));
+      expect(restored.property2.propertyName(t), equals(original.property2.propertyName(t)));
       
       // Verify it's the correct type
       expect(restored, isA<ComplexNpcResult>());
@@ -734,9 +734,9 @@ void main() {
       final result = settlement.generateEstablishmentName();
 
       expect(result.establishmentName(t).startsWith('The '), isTrue);
-      expect(result.color.isNotEmpty, isTrue);
-      expect(result.object.isNotEmpty, isTrue);
-      expect(result.shortColor.isNotEmpty, isTrue);
+      expect(result.colorText(t).isNotEmpty, isTrue);
+      expect(result.objectText(t).isNotEmpty, isTrue);
+      expect(result.shortColorText(t).isNotEmpty, isTrue);
       expect(result.colorEmoji.isNotEmpty, isTrue);
     });
 
@@ -744,8 +744,8 @@ void main() {
       final settlement = Settlement(RollEngine(SeededRandom(42)));
       final result = settlement.generateProperties();
 
-      expect(result.property1.property.isNotEmpty, isTrue);
-      expect(result.property2.property.isNotEmpty, isTrue);
+      expect(result.property1.propertyName(t).isNotEmpty, isTrue);
+      expect(result.property2.propertyName(t).isNotEmpty, isTrue);
       expect(result.property1.intensityRoll, inInclusiveRange(1, 6));
       expect(result.property2.intensityRoll, inInclusiveRange(1, 6));
     });
@@ -755,9 +755,9 @@ void main() {
       final result = settlement.generateSimpleNpc();
 
       expect(result.name.name.isNotEmpty, isTrue);
-      expect(result.profile.personality.isNotEmpty, isTrue);
-      expect(result.profile.need.isNotEmpty, isTrue);
-      expect(result.profile.motive.isNotEmpty, isTrue);
+      expect(result.profile.personalityName(t).isNotEmpty, isTrue);
+      expect(result.profile.needName(t).isNotEmpty, isTrue);
+      expect(result.profile.motiveName(t).isNotEmpty, isTrue);
     });
 
     test('generateVillage returns settlement with disadvantage count', () {
@@ -824,9 +824,9 @@ void main() {
       expect(result.baseItem.quality(t).isNotEmpty, isTrue);
       
       // Verify two properties
-      expect(result.property1.property.isNotEmpty, isTrue);
+      expect(result.property1.propertyName(t).isNotEmpty, isTrue);
       expect(result.property1.intensityRoll, inInclusiveRange(1, 6));
-      expect(result.property2.property.isNotEmpty, isTrue);
+      expect(result.property2.propertyName(t).isNotEmpty, isTrue);
       expect(result.property2.intensityRoll, inInclusiveRange(1, 6));
       
       // No color by default
@@ -839,7 +839,7 @@ void main() {
 
       // Verify color is present
       expect(result.color, isNotNull);
-      expect(result.color!.result.isNotEmpty, isTrue);
+      expect(result.color!.text(t).isNotEmpty, isTrue);
     });
 
     test('generateFullItem interpretation includes all parts', () {
@@ -852,8 +852,8 @@ void main() {
       expect(interpretation.contains(result.baseItem.title(t)), isTrue);
       
       // Should contain properties
-      expect(interpretation.contains(result.property1.property), isTrue);
-      expect(interpretation.contains(result.property2.property), isTrue);
+      expect(interpretation.contains(result.property1.propertyName(t)), isTrue);
+      expect(interpretation.contains(result.property2.propertyName(t)), isTrue);
       
       // Should contain color
       expect(interpretation.contains('Color:'), isTrue);
@@ -931,7 +931,7 @@ void main() {
       final details = Details(RollEngine(SeededRandom(42)));
       final result = details.rollColor();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.text(t).isNotEmpty, isTrue);
       expect(result.detailType, equals(DetailType.color));
     });
 
@@ -939,7 +939,7 @@ void main() {
       final details = Details(RollEngine(SeededRandom(42)));
       final result = details.rollProperty();
 
-      expect(result.property.isNotEmpty, isTrue);
+      expect(result.propertyName(t).isNotEmpty, isTrue);
       expect(result.intensityRoll, inInclusiveRange(1, 6));
     });
 
@@ -947,7 +947,7 @@ void main() {
       final details = Details(RollEngine(SeededRandom(42)));
       final result = details.rollHistory();
 
-      expect(result.result.isNotEmpty, isTrue);
+      expect(result.text(t).isNotEmpty, isTrue);
       expect(result.detailType, equals(DetailType.history));
     });
 
@@ -958,12 +958,12 @@ void main() {
         final details = Details(RollEngine(SeededRandom(seed)));
         final result = details.rollDetailWithFollowUp();
         
-        if (result.detailResult.result == 'History') {
+        if (result.detailResult.text(t) == 'History') {
           expect(result.hasFollowUp, isTrue);
           expect(result.historyResult, isNotNull);
           expect(result.propertyResult, isNull);
-          expect(result.historyResult!.result.isNotEmpty, isTrue);
-          expect(result.followUpText(t), equals(result.historyResult!.result));
+          expect(result.historyResult!.text(t).isNotEmpty, isTrue);
+          expect(result.followUpText(t), equals(result.historyResult!.text(t)));
           foundHistory = true;
         }
       }
@@ -978,11 +978,11 @@ void main() {
         final details = Details(RollEngine(SeededRandom(seed)));
         final result = details.rollDetailWithFollowUp();
         
-        if (result.detailResult.result == 'Property') {
+        if (result.detailResult.text(t) == 'Property') {
           expect(result.hasFollowUp, isTrue);
           expect(result.propertyResult, isNotNull);
           expect(result.historyResult, isNull);
-          expect(result.propertyResult!.property.isNotEmpty, isTrue);
+          expect(result.propertyResult!.propertyName(t).isNotEmpty, isTrue);
           expect(result.propertyResult!.intensityRoll, inInclusiveRange(1, 6));
           foundProperty = true;
         }
@@ -998,8 +998,8 @@ void main() {
         final details = Details(RollEngine(SeededRandom(seed)));
         final result = details.rollDetailWithFollowUp();
         
-        if (result.detailResult.result != 'History' && 
-            result.detailResult.result != 'Property') {
+        if (result.detailResult.text(t) != 'History' && 
+            result.detailResult.text(t) != 'Property') {
           expect(result.hasFollowUp, isFalse);
           expect(result.historyResult, isNull);
           expect(result.propertyResult, isNull);
@@ -1625,8 +1625,8 @@ void main() {
 
       // Verify nested objects are preserved
       expect(restored.baseItem.category, equals(original.baseItem.category));
-      expect(restored.property1.property, equals(original.property1.property));
-      expect(restored.property2.property, equals(original.property2.property));
+      expect(restored.property1.propertyName(t), equals(original.property1.propertyName(t)));
+      expect(restored.property2.propertyName(t), equals(original.property2.propertyName(t)));
     });
 
     test('ItemCreationResult factory deserialization returns correct type', () {
@@ -1672,9 +1672,9 @@ void main() {
           final restored = FateCheckResult.fromJson(json);
 
           expect(restored.hasRandomEvent, isTrue);
-          expect(restored.randomEventResult?.focus, equals(original.randomEventResult?.focus));
-          expect(restored.randomEventResult?.modifier, equals(original.randomEventResult?.modifier));
-          expect(restored.randomEventResult?.idea, equals(original.randomEventResult?.idea));
+          expect(restored.randomEventResult?.eventFocus, equals(original.randomEventResult?.eventFocus));
+          expect(restored.randomEventResult?.modifierText(t), equals(original.randomEventResult?.modifierText(t)));
+          expect(restored.randomEventResult?.ideaText(t), equals(original.randomEventResult?.ideaText(t)));
           return; // Test passed
         }
       }

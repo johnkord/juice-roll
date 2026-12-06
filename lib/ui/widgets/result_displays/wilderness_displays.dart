@@ -546,7 +546,7 @@ Widget _buildWildernessEncounterDisplay(
                         ),
                       ],
                     ),
-                    if (result.bossMonster case final boss?) ...[
+                    if (result.bossName(t) case final boss?) ...[
                       const SizedBox(height: 4),
                       Container(
                         padding: const EdgeInsets.symmetric(

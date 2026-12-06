@@ -152,12 +152,6 @@ class FullChallengeResult extends RollResult {
   String mentalSkillName(Translations t) =>
       ChallengeType.mental.skill(t, mentalRoll);
 
-  // English until the Wilderness follow-up switches to physicalSkillName(t).
-  String get physicalSkill => physicalSkillName(AppLocale.en.translations);
-
-  // English until the Wilderness follow-up switches to mentalSkillName(t).
-  String get mentalSkill => mentalSkillName(AppLocale.en.translations);
-
   factory FullChallengeResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
@@ -182,7 +176,7 @@ class FullChallengeResult extends RollResult {
 
   @override
   String toString() =>
-      'Challenge: $physicalSkill (DC $physicalDc) or $mentalSkill (DC $mentalDc) via ${dcMethod.label(AppLocale.en.translations)}';
+      'Challenge: ${physicalSkillName(AppLocale.en.translations)} (DC $physicalDc) or ${mentalSkillName(AppLocale.en.translations)} (DC $mentalDc) via ${dcMethod.label(AppLocale.en.translations)}';
 }
 
 /// Result of a DC roll.

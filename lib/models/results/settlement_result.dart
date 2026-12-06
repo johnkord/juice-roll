@@ -5,6 +5,7 @@ import 'details_result.dart';
 import 'json_utils.dart';
 import 'npc_action_result.dart';
 import 'name_result.dart';
+import 'random_event_result.dart';
 
 Translations get _en => AppLocale.en.translations;
 
@@ -91,11 +92,8 @@ class SettlementNameResult extends RollResult {
   String settlementName(Translations t) =>
       _settlementName(t, prefixRoll, suffixRoll);
 
-  // English until Quest and NPC Action are localized.
-  String get name => settlementName(_en);
-
   @override
-  String toString() => 'Settlement: $name';
+  String toString() => 'Settlement: ${settlementName(_en)}';
 }
 
 String _detailText(
@@ -462,7 +460,7 @@ class FullSettlementResult extends RollResult {
 
   @override
   String toString() =>
-      'Settlement: ${name.name}\n  Has: ${establishment.resultText(_en)}\n  News: ${news.resultText(_en)}';
+      'Settlement: ${name.settlementName(_en)}\n  Has: ${establishment.resultText(_en)}\n  News: ${news.resultText(_en)}';
 }
 
 /// Result of generating a complete settlement (village or city).
@@ -555,7 +553,7 @@ class CompleteSettlementResult extends RollResult {
   @override
   String toString() {
     final buffer = StringBuffer();
-    buffer.writeln('${settlementType.label(_en)}: ${name.name}');
+    buffer.writeln('${settlementType.label(_en)}: ${name.settlementName(_en)}');
     buffer.writeln('Establishments (${establishments.countResult.count}):');
     for (final est in establishments.establishments) {
       buffer.writeln('  • ${est.resultText(_en)}');
@@ -570,44 +568,63 @@ class CompleteSettlementResult extends RollResult {
 /// Example: "The Crimson Hourglass", "The Violet Claw"
 ///
 /// The color comes from the Details table and the object from the Random
-/// Event table. Both are stored as English text with their rolls, so a later
-/// pass can show them in the current language.
+/// Event table. Both are stored as rows and shown in the current language.
 class EstablishmentNameResult extends RollResult {
   final int colorRoll;
-  final String color;
-  final String shortColor;
+
+  /// Row (1-10) of the Details color table. Null only for sessions saved
+  /// before rows were stored, when the saved color is not in the table.
+  final int? colorRow;
+
+  /// Color text from old sessions whose row could not be recovered.
+  final String? legacyColor;
+  final String? legacyShortColor;
   final String colorEmoji;
   final int objectRoll;
-  final String object;
+  final TableWord objectWord;
 
   EstablishmentNameResult({
     required this.colorRoll,
-    required this.color,
-    required this.shortColor,
+    this.colorRow,
+    this.legacyColor,
+    this.legacyShortColor,
     required this.colorEmoji,
     required this.objectRoll,
-    required this.object,
+    required this.objectWord,
     DateTime? timestamp,
   }) : super(
           type: RollType.settlement,
           description: _en.settlement.results.establishmentNameTitle,
           diceResults: [colorRoll, objectRoll],
           total: colorRoll + objectRoll,
-          interpretation:
-              '$colorEmoji ${_en.settlement.establishmentName(color: shortColor, object: object)}',
+          interpretation: '$colorEmoji ${_name(_en, colorRow, legacyShortColor, objectWord)}',
           timestamp: timestamp,
           metadata: {
-            'color': color,
-            'colorRoll': colorRoll,
-            'shortColor': shortColor,
-            'colorEmoji': colorEmoji,
-            'object': object,
-            'objectRoll': objectRoll,
+            if (colorRow != null) 'colorRow': colorRow,
+            if (objectWord.row != null) 'objectRow': objectWord.row,
             // English text is kept for older app versions reading this data.
-            'name': _en.settlement
-                .establishmentName(color: shortColor, object: object),
+            'color': _color(_en, colorRow, legacyColor),
+            'colorRoll': colorRoll,
+            'shortColor': _shortColor(_en, colorRow, legacyShortColor),
+            'colorEmoji': colorEmoji,
+            'object': objectWord.text(_en.randomEvent.objects),
+            'objectRoll': objectRoll,
+            'name': _name(_en, colorRow, legacyShortColor, objectWord),
           },
         );
+
+  static String _color(Translations t, int? row, String? legacy) =>
+      row != null ? t.details.colors[row - 1].full : legacy ?? '';
+
+  static String _shortColor(Translations t, int? row, String? legacy) =>
+      row != null ? t.details.colors[row - 1].short : legacy ?? '';
+
+  static String _name(
+          Translations t, int? colorRow, String? legacyShort, TableWord object) =>
+      t.settlement.establishmentName(
+        color: _shortColor(t, colorRow, legacyShort),
+        object: object.text(t.randomEvent.objects),
+      );
 
   @override
   String get className => 'EstablishmentNameResult';
@@ -618,20 +635,37 @@ class EstablishmentNameResult extends RollResult {
   @override
   String summary(Translations t) => '$colorEmoji ${establishmentName(t)}';
 
+  /// Full color, e.g. "Crimson Red".
+  String colorText(Translations t) => _color(t, colorRow, legacyColor);
+
+  /// First word of the color, e.g. "Crimson".
+  String shortColorText(Translations t) =>
+      _shortColor(t, colorRow, legacyShortColor);
+
+  String objectText(Translations t) => objectWord.text(t.randomEvent.objects);
+
   /// "The {color} {object}", e.g. "The Crimson Hourglass".
   String establishmentName(Translations t) =>
-      t.settlement.establishmentName(color: shortColor, object: object);
+      _name(t, colorRow, legacyShortColor, objectWord);
 
   factory EstablishmentNameResult.fromJson(Map<String, dynamic> json) {
     final meta = json['metadata'] as Map<String, dynamic>;
     final diceResults = (json['diceResults'] as List).cast<int>();
+    final objectRoll = meta['objectRoll'] as int? ?? diceResults[1];
+    final colorRow = meta['colorRow'] as int? ??
+        legacyRow([for (final c in _en.details.colors) c.full], meta['color']);
     return EstablishmentNameResult(
       colorRoll: meta['colorRoll'] as int? ?? diceResults[0],
-      color: meta['color'] as String,
-      shortColor: meta['shortColor'] as String,
+      colorRow: colorRow,
+      legacyColor: colorRow == null ? meta['color'] as String? : null,
+      legacyShortColor: colorRow == null ? meta['shortColor'] as String? : null,
       colorEmoji: meta['colorEmoji'] as String,
-      objectRoll: meta['objectRoll'] as int? ?? diceResults[1],
-      object: meta['object'] as String,
+      objectRoll: objectRoll,
+      objectWord: TableWord.read(meta,
+          rowKey: 'objectRow',
+          textKey: 'object',
+          english: _en.randomEvent.objects,
+          roll: objectRoll),
       timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
@@ -663,11 +697,13 @@ class SettlementPropertiesResult extends RollResult {
           interpretation: _summary(_en, property1, property2),
           timestamp: timestamp,
           metadata: {
-            'property1': property1.property,
+            'property1': property1.propertyName(_en),
             'property1Roll': property1.propertyRoll,
+            if (property1.row != null) 'property1Row': property1.row,
             'intensity1': property1.intensityRoll,
-            'property2': property2.property,
+            'property2': property2.propertyName(_en),
             'property2Roll': property2.propertyRoll,
+            if (property2.row != null) 'property2Row': property2.row,
             'intensity2': property2.intensityRoll,
           },
         );
@@ -693,12 +729,14 @@ class SettlementPropertiesResult extends RollResult {
     return SettlementPropertiesResult(
       property1: PropertyResult(
         propertyRoll: meta['property1Roll'] as int? ?? 1,
-        property: meta['property1'] as String,
+        row: meta['property1Row'] as int?,
+        property: meta['property1'] as String?,
         intensityRoll: meta['intensity1'] as int? ?? 1,
       ),
       property2: PropertyResult(
         propertyRoll: meta['property2Roll'] as int? ?? 1,
-        property: meta['property2'] as String,
+        row: meta['property2Row'] as int?,
+        property: meta['property2'] as String?,
         intensityRoll: meta['intensity2'] as int? ?? 1,
       ),
       timestamp: DateTime.parse(json['timestamp'] as String),
@@ -707,7 +745,7 @@ class SettlementPropertiesResult extends RollResult {
 
   @override
   String toString() =>
-      'Properties: ${property1.intensityDescription} ${property1.property} + ${property2.intensityDescription} ${property2.property}';
+      'Properties: ${property1.summary(_en)} + ${property2.summary(_en)}';
 }
 
 /// Result of generating a simple NPC (name + profile).
@@ -731,22 +769,21 @@ class SimpleNpcResult extends RollResult {
           interpretation: _summary(_en, name, profile),
           timestamp: timestamp,
           metadata: {
-            'name': name.name,
-            'personality': profile.personality,
-            'need': profile.need,
-            'motive': profile.motive,
+            // English text is kept for older app versions reading this data.
+            'name': name.nameText(_en),
+            'personality': profile.personalityName(_en),
+            'need': profile.needName(_en),
+            'motive': profile.motiveName(_en),
           },
         );
 
-  // Name and profile text belong to the Name Generator and NPC Action tables
-  // and are read as stored there.
   static String _summary(
           Translations t, NameResult name, SimpleNpcProfileResult profile) =>
       t.settlement.results.simpleNpcSummary(
-        name: name.name,
-        personality: profile.personality,
-        need: profile.need,
-        motive: profile.motive,
+        name: name.nameText(t),
+        personality: profile.personalityName(t),
+        need: profile.needName(t),
+        motive: profile.motiveName(t),
       );
 
   @override
@@ -799,6 +836,5 @@ class SimpleNpcResult extends RollResult {
   }
 
   @override
-  String toString() =>
-      'NPC: ${name.name} - ${profile.personality}, ${profile.need}, ${profile.motive}';
+  String toString() => 'NPC: ${summary(_en)}';
 }
