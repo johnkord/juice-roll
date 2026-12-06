@@ -1,0 +1,86 @@
+{
+  "@@locale": "ru",
+  "appTitle": "JuiceRoll",
+  "brandShort": "Juice",
+  "aboutButton": "О Juice Roll",
+  "loadingSession": "Загрузка сессии…",
+  "sessionUnavailable": "Данные сессии недоступны",
+  "storageErrorTooltip": "Ошибка хранилища сессий",
+  "sessionNotSaved": "Сессия не сохранена",
+  "clearHistory": {
+    "title": "Очистить историю?",
+    "message": "Вся история бросков этой сессии будет удалена."
+  },
+  "newSession": {
+    "title": "Новая сессия",
+    "nameLabel": "Название сессии",
+    "nameHint": "например, Поход в подземелье",
+    "notesLabel": "Заметки (необязательно)",
+    "notesHint": "например, воин 3-го уровня"
+  },
+  "snackbar": {
+    "sessionCreated": "Сессия создана: {name}",
+    "sessionDeleted": "Сессия удалена: {name}",
+    "sessionImported": "Сессия импортирована: {name}",
+    "sessionCopied": "Сессия скопирована в буфер обмена! Вставьте её в надёжное место, чтобы сохранить копию.",
+    "sessionCopyFailed": "Не удалось скопировать сессию",
+    "noSessionInClipboard": "В буфере обмена нет данных сессии",
+    "allSessionsCopied": "Все сессии скопированы в буфер обмена",
+    "sessionsCopyFailed": "Не удалось скопировать сессии",
+    "noBackupInClipboard": "В буфере обмена нет резервной копии Juice Roll",
+    "sessionsImported": {
+      "one": "Импортирована {n} сессия",
+      "few": "Импортировано {n} сессии",
+      "many": "Импортировано {n} сессий",
+      "other": "Импортировано {n} сессии"
+    }
+  },
+  "selectSession": "Выбрать сессию: {name}",
+  "buttons": {
+    "details": "Детали",
+    "immerse": "Погружение",
+    "fate": "Судьба",
+    "scene": "Сцена",
+    "expect": "Ожидание",
+    "scale": "Шкала",
+    "interrupt": "Поворот",
+    "meaning": "Смысл",
+    "name": "Имя",
+    "random": "Таблицы",
+    "quest": "Квест",
+    "challenge": "Испытание",
+    "price": "Плата",
+    "wilderness": "Дикие земли",
+    "monster": "Монстр",
+    "npc": "НИП",
+    "dialog": "Диалог",
+    "settlement": "Поселение",
+    "treasure": "Сокровища",
+    "dungeon": "Подземелье",
+    "location": "Локация",
+    "npcTalk": "Разговор",
+    "abstract": "Иконки",
+    "dice": "Кубики"
+  },
+  "history": {
+    "title": "История бросков",
+    "clearButton": "Очистить историю бросков",
+    "clearTooltip": "Очистить историю",
+    "empty": "Бросков пока нет",
+    "emptyHint": "Нажмите кнопку оракула, чтобы начать",
+    "loadingMore": {
+      "one": "Загрузка… (остался {n})",
+      "few": "Загрузка… (осталось {n})",
+      "many": "Загрузка… (осталось {n})",
+      "other": "Загрузка… (осталось {n})"
+    },
+    "details": {
+      "dice": "Кубики: {dice}",
+      "total": "Сумма: {total}",
+      "result": "Результат: {result}",
+      "rolledAt": "Брошено в {time}",
+      "setPosition": "Сделать текущей позицией",
+      "positionSet": "📍 Позиция: {position}"
+    }
+  }
+}

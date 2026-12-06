@@ -125,6 +125,15 @@ class AboutJuiceDialog extends StatelessWidget {
                         height: 1.3,
                       ),
                     ),
+                    const SizedBox(height: 8),
+                    Text(
+                      t.about.creator.license,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: JuiceTheme.parchmentDark,
+                        height: 1.3,
+                      ),
+                    ),
                     const SizedBox(height: 12),
                     SizedBox(
                       width: double.infinity,

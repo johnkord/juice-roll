@@ -1724,6 +1724,11 @@ class Translations$about$creator$en {
 	///
 	/// en: 'Get the Juice Oracle PDFs'
 	String get getPdfs => 'Get the Juice Oracle PDFs';
+
+	/// License line under the creator text. Keep "CC BY-NC-SA 4.0" as is. In a translation, say that this language's translation of the oracle tables uses the same license.
+	///
+	/// en: 'Juice Oracle is licensed under CC BY-NC-SA 4.0. Translations of the oracle tables use the same license.'
+	String get license => 'Juice Oracle is licensed under CC BY-NC-SA 4.0. Translations of the oracle tables use the same license.';
 }
 
 // Path: about.developer
@@ -9535,6 +9540,7 @@ extension on Translations {
 			'about.creator.title' => 'Juice Oracle Creator',
 			'about.creator.body' => ({required Object name}) => 'The Juice Oracle was created by ${name}, who has been iterating on this oracle for a long time to bring together the best concepts from various solo roleplaying systems.',
 			'about.creator.getPdfs' => 'Get the Juice Oracle PDFs',
+			'about.creator.license' => 'Juice Oracle is licensed under CC BY-NC-SA 4.0. Translations of the oracle tables use the same license.',
 			'about.developer.title' => 'App Developer',
 			'about.developer.body' => ({required Object name}) => 'This app was independently created by ${name}, an artist and software engineer who loves all types of games. Built just for fun to make the Juice Oracle more accessible!',
 			'about.developer.github' => 'GitHub',
@@ -10040,9 +10046,9 @@ extension on Translations {
 			'dialogGenerator.dialog.rollNew' => 'Roll (New)',
 			'dialogGenerator.dialog.reset' => 'Reset to Fact (center)',
 			'dialogGenerator.dialog.firstDie' => '1st Die (Direction + Tone):',
-			'dialogGenerator.dialog.secondDie' => '2nd Die (Subject):',
 			_ => null,
 		} ?? switch (path) {
+			'dialogGenerator.dialog.secondDie' => '2nd Die (Subject):',
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}',
 			'dice.results.advantage' => ({required Object dice}) => '${dice} (advantage)',
 			'dice.results.disadvantage' => ({required Object dice}) => '${dice} (disadvantage)',
@@ -10554,9 +10560,9 @@ extension on Translations {
 			'immersion.details.see.5' => 'Natural',
 			'immersion.details.see.6' => 'Odd',
 			'immersion.details.see.7' => 'Round',
-			'immersion.details.see.8' => 'Shiny',
 			_ => null,
 		} ?? switch (path) {
+			'immersion.details.see.8' => 'Shiny',
 			'immersion.details.see.9' => 'Written',
 			'immersion.details.hear.0' => 'Dripping',
 			'immersion.details.hear.1' => 'Fire',
@@ -11068,9 +11074,9 @@ extension on Translations {
 			'nextScene.alterExamples.alterAdd.ally.focus' => 'Ally',
 			'nextScene.alterExamples.alterAdd.ally.text' => 'A friend unexpectedly shows up',
 			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Enemy',
-			'nextScene.alterExamples.alterAdd.enemy.text' => 'A rival appears in the scene',
 			_ => null,
 		} ?? switch (path) {
+			'nextScene.alterExamples.alterAdd.enemy.text' => 'A rival appears in the scene',
 			'nextScene.alterExamples.alterAdd.environment.focus' => 'Environment',
 			'nextScene.alterExamples.alterAdd.environment.text' => 'Weather or terrain becomes a factor',
 			'nextScene.alterExamples.alterRemove.environmentArctic.focus' => 'Environment → Arctic',
@@ -11582,9 +11588,9 @@ extension on Translations {
 			'randomEvent.dialog.focusHint' => 'For double blanks on Fate Check (primary die left)',
 			'randomEvent.dialog.focusOnly' => 'Focus Only',
 			'randomEvent.dialog.fullEvent' => 'Full Event',
-			'randomEvent.dialog.focusReference' => 'Event Focus Reference',
 			_ => null,
 		} ?? switch (path) {
+			'randomEvent.dialog.focusReference' => 'Event Focus Reference',
 			'randomEvent.dialog.focusReferenceCompact' => '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote',
 			'randomEvent.dialog.tip' => 'Tip: Use Color + Object for naming Establishments!',
 			'results.dice.advantage' => 'ADV',
@@ -12096,9 +12102,9 @@ extension on Translations {
 			'wilderness.dialog.mapGuide' => 'Map/Guide',
 			'wilderness.dialog.advantage' => 'Advantage',
 			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
-			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
 			_ => null,
 		} ?? switch (path) {
+			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
 			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
 			'wilderness.dialog.foundDone' => 'No longer lost - using d10',
 			'wilderness.dialog.markFound' => 'Mark Found',

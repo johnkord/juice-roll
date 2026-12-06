@@ -1,0 +1,34 @@
+{
+  "@@locale": "ru",
+  "cancel": "Отмена",
+  "close": "Закрыть",
+  "retry": "Повторить",
+  "clear": "Очистить",
+  "create": "Создать",
+  "switchTo": "Перейти",
+  "languageName": "Русский",
+  "language": "Язык",
+  "systemLanguage": "Как в системе",
+  "relativeTime": {
+    "justNow": "Только что",
+    "minutesAgo": {
+      "one": "{n} мин назад",
+      "few": "{n} мин назад",
+      "many": "{n} мин назад",
+      "other": "{n} мин назад"
+    },
+    "hoursAgo": {
+      "one": "{n} ч назад",
+      "few": "{n} ч назад",
+      "many": "{n} ч назад",
+      "other": "{n} ч назад"
+    },
+    "daysAgo": {
+      "one": "{n} дн. назад",
+      "few": "{n} дн. назад",
+      "many": "{n} дн. назад",
+      "other": "{n} дн. назад"
+    }
+  },
+  "dateAtTime": "{date} в {time}"
+}
