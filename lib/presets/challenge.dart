@@ -3,7 +3,7 @@ import '../data/challenge_data.dart' as data;
 
 // Re-export result classes for backward compatibility
 export '../models/results/challenge_result.dart'
-    show DcSkew, ChallengeType, ChallengeTypeDisplay, FullChallengeResult, DcResult, QuickDcResult, ChallengeSkillResult, PercentageChanceResult;
+    show DcSkew, ChallengeType, DcMethod, FullChallengeResult, DcResult, QuickDcResult, ChallengeSkillResult, PercentageChanceResult;
 
 // Import result classes for internal use
 import '../models/results/challenge_result.dart';
@@ -16,12 +16,6 @@ import '../models/results/challenge_result.dart';
 /// PC must pass only one; otherwise, Pay The Price.
 class Challenge {
   final RollEngine _rollEngine;
-
-  /// Physical challenges - d10
-  static List<String> get physicalChallenges => data.physicalChallenges;
-
-  /// Mental challenges - d10
-  static List<String> get mentalChallenges => data.mentalChallenges;
 
   /// DC values (corresponds to d10 roll) - from the table
   /// Row 1 = DC 17, Row 0/10 = DC 8
@@ -47,26 +41,20 @@ class Challenge {
   FullChallengeResult rollFullChallenge({DcSkew dcSkew = DcSkew.none}) {
     // Roll physical challenge
     final physicalRoll = _rollEngine.rollDie(10);
-    final physicalIndex = physicalRoll == 10 ? 9 : physicalRoll - 1;
-    final physicalSkill = physicalChallenges[physicalIndex];
-    
+
     // Roll DC for physical challenge
     final physicalDcResult = rollDc(skew: dcSkew);
 
     // Roll mental challenge
     final mentalRoll = _rollEngine.rollDie(10);
-    final mentalIndex = mentalRoll == 10 ? 9 : mentalRoll - 1;
-    final mentalSkill = mentalChallenges[mentalIndex];
-    
+
     // Roll DC for mental challenge (independent from physical)
     final mentalDcResult = rollDc(skew: dcSkew);
 
     return FullChallengeResult(
       physicalRoll: physicalRoll,
-      physicalSkill: physicalSkill,
       physicalDc: physicalDcResult.dc,
       mentalRoll: mentalRoll,
-      mentalSkill: mentalSkill,
       mentalDc: mentalDcResult.dc,
       dcMethod: physicalDcResult.method, // Same method for both
     );
@@ -90,7 +78,7 @@ class Challenge {
   /// - Disadvantage (Hard): Take higher of 2d10 -> higher DC
   DcResult rollDc({DcSkew skew = DcSkew.none}) {
     int roll;
-    String method;
+    DcMethod method;
 
     switch (skew) {
       case DcSkew.advantage:
@@ -100,17 +88,17 @@ class Challenge {
         final roll2 = _rollEngine.rollDie(10);
         // Take higher roll for lower DC
         roll = roll1 > roll2 ? roll1 : roll2;
-        method = 'Easy (1d10@+)';
+        method = DcMethod.easy;
       case DcSkew.disadvantage:
         // Hard: roll 2d10, take higher (higher index = lower DC, but we want higher DC)
         // Take lower roll for higher DC
         final roll1 = _rollEngine.rollDie(10);
         final roll2 = _rollEngine.rollDie(10);
         roll = roll1 < roll2 ? roll1 : roll2;
-        method = 'Hard (1d10@-)';
+        method = DcMethod.hard;
       case DcSkew.none:
         roll = _rollEngine.rollDie(10);
-        method = 'Random (1d10)';
+        method = DcMethod.random;
     }
 
     final index = roll == 10 ? 9 : roll - 1;
@@ -142,7 +130,7 @@ class Challenge {
     return DcResult(
       roll: d100,
       dc: dc,
-      method: 'Balanced (1d100)',
+      method: DcMethod.balanced,
     );
   }
 
@@ -150,13 +138,11 @@ class Challenge {
   ChallengeSkillResult rollPhysicalChallenge() {
     final roll = _rollEngine.rollDie(10);
     final index = roll == 10 ? 9 : roll - 1;
-    final skill = physicalChallenges[index];
     final dc = dcValues[index];
 
     return ChallengeSkillResult(
       challengeType: ChallengeType.physical,
       roll: roll,
-      skill: skill,
       suggestedDc: dc,
     );
   }
@@ -165,13 +151,11 @@ class Challenge {
   ChallengeSkillResult rollMentalChallenge() {
     final roll = _rollEngine.rollDie(10);
     final index = roll == 10 ? 9 : roll - 1;
-    final skill = mentalChallenges[index];
     final dc = dcValues[index];
 
     return ChallengeSkillResult(
       challengeType: ChallengeType.mental,
       roll: roll,
-      skill: skill,
       suggestedDc: dc,
     );
   }

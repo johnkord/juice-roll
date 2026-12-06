@@ -42,6 +42,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 
 	// Translations
 	late final Translations$about$en about = Translations$about$en.internal(_root);
+	late final Translations$challenge$en challenge = Translations$challenge$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
 	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$expectationCheck$en expectationCheck = Translations$expectationCheck$en.internal(_root);
@@ -75,6 +76,56 @@ class Translations$about$en {
 
 	/// en: 'Happy adventuring!'
 	String get footer => 'Happy adventuring!';
+}
+
+// Path: challenge
+class Translations$challenge$en {
+	Translations$challenge$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Challenge table, physical column, d10 rows 1-10 in roll order (row 10 is the 0 face). Skill names as in D&D-style games. Stays in this order.
+	List<String> get physicalSkills => [
+		'Medicine',
+		'Survival',
+		'Animal Handling',
+		'Performance',
+		'Intimidation',
+		'Perception',
+		'Sleight of Hand',
+		'Stealth',
+		'Acrobatics',
+		'Athletics',
+	];
+
+	/// Challenge table, mental column, d10 rows 1-10 in roll order (row 10 is the 0 face). Stays in this order.
+	List<String> get mentalSkills => [
+		'Tool',
+		'Nature',
+		'Investigate',
+		'Persuasion',
+		'Deception',
+		'Language',
+		'Religion',
+		'Arcana',
+		'History',
+		'Insight',
+	];
+
+	/// Kind of challenge. Shown on dialog buttons.
+	late final Translations$challenge$types$en types = Translations$challenge$types$en.internal(_root);
+
+	/// How a DC was rolled. Joined with dice notation through results.dcMethod.
+	late final Translations$challenge$dcMethods$en dcMethods = Translations$challenge$dcMethods$en.internal(_root);
+
+	/// Plain-language band for a percentage chance, from lowest to highest.
+	late final Translations$challenge$chances$en chances = Translations$challenge$chances$en.internal(_root);
+
+	late final Translations$challenge$results$en results = Translations$challenge$results$en.internal(_root);
+	late final Translations$challenge$display$en display = Translations$challenge$display$en.internal(_root);
+	late final Translations$challenge$dialog$en dialog = Translations$challenge$dialog$en.internal(_root);
 }
 
 // Path: common
@@ -659,6 +710,256 @@ class Translations$about$developer$en {
 	///
 	/// en: 'Source'
 	String get source => 'Source';
+}
+
+// Path: challenge.types
+class Translations$challenge$types$en {
+	Translations$challenge$types$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Physical'
+	String get physical => 'Physical';
+
+	/// en: 'Mental'
+	String get mental => 'Mental';
+}
+
+// Path: challenge.dcMethods
+class Translations$challenge$dcMethods$en {
+	Translations$challenge$dcMethods$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Random'
+	String get random => 'Random';
+
+	/// en: 'Easy'
+	String get easy => 'Easy';
+
+	/// en: 'Hard'
+	String get hard => 'Hard';
+
+	/// en: 'Balanced'
+	String get balanced => 'Balanced';
+}
+
+// Path: challenge.chances
+class Translations$challenge$chances$en {
+	Translations$challenge$chances$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Very Unlikely'
+	String get veryUnlikely => 'Very Unlikely';
+
+	/// en: 'Unlikely'
+	String get unlikely => 'Unlikely';
+
+	/// en: 'Possible'
+	String get possible => 'Possible';
+
+	/// en: 'Even Odds'
+	String get evenOdds => 'Even Odds';
+
+	/// en: 'Likely'
+	String get likely => 'Likely';
+
+	/// en: 'Very Likely'
+	String get veryLikely => 'Very Likely';
+
+	/// en: 'Almost Certain'
+	String get almostCertain => 'Almost Certain';
+}
+
+// Path: challenge.results
+class Translations$challenge$results$en {
+	Translations$challenge$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Challenge'
+	String get fullTitle => 'Challenge';
+
+	/// en: 'DC'
+	String get dcTitle => 'DC';
+
+	/// en: 'Quick DC'
+	String get quickDcTitle => 'Quick DC';
+
+	/// en: 'Physical Challenge'
+	String get physicalTitle => 'Physical Challenge';
+
+	/// en: 'Mental Challenge'
+	String get mentalTitle => 'Mental Challenge';
+
+	/// en: '% Chance'
+	String get percentTitle => '% Chance';
+
+	/// Difficulty class with its number, e.g. "DC 12". Keep "DC" unless your language has a standard abbreviation.
+	///
+	/// en: 'DC {dc}'
+	String dc({required Object dc}) => 'DC ${dc}';
+
+	/// A DC method with its dice, e.g. "Easy (1d10@+)". {dice} is dice notation.
+	///
+	/// en: '{method} ({dice})'
+	String dcMethod({required Object method, required Object dice}) => '${method} (${dice})';
+
+	/// A rolled DC with its method, e.g. "DC 12 (Easy (1d10@+))".
+	///
+	/// en: 'DC {dc} ({method})'
+	String dcWithMethod({required Object dc, required Object method}) => 'DC ${dc} (${method})';
+
+	/// A skill with its DC, e.g. "Stealth (DC 12)".
+	///
+	/// en: '{skill} (DC {dc})'
+	String skill({required Object skill, required Object dc}) => '${skill} (DC ${dc})';
+
+	/// Physical skill or mental skill: the player passes one of them. e.g. "Stealth (DC 12) OR Nature (DC 9)".
+	///
+	/// en: '{physical} (DC {physicalDc}) OR {mental} (DC {mentalDc})'
+	String full({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} (DC ${physicalDc}) OR ${mental} (DC ${mentalDc})';
+
+	/// A range of percentages, e.g. "34-50%".
+	///
+	/// en: '{min}-{max}%'
+	String percentRange({required Object min, required Object max}) => '${min}-${max}%';
+}
+
+// Path: challenge.display
+class Translations$challenge$display$en {
+	Translations$challenge$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Die roll under a skill on the result card.
+	///
+	/// en: 'Roll: {roll}'
+	String roll({required Object roll}) => 'Roll: ${roll}';
+
+	/// DC method under a result, in parentheses.
+	///
+	/// en: '({method})'
+	String method({required Object method}) => '(${method})';
+}
+
+// Path: challenge.dialog
+class Translations$challenge$dialog$en {
+	Translations$challenge$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Challenge'
+	String get title => 'Challenge';
+
+	/// en: 'Challenge Procedure'
+	String get procedureTitle => 'Challenge Procedure';
+
+	/// Four numbered steps, one per line.
+	///
+	/// en: '1. Roll Physical + Mental challenge with DCs 2. Create a situation where both make sense 3. Choose ONE path - only need to pass one! 4. Fail = Pay The Price (may lock out other option)'
+	String get procedure => '1. Roll Physical + Mental challenge with DCs\n2. Create a situation where both make sense\n3. Choose ONE path - only need to pass one!\n4. Fail = Pay The Price (may lock out other option)';
+
+	/// en: 'Full Challenge'
+	String get fullChallenge => 'Full Challenge';
+
+	/// en: 'Rolls 1 Physical + 1 Mental with separate DCs for each:'
+	String get fullChallengeHint => 'Rolls 1 Physical + 1 Mental with separate DCs for each:';
+
+	/// Buttons that roll a full challenge. Hints are tiny: keep them short.
+	///
+	/// en: 'Random DCs'
+	String get randomDcs => 'Random DCs';
+
+	/// en: '1d10 each'
+	String get randomDcsHint => '1d10 each';
+
+	/// en: 'Easy DCs'
+	String get easyDcs => 'Easy DCs';
+
+	/// en: 'advantage'
+	String get easyDcsHint => 'advantage';
+
+	/// en: 'Hard DCs'
+	String get hardDcs => 'Hard DCs';
+
+	/// en: 'disadvantage'
+	String get hardDcsHint => 'disadvantage';
+
+	/// en: 'DC Methods'
+	String get dcMethods => 'DC Methods';
+
+	/// en: '5 ways to generate a DC:'
+	String get dcMethodsHint => '5 ways to generate a DC:';
+
+	/// en: 'Quick DC'
+	String get quickDc => 'Quick DC';
+
+	/// en: 'Random DC'
+	String get randomDc => 'Random DC';
+
+	/// en: 'Balanced DC'
+	String get balancedDc => 'Balanced DC';
+
+	/// 1d100 roll weighted like a bell curve. Keep it very short.
+	///
+	/// en: '1d100 bell'
+	String get balancedDcHint => '1d100 bell';
+
+	/// en: 'Easy DC'
+	String get easyDc => 'Easy DC';
+
+	/// en: 'Hard DC'
+	String get hardDc => 'Hard DC';
+
+	/// Tiny hints under DC buttons: the range of DCs a method gives.
+	///
+	/// en: 'middle DCs'
+	String get middleDcs => 'middle DCs';
+
+	/// en: 'lower DC'
+	String get lowerDc => 'lower DC';
+
+	/// en: 'higher DC'
+	String get higherDc => 'higher DC';
+
+	/// en: 'Individual Skills'
+	String get individualSkills => 'Individual Skills';
+
+	/// Three sample skills from the table, then an ellipsis.
+	///
+	/// en: '{first}, {second}, {third}...'
+	String skillsHint({required Object first, required Object second, required Object third}) => '${first}, ${second}, ${third}...';
+
+	/// en: 'Examples'
+	String get examples => 'Examples';
+
+	/// Example challenge: a physical skill, a mental skill and a scene that fits both.
+	///
+	/// en: '{physical} or {mental} - {scenario}'
+	TextSpan example({required InlineSpan physical, required InlineSpan mental, required InlineSpan scenario}) => TextSpan(children: [
+		physical,
+		const TextSpan(text: ' or '),
+		mental,
+		const TextSpan(text: ' - '),
+		scenario,
+	]);
+
+	/// Example scenes. elusiveCreature fits Stealth or Nature, natives fits Sleight of Hand or Language, martialArts fits Acrobatics or Religion.
+	late final Translations$challenge$dialog$scenarios$en scenarios = Translations$challenge$dialog$scenarios$en.internal(_root);
 }
 
 // Path: common.relativeTime
@@ -2765,6 +3066,24 @@ class Translations$wilderness$dialog$en {
 	String get rollMonsterLevelDefaultHint => '1d6+modifier with advantage/disadvantage';
 }
 
+// Path: challenge.dialog.scenarios
+class Translations$challenge$dialog$scenarios$en {
+	Translations$challenge$dialog$scenarios$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Capture an elusive creature'
+	String get elusiveCreature => 'Capture an elusive creature';
+
+	/// en: 'Communicate with natives'
+	String get natives => 'Communicate with natives';
+
+	/// en: 'Display martial arts/tai chi'
+	String get martialArts => 'Display martial arts/tai chi';
+}
+
 // Path: dungeon.results.twoPassTitle
 class Translations$dungeon$results$twoPassTitle$en {
 	Translations$dungeon$results$twoPassTitle$en.internal(this._root);
@@ -3272,6 +3591,82 @@ extension on Translations {
 			'about.developer.github' => 'GitHub',
 			'about.developer.source' => 'Source',
 			'about.footer' => 'Happy adventuring!',
+			'challenge.physicalSkills.0' => 'Medicine',
+			'challenge.physicalSkills.1' => 'Survival',
+			'challenge.physicalSkills.2' => 'Animal Handling',
+			'challenge.physicalSkills.3' => 'Performance',
+			'challenge.physicalSkills.4' => 'Intimidation',
+			'challenge.physicalSkills.5' => 'Perception',
+			'challenge.physicalSkills.6' => 'Sleight of Hand',
+			'challenge.physicalSkills.7' => 'Stealth',
+			'challenge.physicalSkills.8' => 'Acrobatics',
+			'challenge.physicalSkills.9' => 'Athletics',
+			'challenge.mentalSkills.0' => 'Tool',
+			'challenge.mentalSkills.1' => 'Nature',
+			'challenge.mentalSkills.2' => 'Investigate',
+			'challenge.mentalSkills.3' => 'Persuasion',
+			'challenge.mentalSkills.4' => 'Deception',
+			'challenge.mentalSkills.5' => 'Language',
+			'challenge.mentalSkills.6' => 'Religion',
+			'challenge.mentalSkills.7' => 'Arcana',
+			'challenge.mentalSkills.8' => 'History',
+			'challenge.mentalSkills.9' => 'Insight',
+			'challenge.types.physical' => 'Physical',
+			'challenge.types.mental' => 'Mental',
+			'challenge.dcMethods.random' => 'Random',
+			'challenge.dcMethods.easy' => 'Easy',
+			'challenge.dcMethods.hard' => 'Hard',
+			'challenge.dcMethods.balanced' => 'Balanced',
+			'challenge.chances.veryUnlikely' => 'Very Unlikely',
+			'challenge.chances.unlikely' => 'Unlikely',
+			'challenge.chances.possible' => 'Possible',
+			'challenge.chances.evenOdds' => 'Even Odds',
+			'challenge.chances.likely' => 'Likely',
+			'challenge.chances.veryLikely' => 'Very Likely',
+			'challenge.chances.almostCertain' => 'Almost Certain',
+			'challenge.results.fullTitle' => 'Challenge',
+			'challenge.results.dcTitle' => 'DC',
+			'challenge.results.quickDcTitle' => 'Quick DC',
+			'challenge.results.physicalTitle' => 'Physical Challenge',
+			'challenge.results.mentalTitle' => 'Mental Challenge',
+			'challenge.results.percentTitle' => '% Chance',
+			'challenge.results.dc' => ({required Object dc}) => 'DC ${dc}',
+			'challenge.results.dcMethod' => ({required Object method, required Object dice}) => '${method} (${dice})',
+			'challenge.results.dcWithMethod' => ({required Object dc, required Object method}) => 'DC ${dc} (${method})',
+			'challenge.results.skill' => ({required Object skill, required Object dc}) => '${skill} (DC ${dc})',
+			'challenge.results.full' => ({required Object physical, required Object physicalDc, required Object mental, required Object mentalDc}) => '${physical} (DC ${physicalDc}) OR ${mental} (DC ${mentalDc})',
+			'challenge.results.percentRange' => ({required Object min, required Object max}) => '${min}-${max}%',
+			'challenge.display.roll' => ({required Object roll}) => 'Roll: ${roll}',
+			'challenge.display.method' => ({required Object method}) => '(${method})',
+			'challenge.dialog.title' => 'Challenge',
+			'challenge.dialog.procedureTitle' => 'Challenge Procedure',
+			'challenge.dialog.procedure' => '1. Roll Physical + Mental challenge with DCs\n2. Create a situation where both make sense\n3. Choose ONE path - only need to pass one!\n4. Fail = Pay The Price (may lock out other option)',
+			'challenge.dialog.fullChallenge' => 'Full Challenge',
+			'challenge.dialog.fullChallengeHint' => 'Rolls 1 Physical + 1 Mental with separate DCs for each:',
+			'challenge.dialog.randomDcs' => 'Random DCs',
+			'challenge.dialog.randomDcsHint' => '1d10 each',
+			'challenge.dialog.easyDcs' => 'Easy DCs',
+			'challenge.dialog.easyDcsHint' => 'advantage',
+			'challenge.dialog.hardDcs' => 'Hard DCs',
+			'challenge.dialog.hardDcsHint' => 'disadvantage',
+			'challenge.dialog.dcMethods' => 'DC Methods',
+			'challenge.dialog.dcMethodsHint' => '5 ways to generate a DC:',
+			'challenge.dialog.quickDc' => 'Quick DC',
+			'challenge.dialog.randomDc' => 'Random DC',
+			'challenge.dialog.balancedDc' => 'Balanced DC',
+			'challenge.dialog.balancedDcHint' => '1d100 bell',
+			'challenge.dialog.easyDc' => 'Easy DC',
+			'challenge.dialog.hardDc' => 'Hard DC',
+			'challenge.dialog.middleDcs' => 'middle DCs',
+			'challenge.dialog.lowerDc' => 'lower DC',
+			'challenge.dialog.higherDc' => 'higher DC',
+			'challenge.dialog.individualSkills' => 'Individual Skills',
+			'challenge.dialog.skillsHint' => ({required Object first, required Object second, required Object third}) => '${first}, ${second}, ${third}...',
+			'challenge.dialog.examples' => 'Examples',
+			'challenge.dialog.example' => ({required InlineSpan physical, required InlineSpan mental, required InlineSpan scenario}) => TextSpan(children: [ physical, const TextSpan(text: ' or '), mental, const TextSpan(text: ' - '), scenario, ]), 
+			'challenge.dialog.scenarios.elusiveCreature' => 'Capture an elusive creature',
+			'challenge.dialog.scenarios.natives' => 'Communicate with natives',
+			'challenge.dialog.scenarios.martialArts' => 'Display martial arts/tai chi',
 			'common.cancel' => 'Cancel',
 			'common.close' => 'Close',
 			'common.retry' => 'Retry',
@@ -3697,6 +4092,8 @@ extension on Translations {
 			'home.buttons.scene' => 'Scene',
 			'home.buttons.expect' => 'Expect',
 			'home.buttons.scale' => 'Scale',
+			_ => null,
+		} ?? switch (path) {
 			'home.buttons.interrupt' => 'Interrupt',
 			'home.buttons.meaning' => 'Meaning',
 			'home.buttons.name' => 'Name',
@@ -3773,8 +4170,6 @@ extension on Translations {
 			'payThePrice.dialog.twistChips.0' => 'Benefits Enemy',
 			'payThePrice.dialog.twistChips.1' => 'Assumption False',
 			'payThePrice.dialog.twistChips.2' => 'Dark Secret',
-			_ => null,
-		} ?? switch (path) {
 			'payThePrice.dialog.twistChips.3' => 'Enemy Allies',
 			'payThePrice.dialog.twistChips.4' => 'Common Goal',
 			'payThePrice.dialog.twistChips.5' => 'Diversion',
