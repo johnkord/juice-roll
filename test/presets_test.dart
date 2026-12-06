@@ -872,7 +872,7 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollPhysicalChallenge();
 
-      expect(result.skill.isNotEmpty, isTrue);
+      expect(result.skillName(t).isNotEmpty, isTrue);
       expect(result.challengeType, equals(ChallengeType.physical));
       expect(result.suggestedDc, inInclusiveRange(8, 17));
     });
@@ -881,7 +881,7 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollMentalChallenge();
 
-      expect(result.skill.isNotEmpty, isTrue);
+      expect(result.skillName(t).isNotEmpty, isTrue);
       expect(result.challengeType, equals(ChallengeType.mental));
       expect(result.suggestedDc, inInclusiveRange(8, 17));
     });
@@ -890,12 +890,12 @@ void main() {
       final challenge = Challenge(RollEngine(SeededRandom(42)));
       final result = challenge.rollFullChallenge();
 
-      expect(result.physicalSkill.isNotEmpty, isTrue);
-      expect(result.mentalSkill.isNotEmpty, isTrue);
+      expect(result.physicalSkillName(t).isNotEmpty, isTrue);
+      expect(result.mentalSkillName(t).isNotEmpty, isTrue);
       expect(result.physicalDc, inInclusiveRange(8, 17));
       expect(result.mentalDc, inInclusiveRange(8, 17));
-      expect(Challenge.physicalChallenges, contains(result.physicalSkill));
-      expect(Challenge.mentalChallenges, contains(result.mentalSkill));
+      expect(t.challenge.physicalSkills, contains(result.physicalSkillName(t)));
+      expect(t.challenge.mentalSkills, contains(result.mentalSkillName(t)));
     });
 
     test('rollDc returns valid DC with different skews', () {
@@ -904,17 +904,17 @@ void main() {
       // Test random DC
       final randomDc = challenge.rollDc();
       expect(randomDc.dc, inInclusiveRange(8, 17));
-      expect(randomDc.method, contains('Random'));
+      expect(randomDc.method.label(t), contains('Random'));
       
       // Test easy DC (advantage)
       final easyDc = challenge.rollDc(skew: DcSkew.advantage);
       expect(easyDc.dc, inInclusiveRange(8, 17));
-      expect(easyDc.method, contains('Easy'));
+      expect(easyDc.method.label(t), contains('Easy'));
       
       // Test hard DC (disadvantage)
       final hardDc = challenge.rollDc(skew: DcSkew.disadvantage);
       expect(hardDc.dc, inInclusiveRange(8, 17));
-      expect(hardDc.method, contains('Hard'));
+      expect(hardDc.method.label(t), contains('Hard'));
     });
 
     test('rollBalancedDc returns valid DC using bell curve', () {
@@ -922,7 +922,7 @@ void main() {
       final result = challenge.rollBalancedDc();
 
       expect(result.dc, inInclusiveRange(8, 17));
-      expect(result.method, contains('Balanced'));
+      expect(result.method.label(t), contains('Balanced'));
     });
   });
 
