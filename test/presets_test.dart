@@ -1050,13 +1050,13 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateName();
 
-      expect(result.dungeonType.isNotEmpty, isTrue);
-      expect(result.descriptionWord.isNotEmpty, isTrue);
-      expect(result.subject.isNotEmpty, isTrue);
-      expect(result.name, contains(' of the '));
-      expect(DungeonGenerator.dungeonTypes, contains(result.dungeonType));
-      expect(DungeonGenerator.dungeonDescriptions, contains(result.descriptionWord));
-      expect(DungeonGenerator.dungeonSubjects, contains(result.subject));
+      expect(result.typeName(t).isNotEmpty, isTrue);
+      expect(result.descriptionName(t).isNotEmpty, isTrue);
+      expect(result.subjectName(t).isNotEmpty, isTrue);
+      expect(result.displayName(t), contains(' of the '));
+      expect(t.dungeon.names.types, contains(result.typeName(t)));
+      expect(t.dungeon.names.descriptions, contains(result.descriptionName(t)));
+      expect(t.dungeon.names.subjects, contains(result.subjectName(t)));
     });
 
     test('generateNextArea returns valid area with entering phase', () {
@@ -1064,8 +1064,8 @@ void main() {
       final result = dungeon.generateNextArea(isEntering: true);
 
       expect(result.phase, equals(DungeonPhase.entering));
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(DungeonGenerator.areaTypes, contains(result.areaType));
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(DungeonAreaType.rows, contains(result.areaType));
       expect(result.chosenRoll, inInclusiveRange(1, 10));
     });
 
@@ -1074,8 +1074,8 @@ void main() {
       final result = dungeon.generateNextArea(isEntering: false);
 
       expect(result.phase, equals(DungeonPhase.exploring));
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(DungeonGenerator.areaTypes, contains(result.areaType));
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(DungeonAreaType.rows, contains(result.areaType));
     });
 
     test('generateNextArea detects doubles for phase change', () {
@@ -1099,9 +1099,9 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generatePassage();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Passage'));
-      expect(DungeonGenerator.passageTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Passage'));
+      expect(t.dungeon.passages, contains(result.resultName(t)));
     });
 
     test('generatePassage respects die size', () {
@@ -1120,26 +1120,26 @@ void main() {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateCondition();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Condition'));
-      expect(DungeonGenerator.roomConditions, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Condition'));
+      expect(t.dungeon.conditions, contains(result.resultName(t)));
     });
 
     test('generateFullArea returns area and condition', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.generateFullArea();
 
-      expect(result.area.areaType.isNotEmpty, isTrue);
-      expect(result.condition.result.isNotEmpty, isTrue);
+      expect(result.area.areaName(t).isNotEmpty, isTrue);
+      expect(result.condition.resultName(t).isNotEmpty, isTrue);
     });
 
     test('rollEncounterType returns valid encounter', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollEncounterType();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Encounter'));
-      expect(DungeonGenerator.encounterTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Encounter'));
+      expect(DungeonEncounterType.values, contains(result.encounterType));
     });
 
     test('rollEncounterType uses d6 when lingering', () {
@@ -1147,69 +1147,69 @@ void main() {
       final result = dungeon.rollEncounterType(isLingering: true);
 
       expect(result.roll, inInclusiveRange(1, 6));
-      expect(result.description, contains('d6'));
+      expect(result.title(t), contains('d6'));
     });
 
     test('rollMonsterDescription returns valid monster', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollMonsterDescription();
 
-      expect(result.descriptor.isNotEmpty, isTrue);
-      expect(result.ability.isNotEmpty, isTrue);
-      expect(DungeonGenerator.monsterDescriptors, contains(result.descriptor));
-      expect(DungeonGenerator.monsterAbilities, contains(result.ability));
+      expect(result.descriptorName(t).isNotEmpty, isTrue);
+      expect(result.abilityName(t).isNotEmpty, isTrue);
+      expect(t.dungeon.monster.descriptors, contains(result.descriptorName(t)));
+      expect(t.dungeon.monster.abilities, contains(result.abilityName(t)));
     });
 
     test('rollTrap returns valid trap', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrap();
 
-      expect(result.action.isNotEmpty, isTrue);
-      expect(result.subject.isNotEmpty, isTrue);
-      expect(DungeonGenerator.trapActions, contains(result.action));
-      expect(DungeonGenerator.trapSubjects, contains(result.subject));
+      expect(result.actionName(t).isNotEmpty, isTrue);
+      expect(result.subjectName(t).isNotEmpty, isTrue);
+      expect(t.dungeon.trap.actions, contains(result.actionName(t)));
+      expect(t.dungeon.trap.subjects, contains(result.subjectName(t)));
     });
 
     test('rollTrapProcedure returns trap with DC when searching', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrapProcedure(isSearching: true);
 
-      expect(result.trap.action.isNotEmpty, isTrue);
-      expect(result.trap.subject.isNotEmpty, isTrue);
+      expect(result.trap.actionName(t).isNotEmpty, isTrue);
+      expect(result.trap.subjectName(t).isNotEmpty, isTrue);
       expect(result.dc, inInclusiveRange(8, 17));
       expect(result.isSearching, isTrue);
-      expect(result.passOutcome, equals('AVOID'));
-      expect(result.failOutcome, equals('LOCATE'));
+      expect(result.passOutcome.label(t), equals('AVOID'));
+      expect(result.failOutcome.label(t), equals('LOCATE'));
     });
 
     test('rollTrapProcedure returns trap with DC when not searching', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollTrapProcedure(isSearching: false);
 
-      expect(result.trap.action.isNotEmpty, isTrue);
-      expect(result.trap.subject.isNotEmpty, isTrue);
+      expect(result.trap.actionName(t).isNotEmpty, isTrue);
+      expect(result.trap.subjectName(t).isNotEmpty, isTrue);
       expect(result.dc, inInclusiveRange(8, 17));
       expect(result.isSearching, isFalse);
-      expect(result.passOutcome, equals('LOCATE'));
-      expect(result.failOutcome, equals('TRIGGER'));
+      expect(result.passOutcome.label(t), equals('LOCATE'));
+      expect(result.failOutcome.label(t), equals('TRIGGER'));
     });
 
     test('rollFeature returns valid feature', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollFeature();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Feature'));
-      expect(DungeonGenerator.featureTypes, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Feature'));
+      expect(t.dungeon.features, contains(result.resultName(t)));
     });
 
     test('rollNaturalHazard returns valid hazard from Wilderness table', () {
       final dungeon = DungeonGenerator(RollEngine(SeededRandom(42)));
       final result = dungeon.rollNaturalHazard();
 
-      expect(result.result.isNotEmpty, isTrue);
-      expect(result.detailType, equals('Natural Hazard'));
-      expect(t.wilderness.naturalHazards, contains(result.result));
+      expect(result.resultName(t).isNotEmpty, isTrue);
+      expect(result.kind.label(t), equals('Natural Hazard'));
+      expect(t.wilderness.naturalHazards, contains(result.resultName(t)));
     });
 
     test('rollFullEncounter expands Monster encounter', () {
@@ -1218,10 +1218,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Monster') {
+        if (result.encounterRoll.resultName(t) == 'Monster') {
           expect(result.monster, isNotNull);
-          expect(result.monster!.descriptor.isNotEmpty, isTrue);
-          expect(result.monster!.ability.isNotEmpty, isTrue);
+          expect(result.monster!.descriptorName(t).isNotEmpty, isTrue);
+          expect(result.monster!.abilityName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1234,10 +1234,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Trap') {
+        if (result.encounterRoll.resultName(t) == 'Trap') {
           expect(result.trap, isNotNull);
-          expect(result.trap!.action.isNotEmpty, isTrue);
-          expect(result.trap!.subject.isNotEmpty, isTrue);
+          expect(result.trap!.actionName(t).isNotEmpty, isTrue);
+          expect(result.trap!.subjectName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1250,9 +1250,9 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Feature') {
+        if (result.encounterRoll.resultName(t) == 'Feature') {
           expect(result.feature, isNotNull);
-          expect(result.feature!.result.isNotEmpty, isTrue);
+          expect(result.feature!.resultName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1265,10 +1265,10 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.rollFullEncounter();
         
-        if (result.encounterRoll.result == 'Natural Hazard') {
+        if (result.encounterRoll.resultName(t) == 'Natural Hazard') {
           expect(result.naturalHazard, isNotNull);
-          expect(result.naturalHazard!.result.isNotEmpty, isTrue);
-          expect(t.wilderness.naturalHazards, contains(result.naturalHazard!.result));
+          expect(result.naturalHazard!.resultName(t).isNotEmpty, isTrue);
+          expect(t.wilderness.naturalHazards, contains(result.naturalHazard!.resultName(t)));
           return;
         }
       }
@@ -1280,8 +1280,8 @@ void main() {
       final result = dungeon.generateTwoPassArea(hasFirstDoubles: false);
 
       expect(result.hadFirstDoubles, isFalse);
-      expect(result.areaType.isNotEmpty, isTrue);
-      expect(result.condition.result.isNotEmpty, isTrue);
+      expect(result.areaName(t).isNotEmpty, isTrue);
+      expect(result.condition.resultName(t).isNotEmpty, isTrue);
     });
 
     test('generateTwoPassArea uses disadvantage after first doubles', () {
@@ -1289,7 +1289,7 @@ void main() {
       final result = dungeon.generateTwoPassArea(hasFirstDoubles: true);
 
       expect(result.hadFirstDoubles, isTrue);
-      expect(result.areaType.isNotEmpty, isTrue);
+      expect(result.areaName(t).isNotEmpty, isTrue);
     });
 
     test('generateTwoPassArea detects second doubles to stop map generation', () {
@@ -1313,9 +1313,9 @@ void main() {
         final dungeon = DungeonGenerator(RollEngine(SeededRandom(seed)));
         final result = dungeon.generateTwoPassArea(hasFirstDoubles: false);
         
-        if (result.areaType == 'Passage') {
+        if (result.areaName(t) == 'Passage') {
           expect(result.passage, isNotNull);
-          expect(result.passage!.result.isNotEmpty, isTrue);
+          expect(result.passage!.resultName(t).isNotEmpty, isTrue);
           return;
         }
       }
@@ -1323,23 +1323,23 @@ void main() {
     });
 
     test('all dungeon tables have correct lengths', () {
-      expect(DungeonGenerator.areaTypes.length, equals(10));
-      expect(DungeonGenerator.passageTypes.length, equals(10));
-      expect(DungeonGenerator.roomConditions.length, equals(10));
-      expect(DungeonGenerator.dungeonTypes.length, equals(10));
-      expect(DungeonGenerator.dungeonDescriptions.length, equals(10));
-      expect(DungeonGenerator.dungeonSubjects.length, equals(10));
-      expect(DungeonGenerator.encounterTypes.length, equals(10));
-      expect(DungeonGenerator.monsterDescriptors.length, equals(10));
-      expect(DungeonGenerator.monsterAbilities.length, equals(10));
-      expect(DungeonGenerator.trapActions.length, equals(10));
-      expect(DungeonGenerator.trapSubjects.length, equals(10));
-      expect(DungeonGenerator.featureTypes.length, equals(10));
+      expect(DungeonAreaType.rows.length, equals(10));
+      expect(t.dungeon.passages.length, equals(10));
+      expect(t.dungeon.conditions.length, equals(10));
+      expect(t.dungeon.names.types.length, equals(10));
+      expect(t.dungeon.names.descriptions.length, equals(10));
+      expect(t.dungeon.names.subjects.length, equals(10));
+      expect(DungeonEncounterType.values.length, equals(10));
+      expect(t.dungeon.monster.descriptors.length, equals(10));
+      expect(t.dungeon.monster.abilities.length, equals(10));
+      expect(t.dungeon.trap.actions.length, equals(10));
+      expect(t.dungeon.trap.subjects.length, equals(10));
+      expect(t.dungeon.features.length, equals(10));
     });
 
     test('DungeonPhase has correct display text', () {
-      expect(DungeonPhase.entering.displayText, equals('Entering (1d10@-)'));
-      expect(DungeonPhase.exploring.displayText, equals('Exploring (1d10@+)'));
+      expect(DungeonPhase.entering.displayText(t), equals('Entering (1d10@-)'));
+      expect(DungeonPhase.exploring.displayText(t), equals('Exploring (1d10@+)'));
     });
   });
 

@@ -43,6 +43,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	// Translations
 	late final Translations$about$en about = Translations$about$en.internal(_root);
 	late final Translations$common$en common = Translations$common$en.internal(_root);
+	late final Translations$dungeon$en dungeon = Translations$dungeon$en.internal(_root);
 	late final Translations$home$en home = Translations$home$en.internal(_root);
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
@@ -118,6 +119,82 @@ class Translations$common$en {
 	///
 	/// en: '{date} at {time}'
 	String dateAtTime({required Object date, required Object time}) => '${date} at ${time}';
+}
+
+// Path: dungeon
+class Translations$dungeon$en {
+	Translations$dungeon$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon Next Area table, d10. Passage is rolled on both 1 and 10. smallChamber1Door is also the dead end every unrevealed path becomes when a two-pass map stops.
+	late final Translations$dungeon$areaTypes$en areaTypes = Translations$dungeon$areaTypes$en.internal(_root);
+
+	/// Dungeon passage table, d10 (d6 for linear dungeons), rows in roll order. Shown after "Passage: ".
+	List<String> get passages => [
+		'Dead End',
+		'Narrow Crawlspace',
+		'Bridge',
+		'Long',
+		'Wide',
+		'Expected',
+		'Right Angle Turn',
+		'Side Passage',
+		'3-Way Intersection',
+		'4-Way Intersection',
+	];
+
+	/// Dungeon room condition table, d10 (d6 for unoccupied rooms), from worst to best. Shown after "Condition: " and in parentheses after an area.
+	List<String> get conditions => [
+		'Partially Collapsed',
+		'Holes in Floor',
+		'Flooded',
+		'Ashes / Burned',
+		'Damaged',
+		'Expected',
+		'Stripped Bare',
+		'Used as Campsite',
+		'Converted to Other Use',
+		'Pristine',
+	];
+
+	late final Translations$dungeon$names$en names = Translations$dungeon$names$en.internal(_root);
+
+	/// Dungeon encounter table, d10 (d6 when lingering), in roll order.
+	late final Translations$dungeon$encounters$en encounters = Translations$dungeon$encounters$en.internal(_root);
+
+	late final Translations$dungeon$monster$en monster = Translations$dungeon$monster$en.internal(_root);
+	late final Translations$dungeon$trap$en trap = Translations$dungeon$trap$en.internal(_root);
+
+	/// Dungeon feature table, d10.
+	List<String> get features => [
+		'Library',
+		'Mural',
+		'Mushrooms',
+		'Prison',
+		'Runes',
+		'Shrine',
+		'Storage',
+		'Vault',
+		'Well',
+		'Workshop',
+	];
+
+	/// Names of single dungeon tables. Used in result titles: results.detailTitle and results.detailWithDice.
+	late final Translations$dungeon$detailKinds$en detailKinds = Translations$dungeon$detailKinds$en.internal(_root);
+
+	/// One-pass map phases: entering rolls with disadvantage until doubles, then exploring rolls with advantage.
+	late final Translations$dungeon$phases$en phases = Translations$dungeon$phases$en.internal(_root);
+
+	/// Trap procedure outcomes. Uppercase in the reference rules: keep them short and emphatic.
+	late final Translations$dungeon$trapOutcomes$en trapOutcomes = Translations$dungeon$trapOutcomes$en.internal(_root);
+
+	late final Translations$dungeon$trapOutcomeDescriptions$en trapOutcomeDescriptions = Translations$dungeon$trapOutcomeDescriptions$en.internal(_root);
+	late final Translations$dungeon$results$en results = Translations$dungeon$results$en.internal(_root);
+	late final Translations$dungeon$display$en display = Translations$dungeon$display$en.internal(_root);
+	late final Translations$dungeon$dialog$en dialog = Translations$dungeon$dialog$en.internal(_root);
 }
 
 // Path: home
@@ -391,6 +468,608 @@ class Translations$common$relativeTime$en {
 		one: '${n}d ago',
 		other: '${n}d ago',
 	);
+}
+
+// Path: dungeon.areaTypes
+class Translations$dungeon$areaTypes$en {
+	Translations$dungeon$areaTypes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Small Chamber: 3 Doors'
+	String get smallChamber3Doors => 'Small Chamber: 3 Doors';
+
+	/// en: 'Large Chamber: 3 Doors'
+	String get largeChamber3Doors => 'Large Chamber: 3 Doors';
+
+	/// en: 'Small Chamber: 2 Doors'
+	String get smallChamber2Doors => 'Small Chamber: 2 Doors';
+
+	/// en: 'Small Chamber: 1 Door'
+	String get smallChamber1Door => 'Small Chamber: 1 Door';
+
+	/// en: 'Locked Door'
+	String get lockedDoor => 'Locked Door';
+
+	/// en: 'Known / Expected'
+	String get knownExpected => 'Known / Expected';
+
+	/// en: 'Exit / Stairs'
+	String get exitStairs => 'Exit / Stairs';
+
+	/// en: 'Connection to Previous Area'
+	String get connection => 'Connection to Previous Area';
+}
+
+// Path: dungeon.names
+class Translations$dungeon$names$en {
+	Translations$dungeon$names$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon name, first d10: the kind of place. Joined by names.full.
+	List<String> get types => [
+		'Catacombs',
+		'Cavern',
+		'Crypt',
+		'Fortress',
+		'Hideout',
+		'Lair',
+		'Mine',
+		'Ruins',
+		'Sanctuary',
+		'Temple',
+	];
+
+	/// Dungeon name, second d10: an adjective for the subject. Joined by names.full.
+	List<String> get descriptions => [
+		'Bloodstained',
+		'Chaotic',
+		'Endless',
+		'Fallen',
+		'Forbidden',
+		'Forgotten',
+		'Shattered',
+		'Shrouded',
+		'Silent',
+		'Unknown',
+	];
+
+	/// Dungeon name, third d10: a noun. Joined by names.full.
+	List<String> get subjects => [
+		'Blades',
+		'Blight',
+		'Darkness',
+		'Fury',
+		'Lies',
+		'Madness',
+		'Mist',
+		'Prophecy',
+		'Runes',
+		'Terror',
+	];
+
+	/// Dungeon name, e.g. "Ruins of the Shattered Lies". Words are rolled at random, so pick forms that read well together.
+	///
+	/// en: '{type} of the {description} {subject}'
+	String full({required Object type, required Object description, required Object subject}) => '${type} of the ${description} ${subject}';
+}
+
+// Path: dungeon.encounters
+class Translations$dungeon$encounters$en {
+	Translations$dungeon$encounters$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Monster'
+	String get monster => 'Monster';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+
+	/// en: 'Challenge'
+	String get challenge => 'Challenge';
+
+	/// en: 'Immersion'
+	String get immersion => 'Immersion';
+
+	/// en: 'Safety'
+	String get safety => 'Safety';
+
+	/// en: 'Known'
+	String get known => 'Known';
+
+	/// en: 'Trap'
+	String get trap => 'Trap';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Key'
+	String get key => 'Key';
+
+	/// en: 'Treasure'
+	String get treasure => 'Treasure';
+}
+
+// Path: dungeon.monster
+class Translations$dungeon$monster$en {
+	Translations$dungeon$monster$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon monster table, column 1, d10: what the creature is like. Joined by monster.full.
+	List<String> get descriptors => [
+		'Agile',
+		'Beast',
+		'Clothed',
+		'Composite',
+		'Decayed',
+		'Elemental',
+		'Inscribed',
+		'Intimidating',
+		'Levitating',
+		'Nightmarish',
+	];
+
+	/// Dungeon monster table, column 2, d10: its special ability. Joined by monster.full.
+	List<String> get abilities => [
+		'Climb',
+		'Detect',
+		'Drain',
+		'Entangle',
+		'Illusion',
+		'Immune',
+		'Magic',
+		'Paralyze',
+		'Pierce',
+		'Ranged',
+	];
+
+	/// A dungeon monster, e.g. "Agile creature with Climb".
+	///
+	/// en: '{descriptor} creature with {ability}'
+	String full({required Object descriptor, required Object ability}) => '${descriptor} creature with ${ability}';
+}
+
+// Path: dungeon.trap
+class Translations$dungeon$trap$en {
+	Translations$dungeon$trap$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Dungeon trap table, column 1, d10: what the trap does. Joined by trap.full.
+	List<String> get actions => [
+		'Ambush',
+		'Collapse',
+		'Divert',
+		'Imitate',
+		'Lure',
+		'Obscure',
+		'Summon',
+		'Surprise',
+		'Surround',
+		'Trigger',
+	];
+
+	/// Dungeon trap table, column 2, d10: what it involves. Joined by trap.full.
+	List<String> get subjects => [
+		'Alarm',
+		'Barrier',
+		'Decay',
+		'Denizen',
+		'Fall',
+		'Fire',
+		'Light',
+		'Path',
+		'Poison',
+		'Projectile',
+	];
+
+	/// A dungeon trap, e.g. "Ambush trap with Fire".
+	///
+	/// en: '{action} trap with {subject}'
+	String full({required Object action, required Object subject}) => '${action} trap with ${subject}';
+}
+
+// Path: dungeon.detailKinds
+class Translations$dungeon$detailKinds$en {
+	Translations$dungeon$detailKinds$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Condition'
+	String get condition => 'Condition';
+
+	/// en: 'Encounter'
+	String get encounter => 'Encounter';
+
+	/// en: 'Feature'
+	String get feature => 'Feature';
+
+	/// en: 'Natural Hazard'
+	String get naturalHazard => 'Natural Hazard';
+}
+
+// Path: dungeon.phases
+class Translations$dungeon$phases$en {
+	Translations$dungeon$phases$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Entering'
+	String get entering => 'Entering';
+
+	/// en: 'Exploring'
+	String get exploring => 'Exploring';
+}
+
+// Path: dungeon.trapOutcomes
+class Translations$dungeon$trapOutcomes$en {
+	Translations$dungeon$trapOutcomes$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'AVOID'
+	String get avoid => 'AVOID';
+
+	/// en: 'LOCATE'
+	String get locate => 'LOCATE';
+
+	/// en: 'TRIGGER'
+	String get trigger => 'TRIGGER';
+}
+
+// Path: dungeon.trapOutcomeDescriptions
+class Translations$dungeon$trapOutcomeDescriptions$en {
+	Translations$dungeon$trapOutcomeDescriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'You find the trap and completely bypass it. No issues.'
+	String get avoid => 'You find the trap and completely bypass it. No issues.';
+
+	/// en: 'You find the trap but must disarm or bypass it.'
+	String get locate => 'You find the trap but must disarm or bypass it.';
+
+	/// en: 'You trigger the trap and suffer the consequences.'
+	String get trigger => 'You trigger the trap and suffer the consequences.';
+}
+
+// Path: dungeon.results
+class Translations$dungeon$results$en {
+	Translations$dungeon$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dungeon Name'
+	String get nameTitle => 'Dungeon Name';
+
+	/// {dice} is a formula like 1d10@-.
+	///
+	/// en: '{phase} ({dice})'
+	String phaseWithDice({required Object phase, required Object dice}) => '${phase} (${dice})';
+
+	/// {phase} is results.phaseWithDice, e.g. "Entering (1d10@-)".
+	///
+	/// en: 'Dungeon Area ({phase})'
+	String areaTitle({required Object phase}) => 'Dungeon Area (${phase})';
+
+	/// en: 'Dungeon Area'
+	String get fullAreaTitle => 'Dungeon Area';
+
+	/// Title of a single dungeon table roll without dice. {kind} is from detailKinds.
+	///
+	/// en: 'Dungeon {kind}'
+	String detailTitle({required Object kind}) => 'Dungeon ${kind}';
+
+	/// Title of a single dungeon table roll, e.g. "Passage (d6@+)". {kind} is from detailKinds.
+	///
+	/// en: '{kind} ({dice})'
+	String detailWithDice({required Object kind, required Object dice}) => '${kind} (${dice})';
+
+	/// en: 'Dungeon Monster'
+	String get monsterTitle => 'Dungeon Monster';
+
+	/// en: 'Dungeon Trap'
+	String get trapTitle => 'Dungeon Trap';
+
+	/// en: 'Dungeon Encounter'
+	String get encounterTitle => 'Dungeon Encounter';
+
+	/// en: 'Trap Procedure'
+	String get trapProcedureTitle => 'Trap Procedure';
+
+	late final Translations$dungeon$results$twoPassTitle$en twoPassTitle = Translations$dungeon$results$twoPassTitle$en.internal(_root);
+
+	/// An area with the passage rolled for it, e.g. "Passage: Long".
+	///
+	/// en: '{area}: {passage}'
+	String withPassage({required Object area, required Object passage}) => '${area}: ${passage}';
+
+	/// en: '{text} (DOUBLES! Switch to Exploring)'
+	String doublesSwitch({required Object text}) => '${text} (DOUBLES! Switch to Exploring)';
+
+	/// Appended to an area when both dice match.
+	///
+	/// en: '{text} (DOUBLES!)'
+	String doubles({required Object text}) => '${text} (DOUBLES!)';
+
+	/// An area with its room condition, e.g. "Locked Door (Flooded)".
+	///
+	/// en: '{area} ({condition})'
+	String withCondition({required Object area, required Object condition}) => '${area} (${condition})';
+
+	/// A two-pass area reached through a passage.
+	///
+	/// en: '{text} via {passage}'
+	String via({required Object text, required Object passage}) => '${text} via ${passage}';
+
+	/// {deadEnd} is areaTypes.smallChamber1Door.
+	///
+	/// en: '{text} [2nd DOUBLES - All unrevealed paths become {deadEnd}]'
+	String secondDoubles({required Object text, required Object deadEnd}) => '${text} [2nd DOUBLES - All unrevealed paths become ${deadEnd}]';
+
+	/// en: '{text} [DOUBLES - Switch to @- for remaining areas]'
+	String firstDoubles({required Object text}) => '${text} [DOUBLES - Switch to @- for remaining areas]';
+
+	/// An encounter type with the roll that describes it, e.g. "Trap: Ambush trap with Fire".
+	///
+	/// en: '{encounter}: {detail}'
+	String withDetail({required Object encounter, required Object detail}) => '${encounter}: ${detail}';
+
+	/// en: 'Perception DC {dc}'
+	String perceptionDc({required Object dc}) => 'Perception DC ${dc}';
+
+	/// en: 'Perception DC {dc} (Easy)'
+	String perceptionDcEasy({required Object dc}) => 'Perception DC ${dc} (Easy)';
+
+	/// en: 'Perception DC {dc} (Hard)'
+	String perceptionDcHard({required Object dc}) => 'Perception DC ${dc} (Hard)';
+
+	/// en: 'Searching (10 min, @+): Pass={pass}, Fail={fail}'
+	String searching({required Object pass, required Object fail}) => 'Searching (10 min, @+): Pass=${pass}, Fail=${fail}';
+
+	/// {pass} and {fail} are from trapOutcomes.
+	///
+	/// en: 'Passive Perception: Pass={pass}, Fail={fail}'
+	String passive({required Object pass, required Object fail}) => 'Passive Perception: Pass=${pass}, Fail=${fail}';
+}
+
+// Path: dungeon.display
+class Translations$dungeon$display$en {
+	Translations$dungeon$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Encounter: {type}'
+	String encounter({required Object type}) => 'Encounter: ${type}';
+
+	/// en: 'Monster: {monster}'
+	String monster({required Object monster}) => 'Monster: ${monster}';
+
+	/// en: 'Trap: {trap}'
+	String trap({required Object trap}) => 'Trap: ${trap}';
+
+	/// en: '🎲 DOUBLES!'
+	String get doubles => '🎲 DOUBLES!';
+
+	/// en: 'Passage: {passage}'
+	String passage({required Object passage}) => 'Passage: ${passage}';
+
+	/// en: 'Condition: {condition}'
+	String condition({required Object condition}) => 'Condition: ${condition}';
+
+	/// en: '⚡ Secret/Treasure!'
+	String get secretTreasure => '⚡ Secret/Treasure!';
+
+	/// en: 'DC {dc}'
+	String dc({required Object dc}) => 'DC ${dc}';
+}
+
+// Path: dungeon.dialog
+class Translations$dungeon$dialog$en {
+	Translations$dungeon$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dungeon Generator'
+	String get title => 'Dungeon Generator';
+
+	/// en: 'Reset dungeon map'
+	String get resetTooltip => 'Reset dungeon map';
+
+	/// Sticky header that shows which die to roll next.
+	late final Translations$dungeon$dialog$status$en status = Translations$dungeon$dialog$status$en.internal(_root);
+
+	/// Tiny checkbox labels in the header: first and second doubles of a two-pass map.
+	///
+	/// en: '1st'
+	String get firstDoubles => '1st';
+
+	/// en: '2nd'
+	String get secondDoubles => '2nd';
+
+	/// en: 'Dungeon Name'
+	String get nameSection => 'Dungeon Name';
+
+	/// en: 'Generate Name (3d10)'
+	String get generateName => 'Generate Name (3d10)';
+
+	/// en: '[Dungeon] of the [Description] [Subject]'
+	String get generateNameHint => '[Dungeon] of the [Description] [Subject]';
+
+	/// en: 'Map Generation'
+	String get mapSection => 'Map Generation';
+
+	/// en: 'One-Pass'
+	String get onePass => 'One-Pass';
+
+	/// en: 'Two-Pass'
+	String get twoPass => 'Two-Pass';
+
+	/// en: 'Two-Pass: Pre-generate map, then explore • Start 1d10@+ → 1st doubles → 1d10@- • 2nd doubles → STOP (remaining = dead ends) • Roll encounters during exploration phase'
+	String get twoPassInfo => 'Two-Pass: Pre-generate map, then explore\n• Start 1d10@+ → 1st doubles → 1d10@-\n• 2nd doubles → STOP (remaining = dead ends)\n• Roll encounters during exploration phase';
+
+	/// en: 'One-Pass: Explore as you generate • Start 1d10@- → doubles → switch to 1d10@+ • Roll encounters as you enter each room • Mimics "Skyrim" style: long way in, shortcut out'
+	String get onePassInfo => 'One-Pass: Explore as you generate\n• Start 1d10@- → doubles → switch to 1d10@+\n• Roll encounters as you enter each room\n• Mimics "Skyrim" style: long way in, shortcut out';
+
+	/// en: 'Next Area'
+	String get nextArea => 'Next Area';
+
+	/// {dice} is a formula like 1d10@+.
+	///
+	/// en: 'Layout only ({dice})'
+	String layoutOnly({required Object dice}) => 'Layout only (${dice})';
+
+	/// en: 'Area + Passage if applicable'
+	String get areaAndPassage => 'Area + Passage if applicable';
+
+	/// {deadEnd} is areaTypes.smallChamber1Door.
+	///
+	/// en: '🎲 2nd DOUBLES! STOP MAP GENERATION All remaining paths → {deadEnd}'
+	String secondDoublesStop({required Object deadEnd}) => '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → ${deadEnd}';
+
+	/// en: '🎲 1st DOUBLES! Switching to @- for remaining areas'
+	String get firstDoublesSwitch => '🎲 1st DOUBLES! Switching to @- for remaining areas';
+
+	/// en: '🎲 DOUBLES! Switched to Exploring phase (@+)'
+	String get doublesExploring => '🎲 DOUBLES! Switched to Exploring phase (@+)';
+
+	/// en: 'Full Area + Condition'
+	String get fullArea => 'Full Area + Condition';
+
+	/// en: 'Area + Condition (no encounters)'
+	String get fullAreaTwoPassHint => 'Area + Condition (no encounters)';
+
+	/// en: 'Area + Condition + Passage'
+	String get fullAreaHint => 'Area + Condition + Passage';
+
+	/// en: 'Passage'
+	String get passage => 'Passage';
+
+	/// en: 'Manual passage roll ({dice})'
+	String passageHint({required Object dice}) => 'Manual passage roll (${dice})';
+
+	/// en: 'Condition'
+	String get condition => 'Condition';
+
+	/// en: 'Room state ({dice})'
+	String conditionHint({required Object dice}) => 'Room state (${dice})';
+
+	/// en: 'Passage/Condition Settings'
+	String get passageSettings => 'Passage/Condition Settings';
+
+	/// en: 'd6 = Linear/Unoccupied • d10 = Branching/Occupied @- = Smaller/Worse • @+ = Larger/Better'
+	String get passageSettingsHint => 'd6 = Linear/Unoccupied  •  d10 = Branching/Occupied\n@- = Smaller/Worse  •  @+ = Larger/Better';
+
+	/// en: 'Dungeon Encounter'
+	String get encounterSection => 'Dungeon Encounter';
+
+	/// Shorthand from the reference sheet: every 10 minutes roll 1d6 (natural hazard d6); trap: 10 minutes active perception with advantage avoids or locates, passive perception locates or triggers.
+	///
+	/// en: '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T'
+	String get encounterHeading => '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T';
+
+	/// en: 'd6 = Lingering 10+ min in unsafe area d10 = Entering area first time @+ = Better Encounters, @- = Worse'
+	String get encounterSettingsHint => 'd6 = Lingering 10+ min in unsafe area\nd10 = Entering area first time\n@+ = Better Encounters, @- = Worse';
+
+	/// en: 'd6 Linger'
+	String get linger => 'd6 Linger';
+
+	/// en: 'd10 Entry'
+	String get entry => 'd10 Entry';
+
+	/// en: 'Encounter Type'
+	String get encounterType => 'Encounter Type';
+
+	/// en: 'What do you find? ({dice})'
+	String encounterTypeHint({required Object dice}) => 'What do you find? (${dice})';
+
+	/// en: 'Full Encounter'
+	String get fullEncounter => 'Full Encounter';
+
+	/// en: 'Type + Monster/Trap/Feature if applicable'
+	String get fullEncounterHint => 'Type + Monster/Trap/Feature if applicable';
+
+	/// en: 'Encounter Details'
+	String get detailsSection => 'Encounter Details';
+
+	/// en: 'Monster (2d10)'
+	String get monster => 'Monster (2d10)';
+
+	/// en: 'Descriptor + Ability'
+	String get monsterHint => 'Descriptor + Ability';
+
+	/// en: 'Trap (2d10)'
+	String get trap => 'Trap (2d10)';
+
+	/// en: 'Action + Subject'
+	String get trapHint => 'Action + Subject';
+
+	/// en: 'Trap Procedure (Searching)'
+	String get trapSearching => 'Trap Procedure (Searching)';
+
+	/// en: 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate'
+	String get trapSearchingHint => 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate';
+
+	/// en: 'Trap Procedure (Passive)'
+	String get trapPassive => 'Trap Procedure (Passive)';
+
+	/// en: 'Trap + DC (Passive): Pass=Locate, Fail=Trigger'
+	String get trapPassiveHint => 'Trap + DC (Passive): Pass=Locate, Fail=Trigger';
+
+	/// en: 'Feature (1d10)'
+	String get feature => 'Feature (1d10)';
+
+	/// The first rows of the features table.
+	///
+	/// en: 'Library, Mural, Mushrooms, Prison...'
+	String get featureHint => 'Library, Mural, Mushrooms, Prison...';
+
+	/// en: 'Trap Procedure'
+	String get trapProcedure => 'Trap Procedure';
+
+	/// en: '1. BEFORE encounter: decide to search (10 min) or not 2. If searching: Active Perception @+ vs DC • Pass = AVOID (completely bypass) • Fail = LOCATE (must disarm/bypass) 3. If NOT searching: Passive Perception vs DC • Pass = LOCATE (must disarm/bypass) • Fail = TRIGGER (suffer consequences) Note: Lingering >10 min in non-Safety room = roll another encounter (d6). Only 1 action per room is "free".'
+	String get trapProcedureSteps => '1. BEFORE encounter: decide to search (10 min) or not\n2. If searching: Active Perception @+ vs DC\n   • Pass = AVOID (completely bypass)\n   • Fail = LOCATE (must disarm/bypass)\n3. If NOT searching: Passive Perception vs DC\n   • Pass = LOCATE (must disarm/bypass)\n   • Fail = TRIGGER (suffer consequences)\n\nNote: Lingering >10 min in non-Safety room = roll\nanother encounter (d6). Only 1 action per room is "free".';
+
+	/// en: 'Encounter Reference'
+	String get encounterReference => 'Encounter Reference';
+
+	/// The encounter table in two columns, shown in a monospace font. Keep the columns aligned with spaces; abbreviate long names.
+	///
+	/// en: '1: Monster 6: Known 2: Nat Hazard 7: Trap 3: Challenge 8: Feature 4: Immersion 9: Key 5: Safety 0: Treasure'
+	String get encounterReferenceTable => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure';
 }
 
 // Path: home.clearHistory
@@ -1138,6 +1817,45 @@ class Translations$wilderness$dialog$en {
 	String get rollMonsterLevelDefaultHint => '1d6+modifier with advantage/disadvantage';
 }
 
+// Path: dungeon.results.twoPassTitle
+class Translations$dungeon$results$twoPassTitle$en {
+	Translations$dungeon$results$twoPassTitle$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Two-Pass Map (1d10@+ until 1st doubles)'
+	String get beforeDoubles => 'Two-Pass Map (1d10@+ until 1st doubles)';
+
+	/// en: 'Two-Pass Map (1d10@- after 1st doubles)'
+	String get afterDoubles => 'Two-Pass Map (1d10@- after 1st doubles)';
+
+	/// en: 'Two-Pass Map (2nd DOUBLES - STOP!)'
+	String get stop => 'Two-Pass Map (2nd DOUBLES - STOP!)';
+}
+
+// Path: dungeon.dialog.status
+class Translations$dungeon$dialog$status$en {
+	Translations$dungeon$dialog$status$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '1d10@- (after 1st doubles)'
+	String get twoPassAfterDoubles => '1d10@- (after 1st doubles)';
+
+	/// en: '1d10@+ (until 1st doubles)'
+	String get twoPassBeforeDoubles => '1d10@+ (until 1st doubles)';
+
+	/// en: '1d10@- Entering (until doubles)'
+	String get entering => '1d10@- Entering (until doubles)';
+
+	/// en: '1d10@+ Exploring (after doubles)'
+	String get exploring => '1d10@+ Exploring (after doubles)';
+}
+
 // Path: home.history.details
 class Translations$home$history$details$en {
 	Translations$home$history$details$en.internal(this._root);
@@ -1238,6 +1956,230 @@ extension on Translations {
 			'common.relativeTime.hoursAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}h ago', other: '${n}h ago', ), 
 			'common.relativeTime.daysAgo' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, one: '${n}d ago', other: '${n}d ago', ), 
 			'common.dateAtTime' => ({required Object date, required Object time}) => '${date} at ${time}',
+			'dungeon.areaTypes.passage' => 'Passage',
+			'dungeon.areaTypes.smallChamber3Doors' => 'Small Chamber: 3 Doors',
+			'dungeon.areaTypes.largeChamber3Doors' => 'Large Chamber: 3 Doors',
+			'dungeon.areaTypes.smallChamber2Doors' => 'Small Chamber: 2 Doors',
+			'dungeon.areaTypes.smallChamber1Door' => 'Small Chamber: 1 Door',
+			'dungeon.areaTypes.lockedDoor' => 'Locked Door',
+			'dungeon.areaTypes.knownExpected' => 'Known / Expected',
+			'dungeon.areaTypes.exitStairs' => 'Exit / Stairs',
+			'dungeon.areaTypes.connection' => 'Connection to Previous Area',
+			'dungeon.passages.0' => 'Dead End',
+			'dungeon.passages.1' => 'Narrow Crawlspace',
+			'dungeon.passages.2' => 'Bridge',
+			'dungeon.passages.3' => 'Long',
+			'dungeon.passages.4' => 'Wide',
+			'dungeon.passages.5' => 'Expected',
+			'dungeon.passages.6' => 'Right Angle Turn',
+			'dungeon.passages.7' => 'Side Passage',
+			'dungeon.passages.8' => '3-Way Intersection',
+			'dungeon.passages.9' => '4-Way Intersection',
+			'dungeon.conditions.0' => 'Partially Collapsed',
+			'dungeon.conditions.1' => 'Holes in Floor',
+			'dungeon.conditions.2' => 'Flooded',
+			'dungeon.conditions.3' => 'Ashes / Burned',
+			'dungeon.conditions.4' => 'Damaged',
+			'dungeon.conditions.5' => 'Expected',
+			'dungeon.conditions.6' => 'Stripped Bare',
+			'dungeon.conditions.7' => 'Used as Campsite',
+			'dungeon.conditions.8' => 'Converted to Other Use',
+			'dungeon.conditions.9' => 'Pristine',
+			'dungeon.names.types.0' => 'Catacombs',
+			'dungeon.names.types.1' => 'Cavern',
+			'dungeon.names.types.2' => 'Crypt',
+			'dungeon.names.types.3' => 'Fortress',
+			'dungeon.names.types.4' => 'Hideout',
+			'dungeon.names.types.5' => 'Lair',
+			'dungeon.names.types.6' => 'Mine',
+			'dungeon.names.types.7' => 'Ruins',
+			'dungeon.names.types.8' => 'Sanctuary',
+			'dungeon.names.types.9' => 'Temple',
+			'dungeon.names.descriptions.0' => 'Bloodstained',
+			'dungeon.names.descriptions.1' => 'Chaotic',
+			'dungeon.names.descriptions.2' => 'Endless',
+			'dungeon.names.descriptions.3' => 'Fallen',
+			'dungeon.names.descriptions.4' => 'Forbidden',
+			'dungeon.names.descriptions.5' => 'Forgotten',
+			'dungeon.names.descriptions.6' => 'Shattered',
+			'dungeon.names.descriptions.7' => 'Shrouded',
+			'dungeon.names.descriptions.8' => 'Silent',
+			'dungeon.names.descriptions.9' => 'Unknown',
+			'dungeon.names.subjects.0' => 'Blades',
+			'dungeon.names.subjects.1' => 'Blight',
+			'dungeon.names.subjects.2' => 'Darkness',
+			'dungeon.names.subjects.3' => 'Fury',
+			'dungeon.names.subjects.4' => 'Lies',
+			'dungeon.names.subjects.5' => 'Madness',
+			'dungeon.names.subjects.6' => 'Mist',
+			'dungeon.names.subjects.7' => 'Prophecy',
+			'dungeon.names.subjects.8' => 'Runes',
+			'dungeon.names.subjects.9' => 'Terror',
+			'dungeon.names.full' => ({required Object type, required Object description, required Object subject}) => '${type} of the ${description} ${subject}',
+			'dungeon.encounters.monster' => 'Monster',
+			'dungeon.encounters.naturalHazard' => 'Natural Hazard',
+			'dungeon.encounters.challenge' => 'Challenge',
+			'dungeon.encounters.immersion' => 'Immersion',
+			'dungeon.encounters.safety' => 'Safety',
+			'dungeon.encounters.known' => 'Known',
+			'dungeon.encounters.trap' => 'Trap',
+			'dungeon.encounters.feature' => 'Feature',
+			'dungeon.encounters.key' => 'Key',
+			'dungeon.encounters.treasure' => 'Treasure',
+			'dungeon.monster.descriptors.0' => 'Agile',
+			'dungeon.monster.descriptors.1' => 'Beast',
+			'dungeon.monster.descriptors.2' => 'Clothed',
+			'dungeon.monster.descriptors.3' => 'Composite',
+			'dungeon.monster.descriptors.4' => 'Decayed',
+			'dungeon.monster.descriptors.5' => 'Elemental',
+			'dungeon.monster.descriptors.6' => 'Inscribed',
+			'dungeon.monster.descriptors.7' => 'Intimidating',
+			'dungeon.monster.descriptors.8' => 'Levitating',
+			'dungeon.monster.descriptors.9' => 'Nightmarish',
+			'dungeon.monster.abilities.0' => 'Climb',
+			'dungeon.monster.abilities.1' => 'Detect',
+			'dungeon.monster.abilities.2' => 'Drain',
+			'dungeon.monster.abilities.3' => 'Entangle',
+			'dungeon.monster.abilities.4' => 'Illusion',
+			'dungeon.monster.abilities.5' => 'Immune',
+			'dungeon.monster.abilities.6' => 'Magic',
+			'dungeon.monster.abilities.7' => 'Paralyze',
+			'dungeon.monster.abilities.8' => 'Pierce',
+			'dungeon.monster.abilities.9' => 'Ranged',
+			'dungeon.monster.full' => ({required Object descriptor, required Object ability}) => '${descriptor} creature with ${ability}',
+			'dungeon.trap.actions.0' => 'Ambush',
+			'dungeon.trap.actions.1' => 'Collapse',
+			'dungeon.trap.actions.2' => 'Divert',
+			'dungeon.trap.actions.3' => 'Imitate',
+			'dungeon.trap.actions.4' => 'Lure',
+			'dungeon.trap.actions.5' => 'Obscure',
+			'dungeon.trap.actions.6' => 'Summon',
+			'dungeon.trap.actions.7' => 'Surprise',
+			'dungeon.trap.actions.8' => 'Surround',
+			'dungeon.trap.actions.9' => 'Trigger',
+			'dungeon.trap.subjects.0' => 'Alarm',
+			'dungeon.trap.subjects.1' => 'Barrier',
+			'dungeon.trap.subjects.2' => 'Decay',
+			'dungeon.trap.subjects.3' => 'Denizen',
+			'dungeon.trap.subjects.4' => 'Fall',
+			'dungeon.trap.subjects.5' => 'Fire',
+			'dungeon.trap.subjects.6' => 'Light',
+			'dungeon.trap.subjects.7' => 'Path',
+			'dungeon.trap.subjects.8' => 'Poison',
+			'dungeon.trap.subjects.9' => 'Projectile',
+			'dungeon.trap.full' => ({required Object action, required Object subject}) => '${action} trap with ${subject}',
+			'dungeon.features.0' => 'Library',
+			'dungeon.features.1' => 'Mural',
+			'dungeon.features.2' => 'Mushrooms',
+			'dungeon.features.3' => 'Prison',
+			'dungeon.features.4' => 'Runes',
+			'dungeon.features.5' => 'Shrine',
+			'dungeon.features.6' => 'Storage',
+			'dungeon.features.7' => 'Vault',
+			'dungeon.features.8' => 'Well',
+			'dungeon.features.9' => 'Workshop',
+			'dungeon.detailKinds.passage' => 'Passage',
+			'dungeon.detailKinds.condition' => 'Condition',
+			'dungeon.detailKinds.encounter' => 'Encounter',
+			'dungeon.detailKinds.feature' => 'Feature',
+			'dungeon.detailKinds.naturalHazard' => 'Natural Hazard',
+			'dungeon.phases.entering' => 'Entering',
+			'dungeon.phases.exploring' => 'Exploring',
+			'dungeon.trapOutcomes.avoid' => 'AVOID',
+			'dungeon.trapOutcomes.locate' => 'LOCATE',
+			'dungeon.trapOutcomes.trigger' => 'TRIGGER',
+			'dungeon.trapOutcomeDescriptions.avoid' => 'You find the trap and completely bypass it. No issues.',
+			'dungeon.trapOutcomeDescriptions.locate' => 'You find the trap but must disarm or bypass it.',
+			'dungeon.trapOutcomeDescriptions.trigger' => 'You trigger the trap and suffer the consequences.',
+			'dungeon.results.nameTitle' => 'Dungeon Name',
+			'dungeon.results.phaseWithDice' => ({required Object phase, required Object dice}) => '${phase} (${dice})',
+			'dungeon.results.areaTitle' => ({required Object phase}) => 'Dungeon Area (${phase})',
+			'dungeon.results.fullAreaTitle' => 'Dungeon Area',
+			'dungeon.results.detailTitle' => ({required Object kind}) => 'Dungeon ${kind}',
+			'dungeon.results.detailWithDice' => ({required Object kind, required Object dice}) => '${kind} (${dice})',
+			'dungeon.results.monsterTitle' => 'Dungeon Monster',
+			'dungeon.results.trapTitle' => 'Dungeon Trap',
+			'dungeon.results.encounterTitle' => 'Dungeon Encounter',
+			'dungeon.results.trapProcedureTitle' => 'Trap Procedure',
+			'dungeon.results.twoPassTitle.beforeDoubles' => 'Two-Pass Map (1d10@+ until 1st doubles)',
+			'dungeon.results.twoPassTitle.afterDoubles' => 'Two-Pass Map (1d10@- after 1st doubles)',
+			'dungeon.results.twoPassTitle.stop' => 'Two-Pass Map (2nd DOUBLES - STOP!)',
+			'dungeon.results.withPassage' => ({required Object area, required Object passage}) => '${area}: ${passage}',
+			'dungeon.results.doublesSwitch' => ({required Object text}) => '${text} (DOUBLES! Switch to Exploring)',
+			'dungeon.results.doubles' => ({required Object text}) => '${text} (DOUBLES!)',
+			'dungeon.results.withCondition' => ({required Object area, required Object condition}) => '${area} (${condition})',
+			'dungeon.results.via' => ({required Object text, required Object passage}) => '${text} via ${passage}',
+			'dungeon.results.secondDoubles' => ({required Object text, required Object deadEnd}) => '${text} [2nd DOUBLES - All unrevealed paths become ${deadEnd}]',
+			'dungeon.results.firstDoubles' => ({required Object text}) => '${text} [DOUBLES - Switch to @- for remaining areas]',
+			'dungeon.results.withDetail' => ({required Object encounter, required Object detail}) => '${encounter}: ${detail}',
+			'dungeon.results.perceptionDc' => ({required Object dc}) => 'Perception DC ${dc}',
+			'dungeon.results.perceptionDcEasy' => ({required Object dc}) => 'Perception DC ${dc} (Easy)',
+			'dungeon.results.perceptionDcHard' => ({required Object dc}) => 'Perception DC ${dc} (Hard)',
+			'dungeon.results.searching' => ({required Object pass, required Object fail}) => 'Searching (10 min, @+): Pass=${pass}, Fail=${fail}',
+			'dungeon.results.passive' => ({required Object pass, required Object fail}) => 'Passive Perception: Pass=${pass}, Fail=${fail}',
+			'dungeon.display.encounter' => ({required Object type}) => 'Encounter: ${type}',
+			'dungeon.display.monster' => ({required Object monster}) => 'Monster: ${monster}',
+			'dungeon.display.trap' => ({required Object trap}) => 'Trap: ${trap}',
+			'dungeon.display.doubles' => '🎲 DOUBLES!',
+			'dungeon.display.passage' => ({required Object passage}) => 'Passage: ${passage}',
+			'dungeon.display.condition' => ({required Object condition}) => 'Condition: ${condition}',
+			'dungeon.display.secretTreasure' => '⚡ Secret/Treasure!',
+			'dungeon.display.dc' => ({required Object dc}) => 'DC ${dc}',
+			'dungeon.dialog.title' => 'Dungeon Generator',
+			'dungeon.dialog.resetTooltip' => 'Reset dungeon map',
+			'dungeon.dialog.status.twoPassAfterDoubles' => '1d10@- (after 1st doubles)',
+			'dungeon.dialog.status.twoPassBeforeDoubles' => '1d10@+ (until 1st doubles)',
+			'dungeon.dialog.status.entering' => '1d10@- Entering (until doubles)',
+			'dungeon.dialog.status.exploring' => '1d10@+ Exploring (after doubles)',
+			'dungeon.dialog.firstDoubles' => '1st',
+			'dungeon.dialog.secondDoubles' => '2nd',
+			'dungeon.dialog.nameSection' => 'Dungeon Name',
+			'dungeon.dialog.generateName' => 'Generate Name (3d10)',
+			'dungeon.dialog.generateNameHint' => '[Dungeon] of the [Description] [Subject]',
+			'dungeon.dialog.mapSection' => 'Map Generation',
+			'dungeon.dialog.onePass' => 'One-Pass',
+			'dungeon.dialog.twoPass' => 'Two-Pass',
+			'dungeon.dialog.twoPassInfo' => 'Two-Pass: Pre-generate map, then explore\n• Start 1d10@+ → 1st doubles → 1d10@-\n• 2nd doubles → STOP (remaining = dead ends)\n• Roll encounters during exploration phase',
+			'dungeon.dialog.onePassInfo' => 'One-Pass: Explore as you generate\n• Start 1d10@- → doubles → switch to 1d10@+\n• Roll encounters as you enter each room\n• Mimics "Skyrim" style: long way in, shortcut out',
+			'dungeon.dialog.nextArea' => 'Next Area',
+			'dungeon.dialog.layoutOnly' => ({required Object dice}) => 'Layout only (${dice})',
+			'dungeon.dialog.areaAndPassage' => 'Area + Passage if applicable',
+			'dungeon.dialog.secondDoublesStop' => ({required Object deadEnd}) => '🎲 2nd DOUBLES! STOP MAP GENERATION\nAll remaining paths → ${deadEnd}',
+			'dungeon.dialog.firstDoublesSwitch' => '🎲 1st DOUBLES! Switching to @- for remaining areas',
+			'dungeon.dialog.doublesExploring' => '🎲 DOUBLES! Switched to Exploring phase (@+)',
+			'dungeon.dialog.fullArea' => 'Full Area + Condition',
+			'dungeon.dialog.fullAreaTwoPassHint' => 'Area + Condition (no encounters)',
+			'dungeon.dialog.fullAreaHint' => 'Area + Condition + Passage',
+			'dungeon.dialog.passage' => 'Passage',
+			'dungeon.dialog.passageHint' => ({required Object dice}) => 'Manual passage roll (${dice})',
+			'dungeon.dialog.condition' => 'Condition',
+			'dungeon.dialog.conditionHint' => ({required Object dice}) => 'Room state (${dice})',
+			'dungeon.dialog.passageSettings' => 'Passage/Condition Settings',
+			'dungeon.dialog.passageSettingsHint' => 'd6 = Linear/Unoccupied  •  d10 = Branching/Occupied\n@- = Smaller/Worse  •  @+ = Larger/Better',
+			'dungeon.dialog.encounterSection' => 'Dungeon Encounter',
+			'dungeon.dialog.encounterHeading' => '10m 1d6 (NH: d6); Trap: 10m AP@+ A/L, PP L/T',
+			'dungeon.dialog.encounterSettingsHint' => 'd6 = Lingering 10+ min in unsafe area\nd10 = Entering area first time\n@+ = Better Encounters, @- = Worse',
+			'dungeon.dialog.linger' => 'd6 Linger',
+			'dungeon.dialog.entry' => 'd10 Entry',
+			'dungeon.dialog.encounterType' => 'Encounter Type',
+			'dungeon.dialog.encounterTypeHint' => ({required Object dice}) => 'What do you find? (${dice})',
+			'dungeon.dialog.fullEncounter' => 'Full Encounter',
+			'dungeon.dialog.fullEncounterHint' => 'Type + Monster/Trap/Feature if applicable',
+			'dungeon.dialog.detailsSection' => 'Encounter Details',
+			'dungeon.dialog.monster' => 'Monster (2d10)',
+			'dungeon.dialog.monsterHint' => 'Descriptor + Ability',
+			'dungeon.dialog.trap' => 'Trap (2d10)',
+			'dungeon.dialog.trapHint' => 'Action + Subject',
+			'dungeon.dialog.trapSearching' => 'Trap Procedure (Searching)',
+			'dungeon.dialog.trapSearchingHint' => 'Trap + DC (10 min, @+): Pass=Avoid, Fail=Locate',
+			'dungeon.dialog.trapPassive' => 'Trap Procedure (Passive)',
+			'dungeon.dialog.trapPassiveHint' => 'Trap + DC (Passive): Pass=Locate, Fail=Trigger',
+			'dungeon.dialog.feature' => 'Feature (1d10)',
+			'dungeon.dialog.featureHint' => 'Library, Mural, Mushrooms, Prison...',
+			'dungeon.dialog.trapProcedure' => 'Trap Procedure',
+			'dungeon.dialog.trapProcedureSteps' => '1. BEFORE encounter: decide to search (10 min) or not\n2. If searching: Active Perception @+ vs DC\n   • Pass = AVOID (completely bypass)\n   • Fail = LOCATE (must disarm/bypass)\n3. If NOT searching: Passive Perception vs DC\n   • Pass = LOCATE (must disarm/bypass)\n   • Fail = TRIGGER (suffer consequences)\n\nNote: Lingering >10 min in non-Safety room = roll\nanother encounter (d6). Only 1 action per room is "free".',
+			'dungeon.dialog.encounterReference' => 'Encounter Reference',
+			'dungeon.dialog.encounterReferenceTable' => '1: Monster    6: Known\n2: Nat Hazard 7: Trap\n3: Challenge  8: Feature\n4: Immersion  9: Key\n5: Safety     0: Treasure',
 			'home.appTitle' => 'JuiceRoll',
 			'home.brandShort' => 'Juice',
 			'home.aboutButton' => 'About Juice Roll',
