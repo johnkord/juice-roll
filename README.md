@@ -79,7 +79,7 @@ remove local sessions.
 
 ### Prerequisites
 - Flutter SDK 3.0.0 or higher
-- Node.js 20 or higher for release web builds and offline browser tests
+- Node.js 24 (the CI version) for release web builds and offline browser tests
 
 ### Installation
 
