@@ -1,5 +1,6 @@
 import '../core/roll_engine.dart';
 import '../data/monster_encounter_data.dart' as data;
+import '../data/wilderness_data.dart' show wildernessMonsterFormulas;
 
 // Re-export result classes for backward compatibility
 export '../models/results/monster_encounter_result.dart';
@@ -22,9 +23,9 @@ class MonsterEncounter {
   /// + prefix = half CR, - prefix = double CR
   static List<List<String>> get monsterTable => data.monsterTable;
 
-  /// Environment-based monster formulas from the wilderness table
-  /// Format: {'modifier': int, 'advantage': String} where advantage is '+', '-', or '0'
-  static List<Map<String, dynamic>> get environmentFormulas => data.environmentFormulas;
+  /// Monster level formulas by environment row, shared with [Wilderness].
+  static List<({int modifier, String advantage})> get environmentFormulas =>
+      wildernessMonsterFormulas;
 
   /// Roll for monster tracks (1d6-1@ with disadvantage)
   /// Returns the tracks found and a modifier for the encounter
@@ -166,9 +167,7 @@ class MonsterEncounter {
   static String getEnvironmentFormula(int environmentRow) {
     final idx = (environmentRow - 1).clamp(0, 9);
     final formula = environmentFormulas[idx];
-    final mod = formula['modifier'] as int;
-    final adv = formula['advantage'] as String;
-    return '+$mod@$adv';
+    return '+${formula.modifier}@${formula.advantage}';
   }
 
   /// Roll for monster row based on environment formula
@@ -177,8 +176,8 @@ class MonsterEncounter {
   static ({int row, List<int> dice, bool wasDoubles, bool isForest}) rollMonsterRowByEnvironment(int environmentRow) {
     final idx = (environmentRow - 1).clamp(0, 9);
     final formula = environmentFormulas[idx];
-    final modifier = formula['modifier'] as int;
-    final advantageType = formula['advantage'] as String;
+    final modifier = formula.modifier;
+    final advantageType = formula.advantage;
     final isForest = environmentRow == 6;
 
     // Roll 1d6 or 2d6 depending on advantage

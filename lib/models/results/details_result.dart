@@ -1,14 +1,10 @@
+import '../../core/skew_type.dart';
 import '../../data/detail_guidance_data.dart';
 import '../../i18n/strings.g.dart';
 import '../roll_result.dart';
 import 'json_utils.dart';
 
-/// Skew type for rolls
-enum SkewType {
-  none,
-  advantage,
-  disadvantage,
-}
+export '../../core/skew_type.dart';
 
 /// Type of detail being rolled.
 ///

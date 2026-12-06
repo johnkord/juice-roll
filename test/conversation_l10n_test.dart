@@ -1,9 +1,12 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'package:juice_roll/presets/details.dart' show SkewType;
 import 'package:juice_roll/presets/extended_npc_conversation.dart';
+import 'package:juice_roll/ui/theme/juice_theme.dart';
+import 'package:juice_roll/ui/widgets/result_displays/result_displays.dart';
 import 'test_utils.dart';
 
 final en = AppLocale.en.translations;
@@ -70,7 +73,7 @@ void main() {
 
       expect(result.title(en), 'Companion Response (1d100@+ In Favor)');
       expect(result.summary(en), "Let's do it, no objections here.");
-      expect(result.favor, CompanionFavor.stronglyInFavor);
+      expect(result.favor, CompanionFavor.inFavor);
       expect(result.allRolls, [12, 95]);
     });
 
@@ -143,12 +146,36 @@ void main() {
       expect(topics[99], 'Why the leadership needs to change');
     });
 
-    test('favor follows the roll', () {
-      expect(CompanionFavor.fromRoll(20), CompanionFavor.stronglyOpposed);
-      expect(CompanionFavor.fromRoll(21), CompanionFavor.hesitant);
-      expect(CompanionFavor.fromRoll(60), CompanionFavor.neutralQuestioning);
-      expect(CompanionFavor.fromRoll(61), CompanionFavor.cautiousSupport);
-      expect(CompanionFavor.fromRoll(100), CompanionFavor.stronglyInFavor);
+    test('favor follows the roll: only 89-100 clearly agree', () {
+      expect(CompanionFavor.fromRoll(20), CompanionFavor.opposed);
+      expect(CompanionFavor.fromRoll(21), CompanionFavor.mixed);
+      expect(CompanionFavor.fromRoll(88), CompanionFavor.mixed);
+      expect(CompanionFavor.fromRoll(89), CompanionFavor.inFavor);
+      expect(CompanionFavor.fromRoll(100), CompanionFavor.inFavor);
+    });
+
+    testWidgets('companion card is colored and labeled by its roll',
+        (tester) async {
+      ResultDisplayRegistry.clear();
+      registerAllDisplayBuilders();
+      final cases = {
+        1: ('Opposed', JuiceTheme.danger),
+        // "I'm willing to give it a shot, but we need a backup plan."
+        31: ('Mixed / Unclear', JuiceTheme.parchmentDark),
+        // "Sure, I'm on board with that."
+        89: ('In Favor', JuiceTheme.success),
+      };
+
+      for (final MapEntry(key: roll, value: (label, color)) in cases.entries) {
+        final result = CompanionResponseResult(
+            roll: roll, skew: SkewType.none, allRolls: [roll]);
+        await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+              body: ResultDisplayRegistry.build(result, ThemeData(), en)!),
+        ));
+        final text = tester.widget<Text>(find.text(label));
+        expect(text.style?.color, color, reason: 'roll $roll');
+      }
     });
   });
 

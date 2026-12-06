@@ -183,13 +183,11 @@
   ],
   "@dialogTopics": "Extended NPC Conversation, Dialog Topic, d100. Row 1 covers rolls 1-2, row 2 rolls 3-4, and so on. What NPCs are talking about. Shown alone, as a heading.",
   "favor": {
-    "stronglyOpposed": "Strongly Opposed",
-    "hesitant": "Hesitant",
-    "neutralQuestioning": "Neutral/Questioning",
-    "cautiousSupport": "Cautious Support",
-    "stronglyInFavor": "Strongly In Favor"
+    "opposed": "Opposed",
+    "mixed": "Mixed / Unclear",
+    "inFavor": "In Favor"
   },
-  "@favor": "How much a companion response favors the plan. Rolls 1-20, 21-40, 41-60, 61-80, 81-100.",
+  "@favor": "How much a companion response favors the plan, shown on the result card and in the dialog's reference table. Rolls 1-20 are opposed, 21-88 mixed or unclear (conditions, questions, outbursts), 89-100 clearly in favor.",
   "results": {
     "informationTitle": "NPC Information (2d100)",
     "companionTitle": "Companion Response (1d100)",
@@ -226,14 +224,6 @@
     "rollDialogTopic": "Roll Dialog Topic",
     "rollDialogTopicHint": "What NPCs are discussing (1d100)",
     "favorLevels": "Response Favor Levels",
-    "favor": {
-      "stronglyOpposed": "Strongly Opposed",
-      "hesitant": "Hesitant",
-      "neutralQuestioning": "Neutral / Questioning",
-      "cautiousSupport": "Cautious Support",
-      "stronglyInFavor": "Strongly In Favor"
-    },
-    "@favor": "Same levels as favor, in the dialog's reference table next to roll ranges.",
     "tip": "Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking."
   }
 }

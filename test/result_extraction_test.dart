@@ -520,6 +520,8 @@ void main() {
           
           // Serialize to JSON
           final json = original.toJson();
+          const savedAt = '2020-01-02T03:04:05.000';
+          json['timestamp'] = savedAt;
           
           // Verify className is in the JSON
           expect(json['className'], equals(testCase.className),
@@ -547,6 +549,8 @@ void main() {
               reason: 'diceResults should be preserved');
           expect(restored.total, equals(original.total),
               reason: 'total should be preserved');
+          expect(restored.timestamp, DateTime.parse(savedAt),
+              reason: 'roll time should survive a reload');
         });
       }
     });

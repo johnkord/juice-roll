@@ -808,12 +808,14 @@ class DualPersonalityResult extends RollResult {
   DualPersonalityResult({
     required this.primaryRoll,
     required this.secondaryRoll,
+    DateTime? timestamp,
   }) : super(
           type: RollType.npcAction,
           description: AppLocale.en.translations.npcAction.results.dualPersonalityTitle,
           diceResults: [primaryRoll, secondaryRoll],
           total: primaryRoll + secondaryRoll,
           interpretation: _dualPersonality(AppLocale.en.translations, primaryRoll, secondaryRoll),
+          timestamp: timestamp,
           metadata: {
             // English text is kept for older app versions reading this data.
             'primary': _personality(AppLocale.en.translations, primaryRoll),
@@ -840,6 +842,7 @@ class DualPersonalityResult extends RollResult {
     return DualPersonalityResult(
       primaryRoll: _storedRow(diceResults[0], en.personalities, meta['primary'], 1),
       secondaryRoll: _storedRow(diceResults[1], en.personalities, meta['secondary'], 1),
+      timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 
@@ -882,6 +885,7 @@ class ComplexNpcResult extends RollResult {
     required this.color,
     required this.property1,
     required this.property2,
+    DateTime? timestamp,
   }) : super(
           type: RollType.npcAction,
           description: AppLocale.en.translations.npcAction.results.complexTitle,
@@ -901,6 +905,7 @@ class ComplexNpcResult extends RollResult {
             AppLocale.en.translations, name, primaryPersonalityRoll, secondaryPersonalityRoll,
             needRoll, motiveRoll, followUp, color, property1, property2,
           ),
+          timestamp: timestamp,
           metadata: {
             if (name != null) 'nameJson': name.toJson(),
             'primaryPersonalityRoll': primaryPersonalityRoll,
@@ -1009,6 +1014,7 @@ class ComplexNpcResult extends RollResult {
       color: DetailResult.fromJson(colorJson),
       property1: PropertyResult.fromJson(prop1Json),
       property2: PropertyResult.fromJson(prop2Json),
+      timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 

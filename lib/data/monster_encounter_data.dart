@@ -42,21 +42,6 @@ const List<List<String>> monsterTable = [
   ['+ Bandit', 'Thug', 'Scout', '- Veteran', 'Bandit C'],
 ];
 
-/// Environment-based monster formulas from the wilderness table
-/// Format: {'modifier': int, 'advantage': String} where advantage is '+', '-', or '0'
-const List<Map<String, dynamic>> environmentFormulas = [
-  {'modifier': 0, 'advantage': '-'},  // 1: Arctic +0@-
-  {'modifier': 0, 'advantage': '0'},  // 2: Mountains +0@0
-  {'modifier': 1, 'advantage': '-'},  // 3: Cavern +1@-
-  {'modifier': 1, 'advantage': '0'},  // 4: Hills +1@0
-  {'modifier': 3, 'advantage': '-'},  // 5: Grassland +3@-
-  {'modifier': 2, 'advantage': '0'},  // 6: Forest +2@0 (special: row 6 = Blights)
-  {'modifier': 3, 'advantage': '+'},  // 7: Swamp +3@+
-  {'modifier': 3, 'advantage': '0'},  // 8: Water +3@0
-  {'modifier': 4, 'advantage': '-'},  // 9: Coast +4@-
-  {'modifier': 4, 'advantage': '+'},  // 10: Desert +4@+
-];
-
 /// Skew symbol of a monster code: '+' (half CR), '-' (double CR) or ''.
 String monsterSkew(int row, int column) {
   final code = monsterTable[row][column];

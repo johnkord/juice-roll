@@ -363,6 +363,7 @@ class PercentageChanceResult extends RollResult {
     required this.minPercent,
     required this.maxPercent,
     required this.percent,
+    DateTime? timestamp,
   }) : super(
           type: RollType.challenge,
           description: AppLocale.en.translations.challenge.results.percentTitle,
@@ -370,6 +371,7 @@ class PercentageChanceResult extends RollResult {
           total: percent,
           interpretation: AppLocale.en.translations.challenge.results
               .percentRange(min: minPercent, max: maxPercent),
+          timestamp: timestamp,
           metadata: {
             'roll': roll,
             'minPercent': minPercent,
@@ -424,6 +426,7 @@ class PercentageChanceResult extends RollResult {
       minPercent: meta['minPercent'] as int,
       maxPercent: meta['maxPercent'] as int,
       percent: meta['percent'] as int,
+      timestamp: DateTime.parse(json['timestamp'] as String),
     );
   }
 }

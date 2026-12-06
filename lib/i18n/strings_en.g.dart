@@ -394,7 +394,7 @@ class Translations$conversation$en {
 		'Why the leadership needs to change',
 	];
 
-	/// How much a companion response favors the plan. Rolls 1-20, 21-40, 41-60, 61-80, 81-100.
+	/// How much a companion response favors the plan, shown on the result card and in the dialog's reference table. Rolls 1-20 are opposed, 21-88 mixed or unclear (conditions, questions, outbursts), 89-100 clearly in favor.
 	late final Translations$conversation$favor$en favor = Translations$conversation$favor$en.internal(_root);
 
 	late final Translations$conversation$results$en results = Translations$conversation$results$en.internal(_root);
@@ -2049,20 +2049,14 @@ class Translations$conversation$favor$en {
 
 	// Translations
 
-	/// en: 'Strongly Opposed'
-	String get stronglyOpposed => 'Strongly Opposed';
+	/// en: 'Opposed'
+	String get opposed => 'Opposed';
 
-	/// en: 'Hesitant'
-	String get hesitant => 'Hesitant';
+	/// en: 'Mixed / Unclear'
+	String get mixed => 'Mixed / Unclear';
 
-	/// en: 'Neutral/Questioning'
-	String get neutralQuestioning => 'Neutral/Questioning';
-
-	/// en: 'Cautious Support'
-	String get cautiousSupport => 'Cautious Support';
-
-	/// en: 'Strongly In Favor'
-	String get stronglyInFavor => 'Strongly In Favor';
+	/// en: 'In Favor'
+	String get inFavor => 'In Favor';
 }
 
 // Path: conversation.results
@@ -2180,9 +2174,6 @@ class Translations$conversation$dialog$en {
 
 	/// en: 'Response Favor Levels'
 	String get favorLevels => 'Response Favor Levels';
-
-	/// Same levels as favor, in the dialog's reference table next to roll ranges.
-	late final Translations$conversation$dialog$favor$en favor = Translations$conversation$dialog$favor$en.internal(_root);
 
 	/// en: 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.'
 	String get tip => 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.';
@@ -8023,30 +8014,6 @@ class Translations$challenge$dialog$scenarios$en {
 	String get martialArts => 'Display martial arts/tai chi';
 }
 
-// Path: conversation.dialog.favor
-class Translations$conversation$dialog$favor$en {
-	Translations$conversation$dialog$favor$en.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Strongly Opposed'
-	String get stronglyOpposed => 'Strongly Opposed';
-
-	/// en: 'Hesitant'
-	String get hesitant => 'Hesitant';
-
-	/// en: 'Neutral / Questioning'
-	String get neutralQuestioning => 'Neutral / Questioning';
-
-	/// en: 'Cautious Support'
-	String get cautiousSupport => 'Cautious Support';
-
-	/// en: 'Strongly In Favor'
-	String get stronglyInFavor => 'Strongly In Favor';
-}
-
 // Path: details.guidance.texts
 class Translations$details$guidance$texts$en {
 	Translations$details$guidance$texts$en.internal(this._root);
@@ -9809,11 +9776,9 @@ extension on Translations {
 			'conversation.dialogTopics.47' => 'Useful contacts',
 			'conversation.dialogTopics.48' => 'Where the power lies',
 			'conversation.dialogTopics.49' => 'Why the leadership needs to change',
-			'conversation.favor.stronglyOpposed' => 'Strongly Opposed',
-			'conversation.favor.hesitant' => 'Hesitant',
-			'conversation.favor.neutralQuestioning' => 'Neutral/Questioning',
-			'conversation.favor.cautiousSupport' => 'Cautious Support',
-			'conversation.favor.stronglyInFavor' => 'Strongly In Favor',
+			'conversation.favor.opposed' => 'Opposed',
+			'conversation.favor.mixed' => 'Mixed / Unclear',
+			'conversation.favor.inFavor' => 'In Favor',
 			'conversation.results.informationTitle' => 'NPC Information (2d100)',
 			'conversation.results.companionTitle' => 'Companion Response (1d100)',
 			'conversation.results.companionTitleInFavor' => 'Companion Response (1d100@+ In Favor)',
@@ -9842,11 +9807,6 @@ extension on Translations {
 			'conversation.dialog.rollDialogTopic' => 'Roll Dialog Topic',
 			'conversation.dialog.rollDialogTopicHint' => 'What NPCs are discussing (1d100)',
 			'conversation.dialog.favorLevels' => 'Response Favor Levels',
-			'conversation.dialog.favor.stronglyOpposed' => 'Strongly Opposed',
-			'conversation.dialog.favor.hesitant' => 'Hesitant',
-			'conversation.dialog.favor.neutralQuestioning' => 'Neutral / Questioning',
-			'conversation.dialog.favor.cautiousSupport' => 'Cautious Support',
-			'conversation.dialog.favor.stronglyInFavor' => 'Strongly In Favor',
 			'conversation.dialog.tip' => 'Tip: Use the Dialog Grid (Dialog button) for a more interactive mini-game experience with position tracking.',
 			'details.types.color' => 'Color',
 			'details.types.property' => 'Property',
@@ -10049,8 +10009,6 @@ extension on Translations {
 			'dialogGenerator.dialog.roll' => 'Roll 2d10',
 			'dialogGenerator.dialog.rollNew' => 'Roll (New)',
 			'dialogGenerator.dialog.reset' => 'Reset to Fact (center)',
-			_ => null,
-		} ?? switch (path) {
 			'dialogGenerator.dialog.firstDie' => '1st Die (Direction + Tone):',
 			'dialogGenerator.dialog.secondDie' => '2nd Die (Subject):',
 			'dialogGenerator.dialog.subjectLegend' => ({required Object them, required Object me, required Object you, required Object us}) => '1-2: ${them}  •  3-5: ${me}  •  6-8: ${you}  •  9-0: ${us}',
@@ -10058,6 +10016,8 @@ extension on Translations {
 			'dice.results.disadvantage' => ({required Object dice}) => '${dice} (disadvantage)',
 			'dice.results.skewed' => ({required Object dice, required Object skew}) => '${dice} (skew ${skew})',
 			'dice.results.chose' => ({required Object chosen, required Object discarded}) => 'Chose ${chosen} over ${discarded}',
+			_ => null,
+		} ?? switch (path) {
 			'dice.dialog.title' => 'Roll Dice',
 			'dice.dialog.subtitle.standard' => 'Standard polyhedral dice',
 			'dice.dialog.subtitle.fate' => 'Fate dice for oracle checks',
@@ -10563,8 +10523,6 @@ extension on Translations {
 			'immersion.details.see.4' => 'Liquid',
 			'immersion.details.see.5' => 'Natural',
 			'immersion.details.see.6' => 'Odd',
-			_ => null,
-		} ?? switch (path) {
 			'immersion.details.see.7' => 'Round',
 			'immersion.details.see.8' => 'Shiny',
 			'immersion.details.see.9' => 'Written',
@@ -10572,6 +10530,8 @@ extension on Translations {
 			'immersion.details.hear.1' => 'Fire',
 			'immersion.details.hear.2' => 'Footsteps',
 			'immersion.details.hear.3' => 'Growling',
+			_ => null,
+		} ?? switch (path) {
 			'immersion.details.hear.4' => 'Laughter',
 			'immersion.details.hear.5' => 'Music',
 			'immersion.details.hear.6' => 'Scratching',
@@ -11077,8 +11037,6 @@ extension on Translations {
 			'nextScene.alterGuidance.alterRemove' => 'Diminish or remove this element\'s influence from the scene.',
 			'nextScene.alterExamples.alterAdd.ally.focus' => 'Ally',
 			'nextScene.alterExamples.alterAdd.ally.text' => 'A friend unexpectedly shows up',
-			_ => null,
-		} ?? switch (path) {
 			'nextScene.alterExamples.alterAdd.enemy.focus' => 'Enemy',
 			'nextScene.alterExamples.alterAdd.enemy.text' => 'A rival appears in the scene',
 			'nextScene.alterExamples.alterAdd.environment.focus' => 'Environment',
@@ -11086,6 +11044,8 @@ extension on Translations {
 			'nextScene.alterExamples.alterRemove.environmentArctic.focus' => 'Environment → Arctic',
 			'nextScene.alterExamples.alterRemove.environmentArctic.text' => 'An extremely hot morning; clear skies instead of snow',
 			'nextScene.alterExamples.alterRemove.enemy.focus' => 'Enemy',
+			_ => null,
+		} ?? switch (path) {
 			'nextScene.alterExamples.alterRemove.enemy.text' => 'Your foe is absent or distracted',
 			'nextScene.alterExamples.alterRemove.community.focus' => 'Community',
 			'nextScene.alterExamples.alterRemove.community.text' => 'The usual crowds are gone',
@@ -11591,8 +11551,6 @@ extension on Translations {
 			'randomEvent.dialog.focusHeader' => 'Random Event Focus',
 			'randomEvent.dialog.focusHint' => 'For double blanks on Fate Check (primary die left)',
 			'randomEvent.dialog.focusOnly' => 'Focus Only',
-			_ => null,
-		} ?? switch (path) {
 			'randomEvent.dialog.fullEvent' => 'Full Event',
 			'randomEvent.dialog.focusReference' => 'Event Focus Reference',
 			'randomEvent.dialog.focusReferenceCompact' => '1 Advance Time  2 Close Thread  3 Converge  4 Diverge  5 Immersion\n6 Keyed Event  7 New Character  8 NPC Action  9 Plot Armor  0 Remote',
@@ -11600,6 +11558,8 @@ extension on Translations {
 			'results.dice.advantage' => 'ADV',
 			'results.dice.disadvantage' => 'DIS',
 			'results.dice.skew' => ({required Object skew}) => 'SKEW ${skew}',
+			_ => null,
+		} ?? switch (path) {
 			'results.dice.discarded' => 'Discarded: ',
 			'results.rollTag' => ({required Object label, required Object roll}) => '${label}: ${roll}',
 			'scale.results.title' => 'Scale',
@@ -12105,8 +12065,6 @@ extension on Translations {
 			'wilderness.dialog.disadvantage' => 'Disadvantage',
 			'wilderness.dialog.mapGuide' => 'Map/Guide',
 			'wilderness.dialog.advantage' => 'Advantage',
-			_ => null,
-		} ?? switch (path) {
 			'wilderness.dialog.rollEncounter' => 'Roll Encounter',
 			'wilderness.dialog.rollEncounterHint' => ({required Object dice}) => 'What happens? (${dice})',
 			'wilderness.dialog.lostBanner' => 'LOST - using d6 for encounters',
@@ -12114,6 +12072,8 @@ extension on Translations {
 			'wilderness.dialog.markFound' => 'Mark Found',
 			'wilderness.dialog.lost' => 'LOST',
 			'wilderness.dialog.weather' => 'Weather',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.dialog.hazard' => 'Hazard',
 			'wilderness.dialog.feature' => 'Feature',
 			'wilderness.dialog.monsterLevel' => 'Monster Level',

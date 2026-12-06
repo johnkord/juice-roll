@@ -178,11 +178,9 @@
     "Почему власть пора сменить"
   ],
   "favor": {
-    "stronglyOpposed": "Резко против",
-    "hesitant": "Колеблется",
-    "neutralQuestioning": "Нейтрально/вопрос",
-    "cautiousSupport": "Осторожно за",
-    "stronglyInFavor": "Горячо за"
+    "opposed": "Против",
+    "mixed": "Неоднозначно",
+    "inFavor": "За"
   },
   "results": {
     "informationTitle": "Сведения от НИП (2d100)",
@@ -217,13 +215,6 @@
     "rollDialogTopic": "Бросить тему разговора",
     "rollDialogTopicHint": "О чём говорят НИП (1d100)",
     "favorLevels": "Насколько спутник за",
-    "favor": {
-      "stronglyOpposed": "Резко против",
-      "hesitant": "Колеблется",
-      "neutralQuestioning": "Нейтрально / вопрос",
-      "cautiousSupport": "Осторожно за",
-      "stronglyInFavor": "Горячо за"
-    },
     "tip": "Совет: для мини-игры с отслеживанием позиции откройте «Сетку диалога» (кнопка «Диалог»)."
   }
 }

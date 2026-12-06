@@ -1,9 +1,11 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juice_roll/core/roll_engine.dart';
 import 'package:juice_roll/i18n/strings.g.dart';
 import 'package:juice_roll/models/roll_result.dart';
 import 'package:juice_roll/models/roll_result_factory.dart';
 import 'package:juice_roll/presets/dungeon_generator.dart';
+import 'package:juice_roll/ui/widgets/result_displays/result_displays.dart';
 
 import 'test_utils.dart';
 
@@ -294,6 +296,59 @@ void main() {
       expect(restored.roll, result.roll);
       expect(restored.title(en), 'Condition (d6@-)');
       expect(restored.diceResults, result.diceResults);
+    });
+
+    test('area and full area keep their passage after a save', () {
+      final passage = DungeonDetailResult(
+        kind: DungeonDetailKind.passage,
+        roll: 5,
+        dieSize: 6,
+        skew: AdvantageType.advantage,
+        diceResultsList: [2, 5],
+      );
+      final area = DungeonAreaResult(
+        phase: DungeonPhase.exploring,
+        roll1: 4,
+        roll2: 9,
+        chosenRoll: 4,
+        isDoubles: false,
+        phaseChange: false,
+        passage: passage,
+      );
+      final full = FullDungeonAreaResult(
+        area: area,
+        condition: DungeonDetailResult(
+            kind: DungeonDetailKind.condition, roll: 3, dieSize: 10),
+      );
+
+      for (final restored in [
+        (_roundTrip(area) as DungeonAreaResult).passage,
+        (_roundTrip(full) as FullDungeonAreaResult).area.passage,
+      ]) {
+        expect(restored, isNotNull);
+        expect(restored!.kind, DungeonDetailKind.passage);
+        expect(restored.roll, 5);
+        expect(restored.title(en), 'Passage (d6@+)');
+        expect(restored.diceResults, [2, 5]);
+      }
+    });
+
+    testWidgets('detail card names the die it rolled', (tester) async {
+      ResultDisplayRegistry.clear();
+      registerAllDisplayBuilders();
+      final cases = {
+        'd6: 4': DungeonDetailResult(
+            kind: DungeonDetailKind.passage, roll: 4, dieSize: 6),
+        'd10: 3': DungeonDetailResult(kind: DungeonDetailKind.feature, roll: 3),
+      };
+
+      for (final MapEntry(key: label, value: result) in cases.entries) {
+        await tester.pumpWidget(MaterialApp(
+          home: Scaffold(
+              body: ResultDisplayRegistry.build(result, ThemeData(), en)!),
+        ));
+        expect(find.text(label), findsOneWidget);
+      }
     });
 
     test('older app versions still find English text in metadata', () {

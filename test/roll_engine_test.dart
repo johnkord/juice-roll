@@ -1,6 +1,22 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:juice_roll/core/roll_engine.dart';
+import 'package:juice_roll/core/skew_type.dart';
 import 'test_utils.dart';
+
+/// Returns the given values from nextInt, in order.
+class _QueuedRandom implements Random {
+  _QueuedRandom(this.values);
+  final List<int> values;
+
+  @override
+  int nextInt(int max) => values.removeAt(0);
+  @override
+  double nextDouble() => 0;
+  @override
+  bool nextBool() => false;
+}
 
 void main() {
   group('RollEngine', () {
@@ -29,6 +45,14 @@ void main() {
 
       test('handles d1', () {
         expect(engine.rollDie(1), equals(1));
+      });
+
+      test('advantage keeps the higher die, disadvantage the lower', () {
+        // Dice 1 and 6.
+        RollEngine skewed() => RollEngine(_QueuedRandom([0, 5]));
+        expect(skewed().rollDie(6, skew: SkewType.advantage), 6);
+        expect(skewed().rollDie(6, skew: SkewType.disadvantage), 1);
+        expect(skewed().rollDie(6, skew: SkewType.none), 1);
       });
     });
 

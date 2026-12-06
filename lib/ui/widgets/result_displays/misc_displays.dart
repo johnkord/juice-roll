@@ -31,6 +31,7 @@ import '../../../presets/object_treasure.dart';
 import '../../../presets/pay_the_price.dart';
 import '../../../presets/quest.dart';
 import '../../../presets/settlement.dart';
+import '../../shared/companion_favor_style.dart';
 import '../../theme/juice_theme.dart';
 import '../result_display_registry.dart';
 
@@ -1103,8 +1104,7 @@ Widget buildInformationDisplay(RollResult r, ThemeData theme, Translations t) {
 Widget buildCompanionResponseDisplay(
     RollResult r, ThemeData theme, Translations t) {
   final result = r as CompanionResponseResult;
-  // Always red, as on main: its English text check matched no row (#35).
-  const color = JuiceTheme.danger;
+  final color = result.favor.color;
   return Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
@@ -1119,17 +1119,28 @@ Widget buildCompanionResponseDisplay(
       ),
       const SizedBox(width: 12),
       Flexible(
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
-            color: color.withOpacity(0.15),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: color),
-          ),
-          child: Text(
-            result.response(t),
-            style: TextStyle(fontSize: 13, color: color),
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.15),
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: color),
+              ),
+              child: Text(
+                result.response(t),
+                style: TextStyle(fontSize: 13, color: color),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              result.favor.label(t),
+              style: theme.textTheme.bodySmall
+                  ?.copyWith(fontStyle: FontStyle.italic, color: color),
+            ),
+          ],
         ),
       ),
     ],

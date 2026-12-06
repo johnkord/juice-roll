@@ -287,7 +287,8 @@ Widget _buildDungeonDetailDisplay(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
           color: JuiceTheme.rust10, borderRadius: BorderRadius.circular(8)),
-      child: Text('d10: ${result.roll}',
+      // Only features leave dieSize unset; they always roll a d10.
+      child: Text('d${result.dieSize ?? 10}: ${result.roll}',
           style: TextStyle(
               fontFamily: JuiceTheme.fontFamilyMono, color: JuiceTheme.rust)),
     ),
