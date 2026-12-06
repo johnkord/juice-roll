@@ -8,10 +8,9 @@ const legacyCacheNames = [
 ];
 
 async function waitForWorkbox(page) {
-  await page.waitForFunction(async (expectedPath) => {
-    const registration = await navigator.serviceWorker.getRegistration();
-    return registration?.active?.scriptURL.endsWith(expectedPath)
-      && navigator.serviceWorker.controller?.scriptURL.endsWith(expectedPath);
+  await page.waitForFunction((expectedPath) => {
+    const worker = navigator.serviceWorker.controller;
+    return worker?.state === 'activated' && new URL(worker.scriptURL).pathname === expectedPath;
   }, workerPath);
 }
 
@@ -243,10 +242,10 @@ test('migrates the generated Flutter worker without clearing sessions', async ({
   }, legacyCacheNames);
 
   await page.goto('/');
-  await page.waitForFunction(async (expectedPath) => {
+  await expect.poll(() => page.evaluate(async () => {
     const registration = await navigator.serviceWorker.getRegistration();
-    return registration?.waiting?.scriptURL.endsWith(expectedPath);
-  }, workerPath);
+    return registration?.waiting?.scriptURL;
+  }), { timeout: 30_000 }).toBe(new URL(workerPath, page.url()).href);
 
   await enableFlutterSemantics(page);
   await page.getByRole('button', { name: 'Scale', exact: true }).click();
