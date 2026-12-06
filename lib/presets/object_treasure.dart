@@ -1,10 +1,11 @@
 import '../core/roll_engine.dart';
-import '../data/object_treasure_data.dart' as data;
+import '../data/object_treasure_data.dart';
 import 'details.dart' show Details, SkewType, DetailResult;
 
 // Re-export result classes for backward compatibility
 export '../models/results/object_treasure_result.dart'
     show ObjectTreasureResult, ItemCreationResult;
+export '../data/object_treasure_data.dart' show ObjectCategory, ObjectColumn;
 
 // Import result classes for internal use
 import '../models/results/object_treasure_result.dart';
@@ -13,39 +14,6 @@ import '../models/results/object_treasure_result.dart';
 /// Uses object-treasure.md for generating treasure details.
 class ObjectTreasure {
   final RollEngine _rollEngine;
-
-  // === TRINKET (1) ===
-  static List<String> get trinketQualities => data.trinketQualities;
-  static List<String> get trinketMaterials => data.trinketMaterials;
-  static List<String> get trinketTypes => data.trinketTypes;
-
-  // === TREASURE (2) ===
-  static List<String> get treasureQualities => data.treasureQualities;
-  static List<String> get treasureContainers => data.treasureContainers;
-  static List<String> get treasureContents => data.treasureContents;
-
-  // === DOCUMENT (3) ===
-  static List<String> get documentTypes => data.documentTypes;
-  static List<String> get documentContents => data.documentContents;
-  static List<String> get documentSubjects => data.documentSubjects;
-
-  // === ACCESSORY (4) ===
-  static List<String> get accessoryQualities => data.accessoryQualities;
-  static List<String> get accessoryMaterials => data.accessoryMaterials;
-  static List<String> get accessoryTypes => data.accessoryTypes;
-
-  // === WEAPON (5) ===
-  static List<String> get weaponQualities => data.weaponQualities;
-  static List<String> get weaponMaterials => data.weaponMaterials;
-  static List<String> get weaponTypes => data.weaponTypes;
-
-  // === ARMOR (6) ===
-  static List<String> get armorQualities => data.armorQualities;
-  static List<String> get armorMaterials => data.armorMaterials;
-  static List<String> get armorTypes => data.armorTypes;
-
-  /// Treasure categories (d6)
-  static List<String> get treasureCategories => data.treasureCategories;
 
   ObjectTreasure([RollEngine? rollEngine])
       : _rollEngine = rollEngine ?? RollEngine();
@@ -115,12 +83,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createTrinket(int qualityRoll, int materialRoll, int typeRoll) {
     return ObjectTreasureResult(
-      category: 'Trinket',
-      quality: trinketQualities[qualityRoll - 1],
-      material: trinketMaterials[materialRoll - 1],
-      itemType: trinketTypes[typeRoll - 1],
-      rolls: [1, qualityRoll, materialRoll, typeRoll],
-      columnLabels: ['Quality', 'Material', 'Type'],
+      category: ObjectCategory.trinket,
+      rolls: [ObjectCategory.trinket.roll, qualityRoll, materialRoll, typeRoll],
     );
   }
 
@@ -135,12 +99,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createTreasure(int qualityRoll, int containerRoll, int contentsRoll) {
     return ObjectTreasureResult(
-      category: 'Treasure',
-      quality: treasureQualities[qualityRoll - 1],
-      material: treasureContainers[containerRoll - 1],
-      itemType: treasureContents[contentsRoll - 1],
-      rolls: [2, qualityRoll, containerRoll, contentsRoll],
-      columnLabels: ['Quality', 'Container', 'Contents'],
+      category: ObjectCategory.treasure,
+      rolls: [ObjectCategory.treasure.roll, qualityRoll, containerRoll, contentsRoll],
     );
   }
 
@@ -155,12 +115,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createDocument(int typeRoll, int contentRoll, int subjectRoll) {
     return ObjectTreasureResult(
-      category: 'Document',
-      quality: documentTypes[typeRoll - 1],
-      material: documentContents[contentRoll - 1],
-      itemType: documentSubjects[subjectRoll - 1],
-      rolls: [3, typeRoll, contentRoll, subjectRoll],
-      columnLabels: ['Type', 'Content', 'Subject'],
+      category: ObjectCategory.document,
+      rolls: [ObjectCategory.document.roll, typeRoll, contentRoll, subjectRoll],
     );
   }
 
@@ -175,12 +131,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createAccessory(int qualityRoll, int materialRoll, int typeRoll) {
     return ObjectTreasureResult(
-      category: 'Accessory',
-      quality: accessoryQualities[qualityRoll - 1],
-      material: accessoryMaterials[materialRoll - 1],
-      itemType: accessoryTypes[typeRoll - 1],
-      rolls: [4, qualityRoll, materialRoll, typeRoll],
-      columnLabels: ['Quality', 'Material', 'Type'],
+      category: ObjectCategory.accessory,
+      rolls: [ObjectCategory.accessory.roll, qualityRoll, materialRoll, typeRoll],
     );
   }
 
@@ -195,12 +147,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createWeapon(int qualityRoll, int materialRoll, int typeRoll) {
     return ObjectTreasureResult(
-      category: 'Weapon',
-      quality: weaponQualities[qualityRoll - 1],
-      material: weaponMaterials[materialRoll - 1],
-      itemType: weaponTypes[typeRoll - 1],
-      rolls: [5, qualityRoll, materialRoll, typeRoll],
-      columnLabels: ['Quality', 'Material', 'Type'],
+      category: ObjectCategory.weapon,
+      rolls: [ObjectCategory.weapon.roll, qualityRoll, materialRoll, typeRoll],
     );
   }
 
@@ -215,12 +163,8 @@ class ObjectTreasure {
   
   ObjectTreasureResult _createArmor(int qualityRoll, int materialRoll, int typeRoll) {
     return ObjectTreasureResult(
-      category: 'Armor',
-      quality: armorQualities[qualityRoll - 1],
-      material: armorMaterials[materialRoll - 1],
-      itemType: armorTypes[typeRoll - 1],
-      rolls: [6, qualityRoll, materialRoll, typeRoll],
-      columnLabels: ['Quality', 'Material', 'Type'],
+      category: ObjectCategory.armor,
+      rolls: [ObjectCategory.armor.roll, qualityRoll, materialRoll, typeRoll],
     );
   }
 

@@ -1,0 +1,119 @@
+{
+  "@@locale": "en",
+  "categories": {
+    "trinket": "Trinket",
+    "treasure": "Treasure",
+    "document": "Document",
+    "accessory": "Accessory",
+    "weapon": "Weapon",
+    "armor": "Armor"
+  },
+  "@categories": "Object/Treasure table, first d6: the item category. Shown as the result title and on the dialog cards.",
+  "columns": {
+    "category": "Category",
+    "quality": "Quality",
+    "material": "Material",
+    "type": "Type",
+    "container": "Container",
+    "contents": "Contents",
+    "content": "Content",
+    "subject": "Subject"
+  },
+  "@columns": "Column names of the Object/Treasure table. Shown as small labels next to the rolled value.",
+  "tables": {
+    "trinket": {
+      "qualities": ["Broken", "Damaged", "Worn", "Simple", "Exceptional", "Magic"],
+      "materials": ["Wood", "Bone", "Leather", "Silver", "Gold", "Gem"],
+      "types": ["Toy/Game", "Bottle", "Instrument", "Charm", "Tool", "Key"]
+    },
+    "@trinket": "Trinket columns, d6 each, rows in roll order. Joined by descriptions.item: \"{quality} {material} {type}\", e.g. \"Worn Silver Charm\".",
+    "treasure": {
+      "qualities": ["Dusty", "Worn", "Sturdy", "Fine", "New", "Ornate"],
+      "containers": ["None", "Pouch", "Box", "Satchel", "Crate", "Chest"],
+      "contents": ["Food", "Art", "Deed", "Silver Coins", "Gold Coins", "Gems"]
+    },
+    "@treasure": "Treasure columns, d6 each. Row 1 of containers means \"no container\": then descriptions.treasureNoContainer is used. Otherwise joined by descriptions.treasure, e.g. \"New Satchel full of Art\".",
+    "document": {
+      "types": ["Song", "Picture", "Letter/Note", "Scroll", "Journal", "Book"],
+      "contents": ["Lewd", "Common", "Map", "Prophecy", "Arcane", "Forbidden"],
+      "subjects": ["Religion", "Art", "Science", "Creatures", "History", "Magic"]
+    },
+    "@document": "Document columns, d6 each. Joined by descriptions.document: \"{type} {content} {subject}\", e.g. \"Scroll Arcane History\".",
+    "accessory": {
+      "qualities": ["Ruined", "Crude", "Simple", "Fine", "Crafted", "Magic"],
+      "materials": ["Wood", "Bone", "Leather", "Silver", "Gold", "Gem"],
+      "types": ["Headpiece", "Emblem", "Earring", "Bracelet", "Necklace", "Ring"]
+    },
+    "@accessory": "Accessory columns, d6 each. Joined by descriptions.item, e.g. \"Simple Silver Necklace\".",
+    "weapon": {
+      "qualities": ["Broken", "Improvised", "Rough", "Simple", "Martial", "Masterwork"],
+      "materials": ["Wood", "Bone", "Steel", "Silver", "Mithral", "Adamantine"],
+      "types": ["Axe/Hammer", "Halberd/Spear", "Sword/Dagger", "Staff/Wand", "Bow", "Exotic"]
+    },
+    "@weapon": "Weapon columns, d6 each. Joined by descriptions.item, e.g. \"Martial Steel Bow\".",
+    "armor": {
+      "qualities": ["Broken", "Crude", "Rough", "Simple", "Martial", "Masterwork"],
+      "materials": ["Cloth", "Leather", "Bone", "Steel", "Mithral", "Adamantine"],
+      "types": ["Helmet", "Torso", "Arms", "Legs", "Shield", "Full Suit"]
+    },
+    "@armor": "Armor columns, d6 each. Joined by descriptions.item, e.g. \"Broken Mithral Arms\"."
+  },
+  "descriptions": {
+    "item": "{quality} {material} {type}",
+    "@item": "Trinket, accessory, weapon and armor. Values come from the matching tables. Reorder if your language puts adjectives after nouns.",
+    "treasure": "{quality} {container} full of {contents}",
+    "@treasure": "Treasure with a container, e.g. \"New Satchel full of Art\".",
+    "treasureNoContainer": "{quality} {contents}",
+    "@treasureNoContainer": "Treasure without a container, e.g. \"Dusty Gold Coins\".",
+    "document": "{type} {content} {subject}",
+    "@document": "Document: its type, content and subject, e.g. \"Scroll Arcane History\"."
+  },
+  "results": {
+    "itemCreationTitle": "Item Creation",
+    "itemLine": "{category}: {item}",
+    "@itemLine": "First line of an item creation result, e.g. \"Accessory: Simple Silver Necklace\".",
+    "propertyLine": "• {property}",
+    "@propertyLine": "One rolled property of a created item, as a bullet line.",
+    "colorLine": "• Color: {color}",
+    "@colorLine": "Optional rolled color of a created item, as a bullet line.",
+    "rollDetail": "{label}: {value} ({roll})",
+    "@rollDetail": "One rolled column with its die, e.g. \"Quality: Fine (4)\"."
+  },
+  "display": {
+    "properties": "Properties",
+    "property": "{intensity} {property}",
+    "@property": "A rolled property with its intensity, e.g. \"Major Value\"."
+  },
+  "dialog": {
+    "title": "Treasure",
+    "procedureTitle": "Item Creation Procedure:",
+    "procedureSteps": "1. Roll 4d6 on Object/Treasure table\n2. Roll two properties (1d10+1d6 each)\n3. Optionally roll color for appearance/elemental",
+    "@procedureSteps": "Three numbered steps, one per line. Keep the dice notation.",
+    "includeColor": "Include Color (appearance/elemental)",
+    "createFullItem": "Create Full Item",
+    "fullItemFormula": "4d6 + 2 Properties{skew}",
+    "fullItemFormulaWithColor": "4d6 + 2 Properties + Color{skew}",
+    "@fullItemFormula": "What \"Create Full Item\" rolls. {skew} is empty, \" @+\" or \" @-\".",
+    "skew": "Skew:",
+    "skewHint": "@+ = Better, @- = Worse",
+    "skewNone": "None",
+    "skewWorse": "@- Worse",
+    "skewBetter": "@+ Better",
+    "@skewWorse": "Skew chips. Keep the @+ and @- symbols.",
+    "roll4d6": "Roll 4d6",
+    "randomTreasure": "Random Treasure (4d6)",
+    "randomTreasureHint": "Category + Properties{skew}",
+    "@randomTreasureHint": "{skew} is empty, \" @+\" or \" @-\".",
+    "byCategory": "By Category (3d6)",
+    "byCategoryHint": "Pick a specific category and roll 3d6 for properties:",
+    "categoryColumns": "{first} + {second} + {third}",
+    "@categoryColumns": "Column names a category card rolls, e.g. \"Quality + Material + Type\".",
+    "examples": "Examples",
+    "basicExamplesTitle": "Basic 4d6:",
+    "basicExamples": "2,5,4,2: New satchel full of art.\n6,1,5,3: Broken Mithral gloves.\n4,4,1,1: Fine wooden headpiece (crown).",
+    "@basicExamples": "Example rolls, one per line. Keep the dice values before the colon.",
+    "fullExamplesTitle": "Full Item Creation:",
+    "fullExamples": "4,3,4,5 → \"Accessory: Simple Silver Necklace\"\n  Property: 9,5 → Major Value\n  Property: 5,4 → Moderate Power\n(A normal-looking necklace that grants power!)",
+    "@fullExamples": "Example of the full procedure, one step per line. Keep the dice values and the indentation."
+  }
+}

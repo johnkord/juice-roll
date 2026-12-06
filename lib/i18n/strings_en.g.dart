@@ -54,6 +54,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final Translations$results$en results = Translations$results$en.internal(_root);
 	late final Translations$scale$en scale = Translations$scale$en.internal(_root);
 	late final Translations$sessions$en sessions = Translations$sessions$en.internal(_root);
+	late final Translations$treasure$en treasure = Translations$treasure$en.internal(_root);
 	late final Translations$wilderness$en wilderness = Translations$wilderness$en.internal(_root);
 }
 
@@ -544,6 +545,27 @@ class Translations$sessions$en {
 	late final Translations$sessions$details$en details = Translations$sessions$details$en.internal(_root);
 	late final Translations$sessions$settings$en settings = Translations$sessions$settings$en.internal(_root);
 	late final Translations$sessions$persistenceError$en persistenceError = Translations$sessions$persistenceError$en.internal(_root);
+}
+
+// Path: treasure
+class Translations$treasure$en {
+	Translations$treasure$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Object/Treasure table, first d6: the item category. Shown as the result title and on the dialog cards.
+	late final Translations$treasure$categories$en categories = Translations$treasure$categories$en.internal(_root);
+
+	/// Column names of the Object/Treasure table. Shown as small labels next to the rolled value.
+	late final Translations$treasure$columns$en columns = Translations$treasure$columns$en.internal(_root);
+
+	late final Translations$treasure$tables$en tables = Translations$treasure$tables$en.internal(_root);
+	late final Translations$treasure$descriptions$en descriptions = Translations$treasure$descriptions$en.internal(_root);
+	late final Translations$treasure$results$en results = Translations$treasure$results$en.internal(_root);
+	late final Translations$treasure$display$en display = Translations$treasure$display$en.internal(_root);
+	late final Translations$treasure$dialog$en dialog = Translations$treasure$dialog$en.internal(_root);
 }
 
 // Path: wilderness
@@ -2822,6 +2844,263 @@ class Translations$sessions$persistenceError$en {
 	String get saveFailed => 'Session changes could not be saved. Retry before closing the app.';
 }
 
+// Path: treasure.categories
+class Translations$treasure$categories$en {
+	Translations$treasure$categories$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Trinket'
+	String get trinket => 'Trinket';
+
+	/// en: 'Treasure'
+	String get treasure => 'Treasure';
+
+	/// en: 'Document'
+	String get document => 'Document';
+
+	/// en: 'Accessory'
+	String get accessory => 'Accessory';
+
+	/// en: 'Weapon'
+	String get weapon => 'Weapon';
+
+	/// en: 'Armor'
+	String get armor => 'Armor';
+}
+
+// Path: treasure.columns
+class Translations$treasure$columns$en {
+	Translations$treasure$columns$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Category'
+	String get category => 'Category';
+
+	/// en: 'Quality'
+	String get quality => 'Quality';
+
+	/// en: 'Material'
+	String get material => 'Material';
+
+	/// en: 'Type'
+	String get type => 'Type';
+
+	/// en: 'Container'
+	String get container => 'Container';
+
+	/// en: 'Contents'
+	String get contents => 'Contents';
+
+	/// en: 'Content'
+	String get content => 'Content';
+
+	/// en: 'Subject'
+	String get subject => 'Subject';
+}
+
+// Path: treasure.tables
+class Translations$treasure$tables$en {
+	Translations$treasure$tables$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Trinket columns, d6 each, rows in roll order. Joined by descriptions.item: "{quality} {material} {type}", e.g. "Worn Silver Charm".
+	late final Translations$treasure$tables$trinket$en trinket = Translations$treasure$tables$trinket$en.internal(_root);
+
+	/// Treasure columns, d6 each. Row 1 of containers means "no container": then descriptions.treasureNoContainer is used. Otherwise joined by descriptions.treasure, e.g. "New Satchel full of Art".
+	late final Translations$treasure$tables$treasure$en treasure = Translations$treasure$tables$treasure$en.internal(_root);
+
+	/// Document columns, d6 each. Joined by descriptions.document: "{type} {content} {subject}", e.g. "Scroll Arcane History".
+	late final Translations$treasure$tables$document$en document = Translations$treasure$tables$document$en.internal(_root);
+
+	/// Accessory columns, d6 each. Joined by descriptions.item, e.g. "Simple Silver Necklace".
+	late final Translations$treasure$tables$accessory$en accessory = Translations$treasure$tables$accessory$en.internal(_root);
+
+	/// Weapon columns, d6 each. Joined by descriptions.item, e.g. "Martial Steel Bow".
+	late final Translations$treasure$tables$weapon$en weapon = Translations$treasure$tables$weapon$en.internal(_root);
+
+	/// Armor columns, d6 each. Joined by descriptions.item, e.g. "Broken Mithral Arms".
+	late final Translations$treasure$tables$armor$en armor = Translations$treasure$tables$armor$en.internal(_root);
+}
+
+// Path: treasure.descriptions
+class Translations$treasure$descriptions$en {
+	Translations$treasure$descriptions$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// Trinket, accessory, weapon and armor. Values come from the matching tables. Reorder if your language puts adjectives after nouns.
+	///
+	/// en: '{quality} {material} {type}'
+	String item({required Object quality, required Object material, required Object type}) => '${quality} ${material} ${type}';
+
+	/// Treasure with a container, e.g. "New Satchel full of Art".
+	///
+	/// en: '{quality} {container} full of {contents}'
+	String treasure({required Object quality, required Object container, required Object contents}) => '${quality} ${container} full of ${contents}';
+
+	/// Treasure without a container, e.g. "Dusty Gold Coins".
+	///
+	/// en: '{quality} {contents}'
+	String treasureNoContainer({required Object quality, required Object contents}) => '${quality} ${contents}';
+
+	/// Document: its type, content and subject, e.g. "Scroll Arcane History".
+	///
+	/// en: '{type} {content} {subject}'
+	String document({required Object type, required Object content, required Object subject}) => '${type} ${content} ${subject}';
+}
+
+// Path: treasure.results
+class Translations$treasure$results$en {
+	Translations$treasure$results$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Item Creation'
+	String get itemCreationTitle => 'Item Creation';
+
+	/// First line of an item creation result, e.g. "Accessory: Simple Silver Necklace".
+	///
+	/// en: '{category}: {item}'
+	String itemLine({required Object category, required Object item}) => '${category}: ${item}';
+
+	/// One rolled property of a created item, as a bullet line.
+	///
+	/// en: '• {property}'
+	String propertyLine({required Object property}) => '• ${property}';
+
+	/// Optional rolled color of a created item, as a bullet line.
+	///
+	/// en: '• Color: {color}'
+	String colorLine({required Object color}) => '• Color: ${color}';
+
+	/// One rolled column with its die, e.g. "Quality: Fine (4)".
+	///
+	/// en: '{label}: {value} ({roll})'
+	String rollDetail({required Object label, required Object value, required Object roll}) => '${label}: ${value} (${roll})';
+}
+
+// Path: treasure.display
+class Translations$treasure$display$en {
+	Translations$treasure$display$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Properties'
+	String get properties => 'Properties';
+
+	/// A rolled property with its intensity, e.g. "Major Value".
+	///
+	/// en: '{intensity} {property}'
+	String property({required Object intensity, required Object property}) => '${intensity} ${property}';
+}
+
+// Path: treasure.dialog
+class Translations$treasure$dialog$en {
+	Translations$treasure$dialog$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Treasure'
+	String get title => 'Treasure';
+
+	/// en: 'Item Creation Procedure:'
+	String get procedureTitle => 'Item Creation Procedure:';
+
+	/// Three numbered steps, one per line. Keep the dice notation.
+	///
+	/// en: '1. Roll 4d6 on Object/Treasure table 2. Roll two properties (1d10+1d6 each) 3. Optionally roll color for appearance/elemental'
+	String get procedureSteps => '1. Roll 4d6 on Object/Treasure table\n2. Roll two properties (1d10+1d6 each)\n3. Optionally roll color for appearance/elemental';
+
+	/// en: 'Include Color (appearance/elemental)'
+	String get includeColor => 'Include Color (appearance/elemental)';
+
+	/// en: 'Create Full Item'
+	String get createFullItem => 'Create Full Item';
+
+	/// What "Create Full Item" rolls. {skew} is empty, " @+" or " @-".
+	///
+	/// en: '4d6 + 2 Properties{skew}'
+	String fullItemFormula({required Object skew}) => '4d6 + 2 Properties${skew}';
+
+	/// en: '4d6 + 2 Properties + Color{skew}'
+	String fullItemFormulaWithColor({required Object skew}) => '4d6 + 2 Properties + Color${skew}';
+
+	/// en: 'Skew:'
+	String get skew => 'Skew:';
+
+	/// en: '@+ = Better, @- = Worse'
+	String get skewHint => '@+ = Better, @- = Worse';
+
+	/// en: 'None'
+	String get skewNone => 'None';
+
+	/// Skew chips. Keep the @+ and @- symbols.
+	///
+	/// en: '@- Worse'
+	String get skewWorse => '@- Worse';
+
+	/// en: '@+ Better'
+	String get skewBetter => '@+ Better';
+
+	/// en: 'Roll 4d6'
+	String get roll4d6 => 'Roll 4d6';
+
+	/// en: 'Random Treasure (4d6)'
+	String get randomTreasure => 'Random Treasure (4d6)';
+
+	/// {skew} is empty, " @+" or " @-".
+	///
+	/// en: 'Category + Properties{skew}'
+	String randomTreasureHint({required Object skew}) => 'Category + Properties${skew}';
+
+	/// en: 'By Category (3d6)'
+	String get byCategory => 'By Category (3d6)';
+
+	/// en: 'Pick a specific category and roll 3d6 for properties:'
+	String get byCategoryHint => 'Pick a specific category and roll 3d6 for properties:';
+
+	/// Column names a category card rolls, e.g. "Quality + Material + Type".
+	///
+	/// en: '{first} + {second} + {third}'
+	String categoryColumns({required Object first, required Object second, required Object third}) => '${first} + ${second} + ${third}';
+
+	/// en: 'Examples'
+	String get examples => 'Examples';
+
+	/// en: 'Basic 4d6:'
+	String get basicExamplesTitle => 'Basic 4d6:';
+
+	/// Example rolls, one per line. Keep the dice values before the colon.
+	///
+	/// en: '2,5,4,2: New satchel full of art. 6,1,5,3: Broken Mithral gloves. 4,4,1,1: Fine wooden headpiece (crown).'
+	String get basicExamples => '2,5,4,2: New satchel full of art.\n6,1,5,3: Broken Mithral gloves.\n4,4,1,1: Fine wooden headpiece (crown).';
+
+	/// en: 'Full Item Creation:'
+	String get fullExamplesTitle => 'Full Item Creation:';
+
+	/// Example of the full procedure, one step per line. Keep the dice values and the indentation.
+	///
+	/// en: '4,3,4,5 → "Accessory: Simple Silver Necklace" Property: 9,5 → Major Value Property: 5,4 → Moderate Power (A normal-looking necklace that grants power!)'
+	String get fullExamples => '4,3,4,5 → "Accessory: Simple Silver Necklace"\n  Property: 9,5 → Major Value\n  Property: 5,4 → Moderate Power\n(A normal-looking necklace that grants power!)';
+}
+
 // Path: wilderness.encounters
 class Translations$wilderness$encounters$en {
 	Translations$wilderness$encounters$en.internal(this._root);
@@ -3540,6 +3819,204 @@ class Translations$home$history$details$en {
 	///
 	/// en: '📍 Set position: {position}'
 	String positionSet({required Object position}) => '📍 Set position: ${position}';
+}
+
+// Path: treasure.tables.trinket
+class Translations$treasure$tables$trinket$en {
+	Translations$treasure$tables$trinket$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Damaged',
+		'Worn',
+		'Simple',
+		'Exceptional',
+		'Magic',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Leather',
+		'Silver',
+		'Gold',
+		'Gem',
+	];
+	List<String> get types => [
+		'Toy/Game',
+		'Bottle',
+		'Instrument',
+		'Charm',
+		'Tool',
+		'Key',
+	];
+}
+
+// Path: treasure.tables.treasure
+class Translations$treasure$tables$treasure$en {
+	Translations$treasure$tables$treasure$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Dusty',
+		'Worn',
+		'Sturdy',
+		'Fine',
+		'New',
+		'Ornate',
+	];
+	List<String> get containers => [
+		'None',
+		'Pouch',
+		'Box',
+		'Satchel',
+		'Crate',
+		'Chest',
+	];
+	List<String> get contents => [
+		'Food',
+		'Art',
+		'Deed',
+		'Silver Coins',
+		'Gold Coins',
+		'Gems',
+	];
+}
+
+// Path: treasure.tables.document
+class Translations$treasure$tables$document$en {
+	Translations$treasure$tables$document$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get types => [
+		'Song',
+		'Picture',
+		'Letter/Note',
+		'Scroll',
+		'Journal',
+		'Book',
+	];
+	List<String> get contents => [
+		'Lewd',
+		'Common',
+		'Map',
+		'Prophecy',
+		'Arcane',
+		'Forbidden',
+	];
+	List<String> get subjects => [
+		'Religion',
+		'Art',
+		'Science',
+		'Creatures',
+		'History',
+		'Magic',
+	];
+}
+
+// Path: treasure.tables.accessory
+class Translations$treasure$tables$accessory$en {
+	Translations$treasure$tables$accessory$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Ruined',
+		'Crude',
+		'Simple',
+		'Fine',
+		'Crafted',
+		'Magic',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Leather',
+		'Silver',
+		'Gold',
+		'Gem',
+	];
+	List<String> get types => [
+		'Headpiece',
+		'Emblem',
+		'Earring',
+		'Bracelet',
+		'Necklace',
+		'Ring',
+	];
+}
+
+// Path: treasure.tables.weapon
+class Translations$treasure$tables$weapon$en {
+	Translations$treasure$tables$weapon$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Improvised',
+		'Rough',
+		'Simple',
+		'Martial',
+		'Masterwork',
+	];
+	List<String> get materials => [
+		'Wood',
+		'Bone',
+		'Steel',
+		'Silver',
+		'Mithral',
+		'Adamantine',
+	];
+	List<String> get types => [
+		'Axe/Hammer',
+		'Halberd/Spear',
+		'Sword/Dagger',
+		'Staff/Wand',
+		'Bow',
+		'Exotic',
+	];
+}
+
+// Path: treasure.tables.armor
+class Translations$treasure$tables$armor$en {
+	Translations$treasure$tables$armor$en.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	List<String> get qualities => [
+		'Broken',
+		'Crude',
+		'Rough',
+		'Simple',
+		'Martial',
+		'Masterwork',
+	];
+	List<String> get materials => [
+		'Cloth',
+		'Leather',
+		'Bone',
+		'Steel',
+		'Mithral',
+		'Adamantine',
+	];
+	List<String> get types => [
+		'Helmet',
+		'Torso',
+		'Arms',
+		'Legs',
+		'Shield',
+		'Full Suit',
+	];
 }
 
 // Path: wilderness.display.followUpHint
@@ -4390,6 +4867,162 @@ extension on Translations {
 			'sessions.persistenceError.backupImportFailed' => 'The session backup could not be imported.',
 			'sessions.persistenceError.detailsLoadFailed' => 'The session could not be loaded.',
 			'sessions.persistenceError.saveFailed' => 'Session changes could not be saved. Retry before closing the app.',
+			'treasure.categories.trinket' => 'Trinket',
+			'treasure.categories.treasure' => 'Treasure',
+			'treasure.categories.document' => 'Document',
+			'treasure.categories.accessory' => 'Accessory',
+			'treasure.categories.weapon' => 'Weapon',
+			'treasure.categories.armor' => 'Armor',
+			'treasure.columns.category' => 'Category',
+			'treasure.columns.quality' => 'Quality',
+			'treasure.columns.material' => 'Material',
+			'treasure.columns.type' => 'Type',
+			'treasure.columns.container' => 'Container',
+			'treasure.columns.contents' => 'Contents',
+			'treasure.columns.content' => 'Content',
+			'treasure.columns.subject' => 'Subject',
+			'treasure.tables.trinket.qualities.0' => 'Broken',
+			'treasure.tables.trinket.qualities.1' => 'Damaged',
+			'treasure.tables.trinket.qualities.2' => 'Worn',
+			'treasure.tables.trinket.qualities.3' => 'Simple',
+			'treasure.tables.trinket.qualities.4' => 'Exceptional',
+			'treasure.tables.trinket.qualities.5' => 'Magic',
+			'treasure.tables.trinket.materials.0' => 'Wood',
+			'treasure.tables.trinket.materials.1' => 'Bone',
+			'treasure.tables.trinket.materials.2' => 'Leather',
+			'treasure.tables.trinket.materials.3' => 'Silver',
+			'treasure.tables.trinket.materials.4' => 'Gold',
+			'treasure.tables.trinket.materials.5' => 'Gem',
+			'treasure.tables.trinket.types.0' => 'Toy/Game',
+			'treasure.tables.trinket.types.1' => 'Bottle',
+			'treasure.tables.trinket.types.2' => 'Instrument',
+			'treasure.tables.trinket.types.3' => 'Charm',
+			'treasure.tables.trinket.types.4' => 'Tool',
+			'treasure.tables.trinket.types.5' => 'Key',
+			'treasure.tables.treasure.qualities.0' => 'Dusty',
+			'treasure.tables.treasure.qualities.1' => 'Worn',
+			'treasure.tables.treasure.qualities.2' => 'Sturdy',
+			'treasure.tables.treasure.qualities.3' => 'Fine',
+			'treasure.tables.treasure.qualities.4' => 'New',
+			'treasure.tables.treasure.qualities.5' => 'Ornate',
+			'treasure.tables.treasure.containers.0' => 'None',
+			'treasure.tables.treasure.containers.1' => 'Pouch',
+			'treasure.tables.treasure.containers.2' => 'Box',
+			'treasure.tables.treasure.containers.3' => 'Satchel',
+			'treasure.tables.treasure.containers.4' => 'Crate',
+			'treasure.tables.treasure.containers.5' => 'Chest',
+			'treasure.tables.treasure.contents.0' => 'Food',
+			'treasure.tables.treasure.contents.1' => 'Art',
+			'treasure.tables.treasure.contents.2' => 'Deed',
+			'treasure.tables.treasure.contents.3' => 'Silver Coins',
+			'treasure.tables.treasure.contents.4' => 'Gold Coins',
+			'treasure.tables.treasure.contents.5' => 'Gems',
+			'treasure.tables.document.types.0' => 'Song',
+			'treasure.tables.document.types.1' => 'Picture',
+			'treasure.tables.document.types.2' => 'Letter/Note',
+			'treasure.tables.document.types.3' => 'Scroll',
+			'treasure.tables.document.types.4' => 'Journal',
+			'treasure.tables.document.types.5' => 'Book',
+			'treasure.tables.document.contents.0' => 'Lewd',
+			'treasure.tables.document.contents.1' => 'Common',
+			'treasure.tables.document.contents.2' => 'Map',
+			'treasure.tables.document.contents.3' => 'Prophecy',
+			'treasure.tables.document.contents.4' => 'Arcane',
+			'treasure.tables.document.contents.5' => 'Forbidden',
+			'treasure.tables.document.subjects.0' => 'Religion',
+			'treasure.tables.document.subjects.1' => 'Art',
+			'treasure.tables.document.subjects.2' => 'Science',
+			'treasure.tables.document.subjects.3' => 'Creatures',
+			'treasure.tables.document.subjects.4' => 'History',
+			'treasure.tables.document.subjects.5' => 'Magic',
+			'treasure.tables.accessory.qualities.0' => 'Ruined',
+			'treasure.tables.accessory.qualities.1' => 'Crude',
+			'treasure.tables.accessory.qualities.2' => 'Simple',
+			'treasure.tables.accessory.qualities.3' => 'Fine',
+			'treasure.tables.accessory.qualities.4' => 'Crafted',
+			'treasure.tables.accessory.qualities.5' => 'Magic',
+			'treasure.tables.accessory.materials.0' => 'Wood',
+			'treasure.tables.accessory.materials.1' => 'Bone',
+			'treasure.tables.accessory.materials.2' => 'Leather',
+			'treasure.tables.accessory.materials.3' => 'Silver',
+			'treasure.tables.accessory.materials.4' => 'Gold',
+			'treasure.tables.accessory.materials.5' => 'Gem',
+			'treasure.tables.accessory.types.0' => 'Headpiece',
+			'treasure.tables.accessory.types.1' => 'Emblem',
+			'treasure.tables.accessory.types.2' => 'Earring',
+			'treasure.tables.accessory.types.3' => 'Bracelet',
+			'treasure.tables.accessory.types.4' => 'Necklace',
+			'treasure.tables.accessory.types.5' => 'Ring',
+			'treasure.tables.weapon.qualities.0' => 'Broken',
+			'treasure.tables.weapon.qualities.1' => 'Improvised',
+			'treasure.tables.weapon.qualities.2' => 'Rough',
+			'treasure.tables.weapon.qualities.3' => 'Simple',
+			'treasure.tables.weapon.qualities.4' => 'Martial',
+			'treasure.tables.weapon.qualities.5' => 'Masterwork',
+			'treasure.tables.weapon.materials.0' => 'Wood',
+			'treasure.tables.weapon.materials.1' => 'Bone',
+			'treasure.tables.weapon.materials.2' => 'Steel',
+			'treasure.tables.weapon.materials.3' => 'Silver',
+			'treasure.tables.weapon.materials.4' => 'Mithral',
+			'treasure.tables.weapon.materials.5' => 'Adamantine',
+			'treasure.tables.weapon.types.0' => 'Axe/Hammer',
+			'treasure.tables.weapon.types.1' => 'Halberd/Spear',
+			'treasure.tables.weapon.types.2' => 'Sword/Dagger',
+			'treasure.tables.weapon.types.3' => 'Staff/Wand',
+			'treasure.tables.weapon.types.4' => 'Bow',
+			'treasure.tables.weapon.types.5' => 'Exotic',
+			'treasure.tables.armor.qualities.0' => 'Broken',
+			'treasure.tables.armor.qualities.1' => 'Crude',
+			'treasure.tables.armor.qualities.2' => 'Rough',
+			'treasure.tables.armor.qualities.3' => 'Simple',
+			'treasure.tables.armor.qualities.4' => 'Martial',
+			'treasure.tables.armor.qualities.5' => 'Masterwork',
+			'treasure.tables.armor.materials.0' => 'Cloth',
+			'treasure.tables.armor.materials.1' => 'Leather',
+			'treasure.tables.armor.materials.2' => 'Bone',
+			'treasure.tables.armor.materials.3' => 'Steel',
+			'treasure.tables.armor.materials.4' => 'Mithral',
+			'treasure.tables.armor.materials.5' => 'Adamantine',
+			'treasure.tables.armor.types.0' => 'Helmet',
+			'treasure.tables.armor.types.1' => 'Torso',
+			'treasure.tables.armor.types.2' => 'Arms',
+			'treasure.tables.armor.types.3' => 'Legs',
+			'treasure.tables.armor.types.4' => 'Shield',
+			'treasure.tables.armor.types.5' => 'Full Suit',
+			'treasure.descriptions.item' => ({required Object quality, required Object material, required Object type}) => '${quality} ${material} ${type}',
+			'treasure.descriptions.treasure' => ({required Object quality, required Object container, required Object contents}) => '${quality} ${container} full of ${contents}',
+			'treasure.descriptions.treasureNoContainer' => ({required Object quality, required Object contents}) => '${quality} ${contents}',
+			'treasure.descriptions.document' => ({required Object type, required Object content, required Object subject}) => '${type} ${content} ${subject}',
+			'treasure.results.itemCreationTitle' => 'Item Creation',
+			'treasure.results.itemLine' => ({required Object category, required Object item}) => '${category}: ${item}',
+			'treasure.results.propertyLine' => ({required Object property}) => '• ${property}',
+			'treasure.results.colorLine' => ({required Object color}) => '• Color: ${color}',
+			'treasure.results.rollDetail' => ({required Object label, required Object value, required Object roll}) => '${label}: ${value} (${roll})',
+			'treasure.display.properties' => 'Properties',
+			'treasure.display.property' => ({required Object intensity, required Object property}) => '${intensity} ${property}',
+			'treasure.dialog.title' => 'Treasure',
+			'treasure.dialog.procedureTitle' => 'Item Creation Procedure:',
+			'treasure.dialog.procedureSteps' => '1. Roll 4d6 on Object/Treasure table\n2. Roll two properties (1d10+1d6 each)\n3. Optionally roll color for appearance/elemental',
+			'treasure.dialog.includeColor' => 'Include Color (appearance/elemental)',
+			'treasure.dialog.createFullItem' => 'Create Full Item',
+			'treasure.dialog.fullItemFormula' => ({required Object skew}) => '4d6 + 2 Properties${skew}',
+			'treasure.dialog.fullItemFormulaWithColor' => ({required Object skew}) => '4d6 + 2 Properties + Color${skew}',
+			'treasure.dialog.skew' => 'Skew:',
+			'treasure.dialog.skewHint' => '@+ = Better, @- = Worse',
+			'treasure.dialog.skewNone' => 'None',
+			'treasure.dialog.skewWorse' => '@- Worse',
+			'treasure.dialog.skewBetter' => '@+ Better',
+			'treasure.dialog.roll4d6' => 'Roll 4d6',
+			'treasure.dialog.randomTreasure' => 'Random Treasure (4d6)',
+			'treasure.dialog.randomTreasureHint' => ({required Object skew}) => 'Category + Properties${skew}',
+			'treasure.dialog.byCategory' => 'By Category (3d6)',
+			'treasure.dialog.byCategoryHint' => 'Pick a specific category and roll 3d6 for properties:',
+			'treasure.dialog.categoryColumns' => ({required Object first, required Object second, required Object third}) => '${first} + ${second} + ${third}',
+			'treasure.dialog.examples' => 'Examples',
+			'treasure.dialog.basicExamplesTitle' => 'Basic 4d6:',
+			'treasure.dialog.basicExamples' => '2,5,4,2: New satchel full of art.\n6,1,5,3: Broken Mithral gloves.\n4,4,1,1: Fine wooden headpiece (crown).',
+			'treasure.dialog.fullExamplesTitle' => 'Full Item Creation:',
+			'treasure.dialog.fullExamples' => '4,3,4,5 → "Accessory: Simple Silver Necklace"\n  Property: 9,5 → Major Value\n  Property: 5,4 → Moderate Power\n(A normal-looking necklace that grants power!)',
 			'wilderness.environments.0' => 'Arctic',
 			'wilderness.environments.1' => 'Mountains',
 			'wilderness.environments.2' => 'Cavern',
@@ -4450,6 +5083,8 @@ extension on Translations {
 			'wilderness.features.6' => 'Monument',
 			'wilderness.features.7' => 'Tower',
 			'wilderness.features.8' => 'Tree',
+			_ => null,
+		} ?? switch (path) {
 			'wilderness.features.9' => 'Well',
 			'wilderness.area' => ({required Object type, required Object environment}) => '${type} ${environment}',
 			'wilderness.results.areaTitle' => 'Wilderness Area',
