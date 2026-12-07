@@ -12,7 +12,7 @@
     "test:pwa": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.62.1",
+    "@playwright/test": "1.65.2",
     "workbox-build": "7.4.1"
   },
   "overrides": {
