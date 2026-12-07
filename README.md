@@ -79,7 +79,8 @@ remove local sessions.
 
 ### Prerequisites
 - Flutter SDK 3.0.0 or higher
-- Node.js 20 or higher for release web builds and offline browser tests
+- For release web builds and offline browser tests, use the Node.js version in
+  [.nvmrc](.nvmrc) (`nvm install` or `nvm use`). CI reads the same file.
 
 ### Installation
 

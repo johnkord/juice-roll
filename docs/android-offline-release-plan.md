@@ -148,7 +148,8 @@ Flutter's generated worker.
 
 ### Implemented Result
 
-- Node 20, Workbox 7.4.1, and Playwright 1.62.1 are pinned in `package-lock.json`.
+- CI reads the Node.js major version from [`.nvmrc`](../.nvmrc).
+  [`package-lock.json`](../package-lock.json) locks the Workbox and Playwright versions.
 - `npm run build:web` builds Flutter with `--pwa-strategy=none`, generates the
   Workbox worker, stages Azure configuration, and verifies the output.
 - The current precache contains 96 functional files totaling 28,306,950 bytes,
