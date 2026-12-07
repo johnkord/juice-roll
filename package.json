@@ -14,5 +14,10 @@
   "devDependencies": {
     "@playwright/test": "1.62.1",
     "workbox-build": "7.4.1"
+  },
+  "overrides": {
+    "workbox-build@7.4.1": {
+      "glob": "^14.0.8"
+    }
   }
 }
